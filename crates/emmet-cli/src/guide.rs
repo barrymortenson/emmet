@@ -234,8 +234,42 @@ fn find(name: &str, kinds: &[Kind]) -> Option<Guide> {
             name: n.to_string(),
             kind: *kind,
             title: title(text),
-            text: body(text),
+            text: body(text) + &palette(n),
         })
+}
+
+/// The parts the guide's family of current sets uses most, by job (E2): `data/palettes.json`, written by `emmet
+/// parts-data palette` from a pack built with themes. Empty for a guide with none.
+const PALETTES: &str = include_str!("../../../data/palettes.json");
+
+/// The guide's "Parts designers use" section, or nothing.
+pub fn palette(guide: &str) -> String {
+    let Ok(all) = serde_json::from_str::<emmet_core::parts_data::Palettes>(PALETTES) else {
+        return String::new();
+    };
+    let Some(g) = all.guides.iter().find(|g| g.guide == guide) else {
+        return String::new();
+    };
+    let family = match g.family.as_str() {
+        "city" => "City",
+        "modular" => "Modular Buildings",
+        "creator" => "Creator",
+        "friends" => "Friends",
+        _ => "all",
+    };
+    let mut out = format!(
+        "\n\n## Parts designers use\n\nWhat current {family} sets use most for each job, from Rebrickable's set \
+         inventories since 2015 (pack {}). Reach for these first; part search ranks the rest the same way.\n",
+        all.pack
+    );
+    for job in &g.jobs {
+        if job.parts.is_empty() {
+            continue;
+        }
+        let parts: Vec<String> = job.parts.iter().map(|p| format!("{} {}", p.id, p.name)).collect();
+        out.push_str(&format!("\n- **{}**: {}", job.job, parts.join("; ")));
+    }
+    out
 }
 
 /// A name as it's compared: lowercase letters and digits only, so "Figure scale", "figure-scale", and "FIGURE_SCALE"

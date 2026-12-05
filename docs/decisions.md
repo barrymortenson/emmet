@@ -1176,3 +1176,19 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   fields"): each result's `recent_sets` (sets since 2015 that use it), `last_year` (its last set year), and for a part
   no set has used after 2010, `current` (the part current sets use instead). Results still match by name and size
   first, then rank by recent use. Rejected: the count alone.
+- **An inverted slope sinks in search unless the words ask for it** (E2), as a corner shape does: "slope curved 2 x 2"
+  put the 2 x 2 inverted curve (32803) above the 2 x 2 curve (15068), and an inverted slope is the underside of a
+  curve, another job. E2's Done when said "slope curved" should have an inverted curve in its top 8; it now says "slope
+  curved inverted" returns the inverted curves current sets use first, and "slope curved" the plain ones.
+- **The palettes are a committed file, `data/palettes.json`** (E2), written by `emmet parts-data palette` from a pack
+  built with themes, and the guides read it. The plan said the guide test checks "that the guide matches the pack"; CI
+  has only the mini pack, so the test checks that each guide lists every part of its palette, and that the command
+  writes the file from a pack. The vehicles guide counts City sets, the town guide Modular Buildings, the modern guide
+  Creator. The jobs are Rebrickable's part categories, with words for the ones a category mixes (mudguards and car
+  doors among the steering wheels and seats in "Transportation - Land"; brackets and side-stud bricks among "Plates
+  Special").
+- **`scripts/build-parts-data` fails its ldraw-mini check today, before E2's change** (found in E2): ldraw-mini has
+  grown to 420 parts, and 7 of them, the `c01` assemblies (73878c01, 4033c01, 4035c01, 60592c01, 60593c01, 88517c01,
+  44772c01), have no Rebrickable mapping in today's catalog or in the installed 2026-10-28 pack. E2's dev pack was built
+  with `emmet parts-data build` without `--ldraw-mini`; the check itself is unchanged. 6A's publishing workflow needs
+  it fixed (map the assemblies through their parts, or exempt them in the check, with Barry's say-so).

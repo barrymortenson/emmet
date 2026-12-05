@@ -1782,6 +1782,225 @@ impl PartsData {
     }
 }
 
+/// The parts a family's current sets use most for each job (E2): `data/palettes.json`, from which the vehicles, town,
+/// and modern guides list "Parts designers use".
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+pub struct Palettes {
+    /// The pack the counts come from.
+    pub pack: String,
+    pub credit: String,
+    pub guides: Vec<GuidePalette>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+pub struct GuidePalette {
+    /// The guide that lists it.
+    pub guide: String,
+    /// The family of themes its counts are from ([`FAMILIES`]).
+    pub family: String,
+    pub jobs: Vec<PaletteJob>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+pub struct PaletteJob {
+    pub job: String,
+    pub parts: Vec<PalettePart>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+pub struct PalettePart {
+    /// The LDraw id.
+    pub id: String,
+    /// The LDraw name.
+    pub name: String,
+    /// Sets since 2015 in the family that use it.
+    pub sets: u32,
+}
+
+/// A palette job: its name, Rebrickable's part categories, and when it isn't empty, words one of which the part's
+/// Rebrickable name must have (`Transportation - Land` holds steering wheels and seats as well as mudguards).
+pub type JobSpec = (&'static str, &'static [&'static str], &'static [&'static str]);
+
+/// Each guide's family and jobs (E2).
+pub const PALETTE_SPEC: &[(&str, &str, &[JobSpec])] = &[
+    (
+        "vehicles",
+        "city",
+        &[
+            (
+                "Shaping",
+                &["Bricks Curved", "Bricks Sloped", "Bricks Wedged", "Plates Wedged"],
+                &[],
+            ),
+            (
+                "Smooth faces",
+                &["Tiles", "Tiles Special", "Tiles Round and Curved"],
+                &[],
+            ),
+            (
+                "Building sideways",
+                &["Bricks Special", "Plates Special"],
+                &["Bracket", "Stud on", "Studs on", "Headlight"],
+            ),
+            (
+                "Wheel arches and mudguards",
+                &["Transportation - Land"],
+                &["Mudguard", "Wheel Arch"],
+            ),
+            (
+                "Doors and windscreens",
+                &["Transportation - Land", "Windscreens and Fuselage", "Windows and Doors"],
+                &["Door", "Windscreen"],
+            ),
+            ("Wheels and tires", &["Wheels and Tyres"], &[]),
+            (
+                "Details",
+                &[
+                    "Bars, Ladders and Fences",
+                    "Hinges, Arms and Turntables",
+                    "Plates Round Curved and Dishes",
+                ],
+                &[],
+            ),
+        ],
+    ),
+    (
+        "town",
+        "modular",
+        &[
+            (
+                "Shaping",
+                &[
+                    "Bricks Curved",
+                    "Bricks Sloped",
+                    "Bricks Wedged",
+                    "Plates Wedged",
+                    "Bricks Round and Cones",
+                ],
+                &[],
+            ),
+            (
+                "Smooth faces",
+                &["Tiles", "Tiles Special", "Tiles Round and Curved"],
+                &[],
+            ),
+            (
+                "Building sideways",
+                &["Bricks Special", "Plates Special"],
+                &["Bracket", "Stud on", "Studs on", "Headlight"],
+            ),
+            ("Windows, doors, and panels", &["Windows and Doors", "Panels"], &[]),
+            (
+                "Details",
+                &[
+                    "Bars, Ladders and Fences",
+                    "Hinges, Arms and Turntables",
+                    "Plates Round Curved and Dishes",
+                ],
+                &[],
+            ),
+        ],
+    ),
+    (
+        "modern",
+        "creator",
+        &[
+            (
+                "Shaping",
+                &["Bricks Curved", "Bricks Sloped", "Bricks Wedged", "Plates Wedged"],
+                &[],
+            ),
+            (
+                "Smooth faces",
+                &["Tiles", "Tiles Special", "Tiles Round and Curved"],
+                &[],
+            ),
+            (
+                "Building sideways",
+                &["Bricks Special", "Plates Special"],
+                &["Bracket", "Stud on", "Studs on", "Headlight"],
+            ),
+            ("Windows, doors, and panels", &["Windows and Doors", "Panels"], &[]),
+            (
+                "Details",
+                &[
+                    "Bars, Ladders and Fences",
+                    "Hinges, Arms and Turntables",
+                    "Plates Round Curved and Dishes",
+                ],
+                &[],
+            ),
+        ],
+    ),
+];
+
+impl PartsData {
+    /// [`PALETTE_SPEC`]'s palettes from this pack, `per_job` parts a job: the parts the library has, printed and
+    /// sticker parts left out, by how many of the family's sets since 2015 use them.
+    pub fn palettes(&self, index: &Index, per_job: usize) -> Result<Palettes> {
+        let mut guides = Vec::new();
+        for (guide, family, jobs) in PALETTE_SPEC {
+            let mut out_jobs = Vec::new();
+            for (job, categories, words) in *jobs {
+                let marks = vec!["?"; categories.len()].join(", ");
+                let named = if words.is_empty() {
+                    String::new()
+                } else {
+                    format!(" AND ({})", vec!["p.name LIKE ?"; words.len()].join(" OR "))
+                };
+                let sql = format!(
+                    "SELECT u.part_num, u.sets FROM part_use u JOIN parts p ON p.part_num = u.part_num
+                     JOIN part_categories c ON c.id = p.category_id
+                     WHERE u.family = ? AND c.name IN ({marks}){named} ORDER BY u.sets DESC, u.part_num LIMIT ?"
+                );
+                let mut args: Vec<rusqlite::types::Value> = vec![family.to_string().into()];
+                args.extend(categories.iter().map(|c| rusqlite::types::Value::from(c.to_string())));
+                args.extend(words.iter().map(|w| rusqlite::types::Value::from(format!("%{w}%"))));
+                args.push((per_job as i64 * 6).into());
+                let mut stmt = self.conn.prepare(&sql).map_err(db)?;
+                let rows: Vec<(String, u32)> = stmt
+                    .query_map(rusqlite::params_from_iter(args), |r| Ok((r.get(0)?, r.get(1)?)))
+                    .map_err(db)?
+                    .collect::<std::result::Result<_, _>>()
+                    .map_err(db)?;
+                let mut parts: Vec<PalettePart> = Vec::new();
+                for (rb, sets) in rows {
+                    let Some(id) = self.to_ldraw(index, &rb)? else { continue };
+                    let Some(part) = index.part(&id)? else { continue };
+                    let plain = !part
+                        .flags
+                        .iter()
+                        .any(|f| f == "printed" || f == "sticker" || f == "alias");
+                    if plain && !parts.iter().any(|p| p.id == id) {
+                        parts.push(PalettePart {
+                            id,
+                            name: part.name,
+                            sets,
+                        });
+                    }
+                    if parts.len() == per_job {
+                        break;
+                    }
+                }
+                out_jobs.push(PaletteJob {
+                    job: job.to_string(),
+                    parts,
+                });
+            }
+            guides.push(GuidePalette {
+                guide: guide.to_string(),
+                family: family.to_string(),
+                jobs: out_jobs,
+            });
+        }
+        Ok(Palettes {
+            pack: self.manifest.version.clone(),
+            credit: CREDIT.into(),
+            guides,
+        })
+    }
+}
+
 /// Adds what the pack knows to the library's colors: whether each was ever made (`produced`), and Rebrickable's and
 /// BrickLink's names as aliases, except a name that's already another color's (BrickLink's "Light Gray" stays
 /// LDraw's Light Gray). Without a pack the colors stay as they are.

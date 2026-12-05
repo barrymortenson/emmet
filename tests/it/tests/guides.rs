@@ -231,3 +231,49 @@ fn every_guide_file_has_a_title_and_names_no_other_guide_answers_to() {
     }
     assert_eq!(files, 19);
 }
+
+/// E2: the vehicles, town, and modern guides list the parts their family of current sets uses most, by job, from
+/// `data/palettes.json`, every part of it; and `emmet parts-data palette` writes that file from a pack built with themes
+/// (here the mini pack, whose few sets give short lists).
+#[test]
+fn three_guides_list_the_parts_designers_use() {
+    let palettes: Value =
+        serde_json::from_str(&std::fs::read_to_string(repo().join("data/palettes.json")).unwrap()).unwrap();
+    assert!(
+        palettes["credit"].as_str().unwrap().contains("Rebrickable"),
+        "{palettes}"
+    );
+    let guides: Vec<&str> = palettes["guides"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|g| g["guide"].as_str().unwrap())
+        .collect();
+    assert_eq!(guides, ["vehicles", "town", "modern"]);
+    for g in palettes["guides"].as_array().unwrap() {
+        let text = guide(g["guide"].as_str().unwrap())["text"]
+            .as_str()
+            .unwrap()
+            .to_string();
+        assert!(text.contains("\n## Parts designers use\n"), "{text}");
+        for job in g["jobs"].as_array().unwrap() {
+            let parts = job["parts"].as_array().unwrap();
+            assert!(!parts.is_empty(), "{} has an empty job: {job}", g["guide"]);
+            for p in parts {
+                let line = format!("{} {}", p["id"].as_str().unwrap(), p["name"].as_str().unwrap());
+                assert!(text.contains(&line), "{} lists {line}", g["guide"]);
+            }
+        }
+    }
+    let out = temp_dir("palettes").join("palettes.json");
+    let run = emmet()
+        .arg("--data-dir")
+        .arg(emmet_it::shared_data_with_parts())
+        .args(["parts-data", "palette", "--out"])
+        .arg(&out)
+        .output()
+        .unwrap();
+    assert!(run.status.success(), "{}", text(&run));
+    let mini: Value = serde_json::from_str(&std::fs::read_to_string(&out).unwrap()).unwrap();
+    assert_eq!(mini["guides"].as_array().unwrap().len(), 3, "{mini}");
+}
