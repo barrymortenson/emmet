@@ -1102,3 +1102,37 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   Windows numbers on a machine with a graphics card move to 6B's Windows x64 tester (H-12), whose Done when now
   asks for the tester's Copy diagnostics text. Rejected: waiting for a second VM pass, and recording the first run
   as within budget on the tick alone.
+
+## 2026-12-04, Phase E: build like an expert
+
+- **A new phase, before the beta: Phase E, "Build like an expert"** (D-56, Barry 2026-12-04: "add it to the plan as
+  a new phase then execute that plan now"). The work truck built for the demo screencast (2026-12-04) looked like a
+  beginner's build: 252 parts in 47 kinds, mostly plain plates and bricks, 6 curved slopes, no inverted curves,
+  brackets, or 2 x 2 and 3 x 1 curves, and 33 studs long where the vehicles guide's 6-wide class is 14 to 22. Barry:
+  "lego has a pretty established style for city type sets ... emmet is building like an amateur or a little kid would
+  and I want emmet to be able to build like an expert using creative techniques to match curves and style of real
+  world objects." Copying the photo stays the approach (Barry: "the photo to copy is the correct approach"); the gap
+  is building skill. The causes found in the code: the mining corpus is mostly 1980s to 2000s Town (76 City models
+  of 1,669, 2 from 2016 on); search ranks by name, not by use in current sets; the DSL places by coordinates only,
+  so studs-out building, clips, and hinges are hand geometry (the validator already models them); the vehicles
+  guide asks for studs; and nothing checks a build against an expert's eye. Six sessions, E1 to E6, in that order.
+  The phase runs alongside Phase 5; 6B now comes after E5, and 7B after E6.
+- **6C moves into Phase E as E6** (D-56, Barry 2026-12-04, agreeing to "fold 6C into it"). Its content, its sources
+  (D-54), and its steps (H-28, H-29) are unchanged; its baseline and regression checks use rung E, since 5A's G2
+  runs may not exist yet when E6 starts. Rejected: keeping 6C in Phase 6 (the variety work builds on the expert
+  library), and folding its items into E4 and E5 (they'd grow past a session).
+- **Proposed, for Barry's approval with the plan (H-32):** D-57 (the expert bar and its measures), D-58 (modern
+  parts from Rebrickable's set inventories, keeping D-48: no OMR file reaches the agent), D-59 (placement by
+  connection in the DSL), and D-60 (the compare tool and four style warnings). Open: Q-17 (rung E's photos), Q-18
+  (how rung E's runs are paid for), and Q-19 (rung E's subjects).
+
+## 2026-12-05, Phase E's plan approved (H-32)
+
+- **D-57 to D-60 are decided** (Barry, 2026-12-05, through AskUserQuestion: "Approve, you merge"), and the agent
+  merges the plan PR once CI is green.
+- **Q-17: rung E's photos stay local** ("Keep them local"): `data/ladder/expert/local/`, gitignored, hashes
+  committed. Rejected: committing them to the public repo.
+- **Q-18: rung E's runs are hand sessions on Barry's Claude plan** ("My Claude plan"), driven through the app as the
+  screencast was, not `emmet eval` on the API keys. Each batch is still asked for first. Rejected: the eval API keys.
+- **Q-19: rung E's subjects** ("Truck + 3 more"): the work truck, rung P's pickup truck and Bradbury Building, and
+  "a police car" from a prompt alone. Rejected: the truck only, and all four photo-rung subjects plus the truck.
