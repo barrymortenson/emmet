@@ -10,7 +10,7 @@
 
 ## Voice
 
-- ElevenLabs account `budgeteer`, which is Barry's personal account. The voice is his clone ("Barry", American).
+- ElevenLabs account `budgeteer`, the maintainer's personal account. The voice is the maintainer's own clone (American).
 - "Emmet" is spelled "Emmit" for the voice: "Em-it" came out as two words ("M. It"). The transcriber writes it
   "Emmett", which is the same sound. "LDraw" is spoken "L Draw".
 - Avoid ending a line on "base": "and no base" was heard as "and no bass". "baseplate" is clear.
@@ -30,9 +30,9 @@
   `do script` asks to let Orca Agents control Terminal (Automation).
 - The WebDriver build runs as an accessory app: there's no Dock icon and no menu bar, and it can't be brought to the
   front (AXRaise doesn't hold once another app is active). Record on the MacBook's built-in screen (avfoundation
-  device 6, origin -1728,0), which Barry keeps clear while recording, rather than the ultrawide he works on.
+  device 6, origin -1728,0), kept clear while recording, rather than the main screen in use.
 - Window size 1440x810 (set through WebDriver's window rect), on a 2x display.
-- The debug build uses the repo's `.dev-data`, which holds the full LDraw library. Claude Code runs on Barry's own
+- The debug build uses the repo's `.dev-data`, which holds the full LDraw library. Claude Code runs on the maintainer's own
   sign-in, and the chat shows his plan's usage.
 - Emmet's CSP (`style-src 'self'`) blocks the overlay's inline `<style>`. Adopt the same CSS as a constructed
   stylesheet (`document.adoptedStyleSheets`), which the CSP doesn't cover.

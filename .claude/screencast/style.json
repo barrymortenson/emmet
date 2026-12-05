@@ -28,7 +28,7 @@
   "provider": "elevenlabs",
   "account": "budgeteer",
   "voice_id": "JVvBHiSroY8Vzl6gCQmJ",
-  "name": "Barry (clone, American)",
+  "name": "Maintainer's clone (American)",
   "model": "eleven_v4",
   "stability": 0.7,
   "similarity_boost": 0.5
