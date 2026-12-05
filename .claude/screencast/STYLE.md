@@ -33,7 +33,7 @@
   device 6, origin -1728,0), kept clear while recording, rather than the main screen in use.
 - Window size 1440x810 (set through WebDriver's window rect), on a 2x display.
 - The debug build uses the repo's `.dev-data`, which holds the full LDraw library. Claude Code runs on the maintainer's own
-  sign-in, and the chat shows his plan's usage.
+  sign-in, and the chat shows that plan's usage.
 - Emmet's CSP (`style-src 'self'`) blocks the overlay's inline `<style>`. Adopt the same CSS as a constructed
   stylesheet (`document.adoptedStyleSheets`), which the CSP doesn't cover.
 - Photos go into the chat by a script drop on `#dock .composer` (as `tests/e2e/specs/photo.e2e.mjs` does), because
