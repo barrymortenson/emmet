@@ -109,6 +109,13 @@ switch reaches Rebrickable there through rule 4 then rule 3 (`75541-f1` → `755
 - Rung 2's switch is a 9V switch point (`75541`/`75542`), because the 2026-09 library has no plastic train switch.
   It maps to Rebrickable through rules 2 and 4.
 
+- Session E2 (D-58) adds the sets' themes to the pack: `part_use` counts, for each Rebrickable part, the sets since
+  2015 that use it in any color, in all themes and in the City, Creator, Friends, and Modular Buildings families (a
+  theme belongs to a family when it or a theme above it has the family's name). Search ranks by it, and `emmet
+  parts-data palette` writes `data/palettes.json` from it. It's an added table under the same schema: a pack without it
+  reads as before. These are facts about which parts sets use, under Rebrickable's terms (Q-02, Q-14); no set's
+  inventory or model reaches the agent, and no OMR file is read for them (D-48).
+
 ## Rerun
 
 ```sh

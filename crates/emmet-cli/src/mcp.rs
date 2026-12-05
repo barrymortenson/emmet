@@ -306,7 +306,7 @@ impl EmmetMcp {
                 }
                 r.parts
                     .iter()
-                    .map(|p| format!("{} {}{}", p.id, p.name, size(p.size)))
+                    .map(|p| format!("{} {}{}{}", p.id, p.name, size(p.size), p.use_text()))
                     .collect::<Vec<_>>()
                     .join("\n")
             };

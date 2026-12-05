@@ -188,6 +188,13 @@
               "null"
             ]
           },
+          "current": {
+            "description": "For a part no set has used after 2010: the part current sets use instead.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "flags": {
             "items": {
               "type": "string"
@@ -197,8 +204,27 @@
           "id": {
             "type": "string"
           },
+          "last_year": {
+            "description": "The last year a set used the part; None when the pack doesn't know.",
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
           "name": {
             "type": "string"
+          },
+          "recent_sets": {
+            "description": "Sets since 2015 that use the part, in any color (E2, D-58); None without a pack that has the counts.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "size": {
             "anyOf": [

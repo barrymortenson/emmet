@@ -255,6 +255,14 @@ enum PartsDataAction {
     Rollback,
     /// The installed pack (after installing the bundled one when it's newer), or null.
     Status,
+    /// The parts each guide's family of current sets uses most, by job (E2): writes `data/palettes.json`.
+    Palette {
+        #[arg(long, value_name = "FILE")]
+        out: PathBuf,
+        /// Parts a job.
+        #[arg(long, default_value_t = 8)]
+        per_job: usize,
+    },
 }
 
 #[derive(Clone, Copy, clap::ValueEnum)]
@@ -652,7 +660,7 @@ fn main() -> ExitCode {
                 }
                 r.parts
                     .iter()
-                    .map(|p| format!("{:<10} {}{}", p.id, p.name, size_text(p.size)))
+                    .map(|p| format!("{:<10} {}{}{}", p.id, p.name, size_text(p.size), p.use_text()))
                     .collect::<Vec<_>>()
                     .join("\n")
             })
@@ -1048,6 +1056,47 @@ fn parts_data_command(cli: &Cli, started: Instant, data: Result<DataDir>, action
         PartsDataAction::Rollback => {
             let out = data.and_then(|d| parts_data::rollback(&d));
             finish(cli, started, out.into(), |m| format!("Back to {}", text(m)))
+        }
+        PartsDataAction::Palette { out, per_job } => {
+            let result = data.and_then(|d| {
+                let index = emmet_core::index::Index::ensure(&d)?;
+                let pack = parts_data::PartsData::open(&d)?.ok_or_else(|| {
+                    Error::new(
+                        emmet_core::envelope::ErrorCode::ParamInvalid,
+                        "No parts data pack is installed.",
+                        "Install one built with themes (scripts/build-parts-data), then run this again.",
+                    )
+                })?;
+                let palettes = pack.palettes(&index, *per_job)?;
+                let text = serde_json::to_string_pretty(&palettes).expect("palettes serialize") + "\n";
+                emmet_core::fsx::write_atomic(out, text.as_bytes())?;
+                Ok(palettes)
+            });
+            // A short or empty job (a small pack, a category Rebrickable renamed) is written, and said.
+            let warnings: Vec<emmet_core::envelope::Warning> = result
+                .as_ref()
+                .map(|p| {
+                    p.guides
+                        .iter()
+                        .flat_map(|g| g.jobs.iter().map(move |j| (g, j)))
+                        .filter(|(_, j)| j.parts.len() < *per_job)
+                        .map(|(g, j)| emmet_core::envelope::Warning {
+                            code: "PALETTE_SHORT".into(),
+                            message: format!(
+                                "{}'s \"{}\" has {} of {} parts in the {} family",
+                                g.guide,
+                                j.job,
+                                j.parts.len(),
+                                per_job,
+                                g.family
+                            ),
+                        })
+                        .collect()
+                })
+                .unwrap_or_default();
+            finish_with(cli, started, result.into(), warnings, |p| {
+                format!("Wrote {} palettes from pack {}", p.guides.len(), p.pack)
+            })
         }
         PartsDataAction::Status => {
             let out = data.and_then(|d| Ok(parts_data::PartsData::open(&d)?.map(|p| p.manifest().clone())));

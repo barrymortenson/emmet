@@ -138,3 +138,114 @@ fn corner_shapes_only_when_asked() {
     let asked = names("tile 4x4 corner round");
     assert!(asked[0].contains("Corner"), "tile 4x4 corner round: {asked:?}");
 }
+
+/// With a pack that has the recent-use counts (E2), every result a set uses says how many sets since 2015 use it, and
+/// the text line says it too.
+#[test]
+fn results_carry_their_use_in_current_sets() {
+    let out = emmet()
+        .arg("--json")
+        .arg("--data-dir")
+        .arg(emmet_it::shared_data_with_parts())
+        .args(["search", "brick", "1", "x", "2"])
+        .output()
+        .unwrap();
+    let (v, code) = envelope(&out);
+    assert_eq!(code, 0, "{v}");
+    let parts = v["data"]["parts"].as_array().unwrap();
+    assert!(
+        parts.iter().any(|p| p["recent_sets"].as_u64().is_some_and(|n| n > 0)),
+        "{v}"
+    );
+    let text = emmet()
+        .arg("--data-dir")
+        .arg(emmet_it::shared_data_with_parts())
+        .args(["search", "brick", "1", "x", "2"])
+        .output()
+        .unwrap();
+    assert!(
+        emmet_it::text(&text).contains(" since 2015"),
+        "{}",
+        emmet_it::text(&text)
+    );
+}
+
+/// The full pack's ranking (E2's Done when 1), on a machine where it's installed in the repo's `.dev-data` (built from
+/// Rebrickable's archive with themes): `cargo test -p emmet-it --test it -- --ignored current_sets`.
+#[test]
+#[ignore = "needs the full parts pack with themes in .dev-data"]
+fn search_puts_the_parts_current_sets_use_first() {
+    let data = emmet_it::repo().join(".dev-data");
+    let ids = |q: &[&str]| -> Vec<String> {
+        let out = emmet()
+            .arg("--json")
+            .arg("--data-dir")
+            .arg(&data)
+            .arg("search")
+            .args(q)
+            .args(["--limit", "8"])
+            .output()
+            .unwrap();
+        let (v, code) = envelope(&out);
+        assert_eq!(code, 0, "{v}");
+        let parts = v["data"]["parts"].as_array().unwrap();
+        assert!(
+            parts.iter().all(|p| p.get("recent_sets").is_some()),
+            "every result carries its count: {v}"
+        );
+        parts.iter().map(|p| p["id"].as_str().unwrap().to_string()).collect()
+    };
+    assert_eq!(ids(&["slope", "curved", "2", "x", "2"])[0], "15068");
+    let curved = ids(&["slope", "curved"]);
+    for id in ["11477", "50950", "61678"] {
+        assert!(curved.contains(&id.to_string()), "{id} in {curved:?}");
+    }
+    let inverted = ids(&["slope", "curved", "inverted"]);
+    for id in ["24201", "32803", "13547"] {
+        assert!(
+            inverted[..3].contains(&id.to_string()),
+            "{id} in the first 3 of {inverted:?}"
+        );
+    }
+}
+
+/// An inverted slope sinks unless the words ask for it (E2), as a corner shape does.
+#[test]
+fn inverted_slopes_only_when_asked() {
+    let index = Index::open(&DataDir::at(shared_library())).unwrap();
+    let ids = |q: &str| -> Vec<String> { index.search(q, None, 10).unwrap().into_iter().map(|h| h.id).collect() };
+    let plain = ids("slope 45 2 x 1");
+    let first_inverted = plain.iter().position(|id| id.starts_with("3665"));
+    assert!(
+        first_inverted.is_none_or(|i| i > plain.iter().position(|id| id.starts_with("3040")).unwrap()),
+        "{plain:?}"
+    );
+    assert!(ids("slope 45 2 x 1 inverted")[0].starts_with("3665"));
+}
+
+/// The boost from use in current sets (E2) orders the parts that match about as well: at its largest it can't lift a
+/// part of the wrong size over the right one; and every candidate a short search returns is asked for its boost, cut
+/// or no cut.
+#[test]
+fn the_boost_orders_close_matches_only() {
+    let index = Index::open(&DataDir::at(shared_library())).unwrap();
+    let max = emmet_core::index::RECENT_BOOST_MAX;
+    let boosted =
+        |id: &'static str| move |h: &str| -> emmet_core::envelope::Result<f64> { Ok(if h == id { max } else { 0.0 }) };
+    let hits = index.search_ranked("brick 1 x 2", None, 10, &boosted("3001")).unwrap();
+    let pos = |id: &str| hits.iter().position(|h| h.id == id);
+    assert!(
+        pos("3004").unwrap() < pos("3001").unwrap_or(usize::MAX),
+        "a 2 x 4 doesn't pass the 1 x 2"
+    );
+    let asked = std::cell::RefCell::new(Vec::new());
+    let record = |h: &str| -> emmet_core::envelope::Result<f64> {
+        asked.borrow_mut().push(h.to_string());
+        Ok(0.0)
+    };
+    let few = index.search_ranked("brick 1 x 2 log", None, 50, &record).unwrap();
+    assert!(few.len() < 50, "{few:?}");
+    for h in &few {
+        assert!(asked.borrow().contains(&h.id), "{} wasn't boosted", h.id);
+    }
+}
