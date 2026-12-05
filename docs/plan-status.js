@@ -239,7 +239,7 @@ window.EMMET_STATUS = {
       ],
       note: "Done when 2 is met on macOS only: section 13's Windows budgets weren't measured on a machine with a graphics card. Barry merged as is (2026-11-15, through AskUserQuestion: \"Merge as is\"); 6B's Windows x64 tester gives the numbers (docs/decisions.md, 2026-11-14)"
     },
-    "E1": { status: "in-progress", branch: "bmortenson/se1-expert-bar-baseline", started: "2026-12-05" },
+    "E1": { status: "review", pr: 74, branch: "bmortenson/se1-expert-bar-baseline", started: "2026-12-05" },
     "E2": { status: "todo" },
     "E3": { status: "todo" },
     "E4": { status: "todo" },
