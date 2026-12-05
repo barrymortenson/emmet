@@ -147,7 +147,7 @@ for one with plain bricks in its color: the parts list has to be what the model 
 search again with other words before you settle.
 
 Reach for the parts current sets use. `search_parts` says how many sets since 2015 use each part and ranks by it, a
-guide's "Parts designers use" lists them by job, and a part no set has used since 2010 names the current one: use that
+guide's "Parts designers use" lists them by job, and a part no set has used after 2010 names the current one: use that
 unless the look needs the old part.
 
 Real colors too: `validate` warns with `color_unavailable` when a part was never made in its color, and

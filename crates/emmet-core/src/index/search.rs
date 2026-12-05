@@ -58,7 +58,8 @@ impl SearchHit {
 }
 
 /// The most a part's use in current sets lifts it in search: less than one stud of size mismatch (4) or a printed or
-/// obsolete flag (5, 6), so it orders the parts that match equally well, never one that matches worse (E2).
+/// obsolete flag (5, 6), so it never lifts a part of the wrong size or a flagged one over a plain match; among parts
+/// that match about as well (a word more in the name, an inverted shape), it puts the ones current sets use first (E2).
 pub const RECENT_BOOST_MAX: f64 = 1.5;
 
 /// How much a part's use in `sets` recent sets lifts it, from 0 for none up to [`RECENT_BOOST_MAX`].
@@ -92,17 +93,18 @@ fn term(w: &str) -> String {
 
 impl Index {
     pub fn search(&self, query: &str, category: Option<&str>, limit: usize) -> Result<Vec<SearchHit>> {
-        self.search_ranked(query, category, limit, &|_| 0.0)
+        self.search_ranked(query, category, limit, &|_| Ok(0.0))
     }
 
     /// [`Index::search`], with `boost(id)` taken off each candidate's score before the cut to `limit`: how widely
-    /// current sets use it (E2), at most [`RECENT_BOOST_MAX`].
+    /// current sets use it (E2), at most [`RECENT_BOOST_MAX`]. Only the candidates within that much of the cut can
+    /// change it, so only they are asked; a failed lookup fails the search.
     pub fn search_ranked(
         &self,
         query: &str,
         category: Option<&str>,
         limit: usize,
-        boost: &dyn Fn(&str) -> f64,
+        boost: &dyn Fn(&str) -> Result<f64>,
     ) -> Result<Vec<SearchHit>> {
         let parsed = dims::parse(query);
         let tokens = words(&parsed.rest);
@@ -129,8 +131,14 @@ impl Index {
         if hits.is_empty() && groups.len() > 1 {
             hits = self.run(&groups.join(" OR "), &tokens, &parsed.dims, category)?;
         }
-        for (score, hit) in &mut hits {
-            *score -= boost(&hit.id).clamp(0.0, RECENT_BOOST_MAX);
+        hits.sort_by(|a, b| a.0.total_cmp(&b.0).then_with(|| a.1.id.cmp(&b.1.id)));
+        // A candidate scoring worse than the cut plus the largest boost stays out whatever it's given; with fewer
+        // candidates than the limit there's no cut, and every one is boosted.
+        let cut = hits
+            .get(limit.saturating_sub(1))
+            .map_or(f64::INFINITY, |h| h.0 + RECENT_BOOST_MAX);
+        for (score, hit) in hits.iter_mut().take_while(|(s, _)| *s <= cut) {
+            *score -= boost(&hit.id)?.clamp(0.0, RECENT_BOOST_MAX);
         }
         hits.sort_by(|a, b| a.0.total_cmp(&b.0).then_with(|| a.1.id.cmp(&b.1.id)));
         let known_colors = self
@@ -261,8 +269,8 @@ fn dim_text(d: f64) -> String {
 }
 
 /// Boosts plain, current parts: moved (alias) and hidden parts always sink; printed, obsolete, and sticker parts sink
-/// unless the query asks for them, and so do corner shapes ("Corner Round" for "4x4 round") and inverted slopes; a category named in the
-/// query rises; and each word of the name costs a little.
+/// unless the query asks for them, and so do corner shapes ("Corner Round" for "4x4 round") and inverted slopes; a
+/// category named in the query rises; and each word of the name costs a little.
 fn penalty(hit: &SearchHit, tokens: &[String]) -> f64 {
     let asked = |w: &str| tokens.iter().any(|t| t.starts_with(w));
     let mut p = 0.0;
@@ -328,9 +336,9 @@ mod tests {
     }
 
     #[test]
-    fn the_boost_orders_equal_matches_and_never_beats_a_worse_one() {
+    fn the_boost_grows_with_use_up_to_its_cap() {
         assert_eq!(recent_boost(0), 0.0);
         assert!(recent_boost(10) < recent_boost(1000));
-        assert!(recent_boost(u32::MAX) <= RECENT_BOOST_MAX && RECENT_BOOST_MAX < 4.0);
+        assert_eq!(recent_boost(u32::MAX), RECENT_BOOST_MAX);
     }
 }

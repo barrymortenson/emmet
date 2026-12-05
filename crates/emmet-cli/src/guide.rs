@@ -255,7 +255,9 @@ pub fn palette(guide: &str) -> String {
         "modular" => "Modular Buildings",
         "creator" => "Creator",
         "friends" => "Friends",
-        _ => "all",
+        "all" => "LEGO",
+        // A family this build doesn't name: the section says nothing rather than something wrong.
+        _ => return String::new(),
     };
     let mut out = format!(
         "\n\n## Parts designers use\n\nWhat current {family} sets use most for each job, from Rebrickable's set \

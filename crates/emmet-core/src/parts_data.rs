@@ -405,6 +405,48 @@ fn opt_int(s: &str) -> Option<i64> {
     s.trim().parse().ok()
 }
 
+/// A number or nothing: blank is nothing, anything else must be a number.
+fn blank_or_int(table: &str, s: &str) -> Result<Option<i64>> {
+    if s.trim().is_empty() {
+        Ok(None)
+    } else {
+        int(table, s).map(Some)
+    }
+}
+
+/// Each theme's families ([`FAMILIES`] but "all"), from its own name and every theme above it. A parent that names no
+/// theme, or a loop, fails the build: either would quietly leave sets out of their families.
+fn theme_families(themes: &HashMap<i64, (String, Option<i64>)>) -> Result<HashMap<i64, Vec<&'static str>>> {
+    let mut out = HashMap::new();
+    for &start in themes.keys() {
+        let mut fams: Vec<&'static str> = Vec::new();
+        let mut seen = HashSet::new();
+        let mut id = Some(start);
+        while let Some(i) = id {
+            if !seen.insert(i) {
+                return Err(check_failed(
+                    "themes",
+                    format!("theme {start}'s parents loop back to {i}"),
+                ));
+            }
+            let (name, parent) = themes.get(&i).ok_or_else(|| {
+                check_failed(
+                    "themes",
+                    format!("a theme above {start} has parent_id {i}, which names no theme"),
+                )
+            })?;
+            for f in families_of(name) {
+                if !fams.contains(&f) {
+                    fams.push(f);
+                }
+            }
+            id = *parent;
+        }
+        out.insert(start, fams);
+    }
+    Ok(out)
+}
+
 /// `["Light Bluish Gray", "Light_Bluish_Gray"]` (the JSON list in `ext_descr`), or the text itself.
 fn names(descr: &str) -> Vec<String> {
     match serde_json::from_str::<Vec<String>>(descr) {
@@ -590,25 +632,13 @@ impl Catalogue {
         let (tid, tname, tparent) = (th.col("id"), th.col("name"), th.col("parent_id"));
         let mut themes: HashMap<i64, (String, Option<i64>)> = HashMap::new();
         th.each(|r| {
-            themes.insert(int("themes", &r[tid])?, (r[tname].to_string(), opt_int(&r[tparent])));
+            themes.insert(
+                int("themes", &r[tid])?,
+                (r[tname].to_string(), blank_or_int("themes", &r[tparent])?),
+            );
             Ok(())
         })?;
-        let theme_families = |mut id: Option<i64>| {
-            let mut out: Vec<&'static str> = Vec::new();
-            // A cycle can't loop forever: no theme tree is 32 deep.
-            for _ in 0..32 {
-                let Some((name, parent)) = id.and_then(|i| themes.get(&i)) else {
-                    break;
-                };
-                for f in families_of(name) {
-                    if !out.contains(&f) {
-                        out.push(f);
-                    }
-                }
-                id = *parent;
-            }
-            out
-        };
+        let families = theme_families(&themes)?;
         let mut recent: HashMap<String, Vec<&'static str>> = HashMap::new();
         let s = t("sets");
         let (num, year, theme) = (s.col("set_num"), s.col("year"), s.col("theme_id"));
@@ -617,7 +647,14 @@ impl Catalogue {
             years.insert(r[num].to_string(), y);
             if y.is_some_and(|y| y >= RECENT_FROM) {
                 let mut f = vec!["all"];
-                f.extend(theme_families(opt_int(&r[theme])));
+                if let Some(t) = blank_or_int("sets", &r[theme])? {
+                    f.extend(families.get(&t).ok_or_else(|| {
+                        check_failed(
+                            "themes",
+                            format!("set {} has theme_id {t}, which names no theme", r[num]),
+                        )
+                    })?);
+                }
                 recent.insert(r[num].to_string(), f);
             }
             Ok(())
@@ -1694,8 +1731,8 @@ impl PartsData {
         Ok(Some(out))
     }
 
-    /// For a part no set has used after 2010: the alternate or mold variant current sets use most, when one is used
-    /// at all since [`RECENT_FROM`].
+    /// The alternate or mold variant current sets use most (by its count in all themes since [`RECENT_FROM`]), or
+    /// None when none is used; the caller decides which parts are dated.
     pub fn current_for(&self, index: &Index, ldraw: &str) -> Result<Option<String>> {
         let Some(others) = self.alternates(index, ldraw)? else {
             return Ok(None);
@@ -1935,8 +1972,9 @@ pub const PALETTE_SPEC: &[(&str, &str, &[JobSpec])] = &[
 ];
 
 impl PartsData {
-    /// [`PALETTE_SPEC`]'s palettes from this pack, `per_job` parts a job: the parts the library has, printed and
-    /// sticker parts left out, by how many of the family's sets since 2015 use them.
+    /// [`PALETTE_SPEC`]'s palettes from this pack, up to `per_job` parts a job: the parts the library has, printed,
+    /// sticker, and alias parts left out, by how many of the family's sets since 2015 use them. A job can come back
+    /// short or empty (a small pack, a renamed category): `emmet parts-data palette` warns about those.
     pub fn palettes(&self, index: &Index, per_job: usize) -> Result<Palettes> {
         let mut guides = Vec::new();
         for (guide, family, jobs) in PALETTE_SPEC {
@@ -2057,6 +2095,83 @@ mod tests {
         let new = Connection::open_in_memory().unwrap();
         new.execute_batch(DDL).unwrap();
         assert!(PartsData::from_conn(new, manifest()).unwrap().has_use);
+    }
+
+    #[test]
+    fn a_theme_is_in_the_families_of_every_theme_above_it() {
+        let themes: HashMap<i64, (String, Option<i64>)> = [
+            (52, ("City", None)),
+            (58, ("Fire", Some(52))),
+            (900, ("Fire Station", Some(58))),
+            (22, ("Creator", None)),
+            (673, ("Creator Expert", Some(22))),
+            (155, ("Modular Buildings", Some(673))),
+            (1, ("Technic", None)),
+        ]
+        .into_iter()
+        .map(|(id, (n, p))| (id, (n.to_string(), p)))
+        .collect();
+        let f = theme_families(&themes).unwrap();
+        assert_eq!(f[&900], ["city"], "a grandchild of City");
+        assert_eq!(
+            f[&155],
+            ["modular", "creator"],
+            "Modular Buildings under Creator Expert"
+        );
+        assert!(f[&1].is_empty());
+        let mut dangling = themes.clone();
+        dangling.insert(7, ("Lost".into(), Some(999)));
+        assert!(theme_families(&dangling).unwrap_err().message.contains("999"));
+        let mut looped = themes;
+        looped.insert(52, ("City".into(), Some(900)));
+        assert!(theme_families(&looped).unwrap_err().message.contains("loop"));
+    }
+
+    /// A tiny catalog: recent use counts sets from 2015 on, each set once however many colors it uses a part in, in
+    /// "all" and in the families of its theme.
+    #[test]
+    fn recent_use_counts_each_recent_set_once_in_its_families() {
+        let dir = std::env::temp_dir().join(format!("emmet-part-use-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let rows: HashMap<&str, &str> = [
+            (
+                "sets",
+                "s14-1,Old,2014,58,1\ns15-1,Fire,2015,58,1\ns20-1,Other,2020,1,1",
+            ),
+            ("themes", "52,City,\n58,Fire,52\n1,Technic,"),
+            ("inventories", "1,1,s14-1\n2,1,s15-1\n3,1,s20-1"),
+            (
+                "inventory_parts",
+                "1,3001,4,1,False\n2,3001,4,1,False\n2,3001,1,1,False\n3,3001,4,1,False",
+            ),
+        ]
+        .into_iter()
+        .collect();
+        for (name, cols) in COLUMNS {
+            let header = match *name {
+                "sets" => "set_num,name,year,theme_id,num_parts".to_string(),
+                "inventories" => "id,version,set_num".to_string(),
+                "inventory_parts" => "inventory_id,part_num,color_id,quantity,is_spare".to_string(),
+                _ => cols.join(","),
+            };
+            let body = rows.get(name).map_or(String::new(), |r| format!("{r}\n"));
+            std::fs::write(dir.join(format!("{name}.csv")), format!("{header}\n{body}")).unwrap();
+        }
+        let cat = Catalogue::read(&dir).unwrap();
+        let get = |f: &str| {
+            cat.part_use
+                .iter()
+                .find(|((p, fam), _)| p == "3001" && *fam == f)
+                .map(|(_, n)| *n)
+        };
+        assert_eq!(
+            get("all"),
+            Some(2),
+            "2015 and 2020 count, 2014 doesn't, two colors are one set"
+        );
+        assert_eq!(get("city"), Some(1), "only the Fire set is City's");
+        assert_eq!(get("creator"), None);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

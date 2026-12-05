@@ -56,12 +56,14 @@ pub fn search_parts(data: &DataDir, query: &str, category: Option<&str>, limit: 
     let index = Index::ensure(data)?;
     let pack = PartsData::open(data)?;
     // Name and size match first; among the parts that match equally well, the ones current sets use most (E2).
-    let recent = |id: &str| -> Option<u32> {
-        pack.as_ref()
-            .and_then(|p| p.recent_use(&index, id).ok().flatten())
-            .map(|u| u[0])
+    let boost = |id: &str| -> Result<f64> {
+        Ok(match &pack {
+            Some(p) => p
+                .recent_use(&index, id)?
+                .map_or(0.0, |u| crate::index::recent_boost(u[0])),
+            None => 0.0,
+        })
     };
-    let boost = |id: &str| recent(id).map_or(0.0, crate::index::recent_boost);
     let mut parts = index.search_ranked(query, category, limit.clamp(1, 100), &boost)?;
     if let Some(pack) = &pack {
         for hit in &mut parts {

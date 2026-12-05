@@ -1072,7 +1072,29 @@ fn parts_data_command(cli: &Cli, started: Instant, data: Result<DataDir>, action
                 emmet_core::fsx::write_atomic(out, text.as_bytes())?;
                 Ok(palettes)
             });
-            finish(cli, started, result.into(), |p| {
+            // A short or empty job (a small pack, a category Rebrickable renamed) is written, and said.
+            let warnings: Vec<emmet_core::envelope::Warning> = result
+                .as_ref()
+                .map(|p| {
+                    p.guides
+                        .iter()
+                        .flat_map(|g| g.jobs.iter().map(move |j| (g, j)))
+                        .filter(|(_, j)| j.parts.len() < *per_job)
+                        .map(|(g, j)| emmet_core::envelope::Warning {
+                            code: "PALETTE_SHORT".into(),
+                            message: format!(
+                                "{}'s \"{}\" has {} of {} parts in the {} family",
+                                g.guide,
+                                j.job,
+                                j.parts.len(),
+                                per_job,
+                                g.family
+                            ),
+                        })
+                        .collect()
+                })
+                .unwrap_or_default();
+            finish_with(cli, started, result.into(), warnings, |p| {
                 format!("Wrote {} palettes from pack {}", p.guides.len(), p.pack)
             })
         }

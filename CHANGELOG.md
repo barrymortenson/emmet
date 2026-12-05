@@ -258,7 +258,7 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   scored by Barry on four scores (expert style added) with the style measures beside them.
 - The parts current sets use (session E2, D-58): the parts data pack counts how many sets since 2015 use each part,
   overall and in the City, Creator, Friends, and Modular Buildings families. Part search ranks by it after name and size,
-  and each result says `recent_sets`, `last_year`, and for a part no set has used since 2010 the `current` one. The
+  and each result says `recent_sets`, `last_year`, and for a part no set has used after 2010 the `current` one. The
   vehicles, town, and modern guides list "Parts designers use" by job (`data/palettes.json`, from `emmet parts-data
   palette`).
 
