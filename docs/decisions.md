@@ -1125,3 +1125,14 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   parts from Rebrickable's set inventories, keeping D-48: no OMR file reaches the agent), D-59 (placement by
   connection in the DSL), and D-60 (the compare tool and four style warnings). Open: Q-17 (rung E's photos), Q-18
   (how rung E's runs are paid for), and Q-19 (rung E's subjects).
+
+## 2026-12-05, Phase E's plan approved (H-32)
+
+- **D-57 to D-60 are decided** (Barry, 2026-12-05, through AskUserQuestion: "Approve, you merge"), and the agent
+  merges the plan PR once CI is green.
+- **Q-17: rung E's photos stay local** ("Keep them local"): `data/ladder/expert/local/`, gitignored, hashes
+  committed. Rejected: committing them to the public repo.
+- **Q-18: rung E's runs are hand sessions on Barry's Claude plan** ("My Claude plan"), driven through the app as the
+  screencast was, not `emmet eval` on the API keys. Each batch is still asked for first. Rejected: the eval API keys.
+- **Q-19: rung E's subjects** ("Truck + 3 more"): the work truck, rung P's pickup truck and Bradbury Building, and
+  "a police car" from a prompt alone. Rejected: the truck only, and all four photo-rung subjects plus the truck.

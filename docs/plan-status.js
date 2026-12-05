@@ -8,7 +8,7 @@
 // A session Barry let start before its "after" sessions were done carries override: "<Barry's note>", which turns
 // plan-check's error into a warning.
 window.EMMET_STATUS = {
-  updated: "2026-12-04",
+  updated: "2026-12-05",
   sessions: {
     "0A": {
       status: "done", pr: 1, branch: "bmortenson/s0a-foundation", started: "2026-10-24",
@@ -288,7 +288,7 @@ window.EMMET_STATUS = {
     "H-29": { status: "todo" },
     "H-30": { status: "todo" },
     "H-31": { status: "todo" },
-    "H-32": { status: "todo" }
+    "H-32": { status: "done", date: "2026-12-05", note: "Barry approved D-57 to D-60 and answered Q-17 (local photos), Q-18 (hand sessions on his plan), and Q-19 (truck, pickup, Bradbury, police car); he let the agent merge the plan PR once CI is green. Lands with this PR." }
   },
   blockers: [],
   gates: {
