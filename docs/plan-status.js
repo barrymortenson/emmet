@@ -286,7 +286,7 @@ window.EMMET_STATUS = {
     "H-25": { status: "not-needed", note: "Antigravity is out of the MVP (Barry 2026-10-26, D-43)" },
     "H-28": { status: "todo" },
     "H-29": { status: "todo" },
-    "H-30": { status: "todo" },
+    "H-30": { status: "waiting", date: "2026-12-05", note: "E1 baseline scored by Barry 2026-12-05 (docs/evals/2026-12-05-expert.md): work truck 4 of 8, pickup 1, police car 1, Bradbury 7. E5's after runs still to score." },
     "H-31": { status: "todo" },
     "H-32": { status: "done", date: "2026-12-05", note: "Barry approved D-57 to D-60 and answered Q-17 (local photos), Q-18 (hand sessions on his plan), and Q-19 (truck, pickup, Bradbury, police car); he let the agent merge the plan PR once CI is green. Lands with this PR." }
   },

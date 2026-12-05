@@ -1155,3 +1155,14 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   `emmet check --json` and `build/validation.json`; the `validate` tool gets it with E5's warnings. `m.studded`'s line
   in the API text is the one thing the agent can see, and it does nothing until E4 and E5 ask for it. The E1 card says
   so.
+- **Rung E's baseline is scored** (Barry, 2026-12-05, H-30): the work truck 1, 1, 2, 0 (4 of 8), the pickup 0, 0, 1,
+  0, the police car 0, 0, 1, 0, and the Bradbury Building 2, 2, 2, 1 (7 of 8). His notes are in
+  `docs/evals/2026-12-05-expert.md`: the vehicles are "blocky", with flat hoods that don't use "hood techniques from
+  lego cars", doors "backwards", and "an 80s build"; the Bradbury "could almost stand next to a professional lego set"
+  but its "plain blue door single door kills all the attention" of the facade: it needs a revolving or glass door or a
+  grand entrance.
+- **Barry's own set photos and web research feed E4** (Barry, 2026-12-05: "look all these cars and learn from their
+  details and build styles to understand how to make a good vehicle, research the internet to learn other techniques
+  to teach emmet how to be a master builder"). His 30 photos of current City and Creator vehicles stay on his Mac
+  (local notes only, like his instruction books under D-48); the web research follows D-54 (methods in our words,
+  sources by URL, no names, nothing copied). Both are read for methods, and E4's techniques cite them.
