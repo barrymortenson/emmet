@@ -248,7 +248,7 @@ window.EMMET_STATUS = {
       ],
       note: "Vehicles are the gap (expert style 0 on all three, 53 to 66 exposed studs per 100 parts); the Bradbury's entrance is its weak spot. E4's inputs: Barry's notes in the baseline report, and the local tmp/expert-research/ (his set photos, 53 web methods). The style block is not in the agent's validate tool until E5. Swapping the emmet binary under a running app rebuilds the parts index and leaves New blocked until a reload (not fixed)."
     },
-    "E2": { status: "todo" },
+    "E2": { status: "in-progress", branch: "bmortenson/se2-modern-parts", started: "2026-12-05" },
     "E3": { status: "todo" },
     "E4": { status: "todo" },
     "E5": { status: "todo" },

@@ -1169,3 +1169,10 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
 - **The agent merges Phase E's session PRs** (Barry, 2026-12-05, through AskUserQuestion: "Yes, merge and continue"):
   each with a merge commit and its branch deleted, once its CI is green and its review findings are settled, then on to
   the next session. It still stops for Barry's own steps (his rung E scores, technique approvals).
+
+## 2026-12-05, session E2
+
+- **The agent's part search gains three fields** (Barry, 2026-12-05, through AskUserQuestion: "Yes, add the three
+  fields"): each result's `recent_sets` (sets since 2015 that use it), `last_year` (its last set year), and for a part
+  no set has used after 2010, `current` (the part current sets use instead). Results still match by name and size
+  first, then rank by recent use. Rejected: the count alone.
