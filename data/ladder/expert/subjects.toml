@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# Rung E's subjects (docs/spec/ladder.md, rung E; session E1, Q-19). The photos are Barry's own or web photos, kept out of
+# the repo (Q-17): they stay in the gitignored local/ folder beside this file, and the SHA-256 of each proves a run used
+# the same photos. A subject's photos all go with its first message, with its `prompt`; a photo's role says what it's
+# for: "subject" (what to build, its colors) or "style" (how to build it). The agent never sees `description`, which
+# also says the build settings the hand session picks in New model. `parts` is a reference beside the count, never a
+# gate (Barry 2026-11-10). `answers` are tried before the rung's shared answer script.
+
+[[subject]]
+id = "work-truck"
+description = "A blue stake-bed work truck with yellow tanks, in the style of a current LEGO City pickup (Figure scale, Town, no base)"
+parts = [250, 600]
+prompt = "Build this work truck at minifigure scale, in the style of the LEGO pickup photos: a blue cab with a white roof and a red stripe, and a blue stake bed with rails carrying yellow tanks."
+images = [
+  { angle = "work-truck", role = "subject", file = "work-truck.jpg", sha256 = "6407dd47a2be319fd3d2a953b9ec40f782563da13cde3cea9c1a7d6ab4befc25" },
+  { angle = "lego-side", role = "style", file = "lego-side.jpg", sha256 = "839d35c877782b92a5bc51c4c4d317531f6b6093fbb5ba8ff3ed467d83143cfb" },
+  { angle = "lego-front", role = "style", file = "lego-front.jpg", sha256 = "e726e28277c347c21858e97c9c8555fa102a365176506ba05df123039c52716a" },
+]
+
+[[subject]]
+id = "pickup"
+description = "A small four-door pickup truck, rung P's, at minifigure scale (Figure scale, Town, no base)"
+parts = [200, 500]
+prompt = "Build this at minifigure scale."
+images = [
+  { angle = "pickup", role = "subject", file = "pickup.png", sha256 = "8d6d0f31b88e84f5bbf3e8d66c1955ee594c5360b5ffc340dfa86ed115e0af33" },
+]
+
+[[subject]]
+id = "bradbury"
+description = "The Bradbury Building, rung P's, as a detailed modular building at minifigure scale (Figure scale, Modern)"
+parts = [1500, 3000]
+prompt = "Build this as a detailed modular building at minifigure scale."
+images = [
+  { angle = "bradbury", role = "subject", file = "bradbury.png", sha256 = "d5d66a34f93bfa07a8839aab4edcd865ecd3c1b4b5807e666a9011fc322e1824" },
+]
+
+[[subject]]
+id = "police-car"
+description = "A police car from a prompt alone, no photo (Figure scale, Town, no base)"
+parts = [150, 400]
+prompt = "Build a police car."

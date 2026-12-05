@@ -101,6 +101,39 @@ studs long, standing on its kickstand (Barry, 2026-11-08; the kickstand, not a s
 | colors, color | Match the photo as closely as real part colors allow |
 | detail | Medium detail: the main shapes and colors, not every small part |
 
+## Rung E: Build like an expert
+
+Session E1 (D-57, Q-17 to Q-19). Four subjects, each with its own prompt and photos, in
+`data/ladder/expert/subjects.toml`: the work truck from the 2026-12-04 screencast (Barry's photo for the subject and
+its colors, his photos of a LEGO City pickup for the style), rung P's pickup truck and Bradbury Building at minifigure
+scale, and a police car from a prompt alone. The photos stay in the gitignored `data/ladder/expert/local/` on Barry's
+Mac, by hash, as rung P's do. The runs are Barry's hand sessions in the app on his plan (Q-18), scored with
+`emmet eval --rung expert --subject <id> --agent claude --score <project>`; `--dry-run` drives the fake agents with
+generated images. The baseline runs in E1, before anything the agent sees changes, and again after E5.
+
+**Prompt** (each subject's own, from `subjects.toml`, with all its photos in the first message):
+
+> Build this work truck at minifigure scale, in the style of the LEGO pickup photos: a blue cab with a white roof and a red stripe, and a blue stake bed with rails carrying yellow tanks.
+
+**Features:** a model that could stand beside a current set of its subject: the subject's proportions for its width
+class, curves where it curves, smooth faces, studs only where a set shows them, and the parts current sets use
+(`docs/spec/expert-style.md`).
+
+**Scoring:** per subject, Barry scores proportions, recognizability, buildability, and expert style from 0 to 2 each,
+with the photo beside the render (H-30). Expert style: 0 a beginner's build (stacked plain bricks and plates, studs
+everywhere), 1 shaped in places, 2 it could stand beside a current set. A subject passes at 6 of 8 with 0 validator
+errors. The report puts the build's style measures beside the scores (exposed studs, the shaping, basic, newer, and
+dated shares, the footprint); they're read with Barry's scores, not gated. The part count is a reference, as in rung P.
+
+**Answer script:**
+
+| When the question mentions | Answer |
+|---|---|
+| scale, size, how big | Minifigure scale |
+| colors, color | Match the photo as closely as real part colors allow |
+| detail | High detail, like a current set |
+| base, baseplate, stand | No base |
+
 ## Rung 3: Official set rebuild
 
 One set from the LDraw Official Model Repository (OMR), chosen by Barry (H-11). The agent gets the set's name, its
@@ -243,6 +276,12 @@ them once, from real runs, and an ADR records the change.
     "P": {
       "required": { "validator_errors": 0, "subject_score_min": 4, "subjects_passing_min": 2 },
       "scored_by": "Barry: proportions, recognizability, buildability, 0-2 each",
+      "budget": null
+    },
+    "E": {
+      "required": { "validator_errors": 0, "subject_score_min": 6 },
+      "scored_by": "Barry: proportions, recognizability, buildability, expert style, 0-2 each",
+      "reported": "the style measures (docs/spec/expert-style.md), beside the scores",
       "budget": null
     },
     "3": {

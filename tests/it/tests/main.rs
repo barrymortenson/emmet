@@ -35,6 +35,7 @@ mod run;
 mod runner;
 mod search;
 mod setup;
+mod style;
 mod technic;
 mod techniques;
 mod validator_bench;

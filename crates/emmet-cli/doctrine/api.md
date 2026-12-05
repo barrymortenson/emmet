@@ -184,6 +184,11 @@ Records a deliberate exception: findings of `rule` whose parts are all in `ids` 
 Marks parts the model stands on, besides its lowest level and any baseplate (a pier's footing on a raised
 base, say). ids: ids or Handles.
 
+### Model.studded(*ids) -> None
+
+Marks parts whose studs show on purpose, as a set shows them: a truck bed, a roof or deck to stand on, a
+baseplate's ground. Emmet's style measures leave their studs out of the exposed count. ids: ids or Handles.
+
 ### Model.keep_clear(box, why: str) -> None
 
 Marks a space a figure needs, which no part may stand in: the way through a door, the room a seat needs,

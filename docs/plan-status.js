@@ -239,7 +239,15 @@ window.EMMET_STATUS = {
       ],
       note: "Done when 2 is met on macOS only: section 13's Windows budgets weren't measured on a machine with a graphics card. Barry merged as is (2026-11-15, through AskUserQuestion: \"Merge as is\"); 6B's Windows x64 tester gives the numbers (docs/decisions.md, 2026-11-14)"
     },
-    "E1": { status: "todo" },
+    "E1": {
+      status: "done", pr: 74, branch: "bmortenson/se1-expert-bar-baseline", started: "2026-12-05",
+      evidence: [
+        "CI ci check green on f6df2ff6 (run 47563581574: mac, mac-e2e, windows, plan)",
+        "tests/it/tests/style.rs (3), tests/it/tests/eval.rs rung E (4), check/style.rs unit tests (4)",
+        "docs/spec/expert-style.md; docs/evals/2026-12-05-expert.md: work truck 4/8, pickup 1/8, police car 1/8, Bradbury 7/8 (H-30)"
+      ],
+      note: "Vehicles are the gap (expert style 0 on all three, 53 to 66 exposed studs per 100 parts); the Bradbury's entrance is its weak spot. E4's inputs: Barry's notes in the baseline report, and the local tmp/expert-research/ (his set photos, 53 web methods). The style block is not in the agent's validate tool until E5. Swapping the emmet binary under a running app rebuilds the parts index and leaves New blocked until a reload (not fixed)."
+    },
     "E2": { status: "todo" },
     "E3": { status: "todo" },
     "E4": { status: "todo" },
@@ -286,7 +294,7 @@ window.EMMET_STATUS = {
     "H-25": { status: "not-needed", note: "Antigravity is out of the MVP (Barry 2026-10-26, D-43)" },
     "H-28": { status: "todo" },
     "H-29": { status: "todo" },
-    "H-30": { status: "todo" },
+    "H-30": { status: "waiting", date: "2026-12-05", note: "E1 baseline scored by Barry 2026-12-05 (docs/evals/2026-12-05-expert.md): work truck 4 of 8, pickup 1, police car 1, Bradbury 7. E5's after runs still to score." },
     "H-31": { status: "todo" },
     "H-32": { status: "done", date: "2026-12-05", note: "Barry approved D-57 to D-60 and answered Q-17 (local photos), Q-18 (hand sessions on his plan), and Q-19 (truck, pickup, Bradbury, police car); he let the agent merge the plan PR once CI is green. Lands with this PR." }
   },
