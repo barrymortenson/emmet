@@ -248,7 +248,15 @@ window.EMMET_STATUS = {
       ],
       note: "Vehicles are the gap (expert style 0 on all three, 53 to 66 exposed studs per 100 parts); the Bradbury's entrance is its weak spot. E4's inputs: Barry's notes in the baseline report, and the local tmp/expert-research/ (his set photos, 53 web methods). The style block is not in the agent's validate tool until E5. Swapping the emmet binary under a running app rebuilds the parts index and leaves New blocked until a reload (not fixed)."
     },
-    "E2": { status: "review", pr: 75, branch: "bmortenson/se2-modern-parts", started: "2026-12-05" },
+    "E2": {
+      status: "done", pr: 75, branch: "bmortenson/se2-modern-parts", started: "2026-12-05",
+      evidence: [
+        "CI ci check green on 5ddcd275 (run 47577314229; mac-e2e's render-after-edit race failed once and passed on rerun)",
+        "tests/it/tests/search.rs (results carry counts, inverted only when asked, the boost orders close matches only), guides.rs (three palettes), parts_data.rs (part_use rows); parts_data.rs unit tests (themes, cutoff, older pack)",
+        "search::search_puts_the_parts_current_sets_use_first --ignored on the full pack: 1 passed (15068 first; 24201, 32803, 13547 for inverted)"
+      ],
+      note: "The dev pack in .dev-data is 2026-12-05 with part_use (built without --ldraw-mini: 7 c01 assemblies don't map, a pre-existing gap logged for 6A). data/palettes.json lists what City, Modular Buildings, and Creator sets use by job; E4's techniques should use those parts. search_parts results now carry recent_sets, last_year, and current."
+    },
     "E3": { status: "todo" },
     "E4": { status: "todo" },
     "E5": { status: "todo" },
