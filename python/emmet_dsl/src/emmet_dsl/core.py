@@ -194,6 +194,7 @@ class Model:
         self._mirrors: list[tuple[str, float]] = []  # the open Model.mirror blocks
         self._allowed: list[tuple] = []  # (rule, ids, reason, file, line)
         self._grounded: list[tuple] = []  # (ids, file, line)
+        self._studded: list[tuple] = []  # (ids, file, line)
         self._keep_clear: list[tuple] = []  # ([LDraw box], why, file, line)
         # Where Model.wall's pieces meet, by (axis, the line across it, the course's top), so the course above lays
         # them in bond.
@@ -830,6 +831,14 @@ class Model:
         rel = self._context.rel(file) if self._context else file
         found = [i for v in ids for i in _ids(v)]
         self._grounded.append((found, rel, line))
+
+    def studded(self, *ids) -> None:
+        """Marks parts whose studs show on purpose, as a set shows them: a truck bed, a roof or deck to stand on, a
+        baseplate's ground. Emmet's style measures leave their studs out of the exposed count. ids: ids or Handles."""
+        file, line = caller()
+        rel = self._context.rel(file) if self._context else file
+        found = [i for v in ids for i in _ids(v)]
+        self._studded.append((found, rel, line))
 
     def keep_clear(self, box, why: str) -> None:
         """Marks a space a figure needs, which no part may stand in: the way through a door, the room a seat needs,

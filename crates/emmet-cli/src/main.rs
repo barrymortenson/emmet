@@ -202,15 +202,17 @@ enum Command {
         /// Where to make the run's project (default: a new temp folder).
         #[arg(long, value_name = "DIR")]
         work: Option<PathBuf>,
-        /// The photo rung's subject (data/ladder/photo/subjects.toml).
+        /// The photo or expert rung's subject (data/ladder/photo/ or data/ladder/expert/, subjects.toml).
         #[arg(long)]
         subject: Option<String>,
-        /// The photo rung: score this hand session's project instead of running one (it sends nothing to an agent).
+        /// The photo and expert rungs: score this hand session's project instead of running one (it sends nothing to an
+        /// agent).
         #[arg(long, value_name = "PROJECT")]
         score: Option<PathBuf>,
-        /// The photo rung: Barry's scores for proportions, recognizability, and buildability, 0 to 2 each ("2,1,2").
-        #[arg(long, value_name = "P,R,B", value_parser = eval_photo::parse_rubric)]
-        rubric: Option<[u8; 3]>,
+        /// The photo and expert rungs: Barry's scores, 0 to 2 each: proportions, recognizability, and buildability
+        /// ("2,1,2"), and for the expert rung expert style ("2,1,2,0").
+        #[arg(long, value_name = "P,R,B[,E]", value_parser = eval_photo::parse_rubric)]
+        rubric: Option<eval_photo::Rubric>,
     },
     /// The app-internal `emmet_host` MCP server for a chat session: approve and ask_user, over the bus.
     #[command(hide = true)]
@@ -777,7 +779,13 @@ fn main() -> ExitCode {
                 AgentArg::Claude => emmet_agent::AgentKind::Claude,
                 AgentArg::Codex => emmet_agent::AgentKind::Codex,
             };
-            let photo = rung.eq_ignore_ascii_case("photo") || rung.eq_ignore_ascii_case("p");
+            let photo = if rung.eq_ignore_ascii_case("photo") || rung.eq_ignore_ascii_case("p") {
+                Some(eval_photo::Kind::Photo)
+            } else if rung.eq_ignore_ascii_case("expert") || rung.eq_ignore_ascii_case("e") {
+                Some(eval_photo::Kind::Expert)
+            } else {
+                None
+            };
             let opts = eval::Options {
                 rung: rung.clone(),
                 agent: match agent {
@@ -790,22 +798,27 @@ fn main() -> ExitCode {
                 work: work.clone(),
             };
             let result = data.and_then(|d| {
-                if photo {
-                    let subject = subject.clone().ok_or_else(|| {
-                        emmet_core::envelope::Error::new(
-                            emmet_core::envelope::ErrorCode::ParamInvalid,
-                            "The photo rung needs a subject.",
-                            "Pass --subject: lamp, e-bike, bradbury, or truck.",
-                        )
-                    })?;
+                if let Some(kind) = photo {
+                    let subject = match subject.clone() {
+                        Some(s) => s,
+                        None => {
+                            let ids: Vec<String> = eval_photo::subjects(kind)?.into_iter().map(|s| s.id).collect();
+                            return Err(emmet_core::envelope::Error::new(
+                                emmet_core::envelope::ErrorCode::ParamInvalid,
+                                format!("The {rung} rung needs a subject."),
+                                format!("Pass --subject: {}.", ids.join(", ")),
+                            ));
+                        }
+                    };
                     eval_photo::eval(
                         &d,
                         &eval_photo::Options {
+                            rung: kind,
                             agent: agent_kind,
                             subject,
                             dry_run: *dry_run,
                             score: score.clone(),
-                            rubric: *rubric,
+                            rubric: rubric.clone().map(|r| r.0),
                             out: out.clone(),
                             work: work.clone(),
                         },

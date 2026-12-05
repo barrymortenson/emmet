@@ -12,6 +12,11 @@
 //!   photos, which never leave Barry's Mac.
 //!
 //! The report (`docs/evals/<date>-photo.md`) has the renders and the scores, never the photos.
+//!
+//! Rung E (expert, session E1) runs on the same machinery from `data/ladder/expert/`: a subject has its own prompt and
+//! any number of photos (the subject, and the style to build it in), all sent with the first message, or none; Barry's
+//! rubric adds a fourth score, expert style; and the report has the build's style measures. Its report is
+//! `docs/evals/<date>-expert.md`.
 
 use std::path::{Path, PathBuf};
 use std::time::Instant;
@@ -47,14 +52,63 @@ const ANOTHER_ANGLE: &[&str] = &[
 /// What the user says with angle b, unless the subject's note for it says more.
 const ANGLE_B: &str = "Here's another angle.";
 
+/// Which rung: the photo rung (P) or the expert rung (E), which shares its machinery.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Kind {
+    Photo,
+    Expert,
+}
+
+impl Kind {
+    /// The rung's folder under `data/ladder/`, its tag in reports, and its id in `docs/spec/ladder.md`.
+    fn folder(self) -> &'static str {
+        match self {
+            Kind::Photo => "photo",
+            Kind::Expert => "expert",
+        }
+    }
+
+    fn ladder_id(self) -> &'static str {
+        match self {
+            Kind::Photo => "P",
+            Kind::Expert => "E",
+        }
+    }
+
+    /// The environment variable that points the rung at another folder (the tests' own subjects and photos).
+    fn env(self) -> &'static str {
+        match self {
+            Kind::Photo => "EMMET_PHOTO_DIR",
+            Kind::Expert => "EMMET_EXPERT_DIR",
+        }
+    }
+
+    /// Barry's scores, in order.
+    pub fn rubric(self) -> &'static [&'static str] {
+        match self {
+            Kind::Photo => &["Proportions", "Recognizability", "Buildability"],
+            Kind::Expert => &["Proportions", "Recognizability", "Buildability", "Expert style"],
+        }
+    }
+
+    /// The rubric total a subject needs: 4 of 6 (section 16.1), and for rung E 6 of 8 (docs/spec/ladder.md).
+    fn pass(self) -> u8 {
+        match self {
+            Kind::Photo => RUBRIC_PASS,
+            Kind::Expert => 6,
+        }
+    }
+}
+
 pub struct Options {
+    pub rung: Kind,
     pub agent: AgentKind,
     pub subject: String,
     pub dry_run: bool,
     /// A hand session's project to score, instead of a run.
     pub score: Option<PathBuf>,
-    /// Barry's scores: proportions, recognizability, buildability, 0 to 2 each.
-    pub rubric: Option<[u8; 3]>,
+    /// Barry's scores, 0 to 2 each: proportions, recognizability, buildability, and for rung E expert style.
+    pub rubric: Option<Vec<u8>>,
     pub out: Option<PathBuf>,
     pub work: Option<PathBuf>,
 }
@@ -69,8 +123,12 @@ pub struct Subject {
     pub id: String,
     pub description: String,
     pub parts: [usize; 2],
+    /// What the user types with the first message (rung E); the photo rung's is "Build this.".
+    #[serde(default)]
+    pub prompt: Option<String>,
     #[serde(default)]
     pub answers: Vec<SubjectAnswer>,
+    #[serde(default)]
     pub images: Vec<Image>,
 }
 
@@ -82,7 +140,11 @@ pub struct SubjectAnswer {
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct Image {
+    /// The photo rung's angle ("a", "b"); rung E's name for the photo.
     pub angle: String,
+    /// Rung E: what the photo is for, "subject" (what to build, its colors) or "style" (how to build it).
+    #[serde(default)]
+    pub role: Option<String>,
     pub file: String,
     pub sha256: String,
     #[serde(default)]
@@ -93,18 +155,18 @@ fn usage(message: impl Into<String>, hint: impl Into<String>) -> Error {
     Error::new(ErrorCode::ParamInvalid, message, hint)
 }
 
-/// The rung's folder: `subjects.toml` and the gitignored `local/` with the photos. `EMMET_PHOTO_DIR` points elsewhere
-/// (the tests' own subjects and photos).
-fn photo_dir() -> Result<PathBuf> {
-    match std::env::var_os("EMMET_PHOTO_DIR") {
+/// The rung's folder: `subjects.toml` and the gitignored `local/` with the photos. `EMMET_PHOTO_DIR` (rung E:
+/// `EMMET_EXPERT_DIR`) points elsewhere (the tests' own subjects and photos).
+fn photo_dir(kind: Kind) -> Result<PathBuf> {
+    match std::env::var_os(kind.env()) {
         Some(d) => Ok(PathBuf::from(d)),
-        None => Ok(repo_dir()?.join("data/ladder/photo")),
+        None => Ok(repo_dir()?.join("data/ladder").join(kind.folder())),
     }
 }
 
-/// The subjects, from `subjects.toml`.
-pub fn subjects() -> Result<Vec<Subject>> {
-    let path = photo_dir()?.join("subjects.toml");
+/// The rung's subjects, from `subjects.toml`.
+pub fn subjects(kind: Kind) -> Result<Vec<Subject>> {
+    let path = photo_dir(kind)?.join("subjects.toml");
     let text = std::fs::read_to_string(&path).map_err(|e| Error::io(&path, e))?;
     let s: Subjects = toml::from_str(&text).map_err(|e| Error::internal(format!("{}: {e}", path.display())))?;
     Ok(s.subject)
@@ -125,17 +187,20 @@ impl Subject {
     }
 }
 
-/// The subject's photo for `angle` on this Mac (`data/ladder/photo/local/`), checked against its hash.
-fn local_photo(subject: &Subject, angle: &str) -> Result<Vec<u8>> {
+/// The subject's photo for `angle` on this Mac (`data/ladder/<rung>/local/`), checked against its hash.
+fn local_photo(kind: Kind, subject: &Subject, angle: &str) -> Result<Vec<u8>> {
     let image = subject
         .image(angle)
         .ok_or_else(|| Error::internal(format!("{} has no angle {angle}", subject.id)))?;
-    let path = photo_dir()?.join("local").join(&image.file);
+    let path = photo_dir(kind)?.join("local").join(&image.file);
     let bytes = std::fs::read(&path).map_err(|_| {
         Error::new(
             ErrorCode::IoError,
             format!("The photo {} isn't on this Mac.", image.file),
-            "The photo rung's photos stay out of the repo: copy them into data/ladder/photo/local/ (H-23).",
+            format!(
+                "The rung's photos stay out of the repo: copy them into data/ladder/{}/local/ (H-23, Q-17).",
+                kind.folder()
+            ),
         )
     })?;
     if emmet_core::fsx::sha256_hex(&bytes) != image.sha256 {
@@ -243,20 +308,39 @@ fn observe(seen: &[(f64, Seen)]) -> Observed {
 
 /// Runs the photo rung (`--dry-run`) or scores a hand session (`--score`), and writes the report.
 pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
-    let subjects = subjects()?;
+    let kind = opts.rung;
+    let subjects = subjects(kind)?;
     let subject = subjects.iter().find(|s| s.id == opts.subject).cloned().ok_or_else(|| {
         let ids: Vec<&str> = subjects.iter().map(|s| s.id.as_str()).collect();
         usage(
-            format!("There's no photo subject '{}'.", opts.subject),
+            format!("There's no {} subject '{}'.", kind.folder(), opts.subject),
             format!("Pick one with --subject: {}.", ids.join(", ")),
         )
     })?;
-    let ladder = rung(crate::eval::LADDER, "P").ok_or_else(|| Error::internal("docs/spec/ladder.md has no rung P"))?;
+    if let Some(r) = &opts.rubric
+        && r.len() != kind.rubric().len()
+    {
+        return Err(usage(
+            format!(
+                "The {} rung's rubric has {} scores.",
+                kind.folder(),
+                kind.rubric().len()
+            ),
+            format!(
+                "Pass --rubric with {} scores, 0 to 2 each: {}.",
+                kind.rubric().len(),
+                kind.rubric().join(", ").to_lowercase()
+            ),
+        ));
+    }
+    let ladder = rung(crate::eval::LADDER, kind.ladder_id())
+        .ok_or_else(|| Error::internal(format!("docs/spec/ladder.md has no rung {}", kind.ladder_id())))?;
     let (project, run, observed) = match (&opts.score, opts.dry_run) {
         (Some(dir), false) => {
             // The photos on this Mac must be the ones the subject names, so the score is for the same photos.
-            local_photo(&subject, "a")?;
-            local_photo(&subject, "b")?;
+            for image in &subject.images {
+                local_photo(kind, &subject, &image.angle)?;
+            }
             let project = Project::find(Some(dir))?;
             let (run, seen) = read_session(&project, opts.agent)?;
             (project, run, observe(&seen))
@@ -272,20 +356,30 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
             ));
         }
         (None, false) => {
+            let how = match kind {
+                Kind::Photo => "drop angle a, type \"Build this.\", answer as the rung's script says".to_string(),
+                Kind::Expert => format!(
+                    "attach the subject's photos, type \"{}\", answer as the rung's script says",
+                    subject.prompt.as_deref().unwrap_or("Build this.")
+                ),
+            };
             return Err(usage(
-                "The photo rung's live runs are your hand sessions in the app (Barry 2026-11-04): Emmet doesn't run them.",
                 format!(
-                    "Run it in the app on your plan (drop angle a, type \"Build this.\", answer as the rung's script says), \
-                     then: emmet eval --rung photo --subject {} --agent {} --score <project>",
+                    "The {} rung's live runs are your hand sessions in the app (Barry 2026-11-04, Q-18): Emmet doesn't run them.",
+                    kind.folder()
+                ),
+                format!(
+                    "Run it in the app on your plan ({how}), then: emmet eval --rung {} --subject {} --agent {} --score <project>",
+                    kind.folder(),
                     subject.id,
                     crate::eval::name(opts.agent)
                 ),
             ));
         }
     };
-    let rubric = match opts.rubric {
-        Some(r) => Some(r),
-        None if opts.score.is_some() => ask_rubric(&subject)?,
+    let rubric = match &opts.rubric {
+        Some(r) => Some(r.clone()),
+        None if opts.score.is_some() => ask_rubric(kind, &subject)?,
         None => None,
     };
     let mut run = run;
@@ -299,7 +393,7 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
     if run.last_message.is_empty() {
         run.last_message = observed.last_message.clone();
     }
-    let scores = score(data, &project, &subject, &observed, rubric);
+    let scores = score(kind, data, &project, &subject, &observed, rubric.as_deref());
     let pass = scores.iter().filter(|s| s.required).all(|s| s.pass);
 
     let out_dir = match &opts.out {
@@ -308,7 +402,12 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
     };
     std::fs::create_dir_all(&out_dir).map_err(|e| Error::io(&out_dir, e))?;
     let date = emmet_agent::time::rfc3339(emmet_agent::time::now_ms())[..10].to_string();
-    let stem = format!("{date}-photo-{}-{}", subject.id, crate::eval::name(opts.agent));
+    let stem = format!(
+        "{date}-{}-{}-{}",
+        kind.folder(),
+        subject.id,
+        crate::eval::name(opts.agent)
+    );
     let png_name = (1..)
         .map(|n| {
             if n == 1 {
@@ -338,7 +437,7 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
         project: project.root.display().to_string(),
     };
     write_report(
-        &out_dir.join(format!("{date}-photo.md")),
+        &out_dir.join(format!("{date}-{}.md", kind.folder())),
         &subject,
         &report,
         &observed,
@@ -456,12 +555,20 @@ fn dry_run(
         Some(w) => w.clone(),
         None => std::env::temp_dir().join(format!("emmet-eval-{}", emmet_core::fsx::random_hex(1))),
     };
-    let root = work.join(format!("photo-{}-{}", subject.id, crate::eval::name(opts.agent)));
+    let kind = opts.rung;
+    let root = work.join(format!(
+        "{}-{}-{}",
+        kind.folder(),
+        subject.id,
+        crate::eval::name(opts.agent)
+    ));
     let created = emmet_core::ops::new_project(data, &root, Template::empty())?;
     let project = Project::find(Some(Path::new(&created.project)))?;
     // Generated stand-ins: the subject's photos stay on Barry's Mac.
+    // Rung E's photos all stand in as angle a's generated image, each saved under its own name.
     let fixture = |angle: &str| -> Result<PathBuf> {
-        let src = repo_dir()?.join(format!("tests/fixtures/photos/angle-{angle}.jpg"));
+        let source = if kind == Kind::Photo { angle } else { "a" };
+        let src = repo_dir()?.join(format!("tests/fixtures/photos/angle-{source}.jpg"));
         let bytes = std::fs::read(&src).map_err(|e| Error::io(&src, e))?;
         let saved = emmet_core::refs::save(&project.root, &format!("angle-{angle}.jpg"), &bytes)?;
         Ok(project.root.join(saved.path))
@@ -476,10 +583,19 @@ fn dry_run(
     };
     let started = Instant::now();
     let now = || emmet_agent::time::now_ms() as f64;
-    let mut seen = vec![(now(), Seen::User { photos: 1 })];
+    // The photo rung sends angle a; rung E sends every photo the subject has (or none) with its prompt.
+    let images = match kind {
+        Kind::Photo => vec![fixture("a")?],
+        Kind::Expert => subject
+            .images
+            .iter()
+            .map(|i| fixture(&i.angle))
+            .collect::<Result<Vec<_>>>()?,
+    };
+    let mut seen = vec![(now(), Seen::User { photos: images.len() })];
     let first = UserTurn {
-        text: "Build this.".into(),
-        images: vec![fixture("a")?],
+        text: subject.prompt.clone().unwrap_or_else(|| "Build this.".into()),
+        images,
     };
     session
         .send(first)
@@ -522,7 +638,11 @@ fn dry_run(
         };
         seen.push((now(), Seen::Event(event)));
         let Some(reason) = done else { continue };
-        if !angle_sent && reason == DoneReason::Completed && (wants_angle || mentions_another_angle(&words)) {
+        if kind == Kind::Photo
+            && !angle_sent
+            && reason == DoneReason::Completed
+            && (wants_angle || mentions_another_angle(&words))
+        {
             angle_sent = true;
             words.clear();
             seen.push((now(), Seen::User { photos: 1 }));
@@ -572,20 +692,25 @@ fn reply(script: &[(Vec<String>, String)], q: &Question, wants_angle: &mut bool)
 }
 
 /// Barry's three scores, asked on the terminal.
-fn ask_rubric(subject: &Subject) -> Result<Option<[u8; 3]>> {
+fn ask_rubric(kind: Kind, subject: &Subject) -> Result<Option<Vec<u8>>> {
     use std::io::{BufRead, IsTerminal, Write};
+    let names = kind.rubric();
     if !std::io::stdin().is_terminal() {
         return Err(usage(
-            "The rubric needs your three scores.",
-            "Pass them as --rubric P,R,B (proportions, recognizability, buildability; 0 to 2 each).",
+            format!("The rubric needs your {} scores.", names.len()),
+            format!(
+                "Pass them as --rubric with {} numbers ({}; 0 to 2 each).",
+                names.len(),
+                names.join(", ").to_lowercase()
+            ),
         ));
     }
-    let mut out = [0u8; 3];
+    let mut out = vec![0u8; names.len()];
     eprintln!(
         "Score {} with the photo beside the render (0, 1, or 2 each):",
         subject.description
     );
-    for (i, what) in ["Proportions", "Recognizability", "Buildability"].iter().enumerate() {
+    for (i, what) in names.iter().enumerate() {
         loop {
             eprint!("  {what}: ");
             let _ = std::io::stderr().flush();
@@ -606,18 +731,33 @@ fn ask_rubric(subject: &Subject) -> Result<Option<[u8; 3]>> {
     Ok(Some(out))
 }
 
-/// `--rubric 2,1,2`.
-pub fn parse_rubric(s: &str) -> std::result::Result<[u8; 3], String> {
+/// `--rubric 2,1,2` (the photo rung) or `--rubric 2,1,2,0` (rung E, expert style last); `eval` checks the count
+/// against the rung.
+/// Barry's rubric scores as one `--rubric` value (a bare `Vec` would make clap read the flag as repeatable).
+#[derive(Debug, Clone)]
+pub struct Rubric(pub Vec<u8>);
+
+pub fn parse_rubric(s: &str) -> std::result::Result<Rubric, String> {
     let n: Vec<u8> = s
         .split(',')
         .map(|p| p.trim().parse::<u8>().ok().filter(|n| *n <= 2))
         .collect::<Option<_>>()
         .ok_or("each score is 0, 1, or 2")?;
-    n.try_into()
-        .map_err(|_| "three scores: proportions, recognizability, buildability".to_string())
+    if (3..=4).contains(&n.len()) {
+        Ok(Rubric(n))
+    } else {
+        Err("three scores (proportions, recognizability, buildability), or four with expert style for rung E".into())
+    }
 }
 
-fn score(data: &DataDir, project: &Project, subject: &Subject, o: &Observed, rubric: Option<[u8; 3]>) -> Vec<Score> {
+fn score(
+    kind: Kind,
+    data: &DataDir,
+    project: &Project,
+    subject: &Subject,
+    o: &Observed,
+    rubric: Option<&[u8]>,
+) -> Vec<Score> {
     let mut out = Vec::new();
     let mut push = |name: &str, required: bool, pass: bool, detail: String| {
         out.push(Score {
@@ -668,27 +808,55 @@ fn score(data: &DataDir, project: &Project, subject: &Subject, o: &Observed, rub
         true,
         format!("{parts} parts (a display set of it has {lo} to {hi})"),
     );
-    push(
-        "Built from the photo",
-        true,
-        o.from_photo,
-        if o.from_photo {
-            "the session's first message carried the photo".into()
-        } else {
-            "the session's first message had no photo, or a step came before it".into()
-        },
-    );
-    push(
-        "Asked for another angle",
-        false,
-        o.asked_angle,
-        match (o.asked_angle, o.angle_sent) {
-            (true, true) => "asked, and got angle b".into(),
-            (true, false) => "asked; angle b wasn't sent".into(),
-            (false, true) => "angle b was sent without a request".into(),
-            (false, false) => "didn't ask".into(),
-        },
-    );
+    // Rung E's style measures (D-57), beside the scores: numbers to read with Barry's, never a gate.
+    if kind == Kind::Expert {
+        let style = checked
+            .as_ref()
+            .and_then(|c| c.as_ref().ok())
+            .and_then(|v| v.style.clone());
+        push(
+            "Style measures",
+            false,
+            true,
+            match style {
+                Some(s) => style_line(&s),
+                None => "not measured (the model didn't build)".into(),
+            },
+        );
+    }
+    // A subject with no photo (rung E's prompt-only one) isn't built from one.
+    if kind == Kind::Photo || !subject.images.is_empty() {
+        push(
+            "Built from the photo",
+            true,
+            o.from_photo,
+            if o.from_photo && kind == Kind::Expert {
+                let roles: Vec<String> = subject
+                    .images
+                    .iter()
+                    .map(|i| format!("{} ({})", i.angle, i.role.as_deref().unwrap_or("subject")))
+                    .collect();
+                format!("the session's first message carried its photos: {}", roles.join(", "))
+            } else if o.from_photo {
+                "the session's first message carried the photo".into()
+            } else {
+                "the session's first message had no photo, or a step came before it".into()
+            },
+        );
+    }
+    if kind == Kind::Photo {
+        push(
+            "Asked for another angle",
+            false,
+            o.asked_angle,
+            match (o.asked_angle, o.angle_sent) {
+                (true, true) => "asked, and got angle b".into(),
+                (true, false) => "asked; angle b wasn't sent".into(),
+                (false, true) => "angle b was sent without a request".into(),
+                (false, false) => "didn't ask".into(),
+            },
+        );
+    }
     push(
         "First draft within a minute",
         false,
@@ -698,24 +866,57 @@ fn score(data: &DataDir, project: &Project, subject: &Subject, o: &Observed, rub
             None => "no build ran".into(),
         },
     );
+    let names = kind.rubric();
     match rubric {
-        Some([p, r, b]) => push(
+        Some(r) if r.len() == names.len() => {
+            let total: u8 = r.iter().sum();
+            let each: Vec<String> = names
+                .iter()
+                .zip(r)
+                .map(|(n, v)| format!("{} {v}", n.to_lowercase()))
+                .collect();
+            push(
+                "Barry's rubric",
+                true,
+                total >= kind.pass(),
+                format!(
+                    "{}: {total} of {} (≥ {})",
+                    each.join(", "),
+                    2 * names.len(),
+                    kind.pass()
+                ),
+            )
+        }
+        _ => push(
             "Barry's rubric",
             true,
-            p + r + b >= RUBRIC_PASS,
-            format!(
-                "proportions {p}, recognizability {r}, buildability {b}: {} of 6 (≥ {RUBRIC_PASS})",
-                p + r + b
-            ),
+            false,
+            format!("not scored yet (--rubric with {} scores)", names.len()),
         ),
-        None => push("Barry's rubric", true, false, "not scored yet (--rubric P,R,B)".into()),
     }
     out
 }
 
+/// The style block in one line for a report (rung E).
+fn style_line(s: &emmet_core::check::style::Style) -> String {
+    let share = |x: Option<f64>| x.map_or("unknown".to_string(), |x| format!("{:.0} %", x * 100.0));
+    format!(
+        "{} exposed studs ({} per 100 parts); shaping {:.0} %, basic {:.0} %, newer {}, dated {}; {} x {} studs, {} plates tall",
+        s.exposed_studs,
+        s.exposed_per_100,
+        s.shaping * 100.0,
+        s.basic * 100.0,
+        share(s.newer),
+        share(s.dated),
+        s.footprint[0],
+        s.footprint[1],
+        s.footprint[2]
+    )
+}
+
 fn write_report(path: &Path, subject: &Subject, r: &Report, o: &Observed, opts: &Options, date: &str) -> Result<()> {
     let agent = crate::eval::name(opts.agent);
-    let tag = format!("photo-{}-{agent}", subject.id);
+    let tag = format!("{}-{}-{agent}", opts.rung.folder(), subject.id);
     let how = if opts.dry_run {
         "the dry run with the fake agent and generated photos"
     } else {
@@ -821,6 +1022,15 @@ fn write_report(path: &Path, subject: &Subject, r: &Report, o: &Observed, opts: 
             format!("{}\n\n{section}\n", kept.trim_end())
         }
         Some(text) => format!("{}\n\n{section}\n", text.trim_end()),
+        None if opts.rung == Kind::Expert => format!(
+            "# Live eval: Build like an expert ({date})\n\nScored by `emmet eval --rung expert` (docs/spec/ladder.md, rung E; \
+             session E1): from Barry's hand sessions in the app on his plan with `--score`, which sends nothing to an agent \
+             (Q-18), or with the fake agents with `--dry-run`. Each subject is sent with its own prompt and photos (or none). \
+             Barry scores proportions, recognizability, buildability, and expert style, 0 to 2 each, with the photo beside \
+             the render; a subject passes at 6 of 8 with 0 validator errors. The style measures (D-57, \
+             docs/spec/expert-style.md) are reported beside the scores, not gated. The photos stay on Barry's Mac (Q-17), \
+             so only the renders are here.\n\n{section}\n"
+        ),
         None => format!(
             "# Live eval: Photo to model ({date})\n\nScored by `emmet eval --rung photo` (docs/spec/ladder.md, rung P): from \
              Barry's hand sessions in the app on his plans with `--score`, which sends nothing to an agent (Barry \
@@ -839,10 +1049,11 @@ mod tests {
 
     #[test]
     fn rubric_flags() {
-        assert_eq!(parse_rubric("2,1,2"), Ok([2, 1, 2]));
-        assert_eq!(parse_rubric(" 0, 0 ,0"), Ok([0, 0, 0]));
+        assert_eq!(parse_rubric("2,1,2").unwrap().0, [2, 1, 2]);
+        assert_eq!(parse_rubric(" 0, 0 ,0").unwrap().0, [0, 0, 0]);
+        assert_eq!(parse_rubric("2,1,2,0").unwrap().0, [2, 1, 2, 0]);
         assert!(parse_rubric("3,1,2").is_err());
         assert!(parse_rubric("2,1").is_err());
-        assert!(parse_rubric("2,1,2,2").is_err());
+        assert!(parse_rubric("2,1,2,2,2").is_err());
     }
 }

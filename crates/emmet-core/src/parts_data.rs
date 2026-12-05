@@ -1577,6 +1577,23 @@ impl PartsData {
         Ok(index.part(&id)?.map(|p| p.id))
     }
 
+    /// The first and last year any set used an LDraw part, in any color: None when the part has no Rebrickable
+    /// mapping or no set has it (the style measures' newer and dated shares, session E1).
+    pub fn set_years(&self, index: &Index, ldraw: &str) -> Result<Option<[u16; 2]>> {
+        let Some(rb) = self.rebrickable_part(index, ldraw)? else {
+            return Ok(None);
+        };
+        let years: (Option<u16>, Option<u16>) = self
+            .conn
+            .prepare_cached("SELECT MIN(year_from), MAX(year_to) FROM set_parts WHERE part_num = ?")
+            .and_then(|mut s| s.query_row([&rb], |r| Ok((r.get(0)?, r.get(1)?))))
+            .map_err(db)?;
+        Ok(match years {
+            (Some(a), Some(b)) => Some([a, b]),
+            _ => None,
+        })
+    }
+
     /// Whether an LDraw part was ever made in an LDraw color. Unknown, never unavailable, when the part or the color
     /// has no Rebrickable mapping.
     pub fn availability(&self, index: &Index, ldraw: &str, color: u32) -> Result<Availability> {

@@ -459,8 +459,8 @@ pub fn built_placements(project: &Project) -> Result<(Vec<crate::ldraw::placemen
     Ok((rows, hash))
 }
 
-/// What the model wrote into build/placements.json besides its parts: `m.allow` and `m.ground` (DSL v1, 3B), and
-/// `m.keep_clear` (3E).
+/// What the model wrote into build/placements.json besides its parts: `m.allow` and `m.ground` (DSL v1, 3B),
+/// `m.keep_clear` (3E), and `m.studded` (E1).
 #[derive(Debug, Clone, Default, serde::Deserialize)]
 struct BuildExtras {
     #[serde(default)]
@@ -469,6 +469,8 @@ struct BuildExtras {
     ground: Vec<String>,
     #[serde(default)]
     keep_clear: Vec<crate::check::KeepClear>,
+    #[serde(default)]
+    studded: Vec<String>,
 }
 
 /// The validator's options for the project's current build: the allow entries from emmet.toml and the model, the
@@ -479,7 +481,7 @@ pub fn check_options(project: &Project) -> Result<crate::check::Options> {
     let text = std::fs::read_to_string(&path).map_err(|e| Error::io(&path, e))?;
     let extras: BuildExtras = serde_json::from_str(&text).map_err(|e| {
         Error::internal(format!(
-            "build/placements.json's allow, ground, or keep_clear doesn't parse: {e}"
+            "build/placements.json's allow, ground, keep_clear, or studded doesn't parse: {e}"
         ))
         .at_file("build/placements.json")
     })?;
@@ -488,6 +490,7 @@ pub fn check_options(project: &Project) -> Result<crate::check::Options> {
     Ok(crate::check::Options {
         allow,
         ground: extras.ground,
+        studded: extras.studded,
         step_target: project.config.build.step_target(),
         keep_clear: extras.keep_clear,
         no_figures: project.config.build.no_figures(),

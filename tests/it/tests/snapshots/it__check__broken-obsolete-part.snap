@@ -54,7 +54,21 @@ expression: "snapshot(&dir, v)"
       }
     ],
     "inputs_hash": "[inputs_hash]",
-    "schema": 1
+    "schema": 1,
+    "style": {
+      "basic": 0.67,
+      "dated": null,
+      "exposed_per_100": 200.0,
+      "exposed_studs": 6,
+      "footprint": [
+        4.0,
+        4.0,
+        4.0
+      ],
+      "newer": null,
+      "parts": 3,
+      "shaping": 0.33
+    }
   },
   "meta": {
     "emmet": "[emmet]",

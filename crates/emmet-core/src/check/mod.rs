@@ -15,6 +15,7 @@ mod pins;
 pub mod proxy;
 mod steps;
 mod structure;
+pub mod style;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::rc::Rc;
@@ -165,6 +166,9 @@ pub struct Validation {
     pub counts: BTreeMap<String, usize>,
     pub findings: Vec<Finding>,
     pub allowed: Vec<Allowed>,
+    /// The style measures (session E1, `docs/spec/expert-style.md`): numbers, not findings.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub style: Option<style::Style>,
 }
 
 impl Validation {
@@ -184,6 +188,9 @@ pub struct Options {
     pub allow: Vec<Allow>,
     /// The parts the model stands on (`m.ground`), besides its lowest level and any baseplate.
     pub ground: Vec<String>,
+    /// The parts whose studs show on purpose (`m.studded`: a truck bed, a roof to stand on); the style measures leave
+    /// their studs out.
+    pub studded: Vec<String>,
     /// How many parts a step may add before step_size warns: the Age build setting's target (0 means 8, the 6+
     /// target).
     pub step_target: usize,
@@ -417,7 +424,10 @@ pub fn validate(
     if on(Rule::FigureClearance) && !options.no_figures {
         raw.extend(clearance::figure_clearance(&model, &options.keep_clear));
     }
-    Ok(finish(placed, raw, &options.allow, inputs_hash))
+    let style = style::measure(&model, index, pack, options, &ground)?;
+    let mut validation = finish(placed, raw, &options.allow, inputs_hash);
+    validation.style = Some(style);
+    Ok(validation)
 }
 
 /// Every connection between placements, as (id, id, kind), one per mating pair of connectors (a joint of two pairs
@@ -692,6 +702,7 @@ fn finish(placed: &[Placed], raw: Vec<Raw>, allow: &[Allow], inputs_hash: Option
         counts,
         findings,
         allowed,
+        style: None,
     }
 }
 

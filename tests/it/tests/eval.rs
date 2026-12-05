@@ -314,6 +314,164 @@ fn a_dry_run_scores_the_photo_rung_with_each_fake_agent() {
     }
 }
 
+/// A rung E folder for the tests (EMMET_EXPERT_DIR): one subject with its own prompt, a subject photo and a style
+/// photo (the generated images), hashed.
+fn expert_dir(dir: &std::path::Path) -> PathBuf {
+    let expert = dir.join("expert");
+    std::fs::create_dir_all(expert.join("local")).unwrap();
+    let image = std::fs::read(emmet_it::repo().join("tests/fixtures/photos/angle-a.jpg")).unwrap();
+    for name in ["truck", "set"] {
+        std::fs::write(expert.join(format!("local/{name}.jpg")), &image).unwrap();
+    }
+    let hash = emmet_core::fsx::sha256_hex(&image);
+    std::fs::write(
+        expert.join("subjects.toml"),
+        format!(
+            "[[subject]]\nid = \"truck\"\ndescription = \"A work truck\"\nparts = [500, 1500]\n\
+             prompt = \"Build this truck in the style of the set.\"\nimages = [\n  \
+             {{ angle = \"truck\", role = \"subject\", file = \"truck.jpg\", sha256 = \"{hash}\" }},\n  \
+             {{ angle = \"set\", role = \"style\", file = \"set.jpg\", sha256 = \"{hash}\" }},\n]\n"
+        ),
+    )
+    .unwrap();
+    expert
+}
+
+/// Rung E's dry run (E1's Done when 3) with each fake agent: the subject's prompt goes with both its photos in one
+/// message, no second angle follows, Barry's four scores are taken, and the report has the style measures beside them.
+#[test]
+fn a_dry_run_scores_rung_e_with_each_fake_agent() {
+    let _bus = BUS.lock().unwrap_or_else(|e| e.into_inner());
+    for cli in ["claude", "codex"] {
+        let dir = temp_dir(&format!("eval-expert-{cli}"));
+        let expert = expert_dir(&dir);
+        let fake = dir.join("fake");
+        let (out, work) = (dir.join("out"), dir.join("work"));
+        std::fs::create_dir_all(&fake).unwrap();
+        let transcript = emmet_it::repo().join(format!("tests/replay/{cli}/derived-photo.jsonl"));
+        std::fs::write(fake.join(format!("{cli}.scenario")), transcript.display().to_string()).unwrap();
+        std::fs::write(fake.join("keychain"), "sk-test-not-a-key").unwrap();
+        let run = emmet()
+            .arg("--json")
+            .arg("--data-dir")
+            .arg(eval_data())
+            .args([
+                "eval",
+                "--rung",
+                "expert",
+                "--subject",
+                "truck",
+                "--agent",
+                cli,
+                "--dry-run",
+                "--rubric",
+                "2,2,1,1",
+                "--out",
+            ])
+            .arg(&out)
+            .arg("--work")
+            .arg(&work)
+            .env("EMMET_FAKE_DIR", &fake)
+            .env("EMMET_CLAUDE_BIN", fake_bin("claude"))
+            .env("EMMET_CODEX_BIN", fake_bin("codex"))
+            .env("EMMET_FAKE_KEYCHAIN", fake.join("keychain"))
+            .env("EMMET_EXPERT_DIR", &expert)
+            .env("EMMET_APP", "/nonexistent/emmet-app")
+            .output()
+            .unwrap();
+        let (v, code) = envelope(&run);
+        let stderr = String::from_utf8_lossy(&run.stderr);
+        assert_eq!(code, 0, "{cli}: {v}\n{stderr}");
+        let data = &v["data"];
+        assert_eq!(data["pass"], true, "{cli}: {data:#}");
+        let scores: Vec<(&str, &str)> = data["scores"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|s| (s["name"].as_str().unwrap(), s["detail"].as_str().unwrap()))
+            .collect();
+        let names: Vec<&str> = scores.iter().map(|s| s.0).collect();
+        assert_eq!(
+            names,
+            [
+                "Runs and validates with 0 errors",
+                "Part count",
+                "Style measures",
+                "Built from the photo",
+                "First draft within a minute",
+                "Barry's rubric"
+            ],
+            "{cli}"
+        );
+        assert!(
+            scores[2].1.contains(" exposed studs (") && scores[2].1.contains("shaping "),
+            "{scores:?}"
+        );
+        assert_eq!(
+            scores[3].1,
+            "the session's first message carried its photos: truck (subject), set (style)"
+        );
+        assert_eq!(
+            scores[5].1,
+            "proportions 2, recognizability 2, buildability 1, expert style 1: 6 of 8 (≥ 6)"
+        );
+        // One turn, with the subject's prompt and both photos.
+        let stdin = std::fs::read_to_string(fake.join("stdin.jsonl")).unwrap();
+        let turns: Vec<String> = stdin
+            .lines()
+            .map(|l| serde_json::from_str::<serde_json::Value>(l).unwrap())
+            .filter(|m| m["type"] == "user" || m["method"] == "turn/start")
+            .map(|t| t.to_string())
+            .collect();
+        assert_eq!(turns.len(), 1, "{cli}: rung E sends no second angle: {turns:?}");
+        assert!(
+            turns[0].contains("Build this truck in the style of the set."),
+            "{turns:?}"
+        );
+        let refs = std::fs::read_dir(work.join(format!("expert-truck-{cli}")).join("refs"))
+            .unwrap()
+            .count();
+        assert_eq!(refs, 2, "{cli}: both photos reached the project");
+        let report = std::fs::read_dir(&out)
+            .unwrap()
+            .map(|e| e.unwrap().path())
+            .find(|p| p.to_string_lossy().ends_with("-expert.md"))
+            .map(|p| std::fs::read_to_string(p).unwrap())
+            .expect("the expert report");
+        assert!(report.starts_with("# Live eval: Build like an expert"), "{report}");
+        assert!(!report.contains("local/") && !report.contains(".jpg"), "{report}");
+    }
+}
+
+/// Rung E takes four rubric scores, and says so when it gets three.
+#[test]
+fn rung_e_wants_four_scores() {
+    let dir = temp_dir("eval-expert-rubric");
+    let expert = expert_dir(&dir);
+    let run = emmet()
+        .arg("--json")
+        .arg("--data-dir")
+        .arg(eval_data())
+        .args([
+            "eval",
+            "--rung",
+            "expert",
+            "--subject",
+            "truck",
+            "--agent",
+            "claude",
+            "--dry-run",
+            "--rubric",
+            "2,2,1",
+        ])
+        .env("EMMET_EXPERT_DIR", &expert)
+        .output()
+        .unwrap();
+    let (v, code) = envelope(&run);
+    assert_eq!((code, v["error"]["code"].as_str()), (3, Some("PARAM_INVALID")), "{v}");
+    assert_eq!(v["error"]["message"], "The expert rung's rubric has 4 scores.", "{v}");
+}
+
 /// `--score` on a hand session (G2's runs, Barry 2026-11-04): it reads the chat the app kept, times the first draft,
 /// sees the request for another angle, takes the rubric, and sends nothing to an agent. It refuses to score when the
 /// subject's photos on this Mac aren't the ones subjects.toml names.
