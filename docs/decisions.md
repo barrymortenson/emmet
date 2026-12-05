@@ -1139,7 +1139,7 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
 
 ## 2026-12-05, session E1
 
-- **The style measures add a newer share** (E1, refining D-57). The dated share (parts in no set since 2010) reads
+- **The style measures add a newer share** (E1, refining D-57). The dated share (parts last in a set in 2010 or earlier) reads
   near zero on every build: the work truck's plain plates and bricks are all still in current sets (3001 last in a set
   in 2026, 3062b in 2026), so it can't tell a beginner's build from an expert's. What does is which parts a build reaches
   for: the newer share counts parts first in a set in 2010 or later (the work truck 14 %, the Cottage 24 %). Both are
@@ -1166,3 +1166,6 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   to teach emmet how to be a master builder"). His 30 photos of current City and Creator vehicles stay on his Mac
   (local notes only, like his instruction books under D-48); the web research follows D-54 (methods in our words,
   sources by URL, no names, nothing copied). Both are read for methods, and E4's techniques cite them.
+- **The agent merges Phase E's session PRs** (Barry, 2026-12-05, through AskUserQuestion: "Yes, merge and continue"):
+  each with a merge commit and its branch deleted, once its CI is green and its review findings are settled, then on to
+  the next session. It still stops for Barry's own steps (his rung E scores, technique approvals).

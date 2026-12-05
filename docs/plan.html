@@ -1142,7 +1142,7 @@ pub struct Connection { a: (PlacedId, usize), b: (PlacedId, usize), kind: ConnKi
       "hint": "The roof starts one plate too high; wall_rows*3+1 = 16 but the roof sits at 19" } ],
   "allowed": [ { "rule": "floating", "parts": ["flag/1"], "reason": "decorative, held by hand in photos" } ],
   "style": { "parts": 252, "exposed_studs": 133, "exposed_per_100": 52.8, "shaping": 0.37, "basic": 0.47,
-             "newer": 0.14, "dated": 0.0, "footprint": [8.0, 33.0, 27.0] } }</code></pre>
+             "newer": 0.14, "dated": 0.0, "footprint": { "width": 8.0, "length": 33.0, "height": 27.0 } } }</code></pre>
 <p class="small"><code>style</code> holds the style measures (session E1, D-57; <code>docs/spec/expert-style.md</code>): exposed studs (facing up, nothing mated or covering, outside ground and <code>m.studded</code> parts), the shaping, basic, newer, and dated shares, and the footprint in studs and plates. They're numbers beside the findings, not findings; E5 turns some into warnings.</p>
 <p class="small">Finding ids are stable for the same inputs, so the agent, the UI, and <code>render --highlight F-0003</code> all point at the same thing. The <code>validate</code> tool's text summary orders findings by severity and then by source line, which reads like a compiler error list. Agents fix those well.</p>
 

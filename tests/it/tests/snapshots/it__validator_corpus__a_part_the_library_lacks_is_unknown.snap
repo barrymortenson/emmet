@@ -37,10 +37,10 @@ expression: v
     "basic": 1.0,
     "newer": null,
     "dated": null,
-    "footprint": [
-      4.0,
-      4.0,
-      1.0
-    ]
+    "footprint": {
+      "width": 4.0,
+      "length": 4.0,
+      "height": 1.0
+    }
   }
 }

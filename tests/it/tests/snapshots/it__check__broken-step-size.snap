@@ -52,11 +52,11 @@ expression: "snapshot(&dir, v)"
       "dated": null,
       "exposed_per_100": 90.9,
       "exposed_studs": 10,
-      "footprint": [
-        6.0,
-        6.0,
-        7.0
-      ],
+      "footprint": {
+        "height": 7.0,
+        "length": 6.0,
+        "width": 6.0
+      },
       "newer": null,
       "parts": 11,
       "shaping": 0.0

@@ -780,9 +780,9 @@ fn main() -> ExitCode {
                 AgentArg::Codex => emmet_agent::AgentKind::Codex,
             };
             let photo = if rung.eq_ignore_ascii_case("photo") || rung.eq_ignore_ascii_case("p") {
-                Some(eval_photo::Kind::Photo)
+                Some(eval_photo::RungKind::Photo)
             } else if rung.eq_ignore_ascii_case("expert") || rung.eq_ignore_ascii_case("e") {
-                Some(eval_photo::Kind::Expert)
+                Some(eval_photo::RungKind::Expert)
             } else {
                 None
             };

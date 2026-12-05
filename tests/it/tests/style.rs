@@ -14,7 +14,7 @@ fn each_measure_has_its_known_answer() {
     let dir = project("style-measures");
     let (v, code) = emmet_in(&dir, &["check"]);
     assert_eq!(code, 0, "{v}");
-    // On a 4 x 4 plate (ground, so its studs don't count): a 2 x 4 brick with a 1 x 2 tile over two of its studs (6
+    // On a 4 x 6 plate (ground, so its studs don't count): a 2 x 4 brick with a 1 x 2 tile over two of its studs (6
     // open), a 1 x 2 brick (2 open), and a curved slope (none). The tile and the slope shape; the plate and the two
     // bricks are basic. Without a parts pack the newer and dated shares are unknown.
     assert_eq!(
@@ -27,7 +27,7 @@ fn each_measure_has_its_known_answer() {
             "basic": 0.6,
             "newer": null,
             "dated": null,
-            "footprint": [4.0, 4.0, 5.0]
+            "footprint": { "width": 4.0, "length": 6.0, "height": 5.0 }
         })
     );
     let written: Value = serde_json::from_slice(&std::fs::read(dir.join("build/validation.json")).unwrap()).unwrap();

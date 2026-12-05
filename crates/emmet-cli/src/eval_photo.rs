@@ -54,54 +54,55 @@ const ANGLE_B: &str = "Here's another angle.";
 
 /// Which rung: the photo rung (P) or the expert rung (E), which shares its machinery.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Kind {
+pub enum RungKind {
     Photo,
     Expert,
 }
 
-impl Kind {
-    /// The rung's folder under `data/ladder/`, its tag in reports, and its id in `docs/spec/ladder.md`.
+impl RungKind {
+    /// The rung's folder under `data/ladder/`, and its tag in reports and on the command line.
     fn folder(self) -> &'static str {
         match self {
-            Kind::Photo => "photo",
-            Kind::Expert => "expert",
+            RungKind::Photo => "photo",
+            RungKind::Expert => "expert",
         }
     }
 
+    /// Its id in `docs/spec/ladder.md`.
     fn ladder_id(self) -> &'static str {
         match self {
-            Kind::Photo => "P",
-            Kind::Expert => "E",
+            RungKind::Photo => "P",
+            RungKind::Expert => "E",
         }
     }
 
     /// The environment variable that points the rung at another folder (the tests' own subjects and photos).
     fn env(self) -> &'static str {
         match self {
-            Kind::Photo => "EMMET_PHOTO_DIR",
-            Kind::Expert => "EMMET_EXPERT_DIR",
+            RungKind::Photo => "EMMET_PHOTO_DIR",
+            RungKind::Expert => "EMMET_EXPERT_DIR",
         }
     }
 
     /// Barry's scores, in order.
     pub fn rubric(self) -> &'static [&'static str] {
         match self {
-            Kind::Photo => &["Proportions", "Recognizability", "Buildability"],
-            Kind::Expert => &["Proportions", "Recognizability", "Buildability", "Expert style"],
+            RungKind::Photo => &["Proportions", "Recognizability", "Buildability"],
+            RungKind::Expert => &["Proportions", "Recognizability", "Buildability", "Expert style"],
         }
     }
 
     /// The rubric total a subject needs: 4 of 6 (section 16.1), and for rung E 6 of 8 (docs/spec/ladder.md).
     fn pass(self) -> u8 {
         match self {
-            Kind::Photo => RUBRIC_PASS,
-            Kind::Expert => 6,
+            RungKind::Photo => RUBRIC_PASS,
+            RungKind::Expert => 6,
         }
     }
 }
 
 pub struct Options {
-    pub rung: Kind,
+    pub rung: RungKind,
     pub agent: AgentKind,
     pub subject: String,
     pub dry_run: bool,
@@ -157,7 +158,7 @@ fn usage(message: impl Into<String>, hint: impl Into<String>) -> Error {
 
 /// The rung's folder: `subjects.toml` and the gitignored `local/` with the photos. `EMMET_PHOTO_DIR` (rung E:
 /// `EMMET_EXPERT_DIR`) points elsewhere (the tests' own subjects and photos).
-fn photo_dir(kind: Kind) -> Result<PathBuf> {
+fn photo_dir(kind: RungKind) -> Result<PathBuf> {
     match std::env::var_os(kind.env()) {
         Some(d) => Ok(PathBuf::from(d)),
         None => Ok(repo_dir()?.join("data/ladder").join(kind.folder())),
@@ -165,10 +166,34 @@ fn photo_dir(kind: Kind) -> Result<PathBuf> {
 }
 
 /// The rung's subjects, from `subjects.toml`.
-pub fn subjects(kind: Kind) -> Result<Vec<Subject>> {
+pub fn subjects(kind: RungKind) -> Result<Vec<Subject>> {
     let path = photo_dir(kind)?.join("subjects.toml");
     let text = std::fs::read_to_string(&path).map_err(|e| Error::io(&path, e))?;
     let s: Subjects = toml::from_str(&text).map_err(|e| Error::internal(format!("{}: {e}", path.display())))?;
+    for subject in &s.subject {
+        let bad = |what: String| Error::internal(format!("{}: subject {}: {what}", path.display(), subject.id));
+        match kind {
+            // The photo rung sends angle a and, when asked, angle b: both must be there.
+            RungKind::Photo => {
+                for angle in ["a", "b"] {
+                    if subject.image(angle).is_none() {
+                        return Err(bad(format!("has no angle {angle}")));
+                    }
+                }
+            }
+            // Rung E sends the subject's own prompt, and says what each photo is for.
+            RungKind::Expert => {
+                if subject.prompt.as_deref().is_none_or(|p| p.trim().is_empty()) {
+                    return Err(bad("has no prompt".into()));
+                }
+                for i in &subject.images {
+                    if !matches!(i.role.as_deref(), Some("subject" | "style")) {
+                        return Err(bad(format!("photo {} needs a role, \"subject\" or \"style\"", i.angle)));
+                    }
+                }
+            }
+        }
+    }
     Ok(s.subject)
 }
 
@@ -188,15 +213,15 @@ impl Subject {
 }
 
 /// The subject's photo for `angle` on this Mac (`data/ladder/<rung>/local/`), checked against its hash.
-fn local_photo(kind: Kind, subject: &Subject, angle: &str) -> Result<Vec<u8>> {
+fn local_photo(kind: RungKind, subject: &Subject, angle: &str) -> Result<Vec<u8>> {
     let image = subject
         .image(angle)
         .ok_or_else(|| Error::internal(format!("{} has no angle {angle}", subject.id)))?;
     let path = photo_dir(kind)?.join("local").join(&image.file);
-    let bytes = std::fs::read(&path).map_err(|_| {
+    let bytes = std::fs::read(&path).map_err(|e| {
         Error::new(
             ErrorCode::IoError,
-            format!("The photo {} isn't on this Mac.", image.file),
+            format!("The photo {} can't be read on this Mac: {e}.", image.file),
             format!(
                 "The rung's photos stay out of the repo: copy them into data/ladder/{}/local/ (H-23, Q-17).",
                 kind.folder()
@@ -306,7 +331,7 @@ fn observe(seen: &[(f64, Seen)]) -> Observed {
     o
 }
 
-/// Runs the photo rung (`--dry-run`) or scores a hand session (`--score`), and writes the report.
+/// Runs the photo or expert rung (`--dry-run`) or scores a hand session (`--score`), and writes the report.
 pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
     let kind = opts.rung;
     let subjects = subjects(kind)?;
@@ -357,8 +382,8 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
         }
         (None, false) => {
             let how = match kind {
-                Kind::Photo => "drop angle a, type \"Build this.\", answer as the rung's script says".to_string(),
-                Kind::Expert => format!(
+                RungKind::Photo => "drop angle a, type \"Build this.\", answer as the rung's script says".to_string(),
+                RungKind::Expert => format!(
                     "attach the subject's photos, type \"{}\", answer as the rung's script says",
                     subject.prompt.as_deref().unwrap_or("Build this.")
                 ),
@@ -567,7 +592,7 @@ fn dry_run(
     // Generated stand-ins: the subject's photos stay on Barry's Mac.
     // Rung E's photos all stand in as angle a's generated image, each saved under its own name.
     let fixture = |angle: &str| -> Result<PathBuf> {
-        let source = if kind == Kind::Photo { angle } else { "a" };
+        let source = if kind == RungKind::Photo { angle } else { "a" };
         let src = repo_dir()?.join(format!("tests/fixtures/photos/angle-{source}.jpg"));
         let bytes = std::fs::read(&src).map_err(|e| Error::io(&src, e))?;
         let saved = emmet_core::refs::save(&project.root, &format!("angle-{angle}.jpg"), &bytes)?;
@@ -585,8 +610,8 @@ fn dry_run(
     let now = || emmet_agent::time::now_ms() as f64;
     // The photo rung sends angle a; rung E sends every photo the subject has (or none) with its prompt.
     let images = match kind {
-        Kind::Photo => vec![fixture("a")?],
-        Kind::Expert => subject
+        RungKind::Photo => vec![fixture("a")?],
+        RungKind::Expert => subject
             .images
             .iter()
             .map(|i| fixture(&i.angle))
@@ -638,7 +663,7 @@ fn dry_run(
         };
         seen.push((now(), Seen::Event(event)));
         let Some(reason) = done else { continue };
-        if kind == Kind::Photo
+        if kind == RungKind::Photo
             && !angle_sent
             && reason == DoneReason::Completed
             && (wants_angle || mentions_another_angle(&words))
@@ -691,8 +716,8 @@ fn reply(script: &[(Vec<String>, String)], q: &Question, wants_angle: &mut bool)
     (a, said)
 }
 
-/// Barry's three scores, asked on the terminal.
-fn ask_rubric(kind: Kind, subject: &Subject) -> Result<Option<Vec<u8>>> {
+/// Barry's rubric scores (three, or four for rung E), asked on the terminal.
+fn ask_rubric(kind: RungKind, subject: &Subject) -> Result<Option<Vec<u8>>> {
     use std::io::{BufRead, IsTerminal, Write};
     let names = kind.rubric();
     if !std::io::stdin().is_terminal() {
@@ -706,8 +731,13 @@ fn ask_rubric(kind: Kind, subject: &Subject) -> Result<Option<Vec<u8>>> {
         ));
     }
     let mut out = vec![0u8; names.len()];
+    let beside = if subject.images.is_empty() {
+        "its prompt"
+    } else {
+        "the photo"
+    };
     eprintln!(
-        "Score {} with the photo beside the render (0, 1, or 2 each):",
+        "Score {} with {beside} beside the render (0, 1, or 2 each):",
         subject.description
     );
     for (i, what) in names.iter().enumerate() {
@@ -731,12 +761,12 @@ fn ask_rubric(kind: Kind, subject: &Subject) -> Result<Option<Vec<u8>>> {
     Ok(Some(out))
 }
 
-/// `--rubric 2,1,2` (the photo rung) or `--rubric 2,1,2,0` (rung E, expert style last); `eval` checks the count
-/// against the rung.
 /// Barry's rubric scores as one `--rubric` value (a bare `Vec` would make clap read the flag as repeatable).
 #[derive(Debug, Clone)]
 pub struct Rubric(pub Vec<u8>);
 
+/// `--rubric 2,1,2` (the photo rung) or `--rubric 2,1,2,0` (rung E, expert style last); `eval` checks the count
+/// against the rung.
 pub fn parse_rubric(s: &str) -> std::result::Result<Rubric, String> {
     let n: Vec<u8> = s
         .split(',')
@@ -751,7 +781,7 @@ pub fn parse_rubric(s: &str) -> std::result::Result<Rubric, String> {
 }
 
 fn score(
-    kind: Kind,
+    kind: RungKind,
     data: &DataDir,
     project: &Project,
     subject: &Subject,
@@ -809,28 +839,21 @@ fn score(
         format!("{parts} parts (a display set of it has {lo} to {hi})"),
     );
     // Rung E's style measures (D-57), beside the scores: numbers to read with Barry's, never a gate.
-    if kind == Kind::Expert {
-        let style = checked
-            .as_ref()
-            .and_then(|c| c.as_ref().ok())
-            .and_then(|v| v.style.clone());
-        push(
-            "Style measures",
-            false,
-            true,
-            match style {
-                Some(s) => style_line(&s),
-                None => "not measured (the model didn't build)".into(),
-            },
-        );
+    if kind == RungKind::Expert {
+        let detail = match &checked {
+            Some(Ok(v)) => v.style.as_ref().map_or_else(|| "not measured".to_string(), style_line),
+            Some(Err(e)) => format!("not measured: the check failed ({})", e.message),
+            None => "not measured (the model didn't build)".into(),
+        };
+        push("Style measures", false, true, detail);
     }
     // A subject with no photo (rung E's prompt-only one) isn't built from one.
-    if kind == Kind::Photo || !subject.images.is_empty() {
+    if kind == RungKind::Photo || !subject.images.is_empty() {
         push(
             "Built from the photo",
             true,
             o.from_photo,
-            if o.from_photo && kind == Kind::Expert {
+            if o.from_photo && kind == RungKind::Expert {
                 let roles: Vec<String> = subject
                     .images
                     .iter()
@@ -844,7 +867,7 @@ fn score(
             },
         );
     }
-    if kind == Kind::Photo {
+    if kind == RungKind::Photo {
         push(
             "Asked for another angle",
             false,
@@ -887,7 +910,13 @@ fn score(
                 ),
             )
         }
-        _ => push(
+        Some(r) => push(
+            "Barry's rubric",
+            true,
+            false,
+            format!("{} scores where the rung has {}", r.len(), names.len()),
+        ),
+        None => push(
             "Barry's rubric",
             true,
             false,
@@ -908,9 +937,9 @@ fn style_line(s: &emmet_core::check::style::Style) -> String {
         s.basic * 100.0,
         share(s.newer),
         share(s.dated),
-        s.footprint[0],
-        s.footprint[1],
-        s.footprint[2]
+        s.footprint.width,
+        s.footprint.length,
+        s.footprint.height
     )
 }
 
@@ -1022,7 +1051,7 @@ fn write_report(path: &Path, subject: &Subject, r: &Report, o: &Observed, opts: 
             format!("{}\n\n{section}\n", kept.trim_end())
         }
         Some(text) => format!("{}\n\n{section}\n", text.trim_end()),
-        None if opts.rung == Kind::Expert => format!(
+        None if opts.rung == RungKind::Expert => format!(
             "# Live eval: Build like an expert ({date})\n\nScored by `emmet eval --rung expert` (docs/spec/ladder.md, rung E; \
              session E1): from Barry's hand sessions in the app on his plan with `--score`, which sends nothing to an agent \
              (Q-18), or with the fake agents with `--dry-run`. Each subject is sent with its own prompt and photos (or none). \

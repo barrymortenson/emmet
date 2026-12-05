@@ -9,9 +9,12 @@
 //!   parts, side-stud parts, brackets, clips, bars, hinges, panels, arches, mudguards, windscreens).
 //! - The basic share: plain bricks and plates, named by their size alone ("Brick 1 x 6", "Plate 2 x 6").
 //! - The newer share: parts first used in a set in 2010 or later (the 2 x 2 curved slope, 2014), from the parts data
-//!   pack: how much of the build is the parts current sets are made of. Unknown without a pack.
-//! - The dated share: parts no set has used since 2010, from the pack (unknown without one).
-//! - The footprint: the model's width and length in studs (width the shorter) and its height in plates.
+//!   pack: how much of the build is the parts current sets are made of.
+//! - The dated share: parts last used in a set in 2010 or earlier, from the pack.
+//!   Both are unknown (null) without a pack, when the pack knows none of the parts, or when the pack can't be read: a
+//!   style measure never fails the validation it rides in.
+//! - The footprint: the model's width and length in studs (width the shorter) and its height in plates, over the
+//!   parts the index knows.
 
 use std::collections::HashSet;
 
@@ -21,13 +24,12 @@ use serde::{Deserialize, Serialize};
 
 use super::connectors::{Gender, Kind};
 use super::{Model, Options};
-use crate::envelope::Result;
 use crate::index::Index;
 use crate::parts_data::PartsData;
 
-/// The last year a set may have used a part for it to count as current, not dated.
+/// A part whose last set year is before this is dated (last used in 2010 or earlier).
 pub const DATED_BEFORE: u16 = 2011;
-/// The first year a part may have been in a set for it to count as newer.
+/// A part whose first set year is this or later is newer.
 pub const NEWER_FROM: u16 = 2010;
 
 /// LDraw's up is −Y.
@@ -53,12 +55,28 @@ pub struct Style {
     pub shaping: f64,
     /// Plain bricks and plates, as a share of `parts`.
     pub basic: f64,
-    /// Parts first used in a set in 2010 or later, as a share of the parts the pack knows; null without a pack.
+    /// Parts first used in a set in 2010 or later, as a share of the parts the pack knows; null when unknown (no
+    /// pack, a pack that knows none of the parts, or one that can't be read).
     pub newer: Option<f64>,
-    /// Parts no set has used since 2010, as a share of the parts the pack knows; null without a pack.
+    /// Parts last used in a set in 2010 or earlier, as a share of the parts the pack knows; null when unknown.
     pub dated: Option<f64>,
-    /// Width and length in studs (width the shorter), and height in plates.
-    pub footprint: [f64; 3],
+    pub footprint: Footprint,
+}
+
+/// The model's size over the parts the index knows, to one decimal.
+#[derive(Debug, Clone, Copy, PartialEq, Default, Serialize, Deserialize, JsonSchema)]
+pub struct Footprint {
+    /// The shorter side, in studs.
+    pub width: f64,
+    /// The longer side, in studs.
+    pub length: f64,
+    /// In plates.
+    pub height: f64,
+}
+
+/// Whether a part with these first and last set years is newer, and whether it's dated.
+pub fn years_class([first, last]: [u16; 2]) -> (bool, bool) {
+    (first >= NEWER_FROM, last < DATED_BEFORE)
 }
 
 /// Whether a part, by its index name and category, shapes an outline or smooths a face.
@@ -102,21 +120,12 @@ fn round2(x: f64) -> f64 {
     (x * 100.0).round() / 100.0
 }
 
-fn of_pack(k: usize, known: usize) -> f64 {
-    if known == 0 {
-        0.0
-    } else {
-        round2(k as f64 / known as f64)
-    }
+/// A share of the parts the pack knows: unknown when it knows none.
+fn of_pack(k: usize, known: usize) -> Option<f64> {
+    (known > 0).then(|| round2(k as f64 / known as f64))
 }
 
-pub(super) fn measure(
-    m: &Model,
-    index: &Index,
-    pack: Option<&PartsData>,
-    options: &Options,
-    ground: &[bool],
-) -> Result<Style> {
+pub(super) fn measure(m: &Model, index: &Index, pack: Option<&PartsData>, options: &Options, ground: &[bool]) -> Style {
     let known: Vec<usize> = (0..m.placed.len()).filter(|&i| m.kind(i).is_some()).collect();
     let n = known.len();
     let share = |k: usize| if n == 0 { 0.0 } else { round2(k as f64 / n as f64) };
@@ -142,6 +151,8 @@ pub(super) fn measure(
     let mut newer = 0;
     let mut in_pack = 0;
     let mut years_of = std::collections::HashMap::<&str, Option<[u16; 2]>>::new();
+    // A pack that can't be read makes the newer and dated shares unknown, never the validation an error.
+    let mut pack = pack;
     for &i in &known {
         let k = m.kind(i).expect("known");
         if shaping(&k.name, &k.category) {
@@ -150,41 +161,47 @@ pub(super) fn measure(
         if basic(&k.name) {
             plain += 1;
         }
-        if let Some(pack) = pack {
+        if let Some(p) = pack {
             let part = m.placed[i].p.part.as_str();
             let years = match years_of.get(part) {
                 Some(y) => *y,
-                None => {
-                    let y = pack.set_years(index, part)?;
-                    years_of.insert(part, y);
-                    y
-                }
+                None => match p.set_years(index, part) {
+                    Ok(y) => {
+                        years_of.insert(part, y);
+                        y
+                    }
+                    Err(_) => {
+                        pack = None;
+                        continue;
+                    }
+                },
             };
-            if let Some([first, last]) = years {
+            if let Some(y) = years {
                 in_pack += 1;
-                if last < DATED_BEFORE {
-                    dated += 1;
-                }
-                if first >= NEWER_FROM {
-                    newer += 1;
-                }
+                let (is_newer, is_dated) = years_class(y);
+                newer += usize::from(is_newer);
+                dated += usize::from(is_dated);
             }
         }
     }
 
-    let (lo, hi) = m.boxes.iter().flatten().fold(
+    let (lo, hi) = known.iter().filter_map(|&i| m.boxes[i].as_ref()).fold(
         (DVec3::splat(f64::INFINITY), DVec3::splat(f64::NEG_INFINITY)),
         |(lo, hi), b| (lo.min(b.min), hi.max(b.max)),
     );
-    let footprint = if n == 0 || !lo.is_finite() {
-        [0.0, 0.0, 0.0]
+    let footprint = if !lo.is_finite() {
+        Footprint::default()
     } else {
         let (x, z) = ((hi.x - lo.x) / 20.0, (hi.z - lo.z) / 20.0);
         let r1 = |v: f64| (v * 10.0).round() / 10.0;
-        [r1(x.min(z)), r1(x.max(z)), r1((hi.y - lo.y) / 8.0)]
+        Footprint {
+            width: r1(x.min(z)),
+            length: r1(x.max(z)),
+            height: r1((hi.y - lo.y) / 8.0),
+        }
     };
 
-    Ok(Style {
+    Style {
         parts: n,
         exposed_studs: exposed,
         exposed_per_100: if n == 0 {
@@ -194,10 +211,10 @@ pub(super) fn measure(
         },
         shaping: share(shaped),
         basic: share(plain),
-        newer: pack.map(|_| of_pack(newer, in_pack)),
-        dated: pack.map(|_| of_pack(dated, in_pack)),
+        newer: pack.and_then(|_| of_pack(newer, in_pack)),
+        dated: pack.and_then(|_| of_pack(dated, in_pack)),
         footprint,
-    })
+    }
 }
 
 /// A male cylinder of a stud's size, running up from its base.
@@ -259,6 +276,29 @@ mod tests {
         assert!(!basic("Plate 1 x 2 with Handle"));
         assert!(!basic("Brick 2 x 2 Round"));
         assert!(!basic("Tile 1 x 2"));
+    }
+
+    #[test]
+    fn newer_and_dated_by_their_boundary_years() {
+        assert_eq!(years_class([2010, 2026]), (true, false), "first in 2010 is newer");
+        assert_eq!(years_class([2009, 2026]), (false, false));
+        assert_eq!(years_class([1990, 2010]), (false, true), "last in 2010 is dated");
+        assert_eq!(years_class([1990, 2011]), (false, false));
+        assert_eq!(of_pack(0, 0), None, "a pack that knows no part says nothing");
+        assert_eq!(of_pack(1, 3), Some(0.33));
+    }
+
+    #[test]
+    fn a_stud_counts_only_facing_up() {
+        use crate::check::connectors::parse_one;
+        let stud = "!LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 6 4] [pos=0 0 0]";
+        assert!(is_up_stud(&parse_one(stud)), "an LDraw stud runs up (−Y)");
+        let down = "!LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 6 4] [pos=0 0 0] [ori=1 0 0 0 -1 0 0 0 -1]";
+        assert!(!is_up_stud(&parse_one(down)), "a part upside down shows no stud");
+        let anti = "!LDCAD SNAP_CYL [gender=F] [caps=one] [secs=R 6 4] [pos=0 0 0]";
+        assert!(!is_up_stud(&parse_one(anti)));
+        let axle = "!LDCAD SNAP_CYL [gender=M] [caps=one] [secs=R 6 40] [pos=0 0 0]";
+        assert!(!is_up_stud(&parse_one(axle)), "longer than a stud");
     }
 
     #[test]

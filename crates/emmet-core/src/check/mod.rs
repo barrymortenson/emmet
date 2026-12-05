@@ -424,7 +424,7 @@ pub fn validate(
     if on(Rule::FigureClearance) && !options.no_figures {
         raw.extend(clearance::figure_clearance(&model, &options.keep_clear));
     }
-    let style = style::measure(&model, index, pack, options, &ground)?;
+    let style = style::measure(&model, index, pack, options, &ground);
     let mut validation = finish(placed, raw, &options.allow, inputs_hash);
     validation.style = Some(style);
     Ok(validation)
