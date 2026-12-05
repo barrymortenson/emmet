@@ -1149,3 +1149,9 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   truck is the fourth. The app's agents run on `emmet` from `main` for these (the app spawns `target/debug/emmet`,
   swapped for main's build while they run), so the baseline sees nothing of E1: no `m.studded` in the API text and no
   `style` block in `validate`.
+- **E1's measures stay out of the agent's `validate` tool** (E1). The card said both "reported in the validate result"
+  and "Nothing the agent sees changes in this session". The second wins: E1 measures, and the agent's tools stay as
+  they were, so E2 to E4's effects aren't mixed with a new number the agent can chase. The `style` block is in
+  `emmet check --json` and `build/validation.json`; the `validate` tool gets it with E5's warnings. `m.studded`'s line
+  in the API text is the one thing the agent can see, and it does nothing until E4 and E5 ask for it. The E1 card says
+  so.
