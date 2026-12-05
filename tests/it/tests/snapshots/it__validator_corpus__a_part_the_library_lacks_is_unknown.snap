@@ -28,5 +28,19 @@ expression: v
       "hint": "Find the part with search_parts (emmet search) and use its id."
     }
   ],
-  "allowed": []
+  "allowed": [],
+  "style": {
+    "parts": 1,
+    "exposed_studs": 0,
+    "exposed_per_100": 0.0,
+    "shaping": 0.0,
+    "basic": 1.0,
+    "newer": null,
+    "dated": null,
+    "footprint": [
+      4.0,
+      4.0,
+      1.0
+    ]
+  }
 }

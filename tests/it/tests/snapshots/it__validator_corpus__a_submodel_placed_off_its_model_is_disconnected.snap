@@ -28,5 +28,19 @@ expression: v
       "hint": "The copy sits 1 plate above base (Plate 6 x 6): move where it's placed down by 1 plate."
     }
   ],
-  "allowed": []
+  "allowed": [],
+  "style": {
+    "parts": 3,
+    "exposed_studs": 4,
+    "exposed_per_100": 133.3,
+    "shaping": 0.0,
+    "basic": 1.0,
+    "newer": null,
+    "dated": null,
+    "footprint": [
+      6.0,
+      6.0,
+      8.0
+    ]
+  }
 }
