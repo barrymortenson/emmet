@@ -138,3 +138,79 @@ fn corner_shapes_only_when_asked() {
     let asked = names("tile 4x4 corner round");
     assert!(asked[0].contains("Corner"), "tile 4x4 corner round: {asked:?}");
 }
+
+/// With a pack that has the recent-use counts (E2), every result a set uses says how many sets since 2015 use it, and
+/// the text line says it too.
+#[test]
+fn results_carry_their_use_in_current_sets() {
+    let out = emmet()
+        .arg("--json")
+        .arg("--data-dir")
+        .arg(emmet_it::shared_data_with_parts())
+        .args(["search", "brick", "1", "x", "2"])
+        .output()
+        .unwrap();
+    let (v, code) = envelope(&out);
+    assert_eq!(code, 0, "{v}");
+    let parts = v["data"]["parts"].as_array().unwrap();
+    assert!(
+        parts.iter().any(|p| p["recent_sets"].as_u64().is_some_and(|n| n > 0)),
+        "{v}"
+    );
+    for p in parts {
+        assert!(
+            p.get("recent_sets").is_none() || p["recent_sets"].is_u64(),
+            "a count or nothing: {p}"
+        );
+    }
+    let text = emmet()
+        .arg("--data-dir")
+        .arg(emmet_it::shared_data_with_parts())
+        .args(["search", "brick", "1", "x", "2"])
+        .output()
+        .unwrap();
+    assert!(
+        emmet_it::text(&text).contains(" since 2015"),
+        "{}",
+        emmet_it::text(&text)
+    );
+}
+
+/// The full pack's ranking (E2's Done when 1), on a machine where it's installed in the repo's `.dev-data` (built from
+/// Rebrickable's archive with themes): `cargo test -p emmet-it --test it -- --ignored current_sets`.
+#[test]
+#[ignore = "needs the full parts pack with themes in .dev-data"]
+fn search_puts_the_parts_current_sets_use_first() {
+    let data = emmet_it::repo().join(".dev-data");
+    let ids = |q: &[&str]| -> Vec<String> {
+        let out = emmet()
+            .arg("--json")
+            .arg("--data-dir")
+            .arg(&data)
+            .arg("search")
+            .args(q)
+            .args(["--limit", "8"])
+            .output()
+            .unwrap();
+        let (v, code) = envelope(&out);
+        assert_eq!(code, 0, "{v}");
+        let parts = v["data"]["parts"].as_array().unwrap();
+        assert!(
+            parts.iter().all(|p| p.get("recent_sets").is_some()),
+            "every result carries its count: {v}"
+        );
+        parts.iter().map(|p| p["id"].as_str().unwrap().to_string()).collect()
+    };
+    assert_eq!(ids(&["slope", "curved", "2", "x", "2"])[0], "15068");
+    let curved = ids(&["slope", "curved"]);
+    for id in ["11477", "50950", "61678"] {
+        assert!(curved.contains(&id.to_string()), "{id} in {curved:?}");
+    }
+    let inverted = ids(&["slope", "curved", "inverted"]);
+    for id in ["24201", "32803", "13547"] {
+        assert!(
+            inverted[..3].contains(&id.to_string()),
+            "{id} in the first 3 of {inverted:?}"
+        );
+    }
+}

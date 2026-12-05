@@ -652,7 +652,7 @@ fn main() -> ExitCode {
                 }
                 r.parts
                     .iter()
-                    .map(|p| format!("{:<10} {}{}", p.id, p.name, size_text(p.size)))
+                    .map(|p| format!("{:<10} {}{}{}", p.id, p.name, size_text(p.size), p.use_text()))
                     .collect::<Vec<_>>()
                     .join("\n")
             })

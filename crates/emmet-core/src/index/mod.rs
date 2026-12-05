@@ -14,7 +14,7 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 pub use helpers::Resolved;
-pub use search::SearchHit;
+pub use search::{RECENT_BOOST_MAX, SearchHit, recent_boost};
 
 use crate::colors::{self, Color};
 use crate::data::DataDir;

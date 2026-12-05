@@ -6,7 +6,7 @@
 # ldraw-mini part mapping, and the color table's round trip.
 #
 #   for f in colors color_mappings parts part_categories part_mappings part_relationships elements sets \
-#            inventories inventory_parts; do
+#            inventories inventory_parts themes; do
 #     curl -fLo <empty dir>/$f.csv.gz https://cdn.rebrickable.com/media/downloads/$f.csv.gz; done
 #   scripts/build-parts-data <that dir> <out dir> [--previous <old parts-data.json>] [--key <PKCS#8 DER>] [--date YYYY-MM-DD]
 #
@@ -27,7 +27,7 @@ shift 2
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 for f in colors color_mappings parts part_categories part_mappings part_relationships elements sets inventories \
-  inventory_parts; do
+  inventory_parts themes; do
   if [[ -f "$catalog/$f.csv.gz" ]]; then
     gzip -dc "$catalog/$f.csv.gz" >"$work/$f.csv"
   elif [[ -f "$catalog/$f.csv" ]]; then

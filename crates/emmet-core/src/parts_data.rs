@@ -57,6 +57,8 @@ CREATE TABLE part_relationships(rel_type TEXT NOT NULL, child TEXT NOT NULL, par
 CREATE TABLE elements(element_id TEXT NOT NULL, part_num TEXT NOT NULL, color_id INTEGER NOT NULL);
 CREATE TABLE set_parts(part_num TEXT NOT NULL, color_id INTEGER NOT NULL, set_count INTEGER NOT NULL,
   year_from INTEGER, year_to INTEGER, PRIMARY KEY(part_num, color_id)) WITHOUT ROWID;
+CREATE TABLE part_use(part_num TEXT NOT NULL, family TEXT NOT NULL, sets INTEGER NOT NULL,
+  PRIMARY KEY(part_num, family)) WITHOUT ROWID;
 CREATE INDEX color_mappings_ext ON color_mappings(system, ext_id);
 CREATE INDEX color_mappings_color ON color_mappings(color_id, system);
 CREATE INDEX part_mappings_ext ON part_mappings(system, ext_id);
@@ -227,7 +229,8 @@ const COLUMNS: &[(&str, &[&str])] = &[
     ),
     ("part_relationships", &["rel_type", "child_part_num", "parent_part_num"]),
     ("elements", &["element_id", "part_num", "color_id"]),
-    ("sets", &["set_num", "year"]),
+    ("sets", &["set_num", "year", "theme_id"]),
+    ("themes", &["id", "name", "parent_id"]),
     ("inventories", &["id", "set_num"]),
     ("inventory_parts", &["inventory_id", "part_num", "color_id"]),
 ];
@@ -447,6 +450,31 @@ struct Catalogue {
     elements: Vec<(String, String, i64)>,
     /// (part, color) → (sets, first year, last year), sorted.
     set_parts: Vec<(PartColor, SetCount)>,
+    /// (part, family) → how many sets since [`RECENT_FROM`] use it in any color, sorted (D-58).
+    part_use: Vec<((String, &'static str), u32)>,
+}
+
+/// The first year a set counts toward a part's recent use (D-58).
+pub const RECENT_FROM: i64 = 2015;
+/// The families of themes recent use is counted in, besides "all": a theme belongs to one when it or a theme above it
+/// has the family's name (City, Creator and its Expert and 3-in-1 lines, Friends, Modular Buildings).
+pub const FAMILIES: &[&str] = &["all", "city", "creator", "friends", "modular"];
+
+fn families_of(name: &str) -> Vec<&'static str> {
+    let mut out = Vec::new();
+    if name == "City" {
+        out.push("city");
+    }
+    if name.starts_with("Creator") {
+        out.push("creator");
+    }
+    if name == "Friends" {
+        out.push("friends");
+    }
+    if name == "Modular Buildings" {
+        out.push("modular");
+    }
+    out
 }
 
 impl Catalogue {
@@ -557,10 +585,41 @@ impl Catalogue {
         // inventory_parts + inventories + sets → one row per part × color: how many sets, and their years. Minifig
         // inventories (not in sets.csv) still count as made, with no set or year.
         let mut years: HashMap<String, Option<i64>> = HashMap::new();
+        // Each theme's families, from its own name and every theme above it.
+        let th = t("themes");
+        let (tid, tname, tparent) = (th.col("id"), th.col("name"), th.col("parent_id"));
+        let mut themes: HashMap<i64, (String, Option<i64>)> = HashMap::new();
+        th.each(|r| {
+            themes.insert(int("themes", &r[tid])?, (r[tname].to_string(), opt_int(&r[tparent])));
+            Ok(())
+        })?;
+        let theme_families = |mut id: Option<i64>| {
+            let mut out: Vec<&'static str> = Vec::new();
+            // A cycle can't loop forever: no theme tree is 32 deep.
+            for _ in 0..32 {
+                let Some((name, parent)) = id.and_then(|i| themes.get(&i)) else {
+                    break;
+                };
+                for f in families_of(name) {
+                    if !out.contains(&f) {
+                        out.push(f);
+                    }
+                }
+                id = *parent;
+            }
+            out
+        };
+        let mut recent: HashMap<String, Vec<&'static str>> = HashMap::new();
         let s = t("sets");
-        let (num, year) = (s.col("set_num"), s.col("year"));
+        let (num, year, theme) = (s.col("set_num"), s.col("year"), s.col("theme_id"));
         s.each(|r| {
-            years.insert(r[num].to_string(), opt_int(&r[year]));
+            let y = opt_int(&r[year]);
+            years.insert(r[num].to_string(), y);
+            if y.is_some_and(|y| y >= RECENT_FROM) {
+                let mut f = vec!["all"];
+                f.extend(theme_families(opt_int(&r[theme])));
+                recent.insert(r[num].to_string(), f);
+            }
             Ok(())
         })?;
         let mut inventories: HashMap<String, String> = HashMap::new();
@@ -577,6 +636,7 @@ impl Catalogue {
             to: Option<i64>,
         }
         let mut agg: HashMap<(String, i64), Agg> = HashMap::new();
+        let mut uses: HashMap<(String, &'static str), HashSet<String>> = HashMap::new();
         let ip = t("inventory_parts");
         let (iid, part, color) = (ip.col("inventory_id"), ip.col("part_num"), ip.col("color_id"));
         ip.each(|r| {
@@ -586,6 +646,11 @@ impl Catalogue {
             let a = agg
                 .entry((r[part].to_string(), int("inventory_parts", &r[color])?))
                 .or_default();
+            if let Some(fams) = recent.get(set) {
+                for f in fams {
+                    uses.entry((r[part].to_string(), *f)).or_default().insert(set.clone());
+                }
+            }
             if let Some(year) = years.get(set) {
                 a.sets.insert(set.clone());
                 if let Some(y) = *year {
@@ -600,6 +665,8 @@ impl Catalogue {
             .map(|(k, a)| (k, (a.sets.len() as u32, a.from, a.to)))
             .collect();
         set_parts.sort_by(|a, b| a.0.cmp(&b.0));
+        let mut part_use: Vec<_> = uses.into_iter().map(|(k, sets)| (k, sets.len() as u32)).collect();
+        part_use.sort_by(|a, b| a.0.cmp(&b.0));
 
         Ok(Self {
             colors,
@@ -610,6 +677,7 @@ impl Catalogue {
             relationships,
             elements,
             set_parts,
+            part_use,
         })
     }
 
@@ -623,6 +691,7 @@ impl Catalogue {
             ("part_relationships", self.relationships.len()),
             ("elements", self.elements.len()),
             ("set_parts", self.set_parts.len()),
+            ("part_use", self.part_use.len()),
         ]
         .into_iter()
         .map(|(k, n)| (k.to_string(), n as u64))
@@ -917,6 +986,12 @@ fn write_sqlite(path: &Path, cat: &Catalogue, date: &str) -> Result<()> {
             .map_err(db)?;
         for ((part, color), (sets, from, to)) in &cat.set_parts {
             ins.execute(params![part, color, sets, from, to]).map_err(db)?;
+        }
+        let mut ins = tx
+            .prepare("INSERT INTO part_use(part_num, family, sets) VALUES (?, ?, ?)")
+            .map_err(db)?;
+        for ((part, family), sets) in &cat.part_use {
+            ins.execute(params![part, family, sets]).map_err(db)?;
         }
     }
     tx.commit().map_err(db)?;
@@ -1315,6 +1390,8 @@ pub fn version(data: &DataDir) -> Result<Option<String>> {
 pub struct PartsData {
     conn: Connection,
     manifest: Manifest,
+    /// The pack has `part_use` (built with themes, E2); an older pack reads without it, its counts absent.
+    has_use: bool,
     /// New LDraw id → the old ids moved to it, from the parts index (rule 2), built on first use.
     moves: OnceCell<Moves>,
 }
@@ -1355,11 +1432,24 @@ impl PartsData {
                 format!("The parts data pack {} doesn't open: {e}", path.display()),
             )
         })?;
-        Ok(Some(Self {
+        Self::from_conn(conn, manifest).map(Some)
+    }
+
+    /// A pack over an open connection, noting whether it has the recent-use counts (E2).
+    fn from_conn(conn: Connection, manifest: Manifest) -> Result<Self> {
+        let has_use = conn
+            .query_row(
+                "SELECT count(*) > 0 FROM sqlite_master WHERE type = 'table' AND name = 'part_use'",
+                [],
+                |r| r.get::<_, bool>(0),
+            )
+            .map_err(db)?;
+        Ok(Self {
             conn,
             manifest,
+            has_use,
             moves: OnceCell::new(),
-        }))
+        })
     }
 
     pub fn manifest(&self) -> &Manifest {
@@ -1577,6 +1667,49 @@ impl PartsData {
         Ok(index.part(&id)?.map(|p| p.id))
     }
 
+    /// How many sets since [`RECENT_FROM`] use an LDraw part, in any color, in all themes and in each family
+    /// ([`FAMILIES`], in order): None when the pack has no counts (an older pack) or the part has no Rebrickable
+    /// mapping; zeros when no recent set uses it.
+    pub fn recent_use(&self, index: &Index, ldraw: &str) -> Result<Option<[u32; 5]>> {
+        if !self.has_use {
+            return Ok(None);
+        }
+        let Some(rb) = self.rebrickable_part(index, ldraw)? else {
+            return Ok(None);
+        };
+        let mut out = [0u32; 5];
+        let mut stmt = self
+            .conn
+            .prepare_cached("SELECT family, sets FROM part_use WHERE part_num = ?")
+            .map_err(db)?;
+        let rows = stmt
+            .query_map([&rb], |r| Ok((r.get::<_, String>(0)?, r.get::<_, u32>(1)?)))
+            .map_err(db)?;
+        for row in rows {
+            let (family, n) = row.map_err(db)?;
+            if let Some(i) = FAMILIES.iter().position(|f| *f == family) {
+                out[i] = n;
+            }
+        }
+        Ok(Some(out))
+    }
+
+    /// For a part no set has used after 2010: the alternate or mold variant current sets use most, when one is used
+    /// at all since [`RECENT_FROM`].
+    pub fn current_for(&self, index: &Index, ldraw: &str) -> Result<Option<String>> {
+        let Some(others) = self.alternates(index, ldraw)? else {
+            return Ok(None);
+        };
+        let mut best: Option<(u32, String)> = None;
+        for other in others {
+            let n = self.recent_use(index, &other)?.map_or(0, |u| u[0]);
+            if n > 0 && best.as_ref().is_none_or(|(b, _)| n > *b) {
+                best = Some((n, other));
+            }
+        }
+        Ok(best.map(|(_, id)| id))
+    }
+
     /// The first and last year any set used an LDraw part, in any color: None when the part has no Rebrickable
     /// mapping or no set has it (the style measures' newer and dated shares, session E1).
     pub fn set_years(&self, index: &Index, ldraw: &str) -> Result<Option<[u16; 2]>> {
@@ -1682,6 +1815,40 @@ pub fn annotate_colors(pack: Option<&PartsData>, colors: &mut [crate::colors::Co
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_older_pack_without_recent_use_reads_with_the_counts_absent() {
+        let manifest = || Manifest {
+            schema: SCHEMA,
+            version: "2026-10-28".into(),
+            date: "2026-10-28".into(),
+            file: "x.sqlite".into(),
+            sha256: String::new(),
+            size: 0,
+            rows: BTreeMap::new(),
+            credit: CREDIT.into(),
+        };
+        let old = Connection::open_in_memory().unwrap();
+        old.execute_batch(&DDL.replace(
+            "CREATE TABLE part_use(part_num TEXT NOT NULL, family TEXT NOT NULL, sets INTEGER NOT NULL,\n  PRIMARY KEY(part_num, family)) WITHOUT ROWID;",
+            "",
+        ))
+        .unwrap();
+        assert!(!PartsData::from_conn(old, manifest()).unwrap().has_use);
+        let new = Connection::open_in_memory().unwrap();
+        new.execute_batch(DDL).unwrap();
+        assert!(PartsData::from_conn(new, manifest()).unwrap().has_use);
+    }
+
+    #[test]
+    fn a_theme_belongs_to_the_families_it_names() {
+        assert_eq!(families_of("City"), ["city"]);
+        assert_eq!(families_of("Creator Expert"), ["creator"]);
+        assert_eq!(families_of("Creator 3-in-1"), ["creator"]);
+        assert_eq!(families_of("Modular Buildings"), ["modular"]);
+        assert_eq!(families_of("Friends"), ["friends"]);
+        assert!(families_of("Technic").is_empty() && families_of("Cities of the World").is_empty());
+    }
 
     #[test]
     fn rows_split_quoted_fields() {
