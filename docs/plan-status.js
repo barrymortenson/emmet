@@ -8,7 +8,7 @@
 // A session Barry let start before its "after" sessions were done carries override: "<Barry's note>", which turns
 // plan-check's error into a warning.
 window.EMMET_STATUS = {
-  updated: "2026-11-15",
+  updated: "2026-12-04",
   sessions: {
     "0A": {
       status: "done", pr: 1, branch: "bmortenson/s0a-foundation", started: "2026-10-24",
@@ -239,9 +239,14 @@ window.EMMET_STATUS = {
       ],
       note: "Done when 2 is met on macOS only: section 13's Windows budgets weren't measured on a machine with a graphics card. Barry merged as is (2026-11-15, through AskUserQuestion: \"Merge as is\"); 6B's Windows x64 tester gives the numbers (docs/decisions.md, 2026-11-14)"
     },
+    "E1": { status: "todo" },
+    "E2": { status: "todo" },
+    "E3": { status: "todo" },
+    "E4": { status: "todo" },
+    "E5": { status: "todo" },
+    "E6": { status: "todo" },
     "6A": { status: "todo" },
     "6B": { status: "todo" },
-    "6C": { status: "todo" },
     "7A": { status: "todo" },
     "7B": { status: "todo" },
     "8D": { status: "backlog" },
@@ -280,7 +285,10 @@ window.EMMET_STATUS = {
     "H-24": { status: "not-needed", note: "no note to Rebrickable; Q-14 settled by reading the Terms (Barry 2026-10-24)" },
     "H-25": { status: "not-needed", note: "Antigravity is out of the MVP (Barry 2026-10-26, D-43)" },
     "H-28": { status: "todo" },
-    "H-29": { status: "todo" }
+    "H-29": { status: "todo" },
+    "H-30": { status: "todo" },
+    "H-31": { status: "todo" },
+    "H-32": { status: "todo" }
   },
   blockers: [],
   gates: {

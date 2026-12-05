@@ -488,6 +488,11 @@ Sections 02–18 are the specification: what to build and why. Sections 19–22 
 <tr><td class="id">D-53</td><td>The <code>figure_clearance</code> rule</td><td>A warning, ordered before the other warnings in the summary. The doctrine tells the agent to fix it, or <code>m.allow</code> it with a reason the user would accept. Keep-clear boxes come from techniques and the agent through a new DSL call <code>m.keep_clear(box, why)</code>, and only at figure scale and large. Door frames found in the parts index make none (Barry 2026-10-31): official models put counters, stairs, and walls within a stud of their doors, so the techniques that place doors declare their spaces instead. A warning keeps 3A's zero-error precision gate where it is, and the zero-findings check on the official corpus holds the rule to the same bar (3E).</td><td><span class="pill decided">Barry 2026-10-31</span></td></tr>
 <tr><td class="id">D-54</td><td>Technique sources for 6C</td><td>Beyond D-48's ideas from the mining and Barry's own instruction books, 6C reads LEGO's online building instructions (if their terms allow it) and the forums, blogs, and videos where builders explain their methods. Barry's instruction books, which 3D read in full (D-51), aren't read again. All of them are read for methods only: no text, picture, model file, or author's name goes into the repo, and each technique cites its sources by set number or URL. The aim is every distinct way builders do a job, not only the most common.</td><td><span class="pill decided">Barry 2026-10-28</span></td></tr>
 <tr><td class="id">D-55</td><td>The PDF instructions' engine and the step number</td><td>Emmet writes the instructions' PDF itself, in <code>emmet-core</code> (ADR 0014): no PDF crate and no webview print-to-PDF, the pictures as the webview's JPEGs, Helvetica unembedded. A step's number goes over its parts box, in the PDF and on screen (design change note 006).</td><td><span class="pill decided">ADR 0014; the step number Barry 2026-11-05</span></td></tr>
+<tr><td class="id">D-56</td><td>Phase E: build like an expert</td><td>A new phase makes Emmet build like an expert designer of current sets (modern parts, curves, studs-out building, clips and hinges), measured on rung E. It runs now, alongside Phase 5; the beta (6B) waits for E5, and 6C moves into it as E6 with its content, steps (H-28, H-29), and sources (D-54) unchanged.</td><td><span class="pill decided">Barry 2026-12-04</span></td></tr>
+<tr><td class="id">D-57</td><td>The expert bar</td><td>Expert means what current figure-scale City, Creator, and Friends sets do (<code>docs/spec/expert-style.md</code>, E1), checked by style measures (exposed studs on the body, the shaping, dated, and basic shares, length for the width class) and a fourth rung score, expert style, 0 to 2, from Barry. The measures report first (E1) and become warnings only in E5.</td><td><span class="pill proposed">Proposed</span></td></tr>
+<tr><td class="id">D-58</td><td>Modern parts from Rebrickable's set inventories</td><td>The parts pack adds Rebrickable's themes, and search ranks by use in sets since 2015 after name and size match. It keeps D-48: no OMR model file reaches the agent; the counts are facts about which parts sets use, under Rebrickable's terms (Q-02, Q-14).</td><td><span class="pill proposed">Proposed</span></td></tr>
+<tr><td class="id">D-59</td><td>Placement by connection</td><td>The DSL gains <code>handle.connectors()</code>, <code>m.attach</code>, <code>m.mount</code>, and <code>m.hinge</code>, which place a part or a submodel by mating connectors from the validator's connector data. <code>m.add</code> and <code>at=</code> are unchanged. E3 shows the signatures before building them.</td><td><span class="pill proposed">Proposed</span></td></tr>
+<tr><td class="id">D-60</td><td>The compare tool and style findings</td><td>A <code>compare</code> MCP tool returns the reference photo and the render from its angle side by side, and the build loop uses it twice a turn (after the first full draft, and before ending). Four style warnings (<code>exposed_studs</code>, <code>basic_parts</code>, <code>dated_part</code>, <code>out_of_class</code>) join the checks. E5 shows the tool's shape before building it.</td><td><span class="pill proposed">Proposed</span></td></tr>
 </table></div>
 </section>
 
@@ -1661,7 +1666,7 @@ section 21 splits the work into phases and sessions. Follow AGENTS.md. Rules:
 <!-- ============================================================ 21 -->
 <section id="s21">
 <h2><span class="num">21</span>Phases and sessions</h2>
-<p class="lede">Nine phases and twenty-eight sessions to the public launch (twenty-seven while 4F is skipped, D-43), plus a post-launch backlog. Each session is large and coherent on purpose: one prompt carries a whole slice (the engine skeleton, the agent bridge, the validator), so you're running under thirty sessions, not hundreds of tasks. Sizes are rough agent effort: M is about a day, L two to three, XL up to a week. While D-43 paused Windows (2026-10-26 to 2026-11-12), a Done when item that says "both OSes" or "macOS and Windows" was met on macOS; 5B is the one Windows pass that checks those Windows halves, with the Windows CI jobs and H-10.</p>
+<p class="lede">Ten phases and thirty-three sessions to the public launch (thirty-two while 4F is skipped, D-43; Phase E added five and took in 6C, D-56), plus a post-launch backlog. Each session is large and coherent on purpose: one prompt carries a whole slice (the engine skeleton, the agent bridge, the validator), so you're running under thirty sessions, not hundreds of tasks. Sizes are rough agent effort: M is about a day, L two to three, XL up to a week. While D-43 paused Windows (2026-10-26 to 2026-11-12), a Done when item that says "both OSes" or "macOS and Windows" was met on macOS; 5B is the one Windows pass that checks those Windows halves, with the Windows CI jobs and H-10.</p>
 
 <div class="callout ok"><span class="label">Fast start: this week</span>
 <ol>
@@ -1680,7 +1685,8 @@ section 21 splits the work into phases and sessions. Follow AGENTS.md. Rules:
 <tr><td><a href="#phase-3">3 · Engine MVP</a></td><td>Validator v1 that meets its precision, recall, and speed targets; DSL v1, steps, BOM, colors and availability, techniques; a hand-written rung 2 reference model that validates clean; a technique library mined from official models; build guides from the instruction books; good building technique by default, with a library that doesn't hold models back.</td><td><a href="#session-3a">3A</a> <a href="#session-3b">3B</a> <a href="#session-3c">3C</a> <a href="#session-3d">3D</a> <a href="#session-3e">3E</a></td></tr>
 <tr><td><a href="#phase-4">4 · App MVP</a></td><td>The full app to the frozen design: shell and first run, the full chat and agent UX, and a polished viewer within budget; photo to model; Technic frames and display vehicles; native PDF instructions. Rung 2 passes in replay and in Barry's hand session; its live run is part of G2.</td><td><a href="#session-4a">4A</a> <a href="#session-4b">4B</a> <a href="#session-4c">4C</a> <a href="#session-4d">4D</a> <a href="#session-4e">4E</a> <a href="#session-4f">4F</a> <a href="#session-4g">4G</a> <a href="#session-4h">4H</a></td></tr>
 <tr><td><a href="#phase-5">5 · Quality gate: working proof of concept</a></td><td>The integration, E2E, and eval suites are complete; Windows, performance, and security are hardened; rung 3 and the photo rung pass; Barry's Windows pass; <span class="pill gate">G2</span>: the POC works, and the MVP exit criteria in section 02 hold.</td><td><a href="#session-5a">5A</a> <a href="#session-5b">5B</a></td></tr>
-<tr><td><a href="#phase-6">6 · Release and beta</a></td><td>A signed, auto-updating release pipeline publishing GitHub Releases; beta readiness (guide, exports, LPub3D hand-off, diagnostics); beta testers on both OSes; technique library v2, with many ways to build each thing and builds that don't look alike.</td><td><a href="#session-6a">6A</a> <a href="#session-6b">6B</a> <a href="#session-6c">6C</a></td></tr>
+<tr><td><a href="#phase-e">E · Build like an expert</a></td><td>Builds that look like a current City or Creator set, not a beginner's: an expert bar with measures and rung E (E1); the parts current sets use, first in search and named in the guides (E2); building sideways, on clips, and on hinges in one line of the DSL (E3); a shaping library and expert guides (E4); the expert review in the build loop, proven on rung E (E5); many ways to build each thing (E6, was 6C). Runs alongside Phase 5; the beta waits for E5.</td><td><a href="#session-e1">E1</a> <a href="#session-e2">E2</a> <a href="#session-e3">E3</a> <a href="#session-e4">E4</a> <a href="#session-e5">E5</a> <a href="#session-e6">E6</a></td></tr>
+<tr><td><a href="#phase-6">6 · Release and beta</a></td><td>A signed, auto-updating release pipeline publishing GitHub Releases; beta readiness (guide, exports, LPub3D hand-off, diagnostics); beta testers on both OSes, meeting the expert builder.</td><td><a href="#session-6a">6A</a> <a href="#session-6b">6B</a></td></tr>
 <tr><td><a href="#phase-7">7 · Website and public launch</a></td><td>emmetbuilder.com live on Cloudflare; the provider terms re-checked; 1.0 released; launch posts.</td><td><a href="#session-7a">7A</a> <a href="#session-7b">7B</a></td></tr>
 <tr><td><a href="#phase-8">8 · After launch (backlog)</a></td><td>Build from owned inventory, BrickLink pricing, third-party MCP hosting, Studio files, DUPLO, big builds.</td><td>8D–8I</td></tr>
 </table></div>
@@ -2587,26 +2593,224 @@ pass in about an hour, then wait for my results and fix what I find before openi
 </div>
 </div>
 
+<!-- ======================= PHASE E -->
+<div class="phase" id="phase-e" data-phase="E">
+<div class="ph-top"><span class="pnum">Phase E</span><h3>Build like an expert</h3></div>
+<div class="pbar"><i></i></div>
+<p>Emmet's builds look like a beginner's: stacked plain bricks and plates, studs everywhere, few curves, and few of the parts current sets are made of. The work truck of 2026-12-04 is the example: 252 parts in 47 kinds, mostly 1 x 6 plates, 2 x 6 plates, and 2 x 2 round bricks, only 6 curved slopes, and no inverted curves, brackets, or 2 x 2 and 3 x 1 curves. The causes are in Emmet, not in the agent: the technique library was mined from a corpus that is mostly 1980s to 2000s Town (76 City models, 2 of them from 2016 on), part search ranks by name and not by what current sets use, the DSL places every part by coordinates (so building sideways, on clips, or at an angle is hand geometry an agent avoids), the guides ask for studs ("City trucks show some studs"), and nothing checks a build against an expert's eye. Phase E fixes each one, in order: measure the gap (E1), teach the modern parts (E2), make expert techniques easy to write (E3), build the shaping library and rewrite the guides (E4), and add the expert review to the build loop and prove it on the same subjects (E5). E6 is 6C, moved here (D-56): many ways to build each thing. The phase runs now, alongside 5A and 5B, and the beta (6B) waits for E5.</p>
+<div class="ph-you"><b>Your steps for this phase</b><ul>
+<li><span class="pill you">YOU</span> <b>H-32</b>: approve this phase (the Proposed rows D-57 to D-60), answer Q-17 to Q-19, and merge its plan PR. Blocks E1's start.</li>
+<li><span class="pill you">YOU</span> <b>H-30</b>: score rung E's builds against their photos (proportions, recognizability, buildability, and expert style, 0 to 2 each): the baseline in E1 and the after runs in E5.</li>
+<li><span class="pill you">YOU</span> <b>H-31</b>: accept or reject E4's shaping techniques, in batches of 20, each with its render beside the set feature it copies the look of.</li>
+<li><span class="pill you">YOU</span> <b>H-28</b> and <b>H-29</b>: as before, for E6 (it was 6C).</li>
+</ul></div>
+<div class="table-wrap"><table>
+<tr><th>Session</th><th>Builds</th><th>After</th><th>Can run alongside</th><th>Size</th></tr>
+<tr data-session="E1"><td><a href="#session-e1">E1</a></td><td>The expert bar, style measures, and rung E's baseline</td><td>3E, 4D, 4G, 4H</td><td>5A, 5B</td><td>M</td></tr>
+<tr data-session="E2"><td><a href="#session-e2">E2</a></td><td>The modern parts: what current sets use, in search and the guides</td><td>E1</td><td>E3</td><td>M</td></tr>
+<tr data-session="E3"><td><a href="#session-e3">E3</a></td><td>Build sideways and on connections: attach, mount, and hinge in the DSL</td><td>E1</td><td>E2</td><td>L</td></tr>
+<tr data-session="E4"><td><a href="#session-e4">E4</a></td><td>The shaping library and expert guides</td><td>E2, E3</td><td>5A, 5B</td><td>L</td></tr>
+<tr data-session="E5"><td><a href="#session-e5">E5</a></td><td>The expert review in the build loop, and rung E after</td><td>E4</td><td>E6</td><td>M</td></tr>
+<tr data-session="E6"><td><a href="#session-e6">E6</a></td><td>Technique library v2: builds that don't look alike (was 6C)</td><td>E5</td><td>6A, 6B</td><td>L</td></tr>
+</table></div>
+
+<div class="session" id="session-e1" data-session="E1" data-phase="E" data-title="The expert bar, style measures, and rung E's baseline" data-after="3E 4D 4G 4H" data-waits="H-32" data-waits-merge="H-30" data-read="02, 03, 11, 12, 16, 21">
+<h4><span class="s-id">E1</span> The expert bar, style measures, and rung E's baseline<span class="s-meta">after 3E, 4D, 4G, 4H · alongside 5A, 5B · size M · YOU: H-32 before start, H-30 before merge</span></h4>
+<p class="goal"><b>Goal:</b> "Builds like an expert" becomes something Emmet can measure. A written bar says what current City and Creator sets do that Emmet's builds don't, Emmet computes measures of it for any build, and a new rung E records how today's builds score, so every later session in the phase shows what it changed. Nothing the agent sees changes in this session.</p>
+<div class="s-dh">What gets built</div>
+<ul class="build">
+<li><code>docs/spec/expert-style.md</code>: the bar for figure-scale City, Creator, and Friends subjects (vehicles, buildings, street things), from general building knowledge and Barry's instruction books read for methods (D-48): shape before detail; curves where the real thing curves (hoods, roofs, fenders, arches, corners); smooth faces from tiles and studs-out building; studs shown only where a set shows them (a truck bed, a roof to stand on, a baseplate); the set's proportions for the width class; the parts a current set uses for each feature. Each trait says how it's checked: a measure below, or Barry's eye.</li>
+<li>Style measures in <code>emmet-core</code> (<code>check/style.rs</code>), reported in <code>emmet check --json</code> and the <code>validate</code> result as a <code>style</code> block, not findings yet (E5 adds those): exposed top studs on the body (studs no part covers, outside the surfaces a set leaves studded: decks, beds, roofs, plates marked with <code>m.ground</code> or a new <code>m.studded</code>); the shaping share (curved slopes, inverted curves, wedges, tiles, side-stud parts, brackets, clips, and bars, by part category); the dated share (parts in no set after 2010, from the parts data's years); the basic share (plain bricks and plates); and the length for the width class. Each measure is tested on small fixtures and on the Cottage.</li>
+<li>Rung E (expert) in <code>docs/spec/ladder.md</code> and <code>data/ladder/expert/subjects.toml</code>, built on rung P's machinery: the subjects Q-19 settles, each with its photos (local, by hash, as rung P's are, unless Q-17 says otherwise) and the prompt the user would type. Scoring: rung P's three scores plus <b>expert style</b> (0 to 2: 0 a beginner's build, 1 shaped in places, 2 it could stand beside a current set), and the measures beside them.</li>
+<li>The compare page: for each subject, the photo and the build's render from the photo's angle side by side, the four scores, the measures, and the parts list's top 20 kinds. Generated by <code>emmet eval --rung expert</code> into <code>docs/evals/</code>, without the photos when they stay local (the render and the scores only).</li>
+<li>The baseline: one live run per subject on today's Emmet (Claude, the way Q-18 settles), scored by Barry (H-30). The 2026-12-04 work truck counts as its subject's baseline run if Q-19 keeps it.</li>
+</ul>
+<div class="s-dh">Done when</div>
+<ul class="done">
+<li><code>docs/spec/expert-style.md</code> exists and every trait names its check.</li>
+<li>The style measures are in <code>emmet check --json</code> and <code>validate</code>, with tests on fixtures that pin each measure (<code>tests/it/tests/style.rs</code>), and the Cottage's numbers are in the session spec.</li>
+<li><code>emmet eval --rung expert --dry-run</code> passes in CI with generated images.</li>
+<li>The baseline report <code>docs/evals/&lt;date&gt;-expert-baseline.md</code> has every subject's render, measures, and Barry's four scores (H-30).</li>
+<li><code>just ci</code> passes; rungs 1, P, and T1 to T5 dry runs pass unchanged.</li>
+</ul>
+<div class="s-dh">What good looks like</div>
+<ul class="good">
+<li>The measures agree with Barry's eye: the build he scores lowest on expert style has the worst measures.</li>
+<li>Reading the bar, a builder who knows current sets nods: nothing in it is a matter of taste only.</li>
+</ul>
+<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session E1. Read the 2026-12-04 work truck's parts list and transcript first (ask me for the project path)
+as the worked example of the gap. Write the bar from general knowledge and my instruction books' methods (D-48),
+never from OMR files. Build the measures with tests before the rung. Ask before each live run, with its count and
+cost (D-38), and follow Q-17 to Q-19's answers for the photos, the runs, and the subjects. Don't change the
+doctrine, the guides, or the tools the agent sees.</code></pre></details>
+</div>
+
+<div class="session" id="session-e2" data-session="E2" data-phase="E" data-title="The modern parts" data-after="E1" data-waits="" data-waits-merge="" data-read="08, 09, 12, 16">
+<h4><span class="s-id">E2</span> The modern parts: what current sets use, in search and the guides<span class="s-meta">after E1 · alongside E3 · size M</span></h4>
+<p class="goal"><b>Goal:</b> When the agent looks for a part, it sees the ones current sets are built from first, and each guide names the parts designers use for its subjects today. Asked for "slope curved", it gets the 2 x 2, 3 x 1, 4 x 1, and inverted curves current City sets use, with how many recent sets use each, before a part last made in 1998.</p>
+<div class="s-dh">What gets built</div>
+<ul class="build">
+<li>The parts data pack gains Rebrickable's <code>themes.csv</code> (section 12; D-58): for each part and color, the sets since 2015 overall and in the City, Creator, Friends, and Modular Buildings families (a theme and its children). <code>scripts/build-parts-data</code>, its checks, the pack version, and <code>scripts/make-rebrickable-mini</code> change together; the app keeps reading an older pack (the new counts are absent, not wrong).</li>
+<li>Search: matches by name and size as now, then ranks by use in sets since 2015; each result says "in N sets since 2015" (or "last in a set in YYYY"), and a dated part names the current one when <code>part_relationships</code> or the parts data gives it. The MCP <code>search_parts</code> and <code>emmet search</code> say the same; ask before changing the result's shape (section 09).</li>
+<li><code>scripts/modern-palette</code>: from the pack, the parts each family of subjects uses most in current sets (City vehicles, City buildings, Creator vehicles, street things), grouped by job (shaping, faces, lights and glass, wheels and arches, details). Each guide gets a short "Parts designers use" list from it, with part ids and names, regenerated by the script and checked by a test that the guide matches the pack.</li>
+<li>The doctrine's "Real parts for real things" adds one line: reach for the parts current sets use; a dated part is fine only where the look needs it.</li>
+</ul>
+<div class="s-dh">Done when</div>
+<ul class="done">
+<li>A search test over the real pack: "slope curved 2 x 2" returns 15068 first, "slope curved" returns 2 x 2, 3 x 1 (50950), 4 x 1 (61678), and an inverted curve in its top 8, and every result carries its count.</li>
+<li>The pack builds and passes its checks from Rebrickable's archive with themes; the app reads both the new and the previous pack (tests).</li>
+<li>The vehicles, town, and modern guides have their "Parts designers use" lists, and the guide test passes.</li>
+<li>Rung 1 and T1 to T5 dry runs pass; <code>just ci</code> passes.</li>
+</ul>
+<div class="s-dh">What good looks like</div>
+<ul class="good">
+<li>The palettes read like a current City set's inventory, not a 1990s one.</li>
+<li>Search stays as fast as before (the index test's timing).</li>
+</ul>
+<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session E2. Change the pack and its mini fixture together, with the schema in section 12 and ADR 0004
+updated in this PR. Rank by recent use only after name and size match, so a size-exact query never loses its part.
+Ask before changing search_parts' result shape. Keep Rebrickable's credit wherever the counts are shown.</code></pre></details>
+</div>
+
+<div class="session" id="session-e3" data-session="E3" data-phase="E" data-title="Build sideways and on connections" data-after="E1" data-waits="" data-waits-merge="" data-read="08, 09, 11, 16">
+<h4><span class="s-id">E3</span> Build sideways and on connections: attach, mount, and hinge in the DSL<span class="s-meta">after E1 · alongside E2 · size L</span></h4>
+<p class="goal"><b>Goal:</b> An expert move is one line of <code>model.py</code>, not geometry. The agent puts a tile on a bracket's side studs, hangs a mirror on a clip, mounts a sideways-built panel on a row of side-stud bricks, and tilts a windscreen on a hinge to 30 degrees by naming the connection, and the validator agrees it's held. Every existing model builds exactly as before.</p>
+<div class="s-dh">What gets built</div>
+<ul class="build">
+<li>Connectors in the DSL, from the same LDCad connector data the validator uses (section 11): <code>handle.connectors(kind=, face=)</code> lists a placed part's free studs, anti-studs, clips, bars, hinge fingers, and holes, each with where it is and which way it faces, in the DSL frame.</li>
+<li><code>m.attach(part, color, onto=handle, at=connector, using=None, spin=0)</code>: places a part so one of its connectors (<code>using</code>, by default the first that fits) mates with <code>at</code>, turned <code>spin</code> quarter turns about the joint (any angle for a bar in a clip). An error with a hint when nothing on the part mates with <code>at</code>.</li>
+<li><code>m.mount(sub, onto=handle, at=connectors, using=...)</code>: places a submodel built in its own frame (a sideways panel, a nose built upside down) by its own connectors onto the model's, so studs-out building is built flat and then mounted.</li>
+<li><code>m.hinge(sub, onto=handle, at=connector, angle=)</code>: a submodel on a hinge or click hinge, at an angle the hinge allows (click hinges in their steps), with the steps and the validator's hinge check agreeing.</li>
+<li>The api text (section 08) and the doctrine's frame section document the three, with one example each; <code>add</code> and <code>at=</code> stay as they are.</li>
+</ul>
+<div class="s-dh">Done when</div>
+<ul class="done">
+<li>Tests (<code>tests/it/tests/dsl_attach.rs</code> and the Python suite): a 1 x 2 tile attached to 99781's side studs, a 1 x 1 round on 87087's side stud, a bar in a clip at 0 and 45 degrees, a 4 x 6 panel built flat and mounted on a row of side-stud bricks, and a windscreen on a click hinge at 30 degrees each validate with 0 errors and no <code>floating</code> finding; a mismatched attach fails with its hint.</li>
+<li>Every technique's example, the Cottage, and the rung 2 reference model build identically (the placements' hashes match <code>main</code>).</li>
+<li><code>emmet api</code> documents the three, and the api test passes.</li>
+<li><code>just ci</code> passes.</li>
+</ul>
+<div class="s-dh">What good looks like</div>
+<ul class="good">
+<li>The truck's mirrors, light bar, and side stripe each take one line.</li>
+<li>Errors teach: a failed attach names what the part offers and what the target offers.</li>
+</ul>
+<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session E3. Reuse the validator's connector data and mating rules; don't write a second connection model.
+Show me the three signatures before building them (D-59), and ask before any change to an existing call. Prove
+"builds exactly as before" by hashing every example's placements against main.</code></pre></details>
+</div>
+
+<div class="session" id="session-e4" data-session="E4" data-phase="E" data-title="The shaping library and expert guides" data-after="E2 E3" data-waits="" data-waits-merge="H-31" data-read="08, 10, 11, 16, 21">
+<h4><span class="s-id">E4</span> The shaping library and expert guides<span class="s-meta">after E2, E3 · alongside 5A, 5B · size L · YOU: H-31 before merge</span></h4>
+<p class="goal"><b>Goal:</b> The library can build the features that make a current set look like one, and the guides tell the agent to. A truck gets a curved hood and wheel arches, a rounded roof, a smooth side with a stripe, and mirrors on clips; a shop gets a studs-out sign, a curved awning, and a tiled sidewalk with a curb. Each technique uses E2's parts and E3's connections.</p>
+<div class="s-dh">What gets built</div>
+<ul class="build">
+<li>At least 30 shaping techniques for figure-scale City and Creator subjects, each a 3B-format technique (snippet, doc, render, validator-clean test, keep-clear boxes where a figure goes, a provenance note from general knowledge and the instruction books, D-48). Vehicles: curved hood noses, inverted-curve bumpers and chins, curved fenders and wheel arches, rounded cab roofs, sloped and hinged windscreens, smooth SNOT sides with stripes, current car doors, grille and light clusters, mirrors and light bars on clips, tiled beds and decks with rails, rounded tails. Buildings and street: studs-out signs and facades, curved awnings, rounded corners, modern shop windows, tiled sidewalks with curbs, street furniture. Barry accepts them in batches of 20 (H-31), each render beside a description of the set feature it builds.</li>
+<li>The guides rewritten to the bar: the vehicles guide's "City trucks show some studs" becomes "studs only where a set shows them"; each width class names its shaping techniques and its parts (from E2); the town and modern guides do the same for buildings.</li>
+<li>The doctrine's "Build like a designer" becomes "Build like an expert": shape first, then detail; curves where the subject curves; smooth faces from tiles and studs-out sections; mount what's built sideways (E3); the current part for each job (E2). Its "Finished, not basic" points at the bar (<code>docs/spec/expert-style.md</code>).</li>
+<li>The existing vehicle and town techniques that the bar's measures flag (exposed studs on the body, no shaping parts) are reworked or noted in <code>docs/techniques/audit.md</code>.</li>
+</ul>
+<div class="s-dh">Done when</div>
+<ul class="done">
+<li>At least 30 accepted techniques (H-31), each with its passing test, audit row, render, and provenance note, and their examples clean with <code>figure_clearance</code> included.</li>
+<li>The guides and the doctrine changes are in; the "every technique named in the doctrine or a guide" test passes.</li>
+<li>Each accepted vehicle technique's example scores better than the old technique for the same job on the style measures (a table in the session spec).</li>
+<li>Rung 1, rung 2's reference model, and T1 to T5 dry runs pass; <code>just ci</code> passes.</li>
+</ul>
+<div class="s-dh">What good looks like</div>
+<ul class="good">
+<li>Barry recognizes the set features the techniques copy the look of.</li>
+<li>The doctrine doesn't grow: what it adds, it takes out of "Build like a designer".</li>
+</ul>
+<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session E4. Start from the gap the baseline showed (E1's report): the features its builds lacked come
+first. Write each technique from general knowledge and my books (D-48), never from an OMR file. Use E3's attach,
+mount, and hinge and E2's parts. Present candidates in batches of 20 with their renders, and build only the ones I
+accept. Keep the doctrine's length the same.</code></pre></details>
+</div>
+
+<div class="session" id="session-e5" data-session="E5" data-phase="E" data-title="The expert review in the build loop, and rung E after" data-after="E4" data-waits="" data-waits-merge="H-30" data-read="09, 10, 11, 13, 16">
+<h4><span class="s-id">E5</span> The expert review in the build loop, and rung E after<span class="s-meta">after E4 · alongside E6 · size M · YOU: H-30 before merge</span></h4>
+<p class="goal"><b>Goal:</b> The agent checks its build the way an expert would, against the photo and against the bar, and fixes what falls short before it says it's done. On rung E's subjects, Barry scores the new builds clearly better than the baseline, and they could stand beside a current set.</p>
+<div class="s-dh">What gets built</div>
+<ul class="build">
+<li>A <code>compare</code> MCP tool (section 09; D-60): renders the model from a reference photo's angle (a named view, or yaw and pitch) and returns one image with the photo on the left and the render on the right at the same height. Photos come from the project's <code>refs/</code>, checked against the project root.</li>
+<li>Style findings from E1's measures, as warnings with hints that name the technique to use: <code>exposed_studs</code> (studs on the body where a set wouldn't show them), <code>basic_parts</code> (a shaping share under the bar for the subject's class), <code>dated_part</code> (a part no set has used since 2010 where a current one does the job), and <code>out_of_class</code> (a length outside the width class's range). Each with tests, and the Checks tab shows them.</li>
+<li>The doctrine's loop gains the review: after the first full draft and before ending, call <code>compare</code>, list the five biggest differences from the photo and the bar's style warnings, and fix them.</li>
+<li>Rung E after: the same subjects and prompts as the baseline, scored by Barry (H-30), reported beside the baseline.</li>
+</ul>
+<div class="s-dh">Done when</div>
+<ul class="done">
+<li><code>compare</code> works through MCP on both agents (replay fixtures) and refuses a path outside the project (test).</li>
+<li>The four style findings have tests, and the Cottage, rung 2's reference model, and every technique example give none.</li>
+<li>Rung E after: expert style scores higher than the baseline on at least 4 of the subjects, the mean total rises by at least 1.5 of 8, and no subject's total falls; the measures move toward the bar on every subject (the report, <code>docs/evals/&lt;date&gt;-expert-after.md</code>).</li>
+<li>Rung 1, rung P, and T1 to T5 don't regress; <code>just ci</code> passes.</li>
+</ul>
+<div class="s-dh">What good looks like</div>
+<ul class="good">
+<li>Barry says at least one after build could stand beside a current set of its subject.</li>
+<li>The review costs at most two extra renders a turn.</li>
+</ul>
+<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session E5. Show me the compare tool's shape before building it (D-60). Tune the style findings so the
+Cottage and the library stay clean; never weaken a measure to get there. Ask before each live run with its count
+and cost (D-38). If rung E doesn't clear its bar, stop and show me the report before changing anything else.</code></pre></details>
+</div>
+<div class="session" id="session-e6" data-session="E6" data-phase="E" data-title="Technique library v2: builds that don't look alike" data-after="E5" data-waits="H-28" data-waits-merge="H-29" data-read="03, 07, 08, 09, 10, 11, 12, 16, 21">
+<h4><span class="s-id">E6</span> Technique library v2: builds that don't look alike (was 6C)<span class="s-meta">after E5 · alongside 6A, 6B · size L · YOU: H-28 before start, H-29 before merge</span></h4>
+<p class="goal"><b>Goal:</b> Emmet knows several ways to build each common thing, including the ways builders explain online, and treats techniques as starting points, not templates: it varies them, combines them, and designs its own, so two builds of the same subject don't look alike. The eval shows the library is used and helps. 3D already read Barry's instruction books and wrote the guides for every scale and style; E6 adds range within each job, not more scales.</p>
+<div class="s-dh">What gets built</div>
+<ul class="build">
+<li><b>Measure first:</b> <code>emmet eval</code> reports which techniques each run used and which it built by hand. The baseline is rung E's runs (E1 and E5) and 3E's technique-prompt runs (<code>docs/evals/2026-10-31-technique.md</code>), scored again from their transcripts, before any technique is added.</li>
+<li><b>Sources (D-54):</b> ADR 0003 extended for the new sources, and <code>docs/techniques/sources.json</code>: each source by set number or URL, its title, and the methods read in it, never its text, pictures, model files, or authors' names. The sources: the miner's ranking (<code>motifs.json</code>, which <code>mine-techniques</code> writes from the OMR models <code>scripts/omr-corpus</code> fetches for <code>docs/techniques/corpus.json</code>; not committed; as ideas only, D-48); LEGO's online building instructions, once their terms are read and allow it (stop and ask if not); and forums, blogs, and videos where builders explain how they build roads, dress track, and the rest, read where the page, a video's captions, or its description give the method in words, with no new tool (rule 6). Barry's list of what he learned from (H-28) comes first. Collect every distinct way of doing a job, not only the most common: builders solve the same job differently, and that range is the point.</li>
+<li><b>Many ways for each job:</b> a list of the 25 jobs that come up most (walls, roofs, windows, doors, floors, roads, track dressing, trees, rock, water, hulls, and more), each with at least 3 approaches that look different, as separate techniques or as a style argument. The 378 techniques at 3E's end count toward it; the list shows which jobs have one way only.</li>
+<li><b>Variety built in:</b> techniques take style arguments (pattern, texture, trim, color scheme), not only colors. The 70 that take a <code>seed</code> (masonry_wall, rock_outcrop, flower_bed, …), and every new one with a random texture, take their default seed from the project, so a project rebuilds the same and two projects differ. New projects record a seed in <code>emmet.toml</code> (<code>docs/spec/project-format.md</code>); a project with none keeps today's defaults, so an existing project, a fixture, or a reference model builds as before; an explicit <code>seed=</code> always wins.</li>
+<li><b>Gaps the library still has:</b> where the job list or 5A's runs show one, for example more ways to angle and brace (beyond hinge_roof, technic_brace, and the wedge techniques), color and texture across subjects (dithering, weathering), and strength for big models. The connector data a candidate needs (#29, #36) and the click-hinge collision false positive (30540/30541, <code>docs/spec/sessions/3C.md</code>, unfiled) are fixed when a candidate hits them, each with a test.</li>
+<li><b>Principles and assemblies:</b> the doctrine's "Build like a designer" grows into the principles behind the techniques (how angles, texture, proportion, and strength work), so an agent can design what no technique covers. About 10 assemblies built from techniques: a gatehouse, a storefront, a station, a rocky shore.</li>
+<li><b>Emmet's own designs:</b> a "Make it yours" doctrine section: a technique is a starting point; vary it, combine it, or design your own, and validate it like anything else. Don't build every house the same way: choose among the approaches for the look this build wants, unless the user asks for a particular one. A project can keep its own techniques in <code>techniques/</code>: <code>m.use</code> looks there first, the path checked against the project root, so a project technique with a library technique's name is the one used, and <code>technique</code> says which. <code>techniques/</code> becomes a source in section 07 (the inputs hash, the watcher, and versions) and in <code>docs/spec/project-format.md</code>, in this session's PR. The agent saves one there when it designs one the user keeps. A design from Barry's own projects can become a library candidate.</li>
+<li><b>Finding techniques at scale:</b> each technique's module says its job, family, scale, and style. <code>technique</code> and <code>emmet technique</code> search by words and filters and return all the approaches for a job together. The doctrine's "Build with the library" and the guides name jobs and families instead of one technique per job. <code>the_doctrine_or_a_guide_names_every_technique</code> (<code>tests/it/tests/techniques.rs</code>) becomes a test that every technique has a family and every family is named in the doctrine or a guide. Ask before changing the tool's shape (section 09).</li>
+<li><b>Review:</b> batches of 20 from <code>scripts/technique-candidates</code> (batch 19 on), extended to group them by job so Barry sees the approaches side by side, each with its sketch, its sources, and how widely official sets use its key parts (H-29).</li>
+<li><b>Variety eval:</b> three prompts in <code>docs/spec/ladder.md</code> run through <code>emmet eval</code>, as 3E added T1 to T5: a house, a car, and a castle, each built 3 times by each agent, on a page that shows them side by side, with a score from their technique, style, and color choices: two builds that share more than half their choices count as alike. Live runs come out of D-38's budget, and each is asked for first.</li>
+</ul>
+<div class="s-dh">Done when</div>
+<ul class="done">
+<li>At least 100 new techniques accepted by Barry (H-29), each with a passing test, a family, a provenance note that cites its sources, a row in <code>docs/techniques/audit.md</code>, and its keep-clear boxes where a figure walks or sits (<code>docs/spec/building-rules.md</code>), its example clean with <code>figure_clearance</code> included; each of the 25 jobs has at least 3 approaches.</li>
+<li>Every technique with a random texture varies with the project's seed, and a project rebuilds identically (test).</li>
+<li><code>m.use</code> runs a project's own technique and refuses a path outside the project (test).</li>
+<li><code>technique</code> search finds each technique by its job and by words from its doc (test over the whole library), and the doctrine's "Build with the library" section is no longer than it was before E6 (402 words by <code>wc -w</code>, heading included, at <code>13c70a8</code>).</li>
+<li>Rung E's scores don't regress from E5's, rung 2 and rung 3 don't regress from 5A's G2 runs when 5A is done, the technique prompts T1 to T5 still give no <code>figure_clearance</code> findings, and the report lists technique use per run.</li>
+<li>On the variety eval no two builds of a prompt count as alike, and Barry judges the page (H-29).</li>
+</ul>
+<div class="s-dh">What good looks like</div>
+<ul class="good">
+<li>Agents pick different approaches in different builds, and design their own when nothing fits (transcripts).</li>
+<li>A builder who knows the hobby recognizes the techniques and finds a few they didn't know.</li>
+<li>Every technique says where its method came from, and nothing is copied from any source.</li>
+</ul>
+<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session E6 (it was 6C; D-56). Measure first: score technique use from rung E's transcripts (E1, E5) before adding anything. Read
+LEGO's terms for its building instructions before using them, and stop if they don't allow it. Collect from every
+source in D-54, starting with my list (H-28), and record each in sources.json without copying text, pictures, or
+names; ask me before any new tool for videos. Present candidates in batches of 20 grouped by job, and turn only
+the accepted ones into techniques. Ask before changing the technique tool's shape, and before each live variety
+run (show the run count and cost).</code></pre></details>
+</div>
+</div>
+
 <!-- ======================= PHASE 6 -->
 <div class="phase" id="phase-6" data-phase="6">
 <div class="ph-top"><span class="pnum">Phase 6</span><h3>Release and beta</h3></div>
 <div class="pbar"><i></i></div>
-<p>Ship it to a few people. 6A builds the signed, auto-updating release pipeline. 6B makes the app ready for strangers (a guide, diagnostics, polished exports) and runs a small beta, including at least one Windows x64 tester to cover what the ARM VM can't. 6C gives the technique library several ways to build each common thing, from more sources, so two builds of the same subject don't look alike; it measures that with a variety eval built on 5A's.</p>
+<p>Ship it to a few people. 6A builds the signed, auto-updating release pipeline. 6B makes the app ready for strangers (a guide, diagnostics, polished exports) and runs a small beta, including at least one Windows x64 tester to cover what the ARM VM can't. The beta waits for Phase E (E5), so testers meet the expert builder. 6C moved to Phase E as E6 (D-56).</p>
 <div class="ph-you"><b>Your steps for this phase</b><ul>
 <li><span class="pill you">YOU</span> <b>H-13</b>: back up the updater signing key and its password in your password manager (<a href="#g-h13">guide</a>).</li>
 <li><span class="pill you">YOU</span> <b>H-12</b>: recruit 3–5 beta testers, at least one on Windows x64, and publish the beta release to them.</li>
-<li><span class="pill you">YOU</span> <b>H-28</b>: before 6C, list the videos, forums, and blogs you've learned building techniques from.</li>
-<li><span class="pill you">YOU</span> <b>H-29</b>: accept or reject 6C's technique candidates in batches of 20, and judge its variety page.</li>
 </ul></div>
 <div class="table-wrap"><table>
 <tr><th>Session</th><th>Builds</th><th>After</th><th>Can run alongside</th><th>Size</th></tr>
-<tr data-session="6A"><td><a href="#session-6a">6A</a></td><td>Release pipeline and updates</td><td>5A, 5B</td><td>6B, 6C</td><td>M</td></tr>
-<tr data-session="6B"><td><a href="#session-6b">6B</a></td><td>Beta readiness and the beta</td><td>5A, 5B</td><td>6A, 6C</td><td>M</td></tr>
-<tr data-session="6C"><td><a href="#session-6c">6C</a></td><td>Technique library v2: builds that don't look alike</td><td>5A</td><td>6A, 6B</td><td>L</td></tr>
+<tr data-session="6A"><td><a href="#session-6a">6A</a></td><td>Release pipeline and updates</td><td>5A, 5B</td><td>6B, E6</td><td>M</td></tr>
+<tr data-session="6B"><td><a href="#session-6b">6B</a></td><td>Beta readiness and the beta</td><td>5A, 5B, E5</td><td>6A, E6</td><td>M</td></tr>
 </table></div>
 
 <div class="session" id="session-6a" data-session="6A" data-phase="6" data-title="Release pipeline and updates" data-after="5A 5B" data-waits="H-09" data-waits-merge="H-13" data-read="15, 17">
-<h4><span class="s-id">6A</span> Release pipeline and updates<span class="s-meta">after 5A, 5B · alongside 6B, 6C · size M · YOU: G2 (H-09) before start, H-13 before merge</span></h4>
+<h4><span class="s-id">6A</span> Release pipeline and updates<span class="s-meta">after 5A, 5B · alongside 6B, E6 · size M · YOU: G2 (H-09) before start, H-13 before merge</span></h4>
 <p class="goal"><b>Goal:</b> One tag produces signed, notarized, auto-updating builds for both platforms in a draft release that Barry publishes. Rollback is rehearsed.</p>
 <div class="s-dh">What gets built</div>
 <ul class="build">
@@ -2637,8 +2841,8 @@ a file I move to my password manager (H-13); never print it. Rehearse update and
 the rc drafts afterwards with my approval.</code></pre></details>
 </div>
 
-<div class="session" id="session-6b" data-session="6B" data-phase="6" data-title="Beta readiness and the beta" data-after="5A 5B" data-waits="H-09" data-waits-merge="H-12" data-read="02, 14, 15">
-<h4><span class="s-id">6B</span> Beta readiness and the beta<span class="s-meta">after 5A, 5B · alongside 6A, 6C · size M · YOU: G2 (H-09) before start, H-12 before merge</span></h4>
+<div class="session" id="session-6b" data-session="6B" data-phase="6" data-title="Beta readiness and the beta" data-after="5A 5B E5" data-waits="H-09" data-waits-merge="H-12" data-read="02, 14, 15">
+<h4><span class="s-id">6B</span> Beta readiness and the beta<span class="s-meta">after 5A, 5B, E5 · alongside 6A, E6 · size M · YOU: G2 (H-09) before start, H-12 before merge</span></h4>
 <p class="goal"><b>Goal:</b> A stranger can install Emmet, connect their agent, and build their first model without help, and the beta shows where they still get stuck.</p>
 <div class="s-dh">What gets built</div>
 <ul class="build">
@@ -2665,44 +2869,6 @@ the rc drafts afterwards with my approval.</code></pre></details>
 Draft the tester welcome and the issue templates, then tell me when a beta build is ready for H-12. Triage
 feedback into issues as it arrives; fix blockers first, and keep the fix pass to what testers actually hit.</code></pre></details>
 </div>
-<div class="session" id="session-6c" data-session="6C" data-phase="6" data-title="Technique library v2: builds that don't look alike" data-after="5A" data-waits="H-28" data-waits-merge="H-29" data-read="03, 07, 08, 09, 10, 11, 12, 16, 21">
-<h4><span class="s-id">6C</span> Technique library v2: builds that don't look alike<span class="s-meta">after 5A · alongside 6A, 6B · size L · YOU: H-28 before start, H-29 before merge</span></h4>
-<p class="goal"><b>Goal:</b> Emmet knows several ways to build each common thing, including the ways builders explain online, and treats techniques as starting points, not templates: it varies them, combines them, and designs its own, so two builds of the same subject don't look alike. The eval shows the library is used and helps. 3D already read Barry's instruction books and wrote the guides for every scale and style; 6C adds range within each job, not more scales.</p>
-<div class="s-dh">What gets built</div>
-<ul class="build">
-<li><b>Measure first:</b> <code>emmet eval</code> reports which techniques each run used and which it built by hand. The baseline is 5A's G2 runs and 3E's technique-prompt runs (<code>docs/evals/2026-10-31-technique.md</code>), scored again from their transcripts, before any technique is added.</li>
-<li><b>Sources (D-54):</b> ADR 0003 extended for the new sources, and <code>docs/techniques/sources.json</code>: each source by set number or URL, its title, and the methods read in it, never its text, pictures, model files, or authors' names. The sources: the miner's ranking (<code>motifs.json</code>, which <code>mine-techniques</code> writes from the OMR models <code>scripts/omr-corpus</code> fetches for <code>docs/techniques/corpus.json</code>; not committed; as ideas only, D-48); LEGO's online building instructions, once their terms are read and allow it (stop and ask if not); and forums, blogs, and videos where builders explain how they build roads, dress track, and the rest, read where the page, a video's captions, or its description give the method in words, with no new tool (rule 6). Barry's list of what he learned from (H-28) comes first. Collect every distinct way of doing a job, not only the most common: builders solve the same job differently, and that range is the point.</li>
-<li><b>Many ways for each job:</b> a list of the 25 jobs that come up most (walls, roofs, windows, doors, floors, roads, track dressing, trees, rock, water, hulls, and more), each with at least 3 approaches that look different, as separate techniques or as a style argument. The 378 techniques at 3E's end count toward it; the list shows which jobs have one way only.</li>
-<li><b>Variety built in:</b> techniques take style arguments (pattern, texture, trim, color scheme), not only colors. The 70 that take a <code>seed</code> (masonry_wall, rock_outcrop, flower_bed, …), and every new one with a random texture, take their default seed from the project, so a project rebuilds the same and two projects differ. New projects record a seed in <code>emmet.toml</code> (<code>docs/spec/project-format.md</code>); a project with none keeps today's defaults, so an existing project, a fixture, or a reference model builds as before; an explicit <code>seed=</code> always wins.</li>
-<li><b>Gaps the library still has:</b> where the job list or 5A's runs show one, for example more ways to angle and brace (beyond hinge_roof, technic_brace, and the wedge techniques), color and texture across subjects (dithering, weathering), and strength for big models. The connector data a candidate needs (#29, #36) and the click-hinge collision false positive (30540/30541, <code>docs/spec/sessions/3C.md</code>, unfiled) are fixed when a candidate hits them, each with a test.</li>
-<li><b>Principles and assemblies:</b> the doctrine's "Build like a designer" grows into the principles behind the techniques (how angles, texture, proportion, and strength work), so an agent can design what no technique covers. About 10 assemblies built from techniques: a gatehouse, a storefront, a station, a rocky shore.</li>
-<li><b>Emmet's own designs:</b> a "Make it yours" doctrine section: a technique is a starting point; vary it, combine it, or design your own, and validate it like anything else. Don't build every house the same way: choose among the approaches for the look this build wants, unless the user asks for a particular one. A project can keep its own techniques in <code>techniques/</code>: <code>m.use</code> looks there first, the path checked against the project root, so a project technique with a library technique's name is the one used, and <code>technique</code> says which. <code>techniques/</code> becomes a source in section 07 (the inputs hash, the watcher, and versions) and in <code>docs/spec/project-format.md</code>, in this session's PR. The agent saves one there when it designs one the user keeps. A design from Barry's own projects can become a library candidate.</li>
-<li><b>Finding techniques at scale:</b> each technique's module says its job, family, scale, and style. <code>technique</code> and <code>emmet technique</code> search by words and filters and return all the approaches for a job together. The doctrine's "Build with the library" and the guides name jobs and families instead of one technique per job. <code>the_doctrine_or_a_guide_names_every_technique</code> (<code>tests/it/tests/techniques.rs</code>) becomes a test that every technique has a family and every family is named in the doctrine or a guide. Ask before changing the tool's shape (section 09).</li>
-<li><b>Review:</b> batches of 20 from <code>scripts/technique-candidates</code> (batch 19 on), extended to group them by job so Barry sees the approaches side by side, each with its sketch, its sources, and how widely official sets use its key parts (H-29).</li>
-<li><b>Variety eval:</b> three prompts in <code>docs/spec/ladder.md</code> run through <code>emmet eval</code>, as 3E added T1 to T5: a house, a car, and a castle, each built 3 times by each agent, on a page that shows them side by side, with a score from their technique, style, and color choices: two builds that share more than half their choices count as alike. Live runs come out of D-38's budget, and each is asked for first.</li>
-</ul>
-<div class="s-dh">Done when</div>
-<ul class="done">
-<li>At least 100 new techniques accepted by Barry (H-29), each with a passing test, a family, a provenance note that cites its sources, a row in <code>docs/techniques/audit.md</code>, and its keep-clear boxes where a figure walks or sits (<code>docs/spec/building-rules.md</code>), its example clean with <code>figure_clearance</code> included; each of the 25 jobs has at least 3 approaches.</li>
-<li>Every technique with a random texture varies with the project's seed, and a project rebuilds identically (test).</li>
-<li><code>m.use</code> runs a project's own technique and refuses a path outside the project (test).</li>
-<li><code>technique</code> search finds each technique by its job and by words from its doc (test over the whole library), and the doctrine's "Build with the library" section is no longer than it was before 6C (402 words by <code>wc -w</code>, heading included, at <code>13c70a8</code>).</li>
-<li>Rung 2 and rung 3 scores don't regress from 5A's G2 runs, the technique prompts T1 to T5 still give no <code>figure_clearance</code> findings, and the report lists technique use per run.</li>
-<li>On the variety eval no two builds of a prompt count as alike, and Barry judges the page (H-29).</li>
-</ul>
-<div class="s-dh">What good looks like</div>
-<ul class="good">
-<li>Agents pick different approaches in different builds, and design their own when nothing fits (transcripts).</li>
-<li>A builder who knows the hobby recognizes the techniques and finds a few they didn't know.</li>
-<li>Every technique says where its method came from, and nothing is copied from any source.</li>
-</ul>
-<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session 6C. Measure first: score technique use from 5A's G2 transcripts before adding anything. Read
-LEGO's terms for its building instructions before using them, and stop if they don't allow it. Collect from every
-source in D-54, starting with my list (H-28), and record each in sources.json without copying text, pictures, or
-names; ask me before any new tool for videos. Present candidates in batches of 20 grouped by job, and turn only
-the accepted ones into techniques. Ask before changing the technique tool's shape, and before each live variety
-run (show the run count and cost).</code></pre></details>
-</div>
 </div>
 
 <!-- ======================= PHASE 7 -->
@@ -2717,7 +2883,7 @@ run (show the run count and cost).</code></pre></details>
 <div class="table-wrap"><table>
 <tr><th>Session</th><th>Builds</th><th>After</th><th>Can run alongside</th><th>Size</th></tr>
 <tr data-session="7A"><td><a href="#session-7a">7A</a></td><td>emmetbuilder.com</td><td>6A, 6B</td><td>&nbsp;</td><td>M</td></tr>
-<tr data-session="7B"><td><a href="#session-7b">7B</a></td><td>Public launch</td><td>7A, 6C</td><td>&nbsp;</td><td>M</td></tr>
+<tr data-session="7B"><td><a href="#session-7b">7B</a></td><td>Public launch</td><td>7A, E6</td><td>&nbsp;</td><td>M</td></tr>
 </table></div>
 
 <div class="session" id="session-7a" data-session="7A" data-phase="7" data-title="emmetbuilder.com" data-after="6A 6B" data-waits="H-15" data-waits-merge="" data-read="02, 03, 14, 15, 17">
@@ -2748,8 +2914,8 @@ Write the copy from docs/design/content.md and the guide; no claim the app can't
 the Workers project or any DNS record (show exact commands), and ask Q-10 (analytics) with AskUserQuestion.</code></pre></details>
 </div>
 
-<div class="session" id="session-7b" data-session="7B" data-phase="7" data-title="Public launch" data-after="7A 6C" data-waits="" data-waits-merge="" data-read="03, 10, 15, 17, 22">
-<h4><span class="s-id">7B</span> Public launch<span class="s-meta">after 7A, 6C · size M · YOU: H-19 after merge</span></h4>
+<div class="session" id="session-7b" data-session="7B" data-phase="7" data-title="Public launch" data-after="7A E6" data-waits="" data-waits-merge="" data-read="03, 10, 15, 17, 22">
+<h4><span class="s-id">7B</span> Public launch<span class="s-meta">after 7A, E6 · size M · YOU: H-19 after merge</span></h4>
 <p class="goal"><b>Goal:</b> 1.0.0 ships with the site, the posts, and the demo ready, and the terms, notices, and settings are current.</p>
 <div class="s-dh">What gets built</div>
 <ul class="build">
@@ -2889,8 +3055,11 @@ misses section 13's budgets. Ask me to pick the rung 4 subject, and ask before e
 <tr data-h="H-23"><td>H-23</td><td>Photograph three subjects for the photo rung, two angles each: real objects of different kinds, none of them brick models (done 2026-11-04: four subjects, web photos kept outside the repo)</td><td>4D start</td><td>Any phone camera; Emmet strips EXIF</td></tr>
 <tr data-h="H-25"><td>H-25</td><td>Install the Antigravity CLI on this Mac and sign in with your Google account (not needed for the MVP, D-43)</td><td>after the MVP</td><td><a href="#g-h25">guide</a></td></tr>
 <tr data-h="H-24"><td>H-24</td><td>Not needed: no note to Rebrickable. Its downloads terms allow the pack with credit, and Q-14 is settled by reading its Terms (Barry 2026-10-24)</td><td>—</td><td>—</td></tr>
-<tr data-h="H-28"><td>H-28</td><td>List the videos, forums, and blogs you've learned building techniques from (roads, track dressing, …)</td><td>6C start</td><td>A list in chat: links, or the names of the channels, forums, and blogs</td></tr>
-<tr data-h="H-29"><td>H-29</td><td>Accept or reject 6C's technique candidates, in batches of 20 grouped by job, and judge its variety page</td><td>6C merge</td><td>Review pages in <code>docs/techniques/candidates/</code></td></tr>
+<tr data-h="H-28"><td>H-28</td><td>List the videos, forums, and blogs you've learned building techniques from (roads, track dressing, …)</td><td>E6 start</td><td>A list in chat: links, or the names of the channels, forums, and blogs</td></tr>
+<tr data-h="H-29"><td>H-29</td><td>Accept or reject E6's (was 6C's) technique candidates, in batches of 20 grouped by job, and judge its variety page</td><td>E6 merge</td><td>Review pages in <code>docs/techniques/candidates/</code></td></tr>
+<tr data-h="H-30"><td>H-30</td><td>Score rung E's builds against their photos: proportions, recognizability, buildability, and expert style, 0 to 2 each</td><td>E1 merge, E5 merge</td><td>The compare page in <code>docs/evals/</code></td></tr>
+<tr data-h="H-31"><td>H-31</td><td>Accept or reject E4's shaping techniques, in batches of 20, each render beside the set feature it builds</td><td>E4 merge</td><td>Review pages in <code>docs/techniques/candidates/</code></td></tr>
+<tr data-h="H-32"><td>H-32</td><td>Approve Phase E (the Proposed rows D-57 to D-60), answer Q-17 to Q-19, and merge its plan PR</td><td>E1 start</td><td>Asked when the plan PR opens</td></tr>
 </table></div>
 
 <h3>Guides</h3>
@@ -3017,7 +3186,7 @@ misses section 13's budgets. Ask me to pick the rung 4 subject, and ask before e
 <tr><td>A fast-moving niche: someone polishes an existing tool first</td><td>Medium</td><td>G1 at the end of week 3 checks the loop works, with the UX and validator as the differentiators.</td><td>Phase 1</td></tr>
 <tr><td>Narrow audience (hobbyists who also pay for Claude or Codex)</td><td>Medium</td><td>G1's community response decides further investment.</td><td>G1</td></tr>
 <tr><td>Photo input, native PDF, and technique mining in the MVP push G2 later</td><td>Medium</td><td>Each is its own session in a parallel lane (3C beside Phase 4; 4D beside 4C and 4E), the gates stay objective, and none blocks G1.</td><td>3C, 4D, 4E</td></tr>
-<tr><td>The technique library makes every build look alike</td><td>Medium</td><td>Several approaches for each job, style arguments and a per-project seed, the "Make it yours" doctrine, project techniques, and a variety eval Barry judges.</td><td>6C</td></tr>
+<tr><td>The technique library makes every build look alike</td><td>Medium</td><td>Several approaches for each job, style arguments and a per-project seed, the "Make it yours" doctrine, project techniques, and a variety eval Barry judges.</td><td>E6</td></tr>
 <tr><td>Scope creep and dev-experience bloat</td><td>Medium</td><td>Rule 6 (no new tools without approval), CI time budgets, and Phase 8 holding the deferred features.</td><td>All</td></tr>
 </table></div>
 </section>
@@ -3043,6 +3212,9 @@ misses section 13's budgets. Ask me to pick the rung 4 subject, and ask before e
 <tr><td>Q-14</td><td>Rebrickable's Terms say its content may not be "used in the training of AI models". Emmet never trains, but small Rebrickable facts reach the user's AI provider in tool results. Confirm with Rebrickable that this is fine.</td><td>Settled by reading (Barry 2026-10-24): the clause is about training models on Rebrickable content. Emmet trains nothing, and its tools answer the user's own agent with small facts at run time; no note to Rebrickable (H-24 not needed). If Rebrickable ever objects, that use is switched off (D-37 style).</td><td><span class="pill decided">Settled</span></td></tr>
 <tr><td>Q-15</td><td>Can Claude Code's own unmodified login run from inside Emmet, so a user never types in a terminal, within Anthropic's terms?</td><td>1F (an ADR), on Barry's best reading of the terms (D-37)</td><td><span class="pill open">Open</span></td></tr>
 <tr><td>Q-16</td><td>Will Google allow Emmet to run the unmodified Antigravity CLI under each user's own Google sign-in?</td><td>Decided on Barry's best reading (2026-10-25): providers rarely answer such questions, so Emmet builds on the published text, Google's documented headless mode, and the Zed precedent, with the provider notice (D-37, D-42, 4F). Antigravity is out of the MVP (D-43), so this applies when it comes back.</td><td><span class="pill decided">Decided</span></td></tr>
+<tr><td>Q-17</td><td>Rung E's photos: your truck photo (branding painted out) and your photos of a LEGO City pickup. Commit them, or keep them local by hash as rung P's are? <i>Recommended: keep them local (<code>data/ladder/expert/local/</code>, gitignored), with their hashes committed.</i></td><td>E1 (ask)</td><td><span class="pill open">Open</span></td></tr>
+<tr><td>Q-18</td><td>Rung E's live runs: on the eval API keys (billed per run, D-37, D-38), or as hand sessions on your Claude plan, driven through the app as the 2026-12-04 screencast was? <i>Recommended: the eval API keys, Claude only, one run per subject for the baseline and one after; each batch asked for first with its cost.</i></td><td>E1 (ask)</td><td><span class="pill open">Open</span></td></tr>
+<tr><td>Q-19</td><td>Rung E's subjects. <i>Recommended: the work truck (your photo for colors and subject, the LEGO pickup photos for the style), plus rung P's pickup truck and Bradbury Building, and a City subject with no photo: "a police car" (prompt only), so the bar is checked with and without a photo.</i></td><td>E1 (ask)</td><td><span class="pill open">Open</span></td></tr>
 </table></div>
 </section>
 
