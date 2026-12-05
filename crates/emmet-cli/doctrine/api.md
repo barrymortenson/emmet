@@ -16,6 +16,20 @@ A family of parts by size: Brick, Plate, or Tile. Call it with a size for one pa
 
 A color parameter: a name in any spelling ("Light Bluish Gray", "LBG") or an LDraw code.
 
+## class Connector
+
+A connection point of a placed part, in the model's frame: what Handle.connector returns.
+
+name: its kind and number ("stud 1", "anti-stud 2", "bar 1", "bar-holder 1", "clip 1", "fingers 1"); in a
+submodel copy, "<part id>:<name>". kind: the kind alone. at: its start, (x, y, z) in studs, studs, plates (a stud's
+base, an anti-stud's open end, a clip's or a bar's first end). axis: a unit direction it runs along, in the DSL's
+axes (a stud's points out of its part). facing: the axis as "+x" … "-z" when it lies along one, else None.
+length: in studs. part and id: the part it belongs to.
+
+### Connector.facing (property)
+
+The axis as "+x" … "-z" when it lies along one of the DSL's axes, else None.
+
 ## class EmmetError
 
 An error with a code from plan section 09, a hint, and the user's file and line.
@@ -46,6 +60,22 @@ with Model.insert, or put another part's hole on it with Model.add(..., hole=).
 ### Handle.holes (property)
 
 Every Technic hole, pin, and axle of the part, where each is in the model (see Handle.hole).
+
+### Handle.connector(name: str)
+
+The part's connector called `name`: "stud 1", "anti-stud 2", "bar 1", "bar-holder 1", "clip 1", or
+"fingers 1", numbered within its kind by where it is on the part, from the bottom up, then along y, then along x
+(Handle.connectors lists them); for a submodel copy, "<part id>:<name>"
+of a part inside it. Where it is in the model: its start `.at` (a stud's base, an anti-stud's open end), its
+`.axis` (a stud's points out of its part), `.facing` ("+x" … "-z"), `.kind`, and `.length` in studs. Put a part
+on it with Model.attach, or a submodel with Model.mount or Model.hinge.
+
+### Handle.connectors(kind: str | None = None, facing: str | None = None) -> list
+
+Every connector of the part (or of the parts in a submodel copy), where each is in the model (see
+Handle.connector). kind: only that kind ("stud", "anti-stud", "bar", "bar-holder", "clip", "fingers").
+facing: only those whose axis points that way ("+x" … "-z"): a bracket's side studs face sideways, its top
+studs "+z".
 
 ## class Hole
 
@@ -106,6 +136,31 @@ pin goes in by its long end, an axle pin (3749) by its pin end (by its axle end 
 axle on a part (a pin with a stop bush, an axle stub on a hub) by its free end. point:
 which of the part's pins or axles, when it has more than one. The hole already says where its part is, so
 Model.repeat doesn't move it again. Returns the part's Handle.
+
+### Model.attach(part: str, color, onto, using=None, spin=0, id: str | None = None) -> Handle
+
+Places a part so its connectors mate with others: a tile or a curve on a bracket's side studs, a 1 x 1 round
+on a side stud, a clip on a bar, a part on studs anywhere they face. onto: a placed part's connector
+(bracket.connector("stud 1")), or a list of them, which fixes the turn (two studs side by side). using: the
+part's own connector names that go on them, in the same order; by default its first that fits (for a list,
+the first pair the same distance apart). spin: a turn about the joint, in quarter turns, or in degrees for a
+bar in a clip or hinge fingers; only with a single connector in onto. Studs go into anti-studs and bars into
+clips and bar holders; the validator checks the joint like any other. Returns the part's Handle.
+
+### Model.mount(sub: Submodel, onto, using, id: str | None = None) -> Handle
+
+Places a submodel built in its own frame by its parts' connectors: a side panel built flat, then stood up
+on a row of side-stud bricks; a nose built upside down, then turned onto the car. onto: a connector of a
+placed part, or a list of them. using: the submodel's connectors that go on them, as "<part id>:<name>"
+("plate:anti-stud 1"), one for each in onto. Returns the copy's Handle, like Model.place.
+
+### Model.hinge(sub: Submodel, onto, using, angle: float, id: str | None = None) -> Handle
+
+Places a submodel on hinge fingers or a clip, turned `angle` degrees about the joint: a windscreen tilted
+back on a click hinge, a hatch on clips and a bar. onto: the fingers, clip, or bar of a placed part. using:
+the submodel's matching connector, "<part id>:<name>" ("top:fingers 1"). angle: degrees about the joint,
+right-handed about onto's .axis; 0 is the two pieces lined up flat, and the other sign turns the other way.
+Render it to see which way a hinge opens. Returns the copy's Handle.
 
 ### Model.add_raw(part: str, color, matrix, id: str | None = None) -> Handle
 

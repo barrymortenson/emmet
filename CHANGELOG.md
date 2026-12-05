@@ -261,6 +261,10 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   and each result says `recent_sets`, `last_year`, and for a part no set has used after 2010 the `current` one. The
   vehicles, town, and modern guides list "Parts designers use" by job (`data/palettes.json`, from `emmet parts-data
   palette`).
+- Placement by connection in the DSL (session E3, D-59): `Handle.connector(name)` and `Handle.connectors(kind=, facing=)`
+  give a placed part's studs, anti-studs, bars, bar holders, clips, and hinge fingers; `m.attach` puts a part on them
+  (a tile on a bracket's side studs, a bar in a clip at an angle), `m.mount` a submodel built in its own frame, and
+  `m.hinge` a submodel on fingers or a clip at an angle. The validator checks the joints like any others.
 
 ### Security
 

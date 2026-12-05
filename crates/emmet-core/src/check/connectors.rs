@@ -113,6 +113,24 @@ pub struct Connector {
     scale: Scale,
 }
 
+/// What the DSL calls a connector (E3, D-59), or None for one it doesn't place by: a stud, an anti-stud, a bar, a bar
+/// holder, a clip, or hinge fingers. Technic pins and holes go to the DSL as holes (4G), and a part's underside
+/// tubes, which grip by friction, aren't places to attach to.
+pub fn dsl_kind(c: &Connector) -> Option<&'static str> {
+    let r = c.secs.first().map_or(0.0, |s| s.radius);
+    let near = |x: f64| (r - x).abs() < 0.6;
+    match (c.kind, c.gender) {
+        (Kind::Clip, Gender::Female) => Some("clip"),
+        (Kind::Finger, _) => Some("fingers"),
+        (Kind::Cyl, Gender::Male) if near(6.0) && c.len() <= 4.5 => Some("stud"),
+        (Kind::Cyl, Gender::Female) if near(6.0) && !(c.open.0 && c.open.1) && c.len() <= 24.5 => Some("anti-stud"),
+        // A part's underside tube points down from inside its body, closed at its start: not a bar to clip onto.
+        (Kind::Cyl, Gender::Male) if near(4.0) && !(c.axis.y > 0.9 && !c.open.0) => Some("bar"),
+        (Kind::Cyl, Gender::Female) if near(4.0) => Some("bar-holder"),
+        _ => None,
+    }
+}
+
 impl Connector {
     pub fn len(&self) -> f64 {
         self.secs.iter().map(|s| s.len).sum()

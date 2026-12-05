@@ -27,6 +27,7 @@ macro_rules! dsl_files {
 pub const DSL_FILES: &[(&str, &str)] = dsl_files![
     "__init__.py",
     "api.py",
+    "connect.py",
     "core.py",
     "emit.py",
     "errors.py",

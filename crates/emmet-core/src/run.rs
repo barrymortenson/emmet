@@ -326,14 +326,39 @@ fn write_colors(data: &DataDir, index: &Index, build: &Path) -> Result<()> {
     Ok(())
 }
 
-/// A part's entry in part-geometry.json: its name, its body box, and its Technic points in its LDraw frame (4G), each
-/// as its name, kind, middle, axis, and length in LDU, and `closed` for a pin or axle whose start is its part's body.
+/// A part's entry in part-geometry.json: its name, its body box, its Technic points in its LDraw frame (4G), each
+/// as its name, kind, middle, axis, and length in LDU, and `closed` for a pin or axle whose start is its part's body;
+/// and its other connectors (E3, D-59): studs, anti-studs, bars, bar holders, clips, and hinge fingers, each with its
+/// kind, start, axis, a direction across it, length, and group (fingers mesh only within one).
 fn entry(scanner: &mut Scanner, part: &crate::index::Part, body: [f64; 6]) -> Value {
-    let points = crate::technic::points(&scanner.connectors(&format!("{}.dat", part.id)));
-    if points.is_empty() {
-        return json!({ "name": part.name, "body": body });
-    }
+    let all = scanner.connectors(&format!("{}.dat", part.id));
+    let points = crate::technic::points(&all);
     let n = |v: f64| (v * 1000.0).round() / 1000.0 + 0.0;
+    let v3 = |v: glam::DVec3| json!([n(v.x), n(v.y), n(v.z)]);
+    let conns: Vec<Value> = all
+        .iter()
+        .filter_map(|c| {
+            let kind = crate::check::connectors::dsl_kind(c)?;
+            let mut v = json!({
+                "kind": kind,
+                "pos": v3(c.pos),
+                "axis": v3(c.axis),
+                "across": v3(c.across),
+                "len": n(c.len()),
+            });
+            if let Some(g) = &c.group {
+                v["group"] = json!(g.as_ref());
+            }
+            Some(v)
+        })
+        .collect();
+    let mut out = json!({ "name": part.name, "body": body });
+    if !conns.is_empty() {
+        out["conns"] = json!(conns);
+    }
+    if points.is_empty() {
+        return out;
+    }
     let holes: Vec<Value> = points
         .iter()
         .map(|p| {
@@ -350,7 +375,8 @@ fn entry(scanner: &mut Scanner, part: &crate::index::Part, body: [f64; 6]) -> Va
             v
         })
         .collect();
-    json!({ "name": part.name, "body": body, "holes": holes })
+    out["holes"] = json!(holes);
+    out
 }
 
 /// part-geometry.json: the body boxes by part id, and the part helpers resolved so far ("brick 2x4" → 3001).
