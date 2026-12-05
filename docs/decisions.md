@@ -1136,3 +1136,16 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   screencast was, not `emmet eval` on the API keys. Each batch is still asked for first. Rejected: the eval API keys.
 - **Q-19: rung E's subjects** ("Truck + 3 more"): the work truck, rung P's pickup truck and Bradbury Building, and
   "a police car" from a prompt alone. Rejected: the truck only, and all four photo-rung subjects plus the truck.
+
+## 2026-12-05, session E1
+
+- **The style measures add a newer share** (E1, refining D-57). The dated share (parts in no set since 2010) reads
+  near zero on every build: the work truck's plain plates and bricks are all still in current sets (3001 last in a set
+  in 2026, 3062b in 2026), so it can't tell a beginner's build from an expert's. What does is which parts a build reaches
+  for: the newer share counts parts first in a set in 2010 or later (the work truck 14 %, the Cottage 24 %). Both are
+  reported; E5 picks which become warnings. D-57's row says so.
+- **Rung E's baseline runs now** (Barry, 2026-12-05, through AskUserQuestion: "Run all 3 now"): the pickup, the
+  Bradbury Building, and the police car as hand sessions on his plan, driven through the app; the 2026-12-04 work
+  truck is the fourth. The app's agents run on `emmet` from `main` for these (the app spawns `target/debug/emmet`,
+  swapped for main's build while they run), so the baseline sees nothing of E1: no `m.studded` in the API text and no
+  `style` block in `validate`.

@@ -251,6 +251,11 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   sub-assembly on its own, built up to that sub-step with its new parts outlined, in a frame like the instructions'
   boxes, with the camera on it. `[` and `]` (and the arrows on its bar) move through its steps; a main step, `Esc`,
   the sub-assembly's row, or Back on its bar brings the model back with the camera where it was.
+- The style measures (session E1, D-57): `emmet check --json`, `build/validation.json`, and the `validate` tool carry a
+  `style` block (exposed studs, the shaping, basic, newer, and dated shares, and the footprint), read against the
+  expert bar in `docs/spec/expert-style.md`. `m.studded(*ids)` marks parts whose studs show on purpose.
+- Rung E, build like an expert (`emmet eval --rung expert`, a dev tool): four subjects with their own prompts and photos,
+  scored by Barry on four scores (expert style added) with the style measures beside them.
 
 ### Security
 
