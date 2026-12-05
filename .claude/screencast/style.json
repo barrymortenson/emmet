@@ -1,0 +1,51 @@
+{
+ "project": "Emmet",
+ "brand": {
+  "name": "Emmet"
+ },
+ "colors": {
+  "primary": "#E8590C",
+  "dark": "#2A2522",
+  "dark2": "#342D29",
+  "darkest": "#1F2125",
+  "accent": "#FF8A4C",
+  "muted": "#BFB1A3",
+  "light": "#F4EDE5",
+  "highlight": "#FFA572",
+  "success": "#82D9A4",
+  "warning": "#F1CA6A",
+  "danger": "#FF9D93"
+ },
+ "font": "-apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif",
+ "logo": "../../apps/desktop/src/assets/brand/wordmark-emmet-builder-ant-dark.svg",
+ "viewport": {
+  "width": 1440,
+  "height": 810,
+  "deviceScaleFactor": 1.3333333
+ },
+ "hideSelectors": [],
+ "voice": {
+  "provider": "elevenlabs",
+  "account": "budgeteer",
+  "voice_id": "JVvBHiSroY8Vzl6gCQmJ",
+  "name": "Barry (clone, American)",
+  "model": "eleven_v4",
+  "stability": 0.7,
+  "similarity_boost": 0.5
+ },
+ "pronunciations": [
+  [
+   "Emmet",
+   "Emmit"
+  ],
+  [
+   "LDraw",
+   "L Draw"
+  ]
+ ],
+ "transcribedAs": {
+  "Emmit": "Emmet",
+  "Emmett": "Emmet",
+  "L Draw": "LDraw"
+ }
+}
