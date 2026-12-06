@@ -285,7 +285,7 @@ window.EMMET_STATUS = {
       ],
       note: "The miss led to research and two hand tests: a hand-built prototype scored as a beginner's build, and adapted official models from LDraw's OMR scored expert style 1 (\"on the right track\"). Barry chose official models (D-48 changed for geometry; Q-20 open before release). Phase E's next sessions are being re-planned around them."
     },
-    "E6": { status: "todo" },
+    "E6": { status: "in-progress", branch: "bmortenson/se6-official-catalog", started: "2026-12-06" },
     "E7": { status: "todo" },
     "E8": { status: "todo" },
     "E9": { status: "todo" },
