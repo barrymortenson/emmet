@@ -5,7 +5,8 @@
 //! geometry (D-61).
 //!
 //! A set's file holds one or more models: each submodel the main model places directly is one, with the parts the
-//! main model places itself as one more when there are any (a single-model set is all main). Each is classified by
+//! main model places itself as one more when there are any (a single-model set is all main), and the ones that stand
+//! on each other (a building's floors) joined into one. Each is classified by
 //! its parts' categories, measured with the validator's style measures, and named by the words of its set, theme, and
 //! submodel.
 
@@ -67,17 +68,20 @@ pub struct Entry {
     /// The OMR's theme path ("City > Police").
     pub theme: String,
     pub year: u16,
-    /// The OMR model's id and file, where E7 downloads it from.
+    /// The OMR model's id and file: E7 downloads it from `https://library.ldraw.org/media/omr_models/<id>/<file>`.
     pub model_id: u64,
     pub file: String,
-    pub url: String,
     pub sha256: String,
-    /// The submodel the set's main model places for this model; None for the main model's own parts.
-    pub submodel: Option<String>,
+    /// The submodels the set's main model places for this model: one, or a building's floors, stacked; empty for the
+    /// main model's own parts.
+    pub submodels: Vec<String>,
     pub kind: Kind,
     /// Lowercase words from the set's name, its theme, and the submodel's name, for search.
     pub words: Vec<String>,
     pub parts: usize,
+    /// Parts the LDraw library doesn't have (most often a newer part the file carries inside itself): a model with
+    /// any can't be started from until the library has them, and its measures leave them out.
+    pub missing_parts: usize,
     pub footprint: [f64; 3],
     pub exposed_per_100: f64,
     pub shaping: f64,
@@ -88,9 +92,9 @@ pub struct Entry {
     pub license: String,
 }
 
-/// A model of a file: its submodel (None for the main model's own parts) and its placements.
+/// A model of a file: its submodels (none for the main model's own parts) and its placements.
 pub struct Model {
-    pub submodel: Option<String>,
+    pub submodels: Vec<String>,
     pub placements: Vec<Placement>,
 }
 
@@ -102,8 +106,66 @@ pub fn split(placements: Vec<Placement>) -> Vec<Model> {
         by.entry(p.submodel.first().cloned()).or_default().push(p);
     }
     by.into_iter()
-        .map(|(submodel, placements)| Model { submodel, placements })
+        .map(|(submodel, placements)| Model {
+            submodels: submodel.into_iter().collect(),
+            placements,
+        })
         .collect()
+}
+
+/// Joins the models that stand on each other into one: a building's floors, its roof, a stand under a display. Two
+/// buildings or other builds join when their plans (the parts' origins, seen from above) overlap by half the smaller
+/// one; vehicles, figures, and props stay their own, so a figure in a car's seat isn't part of the car.
+pub fn stack(index: &Index, models: Vec<Model>) -> Vec<Model> {
+    let kinds: Vec<Kind> = models.iter().map(|m| classify(index, &m.placements)).collect();
+    let plans: Vec<[f64; 4]> = models.iter().map(|m| plan(&m.placements)).collect();
+    let mut group: Vec<usize> = (0..models.len()).collect();
+    fn root(g: &[usize], mut i: usize) -> usize {
+        while g[i] != i {
+            i = g[i];
+        }
+        i
+    }
+    let joins = |k: Kind| matches!(k, Kind::Building | Kind::Other);
+    for i in 0..models.len() {
+        for j in i + 1..models.len() {
+            if joins(kinds[i]) && joins(kinds[j]) && overlap(&plans[i], &plans[j]) >= 0.5 {
+                let (a, b) = (root(&group, i), root(&group, j));
+                group[a.max(b)] = a.min(b);
+            }
+        }
+    }
+    let mut out: BTreeMap<usize, Model> = BTreeMap::new();
+    for (i, m) in models.into_iter().enumerate() {
+        match out.get_mut(&root(&group, i)) {
+            Some(into) => {
+                into.submodels.extend(m.submodels);
+                into.placements.extend(m.placements);
+            }
+            None => {
+                out.insert(root(&group, i), m);
+            }
+        }
+    }
+    out.into_values().collect()
+}
+
+/// The box of the parts' origins seen from above, in LDU: [min x, min z, max x, max z].
+fn plan(placements: &[Placement]) -> [f64; 4] {
+    let mut b = [f64::MAX, f64::MAX, f64::MIN, f64::MIN];
+    for p in placements {
+        let (x, z) = (p.matrix[12], p.matrix[14]);
+        b = [b[0].min(x), b[1].min(z), b[2].max(x), b[3].max(z)];
+    }
+    b
+}
+
+/// How much two plans overlap, as a share of the smaller (each at least a stud a side).
+fn overlap(a: &[f64; 4], b: &[f64; 4]) -> f64 {
+    let area = |p: &[f64; 4]| (p[2] - p[0]).max(20.0) * (p[3] - p[1]).max(20.0);
+    let w = (a[2].min(b[2]) - a[0].max(b[0])).max(0.0);
+    let d = (a[3].min(b[3]) - a[1].max(b[1])).max(0.0);
+    w * d / area(a).min(area(b))
 }
 
 /// The `0 Author:` and `0 !LICENSE` lines of a file's first model, as written.
@@ -209,10 +271,11 @@ pub fn entries(
 ) -> Result<Vec<Entry>, String> {
     let doc = ldraw::parse(text).map_err(|e| format!("{}: {e}", file.file))?;
     let (author, license) = credit(text);
+    let embedded = Embedded::of(text);
     let mut out = Vec::new();
-    for m in split(ldraw::placements::placements(&doc)) {
+    for m in stack(index, split(ldraw::placements::placements(&doc))) {
         let style = measure(index, lib, pack, &m.placements)?;
-        let sub = m.submodel.as_deref().unwrap_or("");
+        let sub = m.submodels.join(" ");
         out.push(Entry {
             set: set.set_num.clone(),
             set_name: set.name.clone(),
@@ -220,12 +283,17 @@ pub fn entries(
             year: set.year,
             model_id: file.id,
             file: file.file.clone(),
-            url: file.url.clone(),
             sha256: file.sha256.clone().unwrap_or_default(),
-            submodel: m.submodel.clone(),
+            submodels: m.submodels.clone(),
             kind: classify(index, &m.placements),
-            words: words(&[&set.name, &set.theme, sub]),
+            words: words(&[&set.name, &set.theme, &sub]),
             parts: style.parts,
+            missing_parts: embedded.count(&m.submodels)
+                + m.placements
+                    .iter()
+                    .filter(|p| !p.submodel.iter().any(|s| s.to_lowercase().ends_with(".dat")))
+                    .filter(|p| !matches!(index.part(&p.part), Ok(Some(_))))
+                    .count(),
             footprint: [style.footprint.width, style.footprint.length, style.footprint.height],
             exposed_per_100: style.exposed_per_100,
             shaping: style.shaping,
@@ -236,6 +304,73 @@ pub fn entries(
         });
     }
     Ok(out)
+}
+
+/// The parts a file carries inside itself (`0 FILE x.dat`, most often a part newer than the library), and how many
+/// times each of its models places one. The parser flattens them like submodels, so their drawn geometry is no part
+/// at all to the measures; this counts them from the file's structure instead.
+struct Embedded {
+    files: BTreeMap<String, Vec<String>>,
+    main: String,
+}
+
+impl Embedded {
+    fn of(text: &str) -> Self {
+        let mut files: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        let mut current: Option<String> = None;
+        let mut main = String::new();
+        for line in text.lines() {
+            if let Some(n) = line.trim().strip_prefix("0 FILE ") {
+                let n = n.trim().to_lowercase();
+                if main.is_empty() {
+                    main = n.clone();
+                }
+                files.entry(n.clone()).or_default();
+                current = Some(n);
+                continue;
+            }
+            let fields: Vec<&str> = line.split_whitespace().collect();
+            if fields.first() == Some(&"1")
+                && fields.len() > 14
+                && let Some(c) = &current
+            {
+                files
+                    .get_mut(c)
+                    .expect("current file")
+                    .push(fields[14..].join(" ").to_lowercase());
+            }
+        }
+        Self { files, main }
+    }
+
+    /// How many embedded parts a model places: through its submodels, or the main model's own lines when it has none.
+    fn count(&self, submodels: &[String]) -> usize {
+        if submodels.is_empty() {
+            return self.files.get(&self.main).map_or(0, |refs| {
+                refs.iter()
+                    .filter(|r| r.ends_with(".dat") && self.files.contains_key(*r))
+                    .count()
+            });
+        }
+        submodels.iter().map(|s| self.within(&s.to_lowercase(), 0)).sum()
+    }
+
+    fn within(&self, file: &str, depth: usize) -> usize {
+        let Some(refs) = self.files.get(file) else { return 0 };
+        if depth > 32 {
+            return 0;
+        }
+        refs.iter()
+            .filter(|r| self.files.contains_key(*r))
+            .map(|r| {
+                if r.ends_with(".dat") {
+                    1
+                } else {
+                    self.within(r, depth + 1)
+                }
+            })
+            .sum()
+    }
 }
 
 /// The validator's style measures for some placements: the same numbers `emmet check` gives for them.
@@ -285,8 +420,16 @@ pub fn build(
             }
         }
     }
-    out.sort_by(|a, b| (&a.set, &a.file, &a.submodel).cmp(&(&b.set, &b.file, &b.submodel)));
+    out.sort_by(|a, b| (&a.set, &a.file, &a.submodels).cmp(&(&b.set, &b.file, &b.submodels)));
     Ok((out, skipped))
+}
+
+impl Entry {
+    /// Whether the committed catalog lists it: a vehicle, a building, or another build. A set's figures and small
+    /// props are counted, not listed; nobody starts a build from them.
+    pub fn listed(&self) -> bool {
+        matches!(self.kind, Kind::Vehicle | Kind::Building | Kind::Other)
+    }
 }
 
 /// The catalog as JSON: an array with one entry a line, so a diff shows the models that changed.

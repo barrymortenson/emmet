@@ -5,8 +5,8 @@
 //!   cargo run -p emmet-it --bin catalog-official -- <data dir> <cache> <out catalog.json>
 //!
 //! The data dir needs the full LDraw library, its parts index, and the parts data pack (for the `newer` measure).
-//! Writes the catalog as JSON, one model a line inside its array, and prints the counts by kind and line, and every
-//! file it couldn't read.
+//! Writes the vehicles, buildings, and other builds as JSON, one model a line inside its array (figures and props are
+//! counted, not listed), and prints the counts by kind and line, and every file it couldn't read.
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -28,7 +28,8 @@ fn main() {
     let lib = LibFiles::probe(&data.ldraw());
     let pack = PartsData::open(&data).unwrap_or_else(|e| panic!("parts data: {e}"));
     let (entries, skipped) = catalog::build(&index, &lib, pack.as_ref(), cache).unwrap_or_else(|e| panic!("{e}"));
-    std::fs::write(out, catalog::to_json(&entries)).unwrap_or_else(|e| panic!("{}: {e}", out.display()));
+    let listed: Vec<catalog::Entry> = entries.iter().filter(|e| e.listed()).cloned().collect();
+    std::fs::write(out, catalog::to_json(&listed)).unwrap_or_else(|e| panic!("{}: {e}", out.display()));
     let mut counts: BTreeMap<(String, String), usize> = BTreeMap::new();
     for e in &entries {
         let line = e.theme.split(" > ").next().unwrap_or("").to_string();
@@ -37,13 +38,14 @@ fn main() {
             .or_default() += 1;
     }
     println!(
-        "{} models from {} files → {}",
+        "{} models from {} files, {} of them listed → {}",
         entries.len(),
         entries
             .iter()
             .map(|e| e.model_id)
             .collect::<std::collections::BTreeSet<_>>()
             .len(),
+        listed.len(),
         out.display()
     );
     for ((kind, line), n) in counts {

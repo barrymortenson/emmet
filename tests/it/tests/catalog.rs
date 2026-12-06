@@ -62,7 +62,7 @@ fn splits_a_set_into_its_models() {
     let patrol: Vec<(Option<&str>, Kind)> = entries
         .iter()
         .filter(|e| e.set == "4436-1")
-        .map(|e| (e.submodel.as_deref(), e.kind))
+        .map(|e| (e.submodels.first().map(String::as_str), e.kind))
         .collect();
     assert_eq!(
         patrol,
@@ -74,10 +74,7 @@ fn splits_a_set_into_its_models() {
             (Some("4436 - Prisoner.ldr"), Kind::Figure),
         ]
     );
-    let car = entries
-        .iter()
-        .find(|e| e.submodel.as_deref() == Some("4436 - Car.ldr"))
-        .unwrap();
+    let car = entries.iter().find(|e| e.submodels == ["4436 - Car.ldr"]).unwrap();
     assert_eq!(car.words, ["car", "city", "patrol", "police"]);
     assert_eq!((car.parts, car.footprint[0], car.footprint[1]), (61, 6.0, 13.6));
     // A set whose file holds one model is one entry, named by that model's submodel; a small car on wheels is still
@@ -85,7 +82,7 @@ fn splits_a_set_into_its_models() {
     let basic: Vec<(Option<&str>, Kind)> = entries
         .iter()
         .filter(|e| e.set == "544-1")
-        .map(|e| (e.submodel.as_deref(), e.kind))
+        .map(|e| (e.submodels.first().map(String::as_str), e.kind))
         .collect();
     assert_eq!(
         basic,
@@ -101,10 +98,7 @@ fn splits_a_set_into_its_models() {
 fn measures_match_check() {
     let data = shared_data_with_parts();
     let entries = build(data, &cache());
-    let car = entries
-        .iter()
-        .find(|e| e.submodel.as_deref() == Some("4436 - Car.ldr"))
-        .unwrap();
+    let car = entries.iter().find(|e| e.submodels == ["4436 - Car.ldr"]).unwrap();
     let text = std::fs::read_to_string(repo().join("tests/fixtures/official/4436-1.mpd")).unwrap();
     let mpd = catalog::submodel_mpd(&text, "4436 - Car.ldr").expect("the car's submodel");
     let dir = temp_dir("catalog-car");
@@ -169,4 +163,59 @@ fn a_second_run_writes_the_same_catalog() {
     let (index, lib, pack) = open(data);
     let (_, skipped) = catalog::build(&index, &lib, pack.as_ref(), &cache).unwrap();
     assert_eq!(skipped.len(), 1, "{skipped:?}");
+}
+
+/// A building's floors, each its own submodel standing on the one below, are one model; a build beside them isn't.
+#[test]
+fn floors_that_stand_on_each_other_are_one_model() {
+    // A 4 x 10 floor of 20 bricks 1 x 2 (3004), as a submodel; two of them, one on the other, and one 400 LDU away.
+    let mut floor = String::from("0 FILE floor.ldr\n0 floor\n");
+    for k in 0..20 {
+        let (x, z) = (20 * (k % 2) as i32 * 2 - 20, 20 * (k / 2) as i32 - 90);
+        floor.push_str(&format!("1 4 {x} 0 {z} 1 0 0 0 1 0 0 0 1 3004.dat\n"));
+    }
+    let text = format!(
+        "0 FILE main.ldr\n0 Main\n0 Author: A Builder [builder]\n0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt\n\
+         1 16 0 0 0 1 0 0 0 1 0 0 0 1 ground.ldr\n1 16 0 -24 0 1 0 0 0 1 0 0 0 1 upper.ldr\n\
+         1 16 400 0 0 1 0 0 0 1 0 0 0 1 shed.ldr\n{}{}{}",
+        floor.replace("floor.ldr", "ground.ldr"),
+        floor.replace("floor.ldr", "upper.ldr"),
+        floor.replace("floor.ldr", "shed.ldr"),
+    );
+    let (index, lib, pack) = open(shared_data_with_parts());
+    let set: catalog::CachedSet = serde_json::from_value(serde_json::json!({
+        "omr_id": 1, "set_num": "1-1", "name": "Street", "theme": "Town", "year": 2020,
+    }))
+    .unwrap();
+    let file: catalog::CachedFile =
+        serde_json::from_value(serde_json::json!({ "id": 1, "file": "1-1.mpd", "url": "x", "sha256": "x" })).unwrap();
+    let entries = catalog::entries(&index, &lib, pack.as_ref(), &set, &file, &text).unwrap();
+    let models: Vec<(Vec<String>, usize)> = entries.iter().map(|e| (e.submodels.clone(), e.parts)).collect();
+    assert_eq!(
+        models,
+        [
+            (vec!["ground.ldr".to_string(), "upper.ldr".to_string()], 40),
+            (vec!["shed.ldr".to_string()], 20),
+        ]
+    );
+    assert_eq!(entries[0].author, "A Builder [builder]");
+}
+
+/// A part the library lacks (here one the file carries inside itself) is counted, so the agent isn't offered a model
+/// it can't run.
+#[test]
+fn a_part_the_library_lacks_is_counted() {
+    let text = "0 FILE main.ldr\n0 Main\n0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt\n\
+                1 4 0 0 0 1 0 0 0 1 0 0 0 1 3004.dat\n1 4 0 -24 0 1 0 0 0 1 0 0 0 1 1-1 - new.dat\n\
+                0 FILE 1-1 - new.dat\n0 A newer part\n3 16 0 0 0 20 0 0 0 0 20\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 4-4edge.dat\n";
+    let (index, lib, pack) = open(shared_data_with_parts());
+    let set: catalog::CachedSet = serde_json::from_value(serde_json::json!({
+        "omr_id": 1, "set_num": "1-1", "name": "Wall", "theme": "Town", "year": 2020,
+    }))
+    .unwrap();
+    let file: catalog::CachedFile =
+        serde_json::from_value(serde_json::json!({ "id": 1, "file": "1-1.mpd", "url": "x", "sha256": "x" })).unwrap();
+    let entries = catalog::entries(&index, &lib, pack.as_ref(), &set, &file, text).unwrap();
+    let missing: Vec<usize> = entries.iter().map(|e| e.missing_parts).collect();
+    assert_eq!(missing.iter().sum::<usize>(), 1, "{missing:?}");
 }
