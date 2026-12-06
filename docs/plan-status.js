@@ -277,7 +277,7 @@ window.EMMET_STATUS = {
       note: "The guides and the doctrine now point at the shaping techniques; E5 adds the expert review to the loop and reruns rung E (H-30). Data gaps found: 6141 has no stud in LDCad's data, 30413 no top studs, 2429/2430 no hinge connectors."
     },
     "E5": { status: "in-progress", branch: "bmortenson/se5-expert-review", started: "2026-12-05" },
-    "E6": { status: "todo" },
+    "E6": { status: "todo", note: "Waits on the hand-built prototype that follows rung E's miss (decisions, 2026-12-06): if it reaches 6 of 8, the plan changes before E6 starts." },
     "6A": { status: "todo" },
     "6B": { status: "todo" },
     "7A": { status: "todo" },
@@ -319,7 +319,7 @@ window.EMMET_STATUS = {
     "H-25": { status: "not-needed", note: "Antigravity is out of the MVP (Barry 2026-10-26, D-43)" },
     "H-28": { status: "todo" },
     "H-29": { status: "todo" },
-    "H-30": { status: "waiting", date: "2026-12-05", note: "E1 baseline scored by Barry 2026-12-05 (docs/evals/2026-12-05-expert.md): work truck 4 of 8, pickup 1, police car 1, Bradbury 7. E5's after runs still to score." },
+    "H-30": { status: "done", date: "2026-12-06", note: "E1 baseline scored by Barry 2026-12-05 (docs/evals/2026-12-05-expert.md): work truck 4 of 8, pickup 1, police car 1, Bradbury 7. E5's after runs scored 2026-12-06 (docs/evals/2026-12-06-expert-after.md): 4, 3, 2, 5; rung E's bar not cleared." },
     "H-31": { status: "done", date: "2026-12-05", note: "Barry accepted all 40 candidates (expert-1 vehicles, expert-2 buildings and street)." },
     "H-32": { status: "done", date: "2026-12-05", note: "Barry approved D-57 to D-60 and answered Q-17 (local photos), Q-18 (hand sessions on his plan), and Q-19 (truck, pickup, Bradbury, police car); he let the agent merge the plan PR once CI is green. Lands with this PR." }
   },

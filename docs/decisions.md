@@ -1238,3 +1238,24 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   `bartizan`, `gnarled_tree`, `hover_stand`, `rounded_column`, and `rounded_pier_nose`; 32123a → 32123b, 73129 → 76537,
   3711 → 14696, and 3959 → 86208 in the display-bike, gear, and castle techniques. Each still validates clean; the
   Cottage's snapshots change only in those part numbers.
+- **Rung E after didn't clear its bar** (docs/evals/2026-12-06-expert-after.md; Barry's scores, H-30, 2026-12-06):
+  expert style rose on no subject, the mean total rose 0.25 of 8 (3.25 to 3.5), and the Bradbury Building fell from 7
+  to 5. Exposed studs fell on every subject, but nothing moved expert style. As E5's prompt asks, the work stopped and
+  the report went to Barry before anything else changed.
+- **A rethink, not more of the same** (Barry, 2026-12-06, on a decision page after the report): research into official
+  vehicles and buildings across LEGO's lines, and into AI and expert-builder methods, found the failure is
+  composition. Nothing fixes the scale and the silhouette before the detail; the after vehicles are about 1.5 times
+  official size (a City car is 6 x 16, a City truck about 20 long, from LEGO's product pages); official sets start
+  from a platform (a one-piece chassis, mudguards, and wheels), and buildings put depth and a focal corner before
+  texture. The proposal: a design sheet checked before detail, expert platforms Barry approves, rules for each
+  section, and a separate critic. Barry chose:
+  - **Prototype by hand first** (over rewriting the plan now): the pickup and the police car built the proposed way,
+    by hand, and scored by Barry. Only if they reach 6 of 8 does the plan change and the tooling get built. E6 waits.
+  - **Official set models may be measured and shown** (over measuring only, and over D-48 as it stood): Emmet may
+    read LDraw's OMR models of official sets for size tables (length, width, wheelbase, height for each line and
+    subject) and may show the agent a render of the closest official model while it designs, credited by set number
+    and the model's license. No OMR geometry, technique, or file goes into the repo or into a build; D-48 stands for
+    techniques.
+  - **Vehicles first** (over both together, and buildings first).
+  - **E5 merges as built** (over holding it and over dropping the warnings now): the compare tool serves any approach;
+    the four style warnings stay until the new approach replaces them with proportion checks.
