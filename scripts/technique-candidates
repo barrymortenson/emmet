@@ -12,6 +12,10 @@
 //     <data dir> <mine dir> <models>…
 //   scripts/technique-candidates <batch> <mine dir> <data dir>
 //
+// Phase E's batches (expert-1, expert-2, …; session E4, H-31) aren't mined: techniques are never derived from OMR
+// files (D-54). Pass - for the mine dir; each card shows the set feature the sketch copies the look of (`feature`) and
+// how many sets since 2015 use its key parts (`sets`, from the parts data pack's part_use, written into the batch file).
+//
 // The pictures are of Emmet's own sketches, never of official models (D-48, ADR 0003). Needs a debug build and the
 // app for render mode (cargo build -p emmet-cli; just build-app).
 
@@ -28,8 +32,15 @@ if (!batch || !mine || !data || !/^[a-z0-9-]+$/.test(batch)) {
 }
 const DIR = join(ROOT, "docs/techniques/candidates");
 const candidates = JSON.parse(readFileSync(join(DIR, `${batch}.json`), "utf8"));
-const matches = JSON.parse(readFileSync(join(mine, "matches.json"), "utf8"));
-const { models, sets: setCount } = JSON.parse(readFileSync(join(mine, "motifs.json"), "utf8"));
+const expert = batch.startsWith("expert-");
+if (expert !== (mine === "-")) {
+  console.error("technique-candidates: an expert-N batch takes - for the mine dir, and only it does");
+  process.exit(2);
+}
+const matches = expert ? {} : JSON.parse(readFileSync(join(mine, "matches.json"), "utf8"));
+const { models, sets: setCount } = expert
+  ? { models: [], sets: 0 }
+  : JSON.parse(readFileSync(join(mine, "motifs.json"), "utf8"));
 const byFile = new Map(models.map((m) => [m.file, m]));
 const emmet = join(ROOT, "target/debug/emmet");
 const run = (...args) => execFileSync(emmet, ["--data-dir", data, ...args], { stdio: ["ignore", "pipe", "inherit"] });
@@ -85,9 +96,40 @@ try {
 
 // Batches 1 to 5 were session 3C's (H-22); later ones are 3D's, from all of Barry's instruction books (H-26).
 const later = Number(batch.replace(/\D/g, "")) >= 6;
-const [session, step] = later ? ["3D", "H-26"] : ["3C", "H-22"];
+const [session, step] = expert ? ["E4", "H-31"] : later ? ["3D", "H-26"] : ["3C", "H-22"];
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
-const card = (c, i) => {
+const card = (c, i) => (expert ? expertCard(c, i) : minedCard(c, i));
+const pick = (c, i) => `<div class="pick" role="radiogroup" aria-label="Decision for ${esc(c.name)}">
+      <label><input type="radio" name="d${i + 1}" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d${i + 1}" value="reject"> Reject</label>
+      <input type="text" name="note${i + 1}" placeholder="Note (optional)" aria-label="Note for ${esc(c.name)}">
+    </div>`;
+const shotOf = (c) =>
+  existsSync(join(shots, `${c.name}.png`))
+    ? `<img src="${batch}/${c.name}.png" alt="A sketch of ${esc(c.name)}" width="320" height="320">`
+    : "<p>No sketch yet</p>";
+const expertCard = (c, i) => {
+  const sets = (c.sets || [])
+    .map((p) => `<code>${esc(p.id)}</code> ${esc(p.name)}: ${p.all} sets${p.family ? `, ${p.family_sets} ${esc(p.family)}` : ""}`)
+    .join("<br>");
+  return `<section class="card" data-n="${i + 1}">
+  <div class="shot">${shotOf(c)}</div>
+  <div class="body">
+    <h2><span class="n">${i + 1}</span> <code>${esc(c.name)}</code></h2>
+    <p>${esc(c.title)}</p>
+    <p class="feature"><b>The set feature:</b> ${esc(c.feature)}</p>
+    <p class="why">${esc(c.why)}</p>
+    ${c.note ? `<p class="note"><b>Note:</b> ${esc(c.note)}</p>` : ""}
+    <dl>
+      <dt>Parameters</dt><dd>${c.params.map((p) => `<code>${esc(p)}</code>`).join(", ")}</dd>
+      <dt>Key parts</dt><dd>${sets || c.signature.map((p) => `<code>${esc(p)}</code>`).join(" + ")}</dd>
+      <dt>Sketch</dt><dd><a href="${batch}/${c.name}.py"><code>${batch}/${c.name}.py</code></a></dd>
+    </dl>
+    ${pick(c, i)}
+  </div>
+</section>`;
+};
+const minedCard = (c, i) => {
   const m = matches[c.name];
   if (!m || JSON.stringify(m.signature) !== JSON.stringify(c.signature)) {
     console.error(`technique-candidates: matches.json is stale for ${c.name}; run mine-techniques --query again`);
@@ -159,12 +201,18 @@ const html = `<!doctype html>
 <body>
 <header>
   <h1>Technique candidates: ${esc(batch)}</h1>
-  <p>${candidates.length} candidates for Emmet's technique library (session ${session}, ${step}). Each was found in your instruction
+  ${expert ? `<p>${candidates.length} candidates for Emmet's shaping library (session E4, H-31): the features that make a
+  current City or Creator set look like one. Each picture is a render of my sketch in Emmet's DSL, which validates with
+  no findings on the full library, beside the set feature it copies the look of. The methods are from general building
+  knowledge, your set photos, and the web research; nothing is taken from a model's file (D-48, D-54). The set counts
+  are sets since 2015 that use the part, from the parts data pack. Every candidate starts as Accept: switch the ones you
+  don't want, add a note if it helps (what to change, what looks wrong), then copy your answers and paste them to
+  Claude. Accepted ones become techniques with tests; rejected ones are dropped.</p>` : `<p>${candidates.length} candidates for Emmet's technique library (session ${session}, ${step}). Each was found in your instruction
   books and ranked by how widely official models in the LDraw OMR join its key parts (${setCount} sets mined). Each
   picture is a render of my sketch of it in Emmet's DSL, which validates with no findings; an accepted sketch becomes
   the technique, with its tests and render, and a rejected one is dropped. Nothing is taken from the models' files or
   the books' pages (D-48). Every candidate starts as Accept: switch the ones you don't want,
-  add a note if it helps, then copy your answers and paste them to Claude.</p>
+  add a note if it helps, then copy your answers and paste them to Claude.</p>`}
 </header>
 ${candidates.map(card).join("\n")}
 <footer><button type="button" id="copy">Copy my answers</button><span id="done" aria-live="polite"></span></footer>

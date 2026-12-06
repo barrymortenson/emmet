@@ -560,7 +560,7 @@ class Model:
         if what == "Model.hinge" and targets[0].kind not in _connect.TURNING:
             raise EmmetError(
                 "MODEL_EXEC_FAILED",
-                f"{targets[0].id}'s {targets[0].name} is a {targets[0].kind}, which doesn't turn.",
+                f"{targets[0].id}'s {targets[0].name} is {_connect._a(targets[0].kind)}, which doesn't turn.",
                 "Hinge onto fingers, a clip, or a bar; Model.mount places by studs.",
                 rel,
                 line,
