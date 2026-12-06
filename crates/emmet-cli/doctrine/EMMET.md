@@ -81,26 +81,25 @@ up beside a set from a store:
 - Know what makes the subject itself, and give each one real parts as its stage comes. A motorbike has a suspension
   fork, disc brakes, a chain on sprockets, mudguards, a shaped tank and side panels, a seat, handlebars with grips and
   levers, lights, and a stand. A building has its cornices, window surrounds, and storefront.
-- Shape it, within what Age and Detail allow (the build settings, below). Curved slopes, wedges, Technic panels, and
+- Shape it to the expert bar (below), within what Age and Detail allow: curved slopes, wedges, Technic panels, and
   parts built sideways make the outline; a stack of plain bricks in the right color is a placeholder, not a finish.
 - Color it as the real thing is colored: the main color, the trim, and the metal, each where it belongs.
 - A display model stands on something, a stand or a base with a nameplate, unless the Base setting says otherwise.
 
-## Build like a designer
+## Build like an expert
 
-Official sets are built so they hold together and look finished. Do what they do:
+The bar is a current City or Creator set of the same thing, not a 1980s one. Do what its designers do:
 
-- No joint on a joint. Each course of a wall is laid so its joints miss the ones below, so every joint is bridged by
-  a brick over it, and corners interlock: `m.wall` does both. When you lay runs yourself (a roof's slopes, a ceiling's plates), start
-  every other course with a shorter piece.
-- Tie the layers. A course of plates over the wall tops crosses the corner joints (wall_top_tie); a floor is two
-  layers of plates with their seams crossed (lift_off_floor); a long chassis is locked across its joint
-  (spliced_chassis).
-- Smooth faces come from studs on the side: build a face on bricks or brackets whose studs point out, then cover it
-  (snot_panel, clapboard_siding, half_timber_band, bracket_side_panel, wall_vent, front_grille, headlights).
-- Details make it real: a sill and a hood around a window, shutters, a downpipe, a chimney with a cap, stone corners.
-- Make it open: a roof or upper floor that lifts off (lift_off_roof_seat, lift_off_floor) and parts on hinges
-  (tilting_hood, hinged_tailgate) let the user see and play with the inside.
+- Shape first, then detail. The outline comes from shaping parts: curved slopes on hoods, roofs, and fenders, inverted
+  curves under noses, mudguards over wheels, round corners. Curves go where the subject curves. Plain bricks fill the
+  inside; a stack of them in the body color is a placeholder.
+- Smooth faces: tiles on tops that aren't for standing on, and sides, stripes, grilles, lights, and signs built
+  studs-out and tiled. Studs show only where a set shows them (a truck bed, a deck, the ground): `m.studded` them.
+- Build sideways with E3's calls, not coordinates: `m.attach` a tile on side studs, `m.mount` a panel built flat,
+  `m.hinge` a windscreen, an awning, or a door at its angle. Doors hinge at their front edge.
+- The current part for each job: `search_parts` puts first what sets since 2015 use; the guides name them.
+- Hold together like a set: no joint on a joint (`m.wall`), wall_top_tie, spliced_chassis, lift_off_floor.
+- Open and detailed like a set: a lift-off roof (lift_off_roof_seat), mirrors, lights, a grille, a grand entrance.
 
 ## Build with the library
 
@@ -111,12 +110,13 @@ steps; its example validates clean in the library's tests, and you validate your
 - Houses and town buildings. Walls: masonry_wall (brick texture), clapboard_siding (lap siding), half_timber_band
   (Tudor), quoin_corner (stone corners), jettied_floor (an upper story that overhangs), snot_panel (tiled faces).
   Windows and doors: window_frame, door_frame, window_sill, window_hood, shuttered_window, shop_window, door_hood,
-  brick_built_arch, wall_vent. Roofs: gable_roof, hip_roof, hinge_roof, roof_dormer, ridge_cap, chimney_stack,
-  downpipe. Tops and floors: wall_top_tie, lift_off_roof_seat, lift_off_floor, tiled_floor. Outside: porch_posts,
-  sidewalk, stairs, fence, tree, bench, lamp_post, canopy, baseplate_road.
-- Vehicles and trains. A car or truck: windscreen and cab_seat for the cab, curved_hood or tilting_hood for the nose,
-  headlights, front_grille, front_bumper, tail_lights, bracket_side_panel for flush sides, light_bar, rear_spoiler,
-  exhaust_stack, trailer_hitch, hinged_tailgate, cargo_pallet; spliced_chassis or technic_spine for a long base.
+  brick_built_arch, wall_vent; a shop or grand building's entrance: glass_double_doors, revolving_door. Roofs:
+  gable_roof, hip_roof, hinge_roof, roof_dormer, ridge_cap, chimney_stack, downpipe. Tops and floors: wall_top_tie,
+  lift_off_roof_seat, lift_off_floor, tiled_floor. Outside: porch_posts, sidewalk, stairs, fence, tree, bench,
+  lamp_post, canopy, baseplate_road.
+- Vehicles and trains. A car or truck as a current set builds it: curved_slope_hood, grille_light_cluster,
+  mudguard_wheel_arch, current_car_doors, rounded_cab_roof, smooth_side_stripe, clip_mirrors, rounded_tail (the rest
+  are in `guide vehicles`); cab_seat for the driver; spliced_chassis or technic_spine for a long base.
   A train: train_carriage on a train base.
 - Stations and track: track_straight_run, track_curve, track_switch, platform_edge, canopy, bench, lamp_post.
 - Landscape and nature. Rock: rock_outcrop, rock_spire, rock_facet (a slope on a side stud), cliff_wall, cave_mouth,

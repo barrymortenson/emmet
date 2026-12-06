@@ -1,0 +1,1094 @@
+[
+ {
+  "name": "revolving_door",
+  "title": "A grand entrance's revolving door: a glass drum standing half out of the wall, four glass wings in a pinwheel around a center post, glass sides, and a tiled canopy cap that the wall above stands on.",
+  "why": "Hotels, banks and department stores: the grand entrance Barry asked for in place of a plain single door.",
+  "feature": "The revolving glass door of a hotel or department store under its canopy, as on the grander modular buildings.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "offset",
+   "color",
+   "post",
+   "glass",
+   "canopy",
+   "title"
+  ],
+  "signature": [
+   "3941",
+   "3065",
+   "59349"
+  ],
+  "view": "iso",
+  "note": "A static drum: turntables carry no connectors the validator can join, so a 3680/3679 stack always reads as floating. The wings are clear 1 x 2 bricks, the sides are 1 x 6 x 5 glass panels, and the drum keeps clear an approach in front of it and behind it.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "3941",
+    "name": "Brick 2 x 2 Round without Reinforcement",
+    "all": 2045,
+    "family": "modular",
+    "family_sets": 7
+   },
+   {
+    "id": "3065",
+    "name": "Brick 1 x 2 without Centre Stud",
+    "all": 578,
+    "family": "modular",
+    "family_sets": 5
+   },
+   {
+    "id": "59349",
+    "name": "Panel 1 x 6 x 5",
+    "all": 417,
+    "family": "modular",
+    "family_sets": 1
+   }
+  ]
+ },
+ {
+  "name": "glass_double_doors",
+  "title": "A shop's main entrance: two glass doors in white frames, set half a stud back on jumper plates, with a glass transom over them and a tiled landing in front.",
+  "why": "A shop's main entrance, where a single plain door looks too small.",
+  "feature": "The glass double doors of a current City shop or the modular buildings' ground floors.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "offset",
+   "color",
+   "frame_color",
+   "glass",
+   "step_color",
+   "title"
+  ],
+  "signature": [
+   "60596",
+   "60616b",
+   "15573",
+   "3065"
+  ],
+  "view": "iso",
+  "note": "The wall stands on a one-plate plinth course so the jumpers can set the doors back. It keeps its own clear boxes, because the frames sit half a stud behind the wall line.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "60596",
+    "name": "Door 1 x 4 x 6 Frame",
+    "all": 648,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "60616b",
+    "name": "Door 1 x 4 x 6 Smooth with Chamfered Handle Plinth",
+    "all": 302,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "15573",
+    "name": "Plate 1 x 2 with Groove with 1 Centre Stud, without Understud",
+    "all": 3796,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "3065",
+    "name": "Brick 1 x 2 without Centre Stud",
+    "all": 578,
+    "family": "modular",
+    "family_sets": 5
+   }
+  ]
+ },
+ {
+  "name": "grand_portico_entrance",
+  "title": "A front door raised on three steps between two round columns, under an entablature and a low pediment.",
+  "why": "Banks, museums, hotels and town halls.",
+  "feature": "The classical portico of a bank or a civic building, as in the grander modular buildings.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "color",
+   "stone",
+   "door_color",
+   "title"
+  ],
+  "signature": [
+   "3941",
+   "3040b",
+   "60596",
+   "60623"
+  ],
+  "view": "iso",
+  "note": "Uses door_frame for the wall and the door; the columns stand outside the door's clear way.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "3941",
+    "name": "Brick 2 x 2 Round without Reinforcement",
+    "all": 2045,
+    "family": "modular",
+    "family_sets": 7
+   },
+   {
+    "id": "3040b",
+    "name": "Slope Brick 45 2 x 1",
+    "all": 1838,
+    "family": "modular",
+    "family_sets": 9
+   },
+   {
+    "id": "60596",
+    "name": "Door 1 x 4 x 6 Frame",
+    "all": 648,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "60623",
+    "name": "Door 1 x 4 x 6 with 4 Panes and Stud Handle",
+    "all": 173,
+    "family": "modular",
+    "family_sets": 9
+   }
+  ]
+ },
+ {
+  "name": "arched_entrance",
+  "title": "A door set half a stud back under a stone arch, with stone jambs, a glass fanlight in the arch, and a keystone over it.",
+  "why": "Townhouses, older shops and classic facades.",
+  "feature": "The arched, set-back front door of a townhouse in the older modular buildings.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "offset",
+   "color",
+   "stone",
+   "door_color",
+   "glass",
+   "title"
+  ],
+  "signature": [
+   "15254",
+   "60596",
+   "60623",
+   "3005"
+  ],
+  "view": "iso",
+  "note": "Needs 9 rows or more.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "15254",
+    "name": "Arch 1 x 6 x 2 with Thin Top",
+    "all": 420,
+    "family": "modular",
+    "family_sets": 7
+   },
+   {
+    "id": "60596",
+    "name": "Door 1 x 4 x 6 Frame",
+    "all": 648,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "60623",
+    "name": "Door 1 x 4 x 6 with 4 Panes and Stud Handle",
+    "all": 173,
+    "family": "modular",
+    "family_sets": 9
+   },
+   {
+    "id": "3005",
+    "name": "Brick 1 x 1",
+    "all": 2889,
+    "family": "modular",
+    "family_sets": 12
+   }
+  ]
+ },
+ {
+  "name": "entrance_canopy",
+  "title": "A flat canopy over a door: a plate slab built into the wall course over the door, reaching 3 studs out, with a smooth tile fascia on brackets along its front and tiles on top.",
+  "why": "Offices and modern shops, the entrance canopy figures walk under.",
+  "feature": "The cantilevered canopy over a current City shop's or office's entrance.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "offset",
+   "color",
+   "canopy",
+   "edge",
+   "door_color",
+   "title"
+  ],
+  "signature": [
+   "99780",
+   "2431",
+   "60596"
+  ],
+  "view": "iso",
+  "note": "The slab starts exactly at the top of door_frame's clear way. The fascia tiles go on with m.attach.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "99780",
+    "name": "Bracket 1 x 2 - 1 x 2 Up",
+    "all": 2303,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "2431",
+    "name": "Tile 1 x 4 with Groove",
+    "all": 2920,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "60596",
+    "name": "Door 1 x 4 x 6 Frame",
+    "all": 648,
+    "family": "modular",
+    "family_sets": 12
+   }
+  ]
+ },
+ {
+  "name": "studs_out_shop_sign",
+  "title": "A shop's name board across its fascia: a tiled panel built flat and mounted on side-stud bricks in the wall, framed at its ends, with lettering tiles where a set's sticker would go.",
+  "why": "Every shopfront's name board.",
+  "feature": "The studs-out name board across a City shop's fascia.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "color",
+   "frame",
+   "sign",
+   "text",
+   "title"
+  ],
+  "signature": [
+   "30414",
+   "3034",
+   "3068b",
+   "3070b"
+  ],
+  "view": "iso",
+  "note": "Uses E3's m.mount onto the end side studs of 1 x 4 side-stud bricks. Length is 8 or 12. The lettering is alternating 1 x 1 tiles.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "30414",
+    "name": "Brick 1 x 4 with Studs on Side",
+    "all": 1390,
+    "family": "modular",
+    "family_sets": 11
+   },
+   {
+    "id": "3034",
+    "name": "Plate 2 x 8",
+    "all": 2211,
+    "family": "modular",
+    "family_sets": 11
+   },
+   {
+    "id": "3068b",
+    "name": "Tile 2 x 2 with Groove",
+    "all": 2688,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "3070b",
+    "name": "Tile 1 x 1 with Groove",
+    "all": 2711,
+    "family": "modular",
+    "family_sets": 12
+   }
+  ]
+ },
+ {
+  "name": "striped_awning",
+  "title": "An awning of curved slopes in two alternating colors, built flat and hinged down from the wall on click hinges.",
+  "why": "Cafes, grocers and market stalls.",
+  "feature": "The striped awning over a City cafe's or bakery's shopfront.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "angle",
+   "stripes",
+   "color",
+   "title"
+  ],
+  "signature": [
+   "44301b",
+   "44302b",
+   "15068",
+   "3068b"
+  ],
+  "view": "iso",
+  "note": "Uses E3's m.hinge; a positive angle tilts it down (25 by default). The curved front edge stands in for a valance.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "44301b",
+    "name": "Hinge Plate 1 x 2 Locking without Groove with Single Finger on End Vertical",
+    "all": 381,
+    "family": "modular",
+    "family_sets": 1
+   },
+   {
+    "id": "44302b",
+    "name": "Hinge Plate 1 x 2 Locking with Dual Finger on End Vertical without Groove on Short Side",
+    "all": 28,
+    "family": "modular",
+    "family_sets": 1
+   },
+   {
+    "id": "15068",
+    "name": "Slope Brick Curved 2 x 2 x 0.667",
+    "all": 2916,
+    "family": "modular",
+    "family_sets": 11
+   },
+   {
+    "id": "3068b",
+    "name": "Tile 2 x 2 with Groove",
+    "all": 2688,
+    "family": "modular",
+    "family_sets": 12
+   }
+  ]
+ },
+ {
+  "name": "rounded_building_corner",
+  "title": "A shop's corner rounded off in 4 x 4 round corner bricks, with bands of a trim color around the curve and along both walls in a running bond.",
+  "why": "Corner shops and streamlined modern buildings.",
+  "feature": "The rounded street corner of a City shop or a corner modular.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "depth",
+   "rows",
+   "bands",
+   "color",
+   "trim",
+   "title"
+  ],
+  "signature": [
+   "48092"
+  ],
+  "view": "iso",
+  "note": "Front-left corner only. 48092 was never made in trans-clear, so there's no curved glass corner; the trim bands stand in.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "48092",
+    "name": "Brick 4 x 4 Corner Round",
+    "all": 358,
+    "family": "modular",
+    "family_sets": 3
+   }
+  ]
+ },
+ {
+  "name": "modern_shop_window",
+  "title": "A shopfront's display windows: tall glass in slim frames between round pilasters, over a low bulkhead with a tiled sill, under a lintel band.",
+  "why": "The ground floor of shops, cafes and offices.",
+  "feature": "The tall display windows of a current City shop or a modular building's ground floor.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "panes",
+   "color",
+   "frame",
+   "glass",
+   "trim",
+   "title"
+  ],
+  "signature": [
+   "60596",
+   "57895",
+   "3062b"
+  ],
+  "view": "iso",
+  "note": "Length is 5 * panes + 1.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "60596",
+    "name": "Door 1 x 4 x 6 Frame",
+    "all": 648,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "57895",
+    "name": "Glass for Window 1 x 4 x 6",
+    "all": 229,
+    "family": "modular",
+    "family_sets": 9
+   },
+   {
+    "id": "3062b",
+    "name": "Brick 1 x 1 Round with Hollow Stud",
+    "all": 2579,
+    "family": "modular",
+    "family_sets": 12
+   }
+  ]
+ },
+ {
+  "name": "storefront_pilasters",
+  "title": "Flat pilasters a plate proud of a shop's wall: tiled strips built flat and mounted studs-out on brackets in the wall's plinth, so the front has depth and its bays read.",
+  "why": "Flat shopfronts that need rhythm and depth.",
+  "feature": "The proud pilasters that divide a modular building's front into bays.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "every",
+   "color",
+   "trim",
+   "title"
+  ],
+  "signature": [
+   "99780",
+   "3034"
+  ],
+  "view": "iso",
+  "note": "Uses E3's m.mount onto each bracket's two side studs. Each pilaster is 20 plates tall.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "99780",
+    "name": "Bracket 1 x 2 - 1 x 2 Up",
+    "all": 2303,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "3034",
+    "name": "Plate 2 x 8",
+    "all": 2211,
+    "family": "modular",
+    "family_sets": 11
+   }
+  ]
+ },
+ {
+  "name": "tiled_sidewalk_curb",
+  "title": "A City sidewalk along a street: smooth tiles on plates with a sloped curb lip on the road side, and jumper plates left where a lamp, a bench, or a hydrant will stand.",
+  "why": "Street edges of City and modular layouts, ready for street furniture on the jumpers' center studs.",
+  "feature": "The raised tiled sidewalk with a sloped curb along the road, as on current City road plates and street sets.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "depth",
+   "paving",
+   "curb",
+   "spots"
+  ],
+  "signature": [
+   "85984",
+   "87079",
+   "3068b",
+   "15573"
+  ],
+  "view": "iso",
+  "note": "The smoother, modern version of sidewalk: tiled, not studded, with a sloped curb lip. It sits 2 plates above the road.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "85984",
+    "name": "Slope Brick 31 1 x 2 x 0.667",
+    "all": 3083,
+    "family": "modular",
+    "family_sets": 11
+   },
+   {
+    "id": "87079",
+    "name": "Tile 2 x 4",
+    "all": 2595,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "3068b",
+    "name": "Tile 2 x 2 with Groove",
+    "all": 2688,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "15573",
+    "name": "Plate 1 x 2 with Groove with 1 Centre Stud, without Understud",
+    "all": 3796,
+    "family": "modular",
+    "family_sets": 12
+   }
+  ]
+ },
+ {
+  "name": "curved_curb_corner",
+  "title": "The rounded outside corner of a sidewalk where two streets meet: a round-cornered plate under a round-cornered tile, so the curb sweeps around the corner.",
+  "why": "Street corners between two runs of sidewalk, at the same 2-plate height.",
+  "feature": "The rounded sidewalk corners of current City road plates and street corners.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "corner",
+   "paving"
+  ],
+  "signature": [
+   "30565",
+   "3477",
+   "25269",
+   "98138"
+  ],
+  "view": "iso",
+  "note": "4 x 4 only.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "30565",
+    "name": "Plate 4 x 4 with Corner Round",
+    "all": 700,
+    "family": "modular",
+    "family_sets": 4
+   },
+   {
+    "id": "3477",
+    "name": "Tile 4 x 4 Corner Round Type 2",
+    "all": 0,
+    "family": "modular",
+    "family_sets": 0
+   },
+   {
+    "id": "25269",
+    "name": "Tile 1 x 1 Corner Round",
+    "all": 2010,
+    "family": "modular",
+    "family_sets": 10
+   },
+   {
+    "id": "98138",
+    "name": "Tile 1 x 1 Round with Groove",
+    "all": 3145,
+    "family": "modular",
+    "family_sets": 11
+   }
+  ]
+ },
+ {
+  "name": "modern_street_lamp",
+  "title": "A slim City street lamp: a round post on a round foot, a short arm over the street, the lamp under the arm's end looking down, capped with a curved slope.",
+  "why": "Lamps along a City sidewalk or square.",
+  "feature": "The slim arm-over street lamps of current City street scenes.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "height",
+   "facing",
+   "color",
+   "light"
+  ],
+  "signature": [
+   "18674",
+   "3062b",
+   "3023b",
+   "85861",
+   "11477"
+  ],
+  "view": "iso",
+  "note": "The modern alternative to lamp_post, which is a cone on a post.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "18674",
+    "name": "Plate 2 x 2 Round with 1 Centre Stud",
+    "all": 1947,
+    "family": "modular",
+    "family_sets": 11
+   },
+   {
+    "id": "3062b",
+    "name": "Brick 1 x 1 Round with Hollow Stud",
+    "all": 2579,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "3023b",
+    "name": "Plate 1 x 2",
+    "all": 5303,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "85861",
+    "name": "Plate 1 x 1 Round with Open Stud",
+    "all": 2466,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "11477",
+    "name": "Slope Brick Curved 2 x 1",
+    "all": 3217,
+    "family": "modular",
+    "family_sets": 10
+   }
+  ]
+ },
+ {
+  "name": "street_furniture",
+  "title": "Small City street furniture: a bollard, a fire hydrant, a trash can, a bike rack, or a bench, each a few current parts on one or two studs.",
+  "why": "Filling a sidewalk's jumper spots and edges so a street looks used.",
+  "feature": "The bollards, hydrants, bins, bike racks, and benches along current City sidewalks.",
+  "params": [
+   "kind",
+   "x",
+   "y",
+   "z",
+   "facing",
+   "color"
+  ],
+  "signature": [
+   "3062b",
+   "92926",
+   "6187",
+   "99780"
+  ],
+  "view": "iso",
+  "note": "The bench keeps a seated figure's room clear. The existing bench technique does a fuller bench.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "3062b",
+    "name": "Brick 1 x 1 Round with Hollow Stud",
+    "all": 2579,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "92926",
+    "name": "Container 2 x 2 Rubbish Bin with 4 Cover Holders",
+    "all": 101,
+    "family": "modular",
+    "family_sets": 2
+   },
+   {
+    "id": "6187",
+    "name": "Bar 1 x 4 x 2",
+    "all": 113,
+    "family": "modular",
+    "family_sets": 1
+   },
+   {
+    "id": "99780",
+    "name": "Bracket 1 x 2 - 1 x 2 Up",
+    "all": 2303,
+    "family": "modular",
+    "family_sets": 12
+   }
+  ]
+ },
+ {
+  "name": "fluted_snot_column",
+  "title": "A square fluted column: long tiles hung studs-out on all four faces of a core of bricks with studs on four sides, on a tiled base under a tiled capital.",
+  "why": "Porticoes, grand entrances, and civic facades.",
+  "feature": "The fluted columns of the porticoes and civic entrances on modular buildings.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "segments",
+   "color"
+  ],
+  "signature": [
+   "4733",
+   "6636",
+   "11212"
+  ],
+  "view": "iso",
+  "note": "Each 1 x 6 tile goes on three side studs through one attach call.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "4733",
+    "name": "Brick 1 x 1 with Studs on Four Sides",
+    "all": 749,
+    "family": "modular",
+    "family_sets": 7
+   },
+   {
+    "id": "6636",
+    "name": "Tile 1 x 6",
+    "all": 2092,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "11212",
+    "name": "Plate 3 x 3",
+    "all": 1007,
+    "family": "modular",
+    "family_sets": 7
+   }
+  ]
+ },
+ {
+  "name": "snot_masonry_quoins",
+  "title": "A stone-clad wall front: tiles hung studs-out on bricks with studs on the side in running bond, with quoins at both ends, long and short in turn, in a second shade.",
+  "why": "Stone ground floors, plinths, and corners on modular facades.",
+  "feature": "The studs-out stone cladding and corner quoins of modular buildings' ground floors.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "wall",
+   "stone",
+   "quoin"
+  ],
+  "signature": [
+   "30414",
+   "11211",
+   "2431",
+   "3069b",
+   "3070b"
+  ],
+  "view": "iso",
+  "note": "The flat-wall alternative to quoin_corner, which wraps an outside corner.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "30414",
+    "name": "Brick 1 x 4 with Studs on Side",
+    "all": 1390,
+    "family": "modular",
+    "family_sets": 11
+   },
+   {
+    "id": "11211",
+    "name": "Brick 1 x 2 with Two Studs on One Side",
+    "all": 2255,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "2431",
+    "name": "Tile 1 x 4 with Groove",
+    "all": 2920,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "3069b",
+    "name": "Tile 1 x 2 with Groove",
+    "all": 3840,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "3070b",
+    "name": "Tile 1 x 1 with Groove",
+    "all": 2711,
+    "family": "modular",
+    "family_sets": 12
+   }
+  ]
+ },
+ {
+  "name": "window_surround_frame",
+  "title": "A window set in a wall with a raised surround: tiles hung studs-out for a sill, a lintel, and jamb blocks, so the window reads framed and deep.",
+  "why": "Every modular facade window, instead of flush holes.",
+  "feature": "The raised window surrounds of modular buildings.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "wall",
+   "trim",
+   "frame",
+   "glass"
+  ],
+  "signature": [
+   "60592",
+   "60601",
+   "30414",
+   "87087",
+   "2431",
+   "3070b"
+  ],
+  "view": "iso",
+  "note": "",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "60592",
+    "name": "Window 1 x 2 x 2 without Sill",
+    "all": 551,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "60601",
+    "name": "Glass for Window 1 x 2 x 2 without Sill",
+    "all": 372,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "30414",
+    "name": "Brick 1 x 4 with Studs on Side",
+    "all": 1390,
+    "family": "modular",
+    "family_sets": 11
+   },
+   {
+    "id": "87087",
+    "name": "Brick 1 x 1 with Stud on 1 Side",
+    "all": 2141,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "2431",
+    "name": "Tile 1 x 4 with Groove",
+    "all": 2920,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "3070b",
+    "name": "Tile 1 x 1 with Groove",
+    "all": 2711,
+    "family": "modular",
+    "family_sets": 12
+   }
+  ]
+ },
+ {
+  "name": "inverted_cornice",
+  "title": "A roofline cornice: studs-out dentils under inverted slopes carrying a tiled cap a stud out over the facade.",
+  "why": "Finishing the top of every modular facade with a shadow line.",
+  "feature": "The projecting dentil cornices at the rooflines of modular buildings.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "wall",
+   "trim"
+  ],
+  "signature": [
+   "30414",
+   "3070b",
+   "3665b"
+  ],
+  "view": "iso",
+  "note": "The projecting, studs-out version of wall_top_cornice, which is a flat cap band.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "30414",
+    "name": "Brick 1 x 4 with Studs on Side",
+    "all": 1390,
+    "family": "modular",
+    "family_sets": 11
+   },
+   {
+    "id": "3070b",
+    "name": "Tile 1 x 1 with Groove",
+    "all": 2711,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "3665b",
+    "name": "Slope Brick 45 2 x 1 Inverted with Inner Stopper Ring",
+    "all": 1428,
+    "family": "modular",
+    "family_sets": 10
+   }
+  ]
+ },
+ {
+  "name": "window_flower_box",
+  "title": "A planter hung under a window: brackets on the wall's side studs forming a shelf a stud out, a brick box on it, and flowers.",
+  "why": "Window boxes on houses, cafes, and apartments.",
+  "feature": "The flower boxes under the windows of modular buildings.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "box",
+   "flowers",
+   "leaves",
+   "wall"
+  ],
+  "signature": [
+   "99780",
+   "30414",
+   "33291",
+   "98138"
+  ],
+  "view": "iso",
+  "note": "The bracket alternative to window_box.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "99780",
+    "name": "Bracket 1 x 2 - 1 x 2 Up",
+    "all": 2303,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "30414",
+    "name": "Brick 1 x 4 with Studs on Side",
+    "all": 1390,
+    "family": "modular",
+    "family_sets": 11
+   },
+   {
+    "id": "33291",
+    "name": "Plate 1 x 1 Round with Tabs",
+    "all": 296,
+    "family": "modular",
+    "family_sets": 3
+   },
+   {
+    "id": "98138",
+    "name": "Tile 1 x 1 Round with Groove",
+    "all": 3145,
+    "family": "modular",
+    "family_sets": 11
+   }
+  ]
+ },
+ {
+  "name": "rooftop_hvac_units",
+  "title": "Rooftop clutter for a modern flat roof: an air-conditioning unit with grille tiles and a round fan, a vent pipe, and a hatch with a handle.",
+  "why": "Making a flat roof read lived-in instead of a bare field of studs.",
+  "feature": "The air-conditioning units, vents, and hatches on the flat roofs of modular buildings and City sets.",
+  "params": [
+   "x",
+   "y",
+   "z",
+   "color",
+   "trim"
+  ],
+  "signature": [
+   "11211",
+   "2412b",
+   "4150",
+   "3062b",
+   "4589",
+   "2432"
+  ],
+  "view": "iso",
+  "note": "A fixed 7 x 3 strip.",
+  "books": [],
+  "sure": true,
+  "sets": [
+   {
+    "id": "11211",
+    "name": "Brick 1 x 2 with Two Studs on One Side",
+    "all": 2255,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "2412b",
+    "name": "Tile 1 x 2 Grille with Groove",
+    "all": 2477,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "4150",
+    "name": "Tile 2 x 2 Round with Cross Underside Stud",
+    "all": 1,
+    "family": "modular",
+    "family_sets": 0
+   },
+   {
+    "id": "3062b",
+    "name": "Brick 1 x 1 Round with Hollow Stud",
+    "all": 2579,
+    "family": "modular",
+    "family_sets": 12
+   },
+   {
+    "id": "4589",
+    "name": "Cone 1 x 1",
+    "all": 0,
+    "family": "modular",
+    "family_sets": 0
+   },
+   {
+    "id": "2432",
+    "name": "Tile 1 x 2 with Handle",
+    "all": 1009,
+    "family": "modular",
+    "family_sets": 3
+   }
+  ]
+ }
+]

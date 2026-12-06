@@ -266,7 +266,16 @@ window.EMMET_STATUS = {
       ],
       note: "Connectors are named by kind and number in position order (z, y, x). Hinge fingers meet start to start, running opposite ways; angle is right-handed about onto's axis. attach, mount, and hinge refuse mirror blocks for now. E4's techniques should place SNOT, clip, and hinge details with these calls."
     },
-    "E4": { status: "todo" },
+    "E4": {
+      status: "done", pr: 77, branch: "bmortenson/se4-shaping-library", started: "2026-12-05",
+      evidence: [
+        "CI ci check green on af651448 (run 47611382962)",
+        "40 techniques::<name> tests pass on ldraw-mini; techniques::e4_techniques_build_clean_at_each_choice (18 other settings); the_audit_has_a_row_for_every_technique; the_doctrine_or_a_guide_names_every_technique",
+        "Barry accepted all 40 candidates (H-31, 2026-12-05); the doctrine is 268 lines before and after",
+        "Old against new in docs/spec/sessions/E4.md: 18 of 20 vehicle techniques better on a style measure (curved_slope_hood ties curved_hood; grille_light_cluster shows more studs than front_grille)"
+      ],
+      note: "The guides and the doctrine now point at the shaping techniques; E5 adds the expert review to the loop and reruns rung E (H-30). Data gaps found: 6141 has no stud in LDCad's data, 30413 no top studs, 2429/2430 no hinge connectors."
+    },
     "E5": { status: "todo" },
     "E6": { status: "todo" },
     "6A": { status: "todo" },
@@ -311,7 +320,7 @@ window.EMMET_STATUS = {
     "H-28": { status: "todo" },
     "H-29": { status: "todo" },
     "H-30": { status: "waiting", date: "2026-12-05", note: "E1 baseline scored by Barry 2026-12-05 (docs/evals/2026-12-05-expert.md): work truck 4 of 8, pickup 1, police car 1, Bradbury 7. E5's after runs still to score." },
-    "H-31": { status: "todo" },
+    "H-31": { status: "done", date: "2026-12-05", note: "Barry accepted all 40 candidates (expert-1 vehicles, expert-2 buildings and street)." },
     "H-32": { status: "done", date: "2026-12-05", note: "Barry approved D-57 to D-60 and answered Q-17 (local photos), Q-18 (hand sessions on his plan), and Q-19 (truck, pickup, Bradbury, police car); he let the agent merge the plan PR once CI is green. Lands with this PR." }
   },
   blockers: [],

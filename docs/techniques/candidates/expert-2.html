@@ -1,0 +1,447 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technique candidates: expert-2</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d1d1f; --muted: #5f5f66; --line: #e4e4ea; --soft: #f6f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17181c; --fg: #ececf1; --muted: #a2a4ad; --line: #30323a; --soft: #202228; } }
+  body { margin: 0 auto; max-width: 1040px; padding: 24px; font: 15px/1.5 -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  header p { color: var(--muted); max-width: 760px; }
+  .card { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .shot { background: var(--soft); border-radius: 8px; min-height: 320px; display: grid; place-items: center; }
+  h2 { font-size: 17px; margin: 0 0 6px; } .n { color: var(--muted); font-weight: 400; }
+  .why { color: var(--muted); } .note { border-left: 3px solid var(--line); padding-left: 10px; } dl { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; margin: 10px 0; }
+  dt { color: var(--muted); } dd { margin: 0; } .pick { display: flex; gap: 16px; align-items: center; }
+  .pick input[type=text] { flex: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 0; display: flex; gap: 12px; align-items: center; }
+  button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Technique candidates: expert-2</h1>
+  <p>20 candidates for Emmet's shaping library (session E4, H-31): the features that make a
+  current City or Creator set look like one. Each picture is a render of my sketch in Emmet's DSL, which validates with
+  no findings on the full library, beside the set feature it copies the look of. The methods are from general building
+  knowledge, your set photos, and the web research; nothing is taken from a model's file (D-48, D-54). The set counts
+  are sets since 2015 that use the part, from the parts data pack. Every candidate starts as Accept: switch the ones you
+  don't want, add a note if it helps (what to change, what looks wrong), then copy your answers and paste them to
+  Claude. Accepted ones become techniques with tests; rejected ones are dropped.</p>
+</header>
+<section class="card" data-n="1">
+  <div class="shot"><img src="expert-2/revolving_door.png" alt="A sketch of revolving_door" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">1</span> <code>revolving_door</code></h2>
+    <p>A grand entrance's revolving door: a glass drum standing half out of the wall, four glass wings in a pinwheel around a center post, glass sides, and a tiled canopy cap that the wall above stands on.</p>
+    <p class="feature"><b>The set feature:</b> The revolving glass door of a hotel or department store under its canopy, as on the grander modular buildings.</p>
+    <p class="why">Hotels, banks and department stores: the grand entrance Barry asked for in place of a plain single door.</p>
+    <p class="note"><b>Note:</b> A static drum: turntables carry no connectors the validator can join, so a 3680/3679 stack always reads as floating. The wings are clear 1 x 2 bricks, the sides are 1 x 6 x 5 glass panels, and the drum keeps clear an approach in front of it and behind it.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>offset</code>, <code>color</code>, <code>post</code>, <code>glass</code>, <code>canopy</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3941</code> Brick 2 x 2 Round without Reinforcement: 2045 sets, 7 modular<br><code>3065</code> Brick 1 x 2 without Centre Stud: 578 sets, 5 modular<br><code>59349</code> Panel 1 x 6 x 5: 417 sets, 1 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/revolving_door.py"><code>expert-2/revolving_door.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for revolving_door">
+      <label><input type="radio" name="d1" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d1" value="reject"> Reject</label>
+      <input type="text" name="note1" placeholder="Note (optional)" aria-label="Note for revolving_door">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="2">
+  <div class="shot"><img src="expert-2/glass_double_doors.png" alt="A sketch of glass_double_doors" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">2</span> <code>glass_double_doors</code></h2>
+    <p>A shop's main entrance: two glass doors in white frames, set half a stud back on jumper plates, with a glass transom over them and a tiled landing in front.</p>
+    <p class="feature"><b>The set feature:</b> The glass double doors of a current City shop or the modular buildings' ground floors.</p>
+    <p class="why">A shop's main entrance, where a single plain door looks too small.</p>
+    <p class="note"><b>Note:</b> The wall stands on a one-plate plinth course so the jumpers can set the doors back. It keeps its own clear boxes, because the frames sit half a stud behind the wall line.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>offset</code>, <code>color</code>, <code>frame_color</code>, <code>glass</code>, <code>step_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>60596</code> Door 1 x 4 x 6 Frame: 648 sets, 12 modular<br><code>60616b</code> Door 1 x 4 x 6 Smooth with Chamfered Handle Plinth: 302 sets, 12 modular<br><code>15573</code> Plate 1 x 2 with Groove with 1 Centre Stud, without Understud: 3796 sets, 12 modular<br><code>3065</code> Brick 1 x 2 without Centre Stud: 578 sets, 5 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/glass_double_doors.py"><code>expert-2/glass_double_doors.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for glass_double_doors">
+      <label><input type="radio" name="d2" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d2" value="reject"> Reject</label>
+      <input type="text" name="note2" placeholder="Note (optional)" aria-label="Note for glass_double_doors">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="3">
+  <div class="shot"><img src="expert-2/grand_portico_entrance.png" alt="A sketch of grand_portico_entrance" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">3</span> <code>grand_portico_entrance</code></h2>
+    <p>A front door raised on three steps between two round columns, under an entablature and a low pediment.</p>
+    <p class="feature"><b>The set feature:</b> The classical portico of a bank or a civic building, as in the grander modular buildings.</p>
+    <p class="why">Banks, museums, hotels and town halls.</p>
+    <p class="note"><b>Note:</b> Uses door_frame for the wall and the door; the columns stand outside the door's clear way.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>color</code>, <code>stone</code>, <code>door_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3941</code> Brick 2 x 2 Round without Reinforcement: 2045 sets, 7 modular<br><code>3040b</code> Slope Brick 45 2 x 1: 1838 sets, 9 modular<br><code>60596</code> Door 1 x 4 x 6 Frame: 648 sets, 12 modular<br><code>60623</code> Door 1 x 4 x 6 with 4 Panes and Stud Handle: 173 sets, 9 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/grand_portico_entrance.py"><code>expert-2/grand_portico_entrance.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for grand_portico_entrance">
+      <label><input type="radio" name="d3" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d3" value="reject"> Reject</label>
+      <input type="text" name="note3" placeholder="Note (optional)" aria-label="Note for grand_portico_entrance">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="4">
+  <div class="shot"><img src="expert-2/arched_entrance.png" alt="A sketch of arched_entrance" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">4</span> <code>arched_entrance</code></h2>
+    <p>A door set half a stud back under a stone arch, with stone jambs, a glass fanlight in the arch, and a keystone over it.</p>
+    <p class="feature"><b>The set feature:</b> The arched, set-back front door of a townhouse in the older modular buildings.</p>
+    <p class="why">Townhouses, older shops and classic facades.</p>
+    <p class="note"><b>Note:</b> Needs 9 rows or more.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>offset</code>, <code>color</code>, <code>stone</code>, <code>door_color</code>, <code>glass</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>15254</code> Arch 1 x 6 x 2 with Thin Top: 420 sets, 7 modular<br><code>60596</code> Door 1 x 4 x 6 Frame: 648 sets, 12 modular<br><code>60623</code> Door 1 x 4 x 6 with 4 Panes and Stud Handle: 173 sets, 9 modular<br><code>3005</code> Brick 1 x 1: 2889 sets, 12 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/arched_entrance.py"><code>expert-2/arched_entrance.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for arched_entrance">
+      <label><input type="radio" name="d4" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d4" value="reject"> Reject</label>
+      <input type="text" name="note4" placeholder="Note (optional)" aria-label="Note for arched_entrance">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="5">
+  <div class="shot"><img src="expert-2/entrance_canopy.png" alt="A sketch of entrance_canopy" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">5</span> <code>entrance_canopy</code></h2>
+    <p>A flat canopy over a door: a plate slab built into the wall course over the door, reaching 3 studs out, with a smooth tile fascia on brackets along its front and tiles on top.</p>
+    <p class="feature"><b>The set feature:</b> The cantilevered canopy over a current City shop's or office's entrance.</p>
+    <p class="why">Offices and modern shops, the entrance canopy figures walk under.</p>
+    <p class="note"><b>Note:</b> The slab starts exactly at the top of door_frame's clear way. The fascia tiles go on with m.attach.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>offset</code>, <code>color</code>, <code>canopy</code>, <code>edge</code>, <code>door_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>99780</code> Bracket 1 x 2 - 1 x 2 Up: 2303 sets, 12 modular<br><code>2431</code> Tile 1 x 4 with Groove: 2920 sets, 12 modular<br><code>60596</code> Door 1 x 4 x 6 Frame: 648 sets, 12 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/entrance_canopy.py"><code>expert-2/entrance_canopy.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for entrance_canopy">
+      <label><input type="radio" name="d5" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d5" value="reject"> Reject</label>
+      <input type="text" name="note5" placeholder="Note (optional)" aria-label="Note for entrance_canopy">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="6">
+  <div class="shot"><img src="expert-2/studs_out_shop_sign.png" alt="A sketch of studs_out_shop_sign" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">6</span> <code>studs_out_shop_sign</code></h2>
+    <p>A shop's name board across its fascia: a tiled panel built flat and mounted on side-stud bricks in the wall, framed at its ends, with lettering tiles where a set's sticker would go.</p>
+    <p class="feature"><b>The set feature:</b> The studs-out name board across a City shop's fascia.</p>
+    <p class="why">Every shopfront's name board.</p>
+    <p class="note"><b>Note:</b> Uses E3's m.mount onto the end side studs of 1 x 4 side-stud bricks. Length is 8 or 12. The lettering is alternating 1 x 1 tiles.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>color</code>, <code>frame</code>, <code>sign</code>, <code>text</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets, 11 modular<br><code>3034</code> Plate 2 x 8: 2211 sets, 11 modular<br><code>3068b</code> Tile 2 x 2 with Groove: 2688 sets, 12 modular<br><code>3070b</code> Tile 1 x 1 with Groove: 2711 sets, 12 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/studs_out_shop_sign.py"><code>expert-2/studs_out_shop_sign.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for studs_out_shop_sign">
+      <label><input type="radio" name="d6" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d6" value="reject"> Reject</label>
+      <input type="text" name="note6" placeholder="Note (optional)" aria-label="Note for studs_out_shop_sign">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="7">
+  <div class="shot"><img src="expert-2/striped_awning.png" alt="A sketch of striped_awning" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">7</span> <code>striped_awning</code></h2>
+    <p>An awning of curved slopes in two alternating colors, built flat and hinged down from the wall on click hinges.</p>
+    <p class="feature"><b>The set feature:</b> The striped awning over a City cafe's or bakery's shopfront.</p>
+    <p class="why">Cafes, grocers and market stalls.</p>
+    <p class="note"><b>Note:</b> Uses E3's m.hinge; a positive angle tilts it down (25 by default). The curved front edge stands in for a valance.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>angle</code>, <code>stripes</code>, <code>color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>44301b</code> Hinge Plate 1 x 2 Locking without Groove with Single Finger on End Vertical: 381 sets, 1 modular<br><code>44302b</code> Hinge Plate 1 x 2 Locking with Dual Finger on End Vertical without Groove on Short Side: 28 sets, 1 modular<br><code>15068</code> Slope Brick Curved 2 x 2 x 0.667: 2916 sets, 11 modular<br><code>3068b</code> Tile 2 x 2 with Groove: 2688 sets, 12 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/striped_awning.py"><code>expert-2/striped_awning.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for striped_awning">
+      <label><input type="radio" name="d7" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d7" value="reject"> Reject</label>
+      <input type="text" name="note7" placeholder="Note (optional)" aria-label="Note for striped_awning">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="8">
+  <div class="shot"><img src="expert-2/rounded_building_corner.png" alt="A sketch of rounded_building_corner" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">8</span> <code>rounded_building_corner</code></h2>
+    <p>A shop's corner rounded off in 4 x 4 round corner bricks, with bands of a trim color around the curve and along both walls in a running bond.</p>
+    <p class="feature"><b>The set feature:</b> The rounded street corner of a City shop or a corner modular.</p>
+    <p class="why">Corner shops and streamlined modern buildings.</p>
+    <p class="note"><b>Note:</b> Front-left corner only. 48092 was never made in trans-clear, so there's no curved glass corner; the trim bands stand in.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>rows</code>, <code>bands</code>, <code>color</code>, <code>trim</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>48092</code> Brick 4 x 4 Corner Round: 358 sets, 3 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/rounded_building_corner.py"><code>expert-2/rounded_building_corner.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for rounded_building_corner">
+      <label><input type="radio" name="d8" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d8" value="reject"> Reject</label>
+      <input type="text" name="note8" placeholder="Note (optional)" aria-label="Note for rounded_building_corner">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="9">
+  <div class="shot"><img src="expert-2/modern_shop_window.png" alt="A sketch of modern_shop_window" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">9</span> <code>modern_shop_window</code></h2>
+    <p>A shopfront's display windows: tall glass in slim frames between round pilasters, over a low bulkhead with a tiled sill, under a lintel band.</p>
+    <p class="feature"><b>The set feature:</b> The tall display windows of a current City shop or a modular building's ground floor.</p>
+    <p class="why">The ground floor of shops, cafes and offices.</p>
+    <p class="note"><b>Note:</b> Length is 5 * panes + 1.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>panes</code>, <code>color</code>, <code>frame</code>, <code>glass</code>, <code>trim</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>60596</code> Door 1 x 4 x 6 Frame: 648 sets, 12 modular<br><code>57895</code> Glass for Window 1 x 4 x 6: 229 sets, 9 modular<br><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets, 12 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/modern_shop_window.py"><code>expert-2/modern_shop_window.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for modern_shop_window">
+      <label><input type="radio" name="d9" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d9" value="reject"> Reject</label>
+      <input type="text" name="note9" placeholder="Note (optional)" aria-label="Note for modern_shop_window">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="10">
+  <div class="shot"><img src="expert-2/storefront_pilasters.png" alt="A sketch of storefront_pilasters" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">10</span> <code>storefront_pilasters</code></h2>
+    <p>Flat pilasters a plate proud of a shop's wall: tiled strips built flat and mounted studs-out on brackets in the wall's plinth, so the front has depth and its bays read.</p>
+    <p class="feature"><b>The set feature:</b> The proud pilasters that divide a modular building's front into bays.</p>
+    <p class="why">Flat shopfronts that need rhythm and depth.</p>
+    <p class="note"><b>Note:</b> Uses E3's m.mount onto each bracket's two side studs. Each pilaster is 20 plates tall.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>every</code>, <code>color</code>, <code>trim</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>99780</code> Bracket 1 x 2 - 1 x 2 Up: 2303 sets, 12 modular<br><code>3034</code> Plate 2 x 8: 2211 sets, 11 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/storefront_pilasters.py"><code>expert-2/storefront_pilasters.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for storefront_pilasters">
+      <label><input type="radio" name="d10" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d10" value="reject"> Reject</label>
+      <input type="text" name="note10" placeholder="Note (optional)" aria-label="Note for storefront_pilasters">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="11">
+  <div class="shot"><img src="expert-2/tiled_sidewalk_curb.png" alt="A sketch of tiled_sidewalk_curb" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">11</span> <code>tiled_sidewalk_curb</code></h2>
+    <p>A City sidewalk along a street: smooth tiles on plates with a sloped curb lip on the road side, and jumper plates left where a lamp, a bench, or a hydrant will stand.</p>
+    <p class="feature"><b>The set feature:</b> The raised tiled sidewalk with a sloped curb along the road, as on current City road plates and street sets.</p>
+    <p class="why">Street edges of City and modular layouts, ready for street furniture on the jumpers' center studs.</p>
+    <p class="note"><b>Note:</b> The smoother, modern version of sidewalk: tiled, not studded, with a sloped curb lip. It sits 2 plates above the road.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>paving</code>, <code>curb</code>, <code>spots</code></dd>
+      <dt>Key parts</dt><dd><code>85984</code> Slope Brick 31 1 x 2 x 0.667: 3083 sets, 11 modular<br><code>87079</code> Tile 2 x 4: 2595 sets, 12 modular<br><code>3068b</code> Tile 2 x 2 with Groove: 2688 sets, 12 modular<br><code>15573</code> Plate 1 x 2 with Groove with 1 Centre Stud, without Understud: 3796 sets, 12 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/tiled_sidewalk_curb.py"><code>expert-2/tiled_sidewalk_curb.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for tiled_sidewalk_curb">
+      <label><input type="radio" name="d11" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d11" value="reject"> Reject</label>
+      <input type="text" name="note11" placeholder="Note (optional)" aria-label="Note for tiled_sidewalk_curb">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="12">
+  <div class="shot"><img src="expert-2/curved_curb_corner.png" alt="A sketch of curved_curb_corner" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">12</span> <code>curved_curb_corner</code></h2>
+    <p>The rounded outside corner of a sidewalk where two streets meet: a round-cornered plate under a round-cornered tile, so the curb sweeps around the corner.</p>
+    <p class="feature"><b>The set feature:</b> The rounded sidewalk corners of current City road plates and street corners.</p>
+    <p class="why">Street corners between two runs of sidewalk, at the same 2-plate height.</p>
+    <p class="note"><b>Note:</b> 4 x 4 only.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>corner</code>, <code>paving</code></dd>
+      <dt>Key parts</dt><dd><code>30565</code> Plate 4 x 4 with Corner Round: 700 sets, 4 modular<br><code>3477</code> Tile 4 x 4 Corner Round Type 2: 0 sets, 0 modular<br><code>25269</code> Tile 1 x 1 Corner Round: 2010 sets, 10 modular<br><code>98138</code> Tile 1 x 1 Round with Groove: 3145 sets, 11 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/curved_curb_corner.py"><code>expert-2/curved_curb_corner.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for curved_curb_corner">
+      <label><input type="radio" name="d12" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d12" value="reject"> Reject</label>
+      <input type="text" name="note12" placeholder="Note (optional)" aria-label="Note for curved_curb_corner">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="13">
+  <div class="shot"><img src="expert-2/modern_street_lamp.png" alt="A sketch of modern_street_lamp" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">13</span> <code>modern_street_lamp</code></h2>
+    <p>A slim City street lamp: a round post on a round foot, a short arm over the street, the lamp under the arm's end looking down, capped with a curved slope.</p>
+    <p class="feature"><b>The set feature:</b> The slim arm-over street lamps of current City street scenes.</p>
+    <p class="why">Lamps along a City sidewalk or square.</p>
+    <p class="note"><b>Note:</b> The modern alternative to lamp_post, which is a cone on a post.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>height</code>, <code>facing</code>, <code>color</code>, <code>light</code></dd>
+      <dt>Key parts</dt><dd><code>18674</code> Plate 2 x 2 Round with 1 Centre Stud: 1947 sets, 11 modular<br><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets, 12 modular<br><code>3023b</code> Plate 1 x 2: 5303 sets, 12 modular<br><code>85861</code> Plate 1 x 1 Round with Open Stud: 2466 sets, 12 modular<br><code>11477</code> Slope Brick Curved 2 x 1: 3217 sets, 10 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/modern_street_lamp.py"><code>expert-2/modern_street_lamp.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for modern_street_lamp">
+      <label><input type="radio" name="d13" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d13" value="reject"> Reject</label>
+      <input type="text" name="note13" placeholder="Note (optional)" aria-label="Note for modern_street_lamp">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="14">
+  <div class="shot"><img src="expert-2/street_furniture.png" alt="A sketch of street_furniture" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">14</span> <code>street_furniture</code></h2>
+    <p>Small City street furniture: a bollard, a fire hydrant, a rubbish bin, a bike rack, or a bench, each a few current parts on one or two studs.</p>
+    <p class="feature"><b>The set feature:</b> The bollards, hydrants, bins, bike racks, and benches along current City sidewalks.</p>
+    <p class="why">Filling a sidewalk's jumper spots and edges so a street looks used.</p>
+    <p class="note"><b>Note:</b> The bench keeps a seated figure's room clear. The existing bench technique does a fuller bench.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>kind</code>, <code>x</code>, <code>y</code>, <code>z</code>, <code>facing</code>, <code>color</code></dd>
+      <dt>Key parts</dt><dd><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets, 12 modular<br><code>92926</code> Container 2 x 2 Rubbish Bin with 4 Cover Holders: 101 sets, 2 modular<br><code>6187</code> Bar 1 x 4 x 2: 113 sets, 1 modular<br><code>99780</code> Bracket 1 x 2 - 1 x 2 Up: 2303 sets, 12 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/street_furniture.py"><code>expert-2/street_furniture.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for street_furniture">
+      <label><input type="radio" name="d14" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d14" value="reject"> Reject</label>
+      <input type="text" name="note14" placeholder="Note (optional)" aria-label="Note for street_furniture">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="15">
+  <div class="shot"><img src="expert-2/fluted_snot_column.png" alt="A sketch of fluted_snot_column" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">15</span> <code>fluted_snot_column</code></h2>
+    <p>A square fluted column: long tiles hung studs-out on all four faces of a core of bricks with studs on four sides, on a tiled base under a tiled capital.</p>
+    <p class="feature"><b>The set feature:</b> The fluted columns of the porticoes and civic entrances on modular buildings.</p>
+    <p class="why">Porticoes, grand entrances, and civic facades.</p>
+    <p class="note"><b>Note:</b> Each 1 x 6 tile goes on three side studs through one attach call.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>segments</code>, <code>color</code></dd>
+      <dt>Key parts</dt><dd><code>4733</code> Brick 1 x 1 with Studs on Four Sides: 749 sets, 7 modular<br><code>6636</code> Tile 1 x 6: 2092 sets, 12 modular<br><code>11212</code> Plate 3 x 3: 1007 sets, 7 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/fluted_snot_column.py"><code>expert-2/fluted_snot_column.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for fluted_snot_column">
+      <label><input type="radio" name="d15" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d15" value="reject"> Reject</label>
+      <input type="text" name="note15" placeholder="Note (optional)" aria-label="Note for fluted_snot_column">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="16">
+  <div class="shot"><img src="expert-2/snot_masonry_quoins.png" alt="A sketch of snot_masonry_quoins" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">16</span> <code>snot_masonry_quoins</code></h2>
+    <p>A stone-clad wall front: tiles hung studs-out on bricks with studs on the side in running bond, with quoins at both ends, long and short in turn, in a second shade.</p>
+    <p class="feature"><b>The set feature:</b> The studs-out stone cladding and corner quoins of modular buildings' ground floors.</p>
+    <p class="why">Stone ground floors, plinths, and corners on modular facades.</p>
+    <p class="note"><b>Note:</b> The flat-wall alternative to quoin_corner, which wraps an outside corner.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>wall</code>, <code>stone</code>, <code>quoin</code></dd>
+      <dt>Key parts</dt><dd><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets, 11 modular<br><code>11211</code> Brick 1 x 2 with Two Studs on One Side: 2255 sets, 12 modular<br><code>2431</code> Tile 1 x 4 with Groove: 2920 sets, 12 modular<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets, 12 modular<br><code>3070b</code> Tile 1 x 1 with Groove: 2711 sets, 12 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/snot_masonry_quoins.py"><code>expert-2/snot_masonry_quoins.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for snot_masonry_quoins">
+      <label><input type="radio" name="d16" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d16" value="reject"> Reject</label>
+      <input type="text" name="note16" placeholder="Note (optional)" aria-label="Note for snot_masonry_quoins">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="17">
+  <div class="shot"><img src="expert-2/window_surround_frame.png" alt="A sketch of window_surround_frame" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">17</span> <code>window_surround_frame</code></h2>
+    <p>A window set in a wall with a raised surround: tiles hung studs-out for a sill, a lintel, and jamb blocks, so the window reads framed and deep.</p>
+    <p class="feature"><b>The set feature:</b> The raised window surrounds of modular buildings.</p>
+    <p class="why">Every modular facade window, instead of flush holes.</p>
+    
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>wall</code>, <code>trim</code>, <code>frame</code>, <code>glass</code></dd>
+      <dt>Key parts</dt><dd><code>60592</code> Window 1 x 2 x 2 without Sill: 551 sets, 12 modular<br><code>60601</code> Glass for Window 1 x 2 x 2 without Sill: 372 sets, 12 modular<br><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets, 11 modular<br><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets, 12 modular<br><code>2431</code> Tile 1 x 4 with Groove: 2920 sets, 12 modular<br><code>3070b</code> Tile 1 x 1 with Groove: 2711 sets, 12 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/window_surround_frame.py"><code>expert-2/window_surround_frame.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for window_surround_frame">
+      <label><input type="radio" name="d17" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d17" value="reject"> Reject</label>
+      <input type="text" name="note17" placeholder="Note (optional)" aria-label="Note for window_surround_frame">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="18">
+  <div class="shot"><img src="expert-2/inverted_cornice.png" alt="A sketch of inverted_cornice" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">18</span> <code>inverted_cornice</code></h2>
+    <p>A roofline cornice: studs-out dentils under inverted slopes carrying a tiled cap a stud out over the facade.</p>
+    <p class="feature"><b>The set feature:</b> The projecting dentil cornices at the rooflines of modular buildings.</p>
+    <p class="why">Finishing the top of every modular facade with a shadow line.</p>
+    <p class="note"><b>Note:</b> The projecting, studs-out version of wall_top_cornice, which is a flat cap band.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>wall</code>, <code>trim</code></dd>
+      <dt>Key parts</dt><dd><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets, 11 modular<br><code>3070b</code> Tile 1 x 1 with Groove: 2711 sets, 12 modular<br><code>3665b</code> Slope Brick 45 2 x 1 Inverted with Inner Stopper Ring: 1428 sets, 10 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/inverted_cornice.py"><code>expert-2/inverted_cornice.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for inverted_cornice">
+      <label><input type="radio" name="d18" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d18" value="reject"> Reject</label>
+      <input type="text" name="note18" placeholder="Note (optional)" aria-label="Note for inverted_cornice">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="19">
+  <div class="shot"><img src="expert-2/window_flower_box.png" alt="A sketch of window_flower_box" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">19</span> <code>window_flower_box</code></h2>
+    <p>A planter hung under a window: brackets on the wall's side studs forming a shelf a stud out, a brick box on it, and flowers.</p>
+    <p class="feature"><b>The set feature:</b> The flower boxes under the windows of modular buildings.</p>
+    <p class="why">Window boxes on houses, cafes, and apartments.</p>
+    <p class="note"><b>Note:</b> The bracket alternative to window_box.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>box</code>, <code>flowers</code>, <code>leaves</code>, <code>wall</code></dd>
+      <dt>Key parts</dt><dd><code>99780</code> Bracket 1 x 2 - 1 x 2 Up: 2303 sets, 12 modular<br><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets, 11 modular<br><code>33291</code> Plate 1 x 1 Round with Tabs: 296 sets, 3 modular<br><code>98138</code> Tile 1 x 1 Round with Groove: 3145 sets, 11 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/window_flower_box.py"><code>expert-2/window_flower_box.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for window_flower_box">
+      <label><input type="radio" name="d19" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d19" value="reject"> Reject</label>
+      <input type="text" name="note19" placeholder="Note (optional)" aria-label="Note for window_flower_box">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="20">
+  <div class="shot"><img src="expert-2/rooftop_hvac_units.png" alt="A sketch of rooftop_hvac_units" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">20</span> <code>rooftop_hvac_units</code></h2>
+    <p>Rooftop clutter for a modern flat roof: an air-conditioning unit with grille tiles and a round fan, a vent pipe, and a hatch with a handle.</p>
+    <p class="feature"><b>The set feature:</b> The air-conditioning units, vents, and hatches on the flat roofs of modular buildings and City sets.</p>
+    <p class="why">Making a flat roof read lived-in instead of a bare field of studs.</p>
+    <p class="note"><b>Note:</b> A fixed 7 x 3 strip.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>color</code>, <code>trim</code></dd>
+      <dt>Key parts</dt><dd><code>11211</code> Brick 1 x 2 with Two Studs on One Side: 2255 sets, 12 modular<br><code>2412b</code> Tile 1 x 2 Grille with Groove: 2477 sets, 12 modular<br><code>4150</code> Tile 2 x 2 Round with Cross Underside Stud: 1 sets, 0 modular<br><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets, 12 modular<br><code>4589</code> Cone 1 x 1: 0 sets, 0 modular<br><code>2432</code> Tile 1 x 2 with Handle: 1009 sets, 3 modular</dd>
+      <dt>Sketch</dt><dd><a href="expert-2/rooftop_hvac_units.py"><code>expert-2/rooftop_hvac_units.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for rooftop_hvac_units">
+      <label><input type="radio" name="d20" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d20" value="reject"> Reject</label>
+      <input type="text" name="note20" placeholder="Note (optional)" aria-label="Note for rooftop_hvac_units">
+    </div>
+  </div>
+</section>
+<footer><button type="button" id="copy">Copy my answers</button><span id="done" aria-live="polite"></span></footer>
+<script>
+  document.getElementById("copy").addEventListener("click", async () => {
+    const lines = [...document.querySelectorAll(".card")].map((c) => {
+      const n = c.dataset.n, name = c.querySelector("code").textContent;
+      const d = c.querySelector("input[type=radio]:checked").value, note = c.querySelector("input[type=text]").value.trim();
+      return n + " " + name + ": " + d + (note ? " (" + note + ")" : "");
+    });
+    await navigator.clipboard.writeText("expert-2" + "\n" + lines.join("\n"));
+    document.getElementById("done").textContent = "Copied. Paste it to Claude.";
+  });
+</script>
+</body>
+</html>

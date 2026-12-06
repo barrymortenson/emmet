@@ -220,6 +220,11 @@ def pose(mine, targets, using, spin, what: str, rel: str, line: int):
     raise miss
 
 
+def _a(kind: str) -> str:
+    """The kind with its article: "a stud", "an anti-stud"."""
+    return f"{'an' if kind[0] in 'aeiou' else 'a'} {kind}"
+
+
 def _err(message, hint, rel, line):
     return EmmetError("MODEL_EXEC_FAILED", message, hint, rel, line)
 
@@ -313,7 +318,7 @@ def _choose(mine, targets, using, what: str, rel: str, line: int):
             if not fits(c, t):
                 raise _err(
                     f"{what}'s {name} doesn't mate with {t.id}'s {t.name}: "
-                    f"a {t.kind} takes {' or '.join(MATES[t.kind])}.",
+                    f"{_a(t.kind)} takes {' or '.join(MATES[t.kind])}.",
                     _offer_local(mine, MATES[t.kind]),
                     rel,
                     line,
@@ -324,7 +329,7 @@ def _choose(mine, targets, using, what: str, rel: str, line: int):
     first = [c for c in mine if fits(c, targets[0])]
     if not first:
         raise _err(
-            f"{what} has nothing that mates with {targets[0].id}'s {targets[0].name}: a {targets[0].kind} takes "
+            f"{what} has nothing that mates with {targets[0].id}'s {targets[0].name}: {_a(targets[0].kind)} takes "
             f"{' or '.join(MATES[targets[0].kind])}.",
             _offer_local(mine),
             rel,

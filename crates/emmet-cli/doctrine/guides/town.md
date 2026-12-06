@@ -43,7 +43,14 @@ of a tall one, its own 2 or 3 colors.
   them with `window_sill`, `window_hood`, `eyebrow_arch_hood`, `dome_window_hood`, `window_box`; a small window under
   a sloped hood in a gable or an attic (`slope_hood_small_window`).
 - A garage or workshop: `panel_garage_door`. A porch roof on wing plates: `wing_plate_porch_roof`.
-- Shops: `shop_window`, `lattice_shopfront`, `round_corner_bay`, `scalloped_awning`, `signboard_beam`.
+- Shops: `modern_shop_window`, `shop_window`, `lattice_shopfront`, `storefront_pilasters`, `studs_out_shop_sign`,
+  `striped_awning`, `scalloped_awning`, `signboard_beam`, `rounded_building_corner` (a corner shop), `round_corner_bay`.
+- The entrance carries a shop or a grand building: never a plain single door there. A shop gets `glass_double_doors`
+  (with a `door_hood` or `canopy` over it) or an `entrance_canopy` over its door; a hotel, bank, or department store a
+  `revolving_door`, a `grand_portico_entrance` (columns, steps, a pediment; `fluted_snot_column`), or an
+  `arched_entrance`. Each builds its own stretch of wall: pick one per doorway.
+- Relief on a modular's face: `snot_masonry_quoins` (a stone ground floor), `window_surround_frame`,
+  `window_flower_box`, `inverted_cornice` at the roofline.
 
 ## Roofs
 
@@ -60,9 +67,10 @@ in a flat roof. A chimney built sideways against a gable: `sideways_chimney_colu
 - A cottage: a rectangle 12 to 16 by 8 to 10 on a 32 x 32 base, raised a brick (`lattice_skirt_foundation` under a
   porch), with the garden as big as the house: a path to the door, a fence and gate, beds, a tree, a bench
   (`guide landscaping`).
-- A town building: 16 or 32 wide, about 24 deep, with 6 to 8 studs of sidewalk in front (`sidewalk`, `lamp_post`,
-  `bench`). Pilasters 2 studs wide at each end and between bays, a string course at each floor line, a cornice or
-  `balustrade_parapet` on top. Stories stack and lift off (`lift_off_floor`).
+- A town building: 16 or 32 wide, about 24 deep, with 6 to 8 studs of tiled sidewalk in front (`tiled_sidewalk_curb`,
+  `curved_curb_corner` at a corner, `modern_street_lamp`, `street_furniture`). Pilasters 2 studs wide at each end and
+  between bays, a string course at each floor line, a cornice or `balustrade_parapet` on top. Stories stack and lift
+  off (`lift_off_floor`).
 - Inside, every room says what the building is (`guide interiors`).
 
 ## Common mistakes
@@ -71,3 +79,4 @@ in a flat roof. A chimney built sideways against a gable: `sideways_chimney_colu
 - Windows with nothing around them: give each a sill and a hood, or shutters, or a box.
 - A roof that stops at the wall: overhang it a stud.
 - A house in the middle of a bare baseplate: landscape the rest.
+- A plain single door on a shop or a grand building: give it a grand entrance (Openings).

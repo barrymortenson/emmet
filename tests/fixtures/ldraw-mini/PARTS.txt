@@ -282,3 +282,21 @@
 88517c01  # Wheel 17 x 75 Motorcycle with tire
 44772c01  # Wheel Rim 34 x 56 with Tyre 44/ 44 x 56 Off Road (a fat wheel)
 4586 65803 7222 8168                  # connector overrides (data/connections/technic.toml)
+
+# Session E4's shaping techniques
+3821 3822     # Door 1 x 3 x 1 Right and Left (current_car_doors)
+30029         # Car Base 10 x 4 x 2/3 with 4 x 2 Centre Well (low_car_base)
+4624 3641     # Wheel Rim 6.4 x 8 and its tyre (low_car_base)
+4085c         # Plate 1 x 1 with Clip Vertical (clip_mirrors)
+15456         # Plate 2 x 2 with Towball (tow_hitch_exhaust)
+57895         # Glass for Window 1 x 4 x 6 (modern_shop_window)
+59349         # Panel 1 x 6 x 5 (revolving_door)
+60616b        # Door 1 x 4 x 6 Smooth (glass_double_doors)
+6081          # Brick 2 x 4 x 1.333 with Curved Top (brick_built_fender)
+6187 92926    # Bar 1 x 4 x 2 (bike rack) and a trash can (street_furniture)
+90397         # Minifig Surf Board (roof_rack_cargo)
+92583         # Windscreen 3 x 6 x 2 (van_windscreen_front)
+93587         # Car Mudguard 3 x 4 x 1.667 Curved (mudguard_wedge_nose)
+50745 35789   # Car Mudguard 4 x 2.5 x 2, and with rounded ends (mudguard_wheel_arch's tall and rounded kinds)
+98835         # Car Mudguard 3 x 4 x 1.667 with Curved Front (mudguard_wedge_nose's sharp shape)
+6020          # Bar 7 x 3 with Double Clips, a ladder (roof_rack_cargo)

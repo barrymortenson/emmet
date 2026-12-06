@@ -1,0 +1,447 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technique candidates: expert-1</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d1d1f; --muted: #5f5f66; --line: #e4e4ea; --soft: #f6f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17181c; --fg: #ececf1; --muted: #a2a4ad; --line: #30323a; --soft: #202228; } }
+  body { margin: 0 auto; max-width: 1040px; padding: 24px; font: 15px/1.5 -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  header p { color: var(--muted); max-width: 760px; }
+  .card { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .shot { background: var(--soft); border-radius: 8px; min-height: 320px; display: grid; place-items: center; }
+  h2 { font-size: 17px; margin: 0 0 6px; } .n { color: var(--muted); font-weight: 400; }
+  .why { color: var(--muted); } .note { border-left: 3px solid var(--line); padding-left: 10px; } dl { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; margin: 10px 0; }
+  dt { color: var(--muted); } dd { margin: 0; } .pick { display: flex; gap: 16px; align-items: center; }
+  .pick input[type=text] { flex: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 0; display: flex; gap: 12px; align-items: center; }
+  button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Technique candidates: expert-1</h1>
+  <p>20 candidates for Emmet's shaping library (session E4, H-31): the features that make a
+  current City or Creator set look like one. Each picture is a render of my sketch in Emmet's DSL, which validates with
+  no findings on the full library, beside the set feature it copies the look of. The methods are from general building
+  knowledge, your set photos, and the web research; nothing is taken from a model's file (D-48, D-54). The set counts
+  are sets since 2015 that use the part, from the parts data pack. Every candidate starts as Accept: switch the ones you
+  don't want, add a note if it helps (what to change, what looks wrong), then copy your answers and paste them to
+  Claude. Accepted ones become techniques with tests; rejected ones are dropped.</p>
+</header>
+<section class="card" data-n="1">
+  <div class="shot"><img src="expert-1/smooth_side_stripe.png" alt="A sketch of smooth_side_stripe" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">1</span> <code>smooth_side_stripe</code></h2>
+    <p>A vehicle's side built studs-out: side-stud bricks in the body wall with long tiles on them in an accent color, so the side reads smooth with a livery stripe.</p>
+    <p class="feature"><b>The set feature:</b> the smooth side with a colored stripe along it on a current City police car, taxi, or service van</p>
+    <p class="why">The sides of any car, van, or truck with a livery line (police, service, taxi), in place of a studded side wall.</p>
+    <p class="note"><b>Note:</b> The tiles go on with E3's m.attach onto the bricks' side studs.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>side</code>, <code>color</code>, <code>stripe</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets, 169 city<br><code>11211</code> Brick 1 x 2 with Two Studs on One Side: 2255 sets, 161 city<br><code>2431</code> Tile 1 x 4 with Groove: 2920 sets, 296 city<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets, 349 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/smooth_side_stripe.py"><code>expert-1/smooth_side_stripe.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for smooth_side_stripe">
+      <label><input type="radio" name="d1" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d1" value="reject"> Reject</label>
+      <input type="text" name="note1" placeholder="Note (optional)" aria-label="Note for smooth_side_stripe">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="2">
+  <div class="shot"><img src="expert-1/curved_slope_hood.png" alt="A sketch of curved_slope_hood" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">2</span> <code>curved_slope_hood</code></h2>
+    <p>A vehicle's hood smooth with tiles and rolling down into the grille on curved slopes at its front edge, with an optional racing stripe down its middle.</p>
+    <p class="feature"><b>The set feature:</b> the tiled hood of a current City car or pickup whose front edge rolls down into the grille on curved slopes, often with a racing stripe</p>
+    <p class="why">Any car, van, or pickup hood: no studs on top, the front edge rounded down to the grille, a stripe in a second color when the livery has one.</p>
+    <p class="note"><b>Note:</b> Width 4 or 6. A plate under the tiles brings them level with the 2-plate curves, so the hood is 3 plates tall.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>length</code>, <code>color</code>, <code>stripe</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>15068</code> Slope Brick Curved 2 x 2 x 0.667: 2916 sets, 317 city<br><code>11477</code> Slope Brick Curved 2 x 1: 3217 sets, 245 city<br><code>3068b</code> Tile 2 x 2 with Groove: 2688 sets, 224 city<br><code>87079</code> Tile 2 x 4: 2595 sets, 245 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/curved_slope_hood.py"><code>expert-1/curved_slope_hood.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for curved_slope_hood">
+      <label><input type="radio" name="d2" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d2" value="reject"> Reject</label>
+      <input type="text" name="note2" placeholder="Note (optional)" aria-label="Note for curved_slope_hood">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="3">
+  <div class="shot"><img src="expert-1/inverted_curve_chin.png" alt="A sketch of inverted_curve_chin" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">3</span> <code>inverted_curve_chin</code></h2>
+    <p>The underside of a vehicle's nose or bumper tucked in on inverted curved slopes, so the front curves under instead of standing as a square block.</p>
+    <p class="feature"><b>The set feature:</b> the rounded underside of a current City car's nose and bumper, curving up toward the front</p>
+    <p class="why">Under any vehicle's nose or front bumper, and turned round under a tail.</p>
+    <p class="note"><b>Note:</b> Seen in profile, nose to the left: the inverted curves tuck the nose's underside in. Hard to see at this size; the effect is small.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>length</code>, <code>color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>32803</code> Slope Brick Curved 2 x 2 Inverted: 1017 sets, 50 city<br><code>24201</code> Slope Brick Curved 2 x 1 Inverted: 1218 sets, 30 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/inverted_curve_chin.py"><code>expert-1/inverted_curve_chin.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for inverted_curve_chin">
+      <label><input type="radio" name="d3" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d3" value="reject"> Reject</label>
+      <input type="text" name="note3" placeholder="Note (optional)" aria-label="Note for inverted_curve_chin">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="4">
+  <div class="shot"><img src="expert-1/mudguard_wheel_arch.png" alt="A sketch of mudguard_wheel_arch" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">4</span> <code>mudguard_wheel_arch</code></h2>
+    <p>One axle of a 6-wide City vehicle with a current mudguard over each wheel and the body's lower edge sweeping down from the arch's top on curved slopes.</p>
+    <p class="feature"><b>The set feature:</b> the mudguards over a current City car's or van's wheels, the body's edge sweeping down in front of and behind each arch</p>
+    <p class="why">Each axle of a 6-wide car, van, or truck, when the arch should be a real mudguard with the fender line falling away either side of it.</p>
+    <p class="note"><b>Note:</b> kind is 'low' (98282), 'tall' (50745), or 'rounded' (35789). car_wheels already has the first two arches, but no rounded mudguard and no fender slopes.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>kind</code>, <code>color</code>, <code>chassis</code>, <code>rim</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>98282</code> Car Mudguard 4 x 2.5 x 1: 163 sets, 64 city<br><code>50745</code> Car Mudguard 4 x 2.5 x 2: 143 sets, 71 city<br><code>35789</code> Car Mudguard 4 x 2.5 x 2 with Rounded Ends: 53 sets, 6 city<br><code>4488</code> Plate 2 x 2 with 1 Wheel Pin: 108 sets, 45 city<br><code>11477</code> Slope Brick Curved 2 x 1: 3217 sets, 245 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/mudguard_wheel_arch.py"><code>expert-1/mudguard_wheel_arch.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for mudguard_wheel_arch">
+      <label><input type="radio" name="d4" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d4" value="reject"> Reject</label>
+      <input type="text" name="note4" placeholder="Note (optional)" aria-label="Note for mudguard_wheel_arch">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="5">
+  <div class="shot"><img src="expert-1/brick_built_fender.png" alt="A sketch of brick_built_fender" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">5</span> <code>brick_built_fender</code></h2>
+    <p>A classic pickup's or van's rounded fender: curved-top bricks on the wheel arches so each arch swells up and rolls outward over its wheel.</p>
+    <p class="feature"><b>The set feature:</b> the swelling, rounded front fenders of a classic pickup (the look of set 10290)</p>
+    <p class="why">Retro and classic pickups, vans, and 1950s cars, on the arches that car_wheels or mudguard_wheel_arch put down.</p>
+    <p class="note"><b>Note:</b> Small: one 6081 on each mudguard of an axle.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>6081</code> Brick 2 x 4 x 1.333 with Curved Top: 177 sets, 28 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/brick_built_fender.py"><code>expert-1/brick_built_fender.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for brick_built_fender">
+      <label><input type="radio" name="d5" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d5" value="reject"> Reject</label>
+      <input type="text" name="note5" placeholder="Note (optional)" aria-label="Note for brick_built_fender">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="6">
+  <div class="shot"><img src="expert-1/rounded_cab_roof.png" alt="A sketch of rounded_cab_roof" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">6</span> <code>rounded_cab_roof</code></h2>
+    <p>A vehicle's roof that lifts off as one piece, tiled in the middle and rolling down on curved slopes at its front, back, and sides.</p>
+    <p class="feature"><b>The set feature:</b> the smooth, rounded roof of a current City car or van that lifts off for play</p>
+    <p class="why">Any closed car, van, or cab roof, where a flat studded plate would read as a beginner's.</p>
+    <p class="note"><b>Note:</b> Width 4 or 6, length even and 4 or more.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>length</code>, <code>color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>15068</code> Slope Brick Curved 2 x 2 x 0.667: 2916 sets, 317 city<br><code>11477</code> Slope Brick Curved 2 x 1: 3217 sets, 245 city<br><code>3068b</code> Tile 2 x 2 with Groove: 2688 sets, 224 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/rounded_cab_roof.py"><code>expert-1/rounded_cab_roof.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for rounded_cab_roof">
+      <label><input type="radio" name="d6" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d6" value="reject"> Reject</label>
+      <input type="text" name="note6" placeholder="Note (optional)" aria-label="Note for rounded_cab_roof">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="7">
+  <div class="shot"><img src="expert-1/hinged_windscreen.png" alt="A sketch of hinged_windscreen" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">7</span> <code>hinged_windscreen</code></h2>
+    <p>A vehicle's windscreen raked back on click hinges at the front of the cab: a clear panel on a sill that the hinges tilt to any angle.</p>
+    <p class="feature"><b>The set feature:</b> the raked-back windscreen of a van or sports car, tilted on click hinges at the cowl</p>
+    <p class="why">Vans, sports cars, and buggies whose screen leans further back than a fixed windscreen part does, or one that should tilt.</p>
+    <p class="note"><b>Note:</b> The glass is a 1 x 4 x 3 panel in Trans-Clear, on E3's m.hinge. The hinge arms show under the sill, as on real hinged screens.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>rake</code>, <code>color</code>, <code>glass</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>44301b</code> Hinge Plate 1 x 2 Locking without Groove with Single Finger on End Vertical: 381 sets, 76 city<br><code>44302b</code> Hinge Plate 1 x 2 Locking with Dual Finger on End Vertical without Groove on Short Side: 28 sets, 2 city<br><code>60581</code> Panel 1 x 4 x 3 Reinforced: 540 sets, 93 city<br><code>3710</code> Plate 1 x 4: 4078 sets, 372 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/hinged_windscreen.py"><code>expert-1/hinged_windscreen.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for hinged_windscreen">
+      <label><input type="radio" name="d7" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d7" value="reject"> Reject</label>
+      <input type="text" name="note7" placeholder="Note (optional)" aria-label="Note for hinged_windscreen">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="8">
+  <div class="shot"><img src="expert-1/current_car_doors.png" alt="A sketch of current_car_doors" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">8</span> <code>current_car_doors</code></h2>
+    <p>A City car's two 1 x 3 x 1 doors hung the right way round: hinged at their front edge and opening outward, each on a sill with a pillar in front of it.</p>
+    <p class="feature"><b>The set feature:</b> the forward-hinged opening doors of a current City car, with a pillar ahead of each</p>
+    <p class="why">Any 4- to 6-wide car or truck cab with opening doors; this fixes the backwards doors in the E1 baseline.</p>
+    <p class="note"><b>Note:</b> Seen from above: the left door swings out from its front hinge beside the A-pillar, the right one shut. open takes False, True, &quot;left&quot;, or &quot;right&quot;.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>color</code>, <code>open</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3821</code> Door 1 x 3 x 1 Right: 130 sets, 66 city<br><code>3822</code> Door 1 x 3 x 1 Left: 134 sets, 67 city<br><code>3710</code> Plate 1 x 4: 4078 sets, 372 city<br><code>3005</code> Brick 1 x 1: 2889 sets, 195 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/current_car_doors.py"><code>expert-1/current_car_doors.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for current_car_doors">
+      <label><input type="radio" name="d8" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d8" value="reject"> Reject</label>
+      <input type="text" name="note8" placeholder="Note (optional)" aria-label="Note for current_car_doors">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="9">
+  <div class="shot"><img src="expert-1/grille_light_cluster.png" alt="A sketch of grille_light_cluster" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">9</span> <code>grille_light_cluster</code></h2>
+    <p>A vehicle's front face built studs-forward: side-stud bricks across the nose with round clear headlights at the ends, grille tiles between them, and a bumper of tiles below.</p>
+    <p class="feature"><b>The set feature:</b> the front of a current City car: round headlights either side of a grille, over a black bumper</p>
+    <p class="why">The front of any 4- or 6-wide car, van, or truck, in place of headlights stacked as studs-up bricks.</p>
+    <p class="note"><b>Note:</b> The bricks' top studs are left for the hood.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>color</code>, <code>grille</code>, <code>lens</code>, <code>bumper</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets, 169 city<br><code>11211</code> Brick 1 x 2 with Two Studs on One Side: 2255 sets, 161 city<br><code>98138</code> Tile 1 x 1 Round with Groove: 3145 sets, 380 city<br><code>2412b</code> Tile 1 x 2 Grille with Groove: 2477 sets, 376 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/grille_light_cluster.py"><code>expert-1/grille_light_cluster.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for grille_light_cluster">
+      <label><input type="radio" name="d9" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d9" value="reject"> Reject</label>
+      <input type="text" name="note9" placeholder="Note (optional)" aria-label="Note for grille_light_cluster">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="10">
+  <div class="shot"><img src="expert-1/clip_mirrors.png" alt="A sketch of clip_mirrors" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">10</span> <code>clip_mirrors</code></h2>
+    <p>A vehicle's side mirrors: a round plate held out sideways in a vertical clip on each A-pillar, its face to the back.</p>
+    <p class="feature"><b>The set feature:</b> the side mirrors of a current City car, clipped beside the windscreen</p>
+    <p class="why">Every car, van, and truck cab: mirrors are one of the details a current set always has.</p>
+    <p class="note"><b>Note:</b> Seen head-on: the mirrors halfway up the A-pillars beside the windscreen.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>color</code>, <code>mirror</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>4085c</code> Plate 1 x 1 with Clip Vertical (Thick U-Clip): 23 sets, 2 city<br><code>26047</code> Plate 1 x 1 Round with Horizontal Handle on Side: 1193 sets, 62 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/clip_mirrors.py"><code>expert-1/clip_mirrors.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for clip_mirrors">
+      <label><input type="radio" name="d10" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d10" value="reject"> Reject</label>
+      <input type="text" name="note10" placeholder="Note (optional)" aria-label="Note for clip_mirrors">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="11">
+  <div class="shot"><img src="expert-1/roof_light_bar.png" alt="A sketch of roof_light_bar" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">11</span> <code>roof_light_bar</code></h2>
+    <p>A police or service vehicle's light bar: a black bar of round lenses standing a plate proud of a smooth roof on a short riser.</p>
+    <p class="feature"><b>The set feature:</b> The raised black light bar across a police car's or tow truck's roof, red and blue (or amber) round lenses at its ends.</p>
+    <p class="why">Police cars and service vehicles need a light bar that reads as one; loose 1 x 1 bricks on a roof look like a beginner's build.</p>
+    <p class="note"><b>Note:</b> length 4 or 6; colors=(&quot;Trans-Orange&quot;,) for an amber beacon.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>colors</code>, <code>base</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3023b</code> Plate 1 x 2: 5303 sets, 479 city<br><code>3710</code> Plate 1 x 4: 4078 sets, 372 city<br><code>98138</code> Tile 1 x 1 Round with Groove: 3145 sets, 380 city<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets, 349 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/roof_light_bar.py"><code>expert-1/roof_light_bar.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for roof_light_bar">
+      <label><input type="radio" name="d11" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d11" value="reject"> Reject</label>
+      <input type="text" name="note11" placeholder="Note (optional)" aria-label="Note for roof_light_bar">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="12">
+  <div class="shot"><img src="expert-1/tiled_bed_with_rails.png" alt="A sketch of tiled_bed_with_rails" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">12</span> <code>tiled_bed_with_rails</code></h2>
+    <p>A pickup's or stake-bed truck's load bed: a smooth tiled floor between low side walls, with a tailgate on clips that stands closed or drops open.</p>
+    <p class="feature"><b>The set feature:</b> A City pickup's bed: dark gray tiled floor, low rounded side panels, a tailgate that drops down; with sides=&quot;fence&quot;, a stake truck's lattice rails.</p>
+    <p class="why">A truck bed in current sets is tiled with rounded panel sides and a working tailgate, not a field of studs.</p>
+    <p class="note"><b>Note:</b> The tailgate is hinged on clips and bars with m.hinge; open=90 lays it flat. Click hinges stood 6 plates too tall for a gate.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>width</code>, <code>color</code>, <code>floor</code>, <code>sides</code>, <code>studded</code>, <code>open</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30413</code> Panel 1 x 4 x 1 with Rounded Corners, Thick Wall: 0 sets, 0 city<br><code>11476</code> Plate 1 x 2 with Clip Horizontal on Side (Thick C-Clip): 1553 sets, 161 city<br><code>48336</code> Plate 1 x 2 with Handle Type 2: 1826 sets, 206 city<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets, 349 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/tiled_bed_with_rails.py"><code>expert-1/tiled_bed_with_rails.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for tiled_bed_with_rails">
+      <label><input type="radio" name="d12" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d12" value="reject"> Reject</label>
+      <input type="text" name="note12" placeholder="Note (optional)" aria-label="Note for tiled_bed_with_rails">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="13">
+  <div class="shot"><img src="expert-1/rounded_tail.png" alt="A sketch of rounded_tail" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">13</span> <code>rounded_tail</code></h2>
+    <p>A car's or van's rear: a black bumper, a course of trans-red tail lights and a license plate built studs-back, and curved slopes rolling down over the top to it.</p>
+    <p class="feature"><b>The set feature:</b> The back of a small City car: curved top falling to a smooth face, round red tail lights at the corners, a white plate in the middle, a black bumper under.</p>
+    <p class="why">The rear of a current car is a smooth face with lights and a plate set in, under a curved top.</p>
+    <p class="note"><b>Note:</b> width 4 or 6.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>color</code>, <code>bumper</code>, <code>lights</code>, <code>plate</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>4070</code> Brick 1 x 1 with Headlight: 1569 sets, 80 city<br><code>98138</code> Tile 1 x 1 Round with Groove: 3145 sets, 380 city<br><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets, 169 city<br><code>15068</code> Slope Brick Curved 2 x 2 x 0.667: 2916 sets, 317 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/rounded_tail.py"><code>expert-1/rounded_tail.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for rounded_tail">
+      <label><input type="radio" name="d13" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d13" value="reject"> Reject</label>
+      <input type="text" name="note13" placeholder="Note (optional)" aria-label="Note for rounded_tail">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="14">
+  <div class="shot"><img src="expert-1/sill_cheese_rocker.png" alt="A sketch of sill_cheese_rocker" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">14</span> <code>sill_cheese_rocker</code></h2>
+    <p>A car's lower side shaped by small slopes mounted sideways on brackets along the sill, so the body tucks in under the doors.</p>
+    <p class="feature"><b>The set feature:</b> The tucked-in rocker panels along a sports or City car's sides under the doors.</p>
+    <p class="why">Shapes the lower body of a 6- or 8-wide car for one plate of width, where a flat studded side wall is the beginner's look.</p>
+    <p class="note"><b>Note:</b> style=&quot;tile&quot; gives a flat trim strip in a second color instead.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>side</code>, <code>color</code>, <code>trim</code>, <code>style</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>99780</code> Bracket 1 x 2 - 1 x 2 Up: 2303 sets, 185 city<br><code>54200</code> Slope Brick 31 1 x 1 x 0.667: 3646 sets, 298 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/sill_cheese_rocker.py"><code>expert-1/sill_cheese_rocker.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for sill_cheese_rocker">
+      <label><input type="radio" name="d14" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d14" value="reject"> Reject</label>
+      <input type="text" name="note14" placeholder="Note (optional)" aria-label="Note for sill_cheese_rocker">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="15">
+  <div class="shot"><img src="expert-1/bumper_subassembly.png" alt="A sketch of bumper_subassembly" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">15</span> <code>bumper_subassembly</code></h2>
+    <p>A vehicle's front bumper built flat on its own, a plate faced with tiles and a license plate, then stood up on brackets at the chassis's front edge.</p>
+    <p class="feature"><b>The set feature:</b> The smooth black front bumper with a white license plate in the middle of a City car or van.</p>
+    <p class="why">Current City cars build the bumper separately and stand it on brackets, so the front face is smooth tiles.</p>
+    <p class="note"><b>Note:</b> Uses E3's m.mount. width 4 or 6.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>color</code>, <code>plate</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>99780</code> Bracket 1 x 2 - 1 x 2 Up: 2303 sets, 185 city<br><code>3666</code> Plate 1 x 6: 2989 sets, 316 city<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets, 349 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/bumper_subassembly.py"><code>expert-1/bumper_subassembly.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for bumper_subassembly">
+      <label><input type="radio" name="d15" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d15" value="reject"> Reject</label>
+      <input type="text" name="note15" placeholder="Note (optional)" aria-label="Note for bumper_subassembly">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="16">
+  <div class="shot"><img src="expert-1/roof_rack_cargo.png" alt="A sketch of roof_rack_cargo" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">16</span> <code>roof_rack_cargo</code></h2>
+    <p>Two black crossbars standing on short legs over a smooth roof, carrying a surfboard laid along them or a ladder clipped to the front bar.</p>
+    <p class="feature"><b>The set feature:</b> A camper or van's roof rack with a surfboard, or a work van's ladder.</p>
+    <p class="why">Vans and campers carry a rack with a board or a ladder; it's the detail that makes a camper read as one.</p>
+    <p class="note"><b>Note:</b> cargo board, ladder, or None.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>cargo</code>, <code>color</code>, <code>cargo_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>6141</code> Plate 1 x 1 Round: 4306 sets, 329 city<br><code>3666</code> Plate 1 x 6: 2989 sets, 316 city<br><code>90397</code> Minifig Surf Board 2 x 6.5: 76 sets, 7 city<br><code>6020</code> Bar 7 x 3 with Double Clips: 156 sets, 22 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/roof_rack_cargo.py"><code>expert-1/roof_rack_cargo.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for roof_rack_cargo">
+      <label><input type="radio" name="d16" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d16" value="reject"> Reject</label>
+      <input type="text" name="note16" placeholder="Note (optional)" aria-label="Note for roof_rack_cargo">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="17">
+  <div class="shot"><img src="expert-1/tow_hitch_exhaust.png" alt="A sketch of tow_hitch_exhaust" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">17</span> <code>tow_hitch_exhaust</code></h2>
+    <p>A towball standing out under the tail and an exhaust: a chrome pipe out of the back corner, or an upright stack clipped beside a truck's cab.</p>
+    <p class="feature"><b>The set feature:</b> A pickup's towball and tailpipe, or a truck's chrome exhaust stack beside the cab.</p>
+    <p class="why">Small details at the back that current pickups and trucks carry; each goes on in one line by its connectors.</p>
+    <p class="note"><b>Note:</b> exhaust pipe, stack, or None.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>exhaust</code>, <code>color</code>, <code>chrome</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>15456</code> Plate 2 x 2 with Towball and Centre Hole: 271 sets, 13 city<br><code>11476</code> Plate 1 x 2 with Clip Horizontal on Side (Thick C-Clip): 1553 sets, 161 city<br><code>4085c</code> Plate 1 x 1 with Clip Vertical (Thick U-Clip): 23 sets, 2 city<br><code>87994</code> Bar 3L: 1346 sets, 59 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/tow_hitch_exhaust.py"><code>expert-1/tow_hitch_exhaust.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for tow_hitch_exhaust">
+      <label><input type="radio" name="d17" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d17" value="reject"> Reject</label>
+      <input type="text" name="note17" placeholder="Note (optional)" aria-label="Note for tow_hitch_exhaust">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="18">
+  <div class="shot"><img src="expert-1/mudguard_wedge_nose.png" alt="A sketch of mudguard_wedge_nose" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">18</span> <code>mudguard_wedge_nose</code></h2>
+    <p>An 8-wide sports car's front: two curved mudguard wedges side by side, each rolling down from the hood over a front wheel's arch to the nose, with headlights and a grille under them.</p>
+    <p class="feature"><b>The set feature:</b> A Speed Champions style rounded front: the hood curving down over the front wheel arches, headlights and a wide grille in the nose.</p>
+    <p class="why">The rounded sculpted nose and front fenders of an 8-wide car come from these wedges, not stacked slopes.</p>
+    <p class="note"><b>Note:</b> 8 wide only: each wedge is 4 across. shape round (93587) or sharp (98835).</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>color</code>, <code>lights</code>, <code>grille</code>, <code>shape</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>93587</code> Car Mudguard 3 x 4 x 1.667 Curved: 3 sets, 0 city<br><code>98835</code> Car Mudguard 3 x 4 x 1.667 with Curved Front: 28 sets, 7 city<br><code>4070</code> Brick 1 x 1 with Headlight: 1569 sets, 80 city<br><code>2412b</code> Tile 1 x 2 Grille with Groove: 2477 sets, 376 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/mudguard_wedge_nose.py"><code>expert-1/mudguard_wedge_nose.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for mudguard_wedge_nose">
+      <label><input type="radio" name="d18" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d18" value="reject"> Reject</label>
+      <input type="text" name="note18" placeholder="Note (optional)" aria-label="Note for mudguard_wedge_nose">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="19">
+  <div class="shot"><img src="expert-1/low_car_base.png" alt="A sketch of low_car_base" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">19</span> <code>low_car_base</code></h2>
+    <p>A small car started on the one-piece 4 x 10 car base: its center well drops the driver low between the axles, with the wheels under its ends and curved mudguards over them.</p>
+    <p class="feature"><b>The set feature:</b> A small City runabout's chassis: low seat well, curved mudguards over small wheels.</p>
+    <p class="why">The one-piece base is the strong, low start of a small City car and seats the figure low, in place of a stack of plates.</p>
+    <p class="note"><b>Note:</b> 4 wide, as the base is, with small wheels. The driver's room is kept clear.</p>
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>color</code>, <code>chassis</code>, <code>rim</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30029</code> Car Base 10 x 4 x 2/3 with 4 x 2 Centre Well: 74 sets, 11 city<br><code>4600</code> Plate 2 x 2 with 2 Wheel Pins: 186 sets, 27 city<br><code>98282</code> Car Mudguard 4 x 2.5 x 1: 163 sets, 64 city<br><code>4624</code> Wheel Rim 6.4 x 8: 78 sets, 22 city<br><code>3641</code> Tyre 6/ 50 x 8 Offset Tread: 0 sets, 0 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/low_car_base.py"><code>expert-1/low_car_base.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for low_car_base">
+      <label><input type="radio" name="d19" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d19" value="reject"> Reject</label>
+      <input type="text" name="note19" placeholder="Note (optional)" aria-label="Note for low_car_base">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="20">
+  <div class="shot"><img src="expert-1/van_windscreen_front.png" alt="A sketch of van_windscreen_front" width="320" height="320"></div>
+  <div class="body">
+    <h2><span class="n">20</span> <code>van_windscreen_front</code></h2>
+    <p>A van's or ice cream van's short front: lights and a grille, a curved cowl rolling up to the big 3 x 6 x 2 windscreen, and the roof joining over its top.</p>
+    <p class="feature"><b>The set feature:</b> The front of a City ice cream van or delivery van: round headlights, grille, curved cowl, big raked windscreen with the roof over it.</p>
+    <p class="why">A van's character is its short rounded front and big raked windscreen, where a beginner uses a flat wall and a small screen.</p>
+    
+    <dl>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>roof</code>, <code>color</code>, <code>lights</code>, <code>grille</code>, <code>glass</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>92583</code> Windscreen 3 x 6 x 2: 83 sets, 48 city<br><code>15068</code> Slope Brick Curved 2 x 2 x 0.667: 2916 sets, 317 city<br><code>4070</code> Brick 1 x 1 with Headlight: 1569 sets, 80 city<br><code>2412b</code> Tile 1 x 2 Grille with Groove: 2477 sets, 376 city</dd>
+      <dt>Sketch</dt><dd><a href="expert-1/van_windscreen_front.py"><code>expert-1/van_windscreen_front.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for van_windscreen_front">
+      <label><input type="radio" name="d20" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d20" value="reject"> Reject</label>
+      <input type="text" name="note20" placeholder="Note (optional)" aria-label="Note for van_windscreen_front">
+    </div>
+  </div>
+</section>
+<footer><button type="button" id="copy">Copy my answers</button><span id="done" aria-live="polite"></span></footer>
+<script>
+  document.getElementById("copy").addEventListener("click", async () => {
+    const lines = [...document.querySelectorAll(".card")].map((c) => {
+      const n = c.dataset.n, name = c.querySelector("code").textContent;
+      const d = c.querySelector("input[type=radio]:checked").value, note = c.querySelector("input[type=text]").value.trim();
+      return n + " " + name + ": " + d + (note ? " (" + note + ")" : "");
+    });
+    await navigator.clipboard.writeText("expert-1" + "\n" + lines.join("\n"));
+    document.getElementById("done").textContent = "Copied. Paste it to Claude.";
+  });
+</script>
+</body>
+</html>
