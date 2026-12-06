@@ -104,7 +104,7 @@ fn a_beginners_truck_gets_the_vehicle_warnings() {
         f["message"]
             .as_str()
             .unwrap()
-            .contains("a current set's shows 25 or fewer"),
+            .contains("a current set's shows 25 or fewer per 100"),
         "{f}"
     );
     assert!(f["hint"].as_str().unwrap().contains("curved_slope_hood"), "{f}");

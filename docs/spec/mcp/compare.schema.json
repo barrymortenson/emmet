@@ -34,7 +34,7 @@
       },
       "size": {
         "default": null,
-        "description": "The image's height in pixels (default 512).",
+        "description": "The image's height in pixels, 64 to 2048 (default 512); the photo beside the render makes it wider.",
         "format": "uint32",
         "minimum": 0,
         "type": [

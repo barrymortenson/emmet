@@ -79,7 +79,9 @@ pub fn render(data: &DataDir, project: &Project, view: &str, size: u32, highligh
 /// and the model rendered from `view`, or from `yaw` and `pitch`, on the right, at one height: one PNG.
 pub fn compare(data: &DataDir, project: &Project, args: &crate::mcp::CompareArgs) -> Result<Png> {
     let (view, yaw, pitch) = (args.view.as_deref(), args.yaw, args.pitch);
-    let (size, highlight) = (args.size.unwrap_or(512), args.highlight.clone().unwrap_or_default());
+    // The photo goes beside the render at its height, so the image is wider than `size`: 2048 high at most.
+    let size = args.size.unwrap_or(512).clamp(64, 2048);
+    let highlight = args.highlight.clone().unwrap_or_default();
     if view.is_some() && (yaw.is_some() || pitch.is_some()) {
         return Err(Error::new(
             ErrorCode::ParamInvalid,
@@ -107,7 +109,7 @@ pub fn compare(data: &DataDir, project: &Project, args: &crate::mcp::CompareArgs
             }
             p.to_string()
         }
-        None => newest_ref(&project.root).ok_or_else(|| {
+        None => newest_ref(&project.root)?.ok_or_else(|| {
             Error::new(
                 ErrorCode::ParamInvalid,
                 "There's no photo in the project's refs/ to compare with.",
@@ -133,20 +135,45 @@ pub fn compare(data: &DataDir, project: &Project, args: &crate::mcp::CompareArgs
     Ok(png)
 }
 
-/// The newest photo in the project's refs/, as `refs/<name>.jpg`.
-fn newest_ref(root: &Path) -> Option<String> {
-    std::fs::read_dir(root.join(emmet_core::refs::DIR))
-        .ok()?
-        .flatten()
-        .filter(|e| e.file_name().to_string_lossy().ends_with(".jpg") && e.file_type().is_ok_and(|t| t.is_file()))
-        .filter_map(|e| {
-            Some((
-                e.metadata().ok()?.modified().ok()?,
-                e.file_name().to_string_lossy().into_owned(),
-            ))
-        })
-        .max()
-        .map(|(_, name)| format!("{}/{name}", emmet_core::refs::DIR))
+/// The newest photo in the project's refs/ that refs::resolve accepts, as `refs/<name>.jpg`; None when refs/ is
+/// missing or holds none. An error reading refs/ is an error, not "no photo".
+fn newest_ref(root: &Path) -> Result<Option<String>> {
+    let dir = root.join(emmet_core::refs::DIR);
+    let entries = match std::fs::read_dir(&dir) {
+        Ok(e) => e,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(e) => {
+            return Err(Error::new(
+                ErrorCode::IoError,
+                format!("Couldn't read {}: {e}", dir.display()),
+                "Check the folder's permissions, then try again.",
+            ));
+        }
+    };
+    let mut photos = Vec::new();
+    for entry in entries {
+        let entry = entry.map_err(|e| {
+            Error::new(
+                ErrorCode::IoError,
+                format!("Couldn't read {}: {e}", dir.display()),
+                "Check the folder's permissions, then try again.",
+            )
+        })?;
+        let rel = format!("{}/{}", emmet_core::refs::DIR, entry.file_name().to_string_lossy());
+        // Only photos compare can use: a dotfile, a folder, or one over the size limit is passed over.
+        if emmet_core::refs::resolve(root, &rel).is_err() {
+            continue;
+        }
+        let modified = entry.metadata().and_then(|m| m.modified()).map_err(|e| {
+            Error::new(
+                ErrorCode::IoError,
+                format!("Couldn't read {rel}'s date: {e}"),
+                "Give the photo by name: refs/<name>.jpg.",
+            )
+        })?;
+        photos.push((modified, rel));
+    }
+    Ok(photos.into_iter().max().map(|(_, rel)| rel))
 }
 
 /// Degrees as a short number: 30, 12.5.

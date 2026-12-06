@@ -43,8 +43,8 @@ Read the guide, then run → validate → render → fix, and review it against 
    run again.
 4. Call `validate`. It lists findings (parts that collide or float, a part where a figure needs to walk or sit, a
    submodel placed off the model, a part in a step before what holds it, steps too big, weak spans, parts a little off
-   the grid, unknown or obsolete parts, and the style warnings of step 6), each with an id, the parts, the `model.py` line that placed them, and a hint
-   that says what to change. Fix errors first, top down, then `figure_clearance`, at the line each names, then run and
+   the grid, unknown or obsolete parts, and the style warnings of step 6), each with an id, the parts, the `model.py`
+   line that placed them, and a hint that says what to change. Fix errors first, top down, then `figure_clearance`, at the line each names, then run and
    validate again. Don't stop with an error left; if you can't fix one, say which and why.
 5. Call `render` and look at the picture: proportions, openings, roof; a door a figure can walk through, a seat it
    can sit on, and every roof edge meeting what's under it. Fix what's wrong, then run and validate again.

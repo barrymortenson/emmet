@@ -340,6 +340,12 @@ const VIEWS: Record<View, { dir: Vector3; up: Vector3 }> = {
   top: { dir: new Vector3(0, 1, 0), up: new Vector3(1, 0, 0) },
 };
 
+/** The direction a named view looks from, for checking angleView against (tests). */
+export function viewDirection(view: View): [number, number, number] {
+  const d = VIEWS[view].dir;
+  return [d.x, d.y, d.z];
+}
+
 interface Drawable {
   object: InstancedMesh | LineSegments;
   kind: "mesh" | "edges" | "conditional";
@@ -2102,11 +2108,12 @@ function extremeY(p: Placement, part: PartGeometry | undefined, largest: boolean
 
 /** The camera's direction and up for a yaw and pitch in degrees (RenderOptions), in the viewer's frame: yaw 0 looks
  * from the front (DSL -y, the viewer's -X), 90 from the right (DSL +x, +Z); pitch 0 is level, 90 from above. */
-function angleView(yaw: number, pitch: number): { dir: Vector3; up: Vector3 } {
+export function angleView(yaw: number, pitch: number): { dir: Vector3; up: Vector3 } {
   if (!Number.isFinite(yaw) || !Number.isFinite(pitch) || pitch < -90 || pitch > 90) {
-    throw new Error(`a yaw and a pitch from -90 to 90 degrees, not ${yaw}, ${pitch}`);
+    throw new Error(`a finite yaw and a pitch from -90 to 90 degrees, not ${yaw}, ${pitch}`);
   }
-  const [y, p] = [(yaw * Math.PI) / 180, (Math.min(pitch, 89.9) * Math.PI) / 180];
+  // Straight up or down, the view direction would be parallel to `up`, which lookAt can't turn from: 89.9 at most.
+  const [y, p] = [(yaw * Math.PI) / 180, (Math.max(-89.9, Math.min(pitch, 89.9)) * Math.PI) / 180];
   const dir = new Vector3(-Math.cos(y) * Math.cos(p), Math.sin(p), Math.sin(y) * Math.cos(p)).normalize();
   return { dir, up: new Vector3(0, 1, 0) };
 }
@@ -2114,10 +2121,21 @@ function angleView(yaw: number, pitch: number): { dir: Vector3; up: Vector3 } {
 /** One PNG: `photo` (any image the webview decodes: a refs/ JPEG) scaled to `render`'s height on the left, the render
  * on the right (session E5's compare). */
 export async function sideBySide(photo: Uint8Array, render: Uint8Array): Promise<Uint8Array> {
-  const [a, b] = await Promise.all([
-    createImageBitmap(new Blob([photo as BlobPart])),
-    createImageBitmap(new Blob([render as BlobPart], { type: "image/png" })),
-  ]);
+  const decode = (bytes: Uint8Array, what: string, type?: string) =>
+    createImageBitmap(new Blob([bytes as BlobPart], type ? { type } : {})).catch((e: unknown) => {
+      throw new Error(`the ${what} couldn't be decoded as an image (${e instanceof Error ? e.message : String(e)})`);
+    });
+  const [a, b] = await Promise.all([decode(photo, "photo"), decode(render, "render", "image/png")]);
+  try {
+    if (!a.width || !a.height || !b.width || !b.height) throw new Error("the photo or the render has no pixels");
+    return await compose(a, b);
+  } finally {
+    a.close();
+    b.close();
+  }
+}
+
+async function compose(a: ImageBitmap, b: ImageBitmap): Promise<Uint8Array> {
   const h = b.height;
   const w = Math.round((a.width * h) / a.height);
   const canvas = document.createElement("canvas");

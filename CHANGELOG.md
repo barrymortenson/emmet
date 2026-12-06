@@ -269,7 +269,7 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   rendered from its angle (a named view, or a yaw and pitch), as one image; four style warnings join the checks
   (`exposed_studs`, `basic_parts`, and `out_of_class` for a System-built vehicle, `dated_part` with the parts pack),
   each naming the technique to use; the doctrine's loop reviews the build against the photo and the warnings twice a
-  turn. The Cottage and ten techniques now use the current part where an older one had been replaced.
+  turn. The Cottage and thirteen techniques now use the current part where an older one had been replaced.
 
 ### Security
 

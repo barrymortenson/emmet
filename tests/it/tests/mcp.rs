@@ -397,11 +397,36 @@ async fn compare() {
         assert_eq!(h, 128, "the render's height");
         assert!(w > 128 + 32, "the photo beside a 128 px render, not {w} wide");
     }
+    // The newest photo it can use: a later one wins, and a dotfile or a folder named .jpg, newer still, is passed over.
+    let later = std::time::SystemTime::now() + std::time::Duration::from_secs(60);
+    let newest = dir.join("refs/cab-2c3d.jpg");
+    std::fs::copy(repo().join("tests/fixtures/photos/angle-a.jpg"), &newest).unwrap();
+    std::fs::File::options()
+        .write(true)
+        .open(&newest)
+        .unwrap()
+        .set_modified(later)
+        .unwrap();
+    let hidden = dir.join("refs/.later.jpg");
+    std::fs::copy(repo().join("tests/fixtures/photos/angle-a.jpg"), &hidden).unwrap();
+    std::fs::File::options()
+        .write(true)
+        .open(&hidden)
+        .unwrap()
+        .set_modified(later + std::time::Duration::from_secs(60))
+        .unwrap();
+    std::fs::create_dir(dir.join("refs/folder.jpg")).unwrap();
+    let c = client.call("compare", json!({ "view": "front", "size": 128 })).await;
+    assert!(!c.is_error, "{}", c.envelope);
+    assert_eq!(c.envelope["data"]["photo"], "refs/cab-2c3d.jpg");
     for (args, says) in [
         (json!({ "photo": "../secret.jpg" }), "is outside the project"),
         (json!({ "photo": "/etc/hosts" }), "is outside the project"),
         (json!({ "photo": "refs/missing.jpg" }), "isn't a photo in this project"),
         (json!({ "view": "front", "yaw": 30 }), "not both"),
+        (json!({ "pitch": 120 }), "-90 to 90"),
+        (json!({ "photo": "C:/photos/x.jpg" }), "is outside the project"),
+        (json!({ "photo": "refs\\..\\..\\x.jpg" }), "is outside the project"),
     ] {
         let c = client.call("compare", args.clone()).await;
         assert!(c.is_error, "{args}");

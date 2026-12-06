@@ -17,10 +17,10 @@
 //!   parts the index knows.
 //!
 //! Session E5 (D-60) turns four into warnings, with hints that name the technique to use. Three are for vehicles (a
-//! System-built model of [`MIN_PARTS`] or more with a wheel or a tyre and no baseplate): `exposed_studs` (more than
+//! System-built model of [`MIN_PARTS`] or more with a wheel or a tire and no baseplate): `exposed_studs` (more than
 //! [`EXPOSED_BAR`] per 100 parts), `basic_parts` (a shaping share under [`SHAPING_BAR`]), and `out_of_class` (a length
 //! outside its width class's range, the vehicles guide's table). One is for any model: `dated_part`, a part no set has
-//! used since 2010 when current sets use an alternate of it. The bar is a vehicle's, measured against current sets; a
+//! used after 2010 when current sets use an alternate of it. The bar is a vehicle's, measured against current sets; a
 //! building's studs and plain walls are another matter, and a technique's example is too small to measure.
 
 use std::collections::HashSet;
@@ -31,6 +31,7 @@ use serde::{Deserialize, Serialize};
 
 use super::connectors::{Gender, Kind};
 use super::{Model, Options, Raw, Rule};
+use crate::envelope::Result;
 use crate::index::Index;
 use crate::parts_data::PartsData;
 
@@ -246,7 +247,7 @@ fn exposed_by_part(m: &Model, options: &Options, ground: &[bool]) -> std::collec
     out
 }
 
-/// Whether the model is a vehicle the style warnings measure: [`MIN_PARTS`] or more, a wheel or a tyre, no baseplate,
+/// Whether the model is a vehicle the style warnings measure: [`MIN_PARTS`] or more, a wheel or a tire, no baseplate,
 /// and built in System bricks (Technic parts under a third: a Technic display bike or car isn't held to a City set's
 /// studs and shaping).
 fn is_vehicle(m: &Model, style: &Style) -> bool {
@@ -266,7 +267,7 @@ pub(super) fn findings(
     ground: &[bool],
     style: &Style,
     on: &dyn Fn(Rule) -> bool,
-) -> Vec<Raw> {
+) -> Result<Vec<Raw>> {
     let mut out = Vec::new();
     let center = |parts: &[usize]| -> [f64; 3] {
         let b = parts
@@ -288,8 +289,8 @@ pub(super) fn findings(
                 parts.clone(),
                 center(&parts),
                 format!(
-                    "{} studs show on the vehicle ({} per 100 parts); a current set's shows {} or fewer, on its bed or \
-                     deck. These parts show the most.",
+                    "{} studs show on the vehicle ({} per 100 parts); a current set's shows {} or fewer per 100, on \
+                     its bed or deck. These parts show the most.",
                     style.exposed_studs, style.exposed_per_100, EXPOSED_BAR
                 ),
                 "Cover them: tiles on tops (curved_slope_hood for the hood, rounded_cab_roof), smooth_side_stripe or \
@@ -348,18 +349,21 @@ pub(super) fn findings(
             if m.kind(i).is_none() || !done.insert(part) {
                 continue;
             }
-            let Ok(Some(years)) = pack.set_years(index, part) else {
+            // A pack that can't answer is an error, as it is for part_unavailable, not a clean bill.
+            let Some(years) = pack.set_years(index, part)? else {
                 continue;
             };
             if !years_class(years).1 {
                 continue;
             }
-            let Ok(Some(current)) = pack.current_for(index, part) else {
+            let Some(current) = pack.current_for(index, part)? else {
                 continue;
             };
             let parts: Vec<usize> = (0..m.placed.len()).filter(|&j| m.placed[j].p.part == part).collect();
             let name = m.kind(i).map_or("", |k| k.name.as_str());
-            let theirs = index.part(&current).ok().flatten().map(|p| p.name).unwrap_or_default();
+            let theirs = index
+                .part(&current)?
+                .map_or_else(|| "a current part".to_string(), |p| p.name);
             out.push(Raw::new(
                 Rule::DatedPart,
                 parts.clone(),
@@ -372,7 +376,7 @@ pub(super) fn findings(
             ));
         }
     }
-    out
+    Ok(out)
 }
 
 /// A male cylinder of a stud's size, running up from its base.

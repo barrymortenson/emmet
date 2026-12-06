@@ -121,7 +121,7 @@ pub struct CompareArgs {
     /// Degrees down onto the model: 0 level, 90 from above.
     #[serde(default)]
     pub pitch: Option<f64>,
-    /// The image's height in pixels (default 512).
+    /// The image's height in pixels, 64 to 2048 (default 512); the photo beside the render makes it wider.
     #[serde(default)]
     pub size: Option<u32>,
     /// Emmet ids (or a finding id) to highlight in the render.
@@ -510,9 +510,10 @@ impl EmmetMcp {
     }
 
     /// Check the model: collisions, floating parts, submodels placed off the model, build steps (order and size),
-    /// weak spans, parts a little off the grid, parts or colors never made, and unknown or obsolete parts. Runs the model first if build/ is out
-    /// of date, or with `params` when given. Each finding has an id, the parts, the model.py line that placed them,
-    /// and a hint that says what to change.
+    /// weak spans, parts a little off the grid, parts or colors never made, unknown or obsolete parts, and the style
+    /// warnings (a vehicle's exposed studs, plain parts, and length; parts with a current replacement). Runs the model
+    /// first if build/ is out of date, or with `params` when given. Each finding has an id, the parts, the model.py
+    /// line that placed them, and a hint that says what to change.
     #[tool(output_schema = schema_for_output::<Envelope<Checked>>())]
     async fn validate(&self, Parameters(args): Parameters<ValidateArgs>) -> CallToolResult {
         let started = Instant::now();

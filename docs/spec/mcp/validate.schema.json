@@ -1,6 +1,6 @@
 {
   "name": "validate",
-  "description": "Check the model: collisions, floating parts, submodels placed off the model, build steps (order and size),\nweak spans, parts a little off the grid, parts or colors never made, and unknown or obsolete parts. Runs the model first if build/ is out\nof date, or with `params` when given. Each finding has an id, the parts, the model.py line that placed them,\nand a hint that says what to change.",
+  "description": "Check the model: collisions, floating parts, submodels placed off the model, build steps (order and size),\nweak spans, parts a little off the grid, parts or colors never made, unknown or obsolete parts, and the style\nwarnings (a vehicle's exposed studs, plain parts, and length; parts with a current replacement). Runs the model\nfirst if build/ is out of date, or with `params` when given. Each finding has an id, the parts, the model.py\nline that placed them, and a hint that says what to change.",
   "input": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {

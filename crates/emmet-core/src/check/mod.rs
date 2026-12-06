@@ -441,7 +441,7 @@ pub fn validate(
         raw.extend(clearance::figure_clearance(&model, &options.keep_clear));
     }
     let style = style::measure(&model, index, pack, options, &ground);
-    raw.extend(style::findings(&model, index, pack, options, &ground, &style, &on));
+    raw.extend(style::findings(&model, index, pack, options, &ground, &style, &on)?);
     let mut validation = finish(placed, raw, &options.allow, inputs_hash);
     validation.style = Some(style);
     Ok(validation)

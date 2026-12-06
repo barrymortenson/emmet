@@ -1222,13 +1222,13 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   `compare(photo=None, view=None, yaw=None, pitch=None, size=512, highlight=None)` returns one PNG, the photo on the
   left and the render on the right at the same height, and a line naming both. `photo` defaults to the newest photo in
   `refs/`; `view` or `yaw` and `pitch` set the angle (yaw 0 from the front, 90 from the right; pitch 0 level, 90 from
-  above). A path outside `refs/` is refused; no photos is NOT_FOUND; a view with yaw or pitch is PARAM_INVALID. The
+  above). A path outside `refs/` is refused; no photos is NOT_FOUND; a view with yaw or pitch is PARAM_INVALID (the codes became PARAM_INVALID throughout; the next entry says why). The
   viewer composes the image, so no image library is added.
 - **compare's error codes are PARAM_INVALID**, not the NOT_FOUND and PATH_OUTSIDE_PROJECT in the approved sketch:
   neither is in section 09's set, and every path refusal (refs, `m.use`) is PARAM_INVALID with a message that says
   why. The sketch's other choices stand.
 - **The style warnings are scoped to what the bar measures.** `exposed_studs`, `basic_parts`, and `out_of_class` look at a
-  System-built vehicle only: 60 parts or more (a technique's example is too small to measure), a wheel or a tyre, no
+  System-built vehicle only: 60 parts or more (a technique's example is too small to measure), a wheel or a tire, no
   baseplate, and Technic parts under a third (a Technic display bike isn't held to a City set's studs). The thresholds:
   more than 25 exposed studs per 100 parts (E1's baselines showed 53 to 66), a shaping share under 0.5 (36 to 45 %),
   and the vehicles guide's lengths by width class. `dated_part` looks at any model, but only where current sets use an

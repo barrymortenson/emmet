@@ -7,7 +7,8 @@
 //! project's last build in a hidden window, writes the PNG (and the camera next to it as .json), and exits (ADR 0005).
 //! `Emmet --render <project> --instructions jobs.json --out drawn.json` draws a book's pictures instead (4E).
 //! `--yaw <deg> --pitch <deg>` render from an angle instead of a view, and `--photo <refs/x.jpg>` puts that photo on the
-//! render's left, at its height (session E5's compare; emmet checks the photo is in the project's refs/).
+//! render's left, at its height (session E5's compare). The app reads the photo it's given, as it reads --out's path:
+//! these come from the local command line, and emmet's compare only ever passes a photo it found in refs/.
 
 pub mod app;
 pub mod chat;
@@ -106,6 +107,9 @@ pub fn parse_args(args: impl IntoIterator<Item = String>) -> Result<Args, String
     }
     if pitch.is_some_and(|p: f64| !(-90.0..=90.0).contains(&p)) {
         return Err("--pitch is from -90 to 90 degrees".into());
+    }
+    if render.is_none() && (yaw.is_some() || pitch.is_some() || photo.is_some()) {
+        return Err("--yaw, --pitch, and --photo go with --render".into());
     }
     if !["iso", "front", "back", "left", "right", "top"].contains(&view.as_str()) {
         return Err(format!(
