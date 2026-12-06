@@ -99,7 +99,11 @@ pub fn compare(data: &DataDir, project: &Project, args: &crate::mcp::CompareArgs
     let rel = match args.photo.as_deref() {
         Some(p) => {
             // A path that leaves the project says so; refs::resolve then holds the rest to refs/<name>.jpg.
-            let leaves = Path::new(p).is_absolute() || p.split(['/', '\\']).any(|c| c == "..") || p.contains(':');
+            // `/x` is rooted on every system, though Windows doesn't call it absolute without a drive.
+            let leaves = Path::new(p).is_absolute()
+                || p.starts_with(['/', '\\'])
+                || p.split(['/', '\\']).any(|c| c == "..")
+                || p.contains(':');
             if leaves {
                 return Err(Error::new(
                     ErrorCode::ParamInvalid,
