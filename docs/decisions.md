@@ -1259,3 +1259,13 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   - **Vehicles first** (over both together, and buildings first).
   - **E5 merges as built** (over holding it and over dropping the warnings now): the compare tool serves any approach;
     the four style warnings stay until the new approach replaces them with proportion checks.
+- **The hand-built prototype didn't clear the bar** (Barry, 2026-12-06, on the prototype's scoring page: "very bad, not
+  getting any better"). A pickup and a police car built by hand the proposed way (a design sheet, a City platform on
+  the one-piece car base, about 70 parts, the official sets' size) still read as beginner builds. The limit is design
+  ability, not guidance, so more rules, techniques, or checks won't close it.
+- **Expert designs start from official set models** (Barry, 2026-12-06, on a decision page; over expert platforms built
+  by a person, and over pausing Phase E to rethink what Emmet promises). Emmet may start from the closest official
+  model in LDraw's OMR (CC BY 2.0 or 4.0, credited by set, model, and author) and the agent adapts it: recolors it,
+  removes and adds sections, and changes features. This changes D-48 for geometry. Open before anything ships: whether
+  reusing LEGO's set designs this way is acceptable for a product (Q-20). The first test adapts City 60054 into the
+  pickup and shows City 4436 as designed; Barry scores both before any plan changes. E5 still merges.
