@@ -1199,3 +1199,16 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   `Handle.connector(name)` and `Handle.connectors(kind=, facing=)`; `m.attach(part, color, onto, using=None, spin=0,
   id=None)`; `m.mount(sub, onto, using, id=None)`; `m.hinge(sub, onto, using, angle, id=None)`. Existing calls are
   unchanged. Rejected: folding hinge into mount with an `angle=`.
+
+## 2026-12-05, session E4
+
+- **H-31: Barry accepted all 40 shaping candidates** (2026-12-05, "h-31 is done and approved"): the 20 vehicle features
+  in `docs/techniques/candidates/expert-1` and the 20 building and street features in `expert-2` become techniques,
+  each with its test, render, audit row, and provenance note. Their parts not yet in ldraw-mini (16) were added from
+  the pinned 2026-10 release.
+- **The revolving door is a static drum.** Turntables carry no connector the validator can join, so a turning stack
+  always reads as floating; the wings are fixed.
+- **A technique may name the view its render is taken from** (`VIEW = "left"` in its module): iso shows a vehicle
+  from behind, so a front-facing feature is rendered head-on.
+- **The doctrine's "Build like a designer" became "Build like an expert"** at the same length (268 lines before and
+  after); the vehicles guide's "City trucks show some studs" became "studs only where a set shows them".

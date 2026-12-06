@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Renders each technique's example (data/techniques/<name>.py) to data/techniques/<name>.png, 512 px, iso view, with
+# Renders each technique's example (data/techniques/<name>.py) to data/techniques/<name>.png, 512 px, in the iso view
+# or the one its module names (VIEW = "left" for a vehicle's front, session E4), with
 # the dev data dir's full LDraw library and Emmet's own render mode. Run after changing a technique:
 #
 #   scripts/render-techniques               # every technique
@@ -33,5 +34,6 @@ def example():
 PY
   "$emmet" trust --project "$dir" >/dev/null
   "$emmet" run --project "$dir" >/dev/null
-  "$emmet" render --project "$dir" --view iso --size 512 --out "$root/data/techniques/$name.png"
+  view=$(sed -n 's/^VIEW = "\([a-z]*\)"$/\1/p' "$root/data/techniques/$name.py")
+  "$emmet" render --project "$dir" --view "${view:-iso}" --size 512 --out "$root/data/techniques/$name.png"
 done

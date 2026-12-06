@@ -8,7 +8,7 @@ were regenerated, and each example validates clean, figure_clearance included (`
 also checks this table has a row for every technique).
 
 Four readers drafted a row each from the code; the verdicts and every fix were checked against the code and tested.
-**330 fine, 39 fixed, 8 limited by design.** Session 4G added ten display-bike techniques, each fine at display
+**330 fine, 39 fixed, 8 limited by design.** Session E4 added forty shaping techniques (H-31), each fine: built from current parts and E3's connections, their examples clean with figure_clearance. Session 4G added ten display-bike techniques, each fine at display
 scale, where no figure has to fit; `disc_brake` then folded into `suspension_fork` and `swingarm_shock`, so the discs go
 on with their axles (Barry 2026-11-10), leaving nine. Beyond the 4B station's canopy and
 porches, the audit found doorways that kept nothing clear or were too low for a figure (`portcullis` was 6 plates,
@@ -24,6 +24,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `angled_display_stand` | none | — | — | — | fine | — |
 | `angled_hull_panel` | none | — | — | — | fine | — |
 | `antenna_mast` | none | — | — | — | fine | — |
+| `arched_entrance` | walk-through | a 1 x 4 x 6 door half a stud back under a stone arch; needs 9 rows or more | — | — | fine | new in E4 (H-31) |
 | `architecture_base` | none | — | — | — | fine | — |
 | `armchair_and_sofa` | sit | armchair 4 x 2, sofa 6 or 8 x 2; seat (cushion tiles) top 3 plates; the seat between the arms is width - 2 studs (2 for the armchair) and 1 deep (row 0); arms a 1 x 2 brick + 11477 up to 6 plates at each end; back 2 bricks, capped at 8 plates; back pads … | seat 3 plates high and 1 deep; the arms take the end studs (by design) | returns the Handle only; no seat top | fixed | keeps 2 studs of legroom and 9 plates over the seat clear (the arms are its ends) |
 | `arrow_slit` | none | — | — | — | fine | — |
@@ -60,9 +61,11 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `bookshelf_block` | none | — | — | — | fine | — |
 | `bracket_side_panel` | none | — | — | — | fine | — |
 | `brick_built_arch` | walk-through | an archway through a 1-stud wall: opening 2 (default) or 4 studs wide; sides rise opening_rows=1 row (3 plates), then the arch (3659, a brick, over 2; 3307, two bricks, over 4); wall rows default opening_rows + arch rows + 1 = 3 (9 plates) or 4 (12) | the opening's clear height at its sides is only 3*opening_rows plates; the crown adds less than the arch's own height (the arches' inner heights not measured) | doesn't return the opening's top or footprint | fixed | opening 4 and opening_rows 5 by default (were 2 and 1); keeps the way through clear when a figure fits; returns .door_top and .door |
+| `brick_built_fender` | none | — | — | — | fine | new in E4 (H-31) |
 | `brick_campfire` | none | — | — | — | fine | — |
 | `brick_enemy` | none | — | — | — | fine | — |
 | `brick_letters` | none | — | — | — | fine | — |
+| `bumper_subassembly` | none | — | — | — | fine | new in E4 (H-31) |
 | `bush` | none | — | — | — | fine | — |
 | `buttress` | none | — | — | — | fine | — |
 | `cab_over_sleeper` | none | — | — | — | fine | — |
@@ -82,6 +85,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `clamshell_pod` | sit | 8 x 8 round floor at z; seat 4079 at (x+3, y+1), bottom z+1, seat top z+2, facing -y out the open front; back-half shell 2 courses (z+1..z+7); cap plate at z+7 closed (lifted=False, the default) or z+16 lifted, an 8-plate dome on it | SHELL = 6 sets the closed cap at z+7; the lifted post (2454b) adds exactly 9 plates | returns the cap's top only; not the seat's top | fixed | closed, the cap is 9 plates over the seat (was 5); keeps the seat's room clear; returns .underside and .seat |
 | `clapboard_siding` | none | — | — | — | fine | — |
 | `cliff_wall` | none | — | — | — | fine | — |
+| `clip_mirrors` | none | — | — | — | fine | new in E4 (H-31) |
 | `clipped_hedge` | walk-past | a hedge 1 stud deep, about 8 plates tall, along a wall or path | — | — | fine | — |
 | `cockpit_canopy` | sit | a cockpit 4 x 4 from (x, y) on a deck at z; wall behind at y+4, 3 bricks (z..z+9); canopy 2620 hinged at z+8.5, shut it rests on the deck and reaches about 9 plates (CANOPY_BODY 72 LDU); the seat is the caller's | hinge height z+8.5 set by the wall (two 1 x 4 bricks and a 30414) | returns the wall's top (z+9) only | limited: a vehicle cockpit; a shut canopy sits close over the pilot by design, and angle opens it | — |
 | `color_block_facade` | none | — | — | — | fine | — |
@@ -100,11 +104,14 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `crt_cabinet` | none | — | — | — | fine | — |
 | `cube_head_character` | none | — | — | — | fine | — |
 | `curb_rumble_strip` | none | — | — | — | fine | — |
+| `current_car_doors` | none | — | — | — | fine | new in E4 (H-31) |
 | `curtain_wall_glazing` | none | — | — | — | fine | — |
 | `curved_booth` | sit | booth 6 x 4; U of seat 1 stud deep, top 3 plates: side seats at x 1..2 and 4..5 (y 0..3), back seat x 2..4 at y 2..3; back 2 bricks + cap (top 8); padding tiles at y 2.6..3, z 4.5..7; table 2 x 2 at (2, 0), pedestal 3941 (2 x 2 round brick), top 6 plates | the pedestal is a 2 x 2 round brick filling the space in front of every seat | returns the Handle only | fixed | keeps 9 plates over its seats clear (the table is where the legs go, by design) |
+| `curved_curb_corner` | walk-on | a 4 x 4 corner at the sidewalk's 2-plate height | — | — | fine | new in E4 (H-31) |
 | `curved_dormer` | none | — | — | — | fine | — |
 | `curved_garden_path` | walk-on | a path 2 studs wide, surface z+1 | — | — | fine | — |
 | `curved_hood` | none | — | — | — | fine | — |
+| `curved_slope_hood` | none | — | — | — | fine | new in E4 (H-31) |
 | `curved_slope_skin` | none | — | — | — | fine | — |
 | `curved_wall_end` | none | — | — | — | fine | — |
 | `curved_wedge_nose` | none | — | — | — | fine | — |
@@ -127,6 +134,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `eaves_fascia` | none | — | — | — | fine | — |
 | `engine_bay_greebles` | none | — | — | — | fine | — |
 | `engine_nozzle` | none | — | — | — | fine | — |
+| `entrance_canopy` | walk-under | the slab starts at the top of door_frame's clear way and reaches 3 studs out | — | — | fine | new in E4 (H-31) |
 | `exhaust_stack` | none | — | — | — | fine | — |
 | `exposed_stud_stonework` | none | — | — | — | fine | — |
 | `eyebrow_arch_hood` | none | — | — | — | fine | — |
@@ -145,6 +153,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `floor_rug` | walk-on | one tile thick, top z+1 | — | — | fine | — |
 | `floppy_ear` | none | — | — | — | fine | — |
 | `flower_bed` | none | — | — | — | fine | — |
+| `fluted_snot_column` | none | — | — | — | fine | new in E4 (H-31) |
 | `flying_buttress_arch` | none | — | — | — | fine | — |
 | `footbridge` | walk-on | deck width=3 (2 to 4), span=6; stringers z+3, planks z+4, deck top z+5; posts 3062b 2 bricks (z+5 to z+11) on the end planks at x and x+width-1; handrail 1 x (span+2) plates at z+11 the full length on each side | posts and handrails stand on the deck's outer columns (sides = (x, x+width-1)), and width is capped at 4 by FOOTING/TILE/PLATE | doesn't return the posts' positions or the clear width | fixed | posts stand on the banks outside the deck, so the whole deck is clear between the rails; width 3 or 4; keeps the deck clear; returns .posts |
 | `fountain_court` | none | — | — | — | fine | — |
@@ -159,11 +168,14 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `garden_gate` | walk-through | opening 4 studs between the posts (x+4*left+1 to x+4*left+5, default x+5 to x+9); gate 3186 on base 3187, 2 bricks; posts 1 x 1 bricks to z+6 + round plate + round tile, top z+8; open=True swings the leaf a quarter turn to the front, standing at x+gate+3, y-3 … | — | returns only the posts' top; doesn't return the opening's position (where a path goes) | fixed | keeps 5 bricks clear through the gate on both sides (3 wide in front when it stands open); returns .door_top and .door |
 | `gear_pair` | none | — | — | — | fine | — |
 | `glass_box_cab` | sit | 4 x 6 plate z to z+1; seat 4079 at (2,1,1) in the cab's frame, its seat surface z+2, facing -x; 60581 panels 3 bricks z+1 to z+10; roof at z+10: 8 plates over the seat surface; 1 stud in front of the seat (front panel at x 0 to 1); side panels at y 0 and 3 … | the 1 x 4 x 3 panels fix the cab at 3 bricks and 4 x 6; the seat's spot (2,1) is fixed | returns the Handle; not the seat's position | limited: an all-glass box of fixed 3-brick panels has no room for legroom or free ends | — |
+| `glass_double_doors` | walk-through | two 1 x 4 x 6 glass doors set half a stud back; a tiled landing in front; the doorways kept clear | — | — | fine | new in E4 (H-31) |
 | `glow_trim_edge` | walk-on | platform 3 plates thick, top z+3 | — | — | fine | — |
 | `gnarled_tree` | none | — | — | — | fine | — |
+| `grand_portico_entrance` | walk-through | door_frame's door up three steps between two round columns, which stand outside its clear way | — | — | fine | new in E4 (H-31) |
 | `grass_block` | none | — | — | — | fine | — |
 | `grass_edge` | none | — | — | — | fine | — |
 | `greeble_strip` | none | — | — | — | fine | — |
+| `grille_light_cluster` | none | — | — | — | fine | new in E4 (H-31) |
 | `half_roof_hinge` | none | — | — | — | fine | — |
 | `half_timber_band` | none | — | — | — | fine | — |
 | `handlebars` | none | display scale: no figure (4G) | — | — | fine | — |
@@ -177,10 +189,13 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `hinge_roof` | none | — | — | — | fine | — |
 | `hinged_limb` | none | — | — | — | fine | — |
 | `hinged_tailgate` | none | — | — | — | fine | — |
+| `hinged_windscreen` | none | — | — | — | fine | new in E4 (H-31) |
 | `hip_roof` | none | — | — | — | fine | — |
 | `hover_stand` | none | — | — | — | fine | — |
 | `interior_arch_doorway` | walk-through | doorway 4 studs wide at gap=2, open opening=5 courses = 15 plates (z to z+15); Arch 1 x 6 Raised (92950, 1 brick) on course 5 at z+15 with its legs on the wall; rows=7 (21 plates) | doorway width fixed at 4 studs | returns the placed Handle only; doesn't return the doorway's top (z+3*opening) or its footprint | fixed | keeps the way through clear on both sides; the Handle carries .door_top and .door |
 | `inverted_arch_wheel_well` | none | — | — | — | fine | — |
+| `inverted_cornice` | none | — | — | — | fine | new in E4 (H-31) |
+| `inverted_curve_chin` | none | — | — | — | fine | new in E4 (H-31) |
 | `irregular_stone_wall` | none | — | — | — | fine | — |
 | `item_block` | none | — | — | — | fine | — |
 | `item_launcher` | none | — | — | — | fine | — |
@@ -210,6 +225,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `lily_and_reeds` | none | — | — | — | fine | — |
 | `lit_window_panel` | none | — | — | — | fine | — |
 | `loft_half_floor` | walk-under | loft underside at the caller's z (docstring: 5 to 6 bricks over the room's floor; example z=16, 15 plates over the floor's top); two plate layers, top z+2; lattice rail 3633 (3 plates) along the whole open edge from x+1 to x+length-1 | the rail runs the whole open edge with no gap for a ladder (unsure whether one is wanted) | returns z+2 only | fixed (limited: it isn't told where the floor is, so it can't refuse a low z) | says z is the underside, 5 bricks or more over the floor; returns .underside |
+| `low_car_base` | sit | 4 wide; cab_seat in the base's well keeps the driver's room clear | — | — | fine | new in E4 (H-31) |
 | `machicolation` | none | — | — | — | fine | — |
 | `mansard_module` | none | — | — | — | fine | — |
 | `masonry_wall` | none | — | — | — | fine | — |
@@ -221,10 +237,14 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `micro_tree_cluster` | none | — | — | — | fine | — |
 | `micropolis_block` | none | — | — | — | fine | — |
 | `mini_dormer` | none | — | — | — | fine | — |
+| `modern_shop_window` | none | — | — | — | fine | new in E4 (H-31) |
+| `modern_street_lamp` | walk-past | on a 2 x 2 round foot; the arm is above a figure's head | — | — | fine | new in E4 (H-31) |
 | `module_link_block` | none | — | — | — | fine | — |
 | `mossy_stone_block` | none | — | — | — | fine | — |
 | `motorbike_frame` | none | display scale: no figure (4G) | — | — | fine | — |
 | `mowed_pitch` | none | — | — | — | fine | — |
+| `mudguard_wedge_nose` | none | — | — | — | fine | new in E4 (H-31) |
+| `mudguard_wheel_arch` | none | — | — | — | fine | new in E4 (H-31) |
 | `muzzle_and_nose` | none | — | — | — | fine | — |
 | `oars` | none | — | — | — | fine | — |
 | `offroad_fender_flare` | none | — | — | — | fine | — |
@@ -268,6 +288,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `recessed_glow_panel` | none | — | — | — | fine | — |
 | `reed_stalks` | none | — | — | — | fine | — |
 | `removable_soft_top` | none | — | — | — | fine | — |
+| `revolving_door` | walk-through | a glass drum half out of the wall with a way in front of and behind it (kept clear), under a canopy at the wall's door height | — | — | fine | new in E4 (H-31) |
 | `ribbed_hip_roof` | none | — | — | — | fine | — |
 | `ribbed_side_panel` | none | — | — | — | fine | — |
 | `ridge_cap` | none | — | — | — | fine | — |
@@ -282,6 +303,9 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `roof_dormer` | none | — | — | — | fine | — |
 | `roof_eaves_overhang_frame` | none | — | — | — | fine | — |
 | `roof_hatch` | none | — | — | — | fine | — |
+| `roof_light_bar` | none | — | — | — | fine | new in E4 (H-31) |
+| `roof_rack_cargo` | none | — | — | — | fine | new in E4 (H-31) |
+| `rooftop_hvac_units` | none | — | — | — | fine | new in E4 (H-31) |
 | `rose_window_ring` | none | — | — | — | fine | — |
 | `rotating_platform` | none | — | — | — | fine | — |
 | `rough_stone_ledge` | none | — | — | — | fine | — |
@@ -293,9 +317,12 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `round_tower` | walk-on | 8 x 8 ring of 48092s; a Plate 8 x 8 Round every floor_every courses (default 3: 9 plates of wall, then a 1-plate floor, so 9 plates clear between floors); merlons a 1 x 2 brick and a tile (4 plates) over the four seams | — | returns the top floor's z, enough for what stands on it | limited: the caller sets floor_every (5 gives 15 plates clear); it has no door | — |
 | `round_window` | none | — | — | — | fine | — |
 | `round_window_frame` | none | — | — | — | fine | — |
+| `rounded_building_corner` | none | — | — | — | fine | new in E4 (H-31) |
+| `rounded_cab_roof` | none | — | — | — | fine | new in E4 (H-31) |
 | `rounded_car_end` | none | — | — | — | fine | — |
 | `rounded_column` | none | — | — | — | fine | — |
 | `rounded_pier_nose` | none | — | — | — | fine | — |
+| `rounded_tail` | none | — | — | — | fine | new in E4 (H-31) |
 | `rudder_hinge` | none | — | — | — | fine | — |
 | `rusticated_stone_pilaster` | none | — | — | — | fine | — |
 | `saucer_petal_panels` | none | — | — | — | fine | — |
@@ -310,12 +337,15 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `sidewalk` | walk-on | tiles at z, top z + 1; depth 3 by default (curb row at y, paving behind); `studs` left bare | — | returns z + 1; the bare studs are the caller's own list, so nothing is missing | fine | — |
 | `sideways_chimney_column` | none | — | — | — | fine | — |
 | `signboard_beam` | none | — | — | — | fine | — |
+| `sill_cheese_rocker` | none | — | — | — | fine | new in E4 (H-31) |
 | `six_wide_truck_cab` | sit | front to -x; floor top z; cab_seat at (x + 3, y + 2, z): steering wheel holder (30640) x + 3 to x + 5, seat 4079 at (x + 5, y + 2, z), facing -x, seat surface z + 1 (4079 is 8 LDU from its bottom to its seat, 48 to the top of its back); side walls at y and y … | cab size and seat place hard-coded: 8 x 6, roof at z + 9 (dash 3 plates + windscreen 6), seat at x + 5 behind the wheel at x + 3 | returns only the roof's top (z + 10); not the seat's position, which a door or a figure placed in it needs | fixed | a course of plates lifts the roof to 9 plates over the seat (it was a plate inside); returns .underside |
 | `skyline_depth_rows` | none | — | — | — | fine | — |
 | `slender_column_capital` | none | — | — | — | fine | — |
 | `slope_hood_small_window` | none | — | — | — | fine | — |
 | `smooth_display_base` | none | — | — | — | fine | — |
+| `smooth_side_stripe` | none | — | — | — | fine | new in E4 (H-31) |
 | `snot_core` | none | — | — | — | fine | — |
+| `snot_masonry_quoins` | none | — | — | — | fine | new in E4 (H-31) |
 | `snot_panel` | none | — | — | — | fine | — |
 | `snot_side_skirt` | none | — | — | — | fine | — |
 | `snow_cap` | none | — | — | — | fine | — |
@@ -338,8 +368,12 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `stepping_stones` | walk-on | tiles 2 or 3 studs, top at z + 1; gap=1 stud of grass between; within y to y + wander + 2 | — | — | fine | — |
 | `stick_torch` | walk-past | a 1 x 1 stick: on a 2 x 2 jumper (centered), a round plate, height=2 round bricks, 2 flame plates; top at z + 10 | — | — | fine | — |
 | `stone_lantern` | walk-past | 2 x 2 plinth; roof plate 4 x 4 reaching a stud past it each way (x - 1 to x + 3); eaves at z + 8 + 3 x pillar (11 plates at pillar=1), finial top about z + 19 | — | — | fixed | the example's second lantern stands 3 studs clear of the first |
+| `storefront_pilasters` | none | — | — | — | fine | new in E4 (H-31) |
 | `street_cart` | none | — | — | — | fine | — |
+| `street_furniture` | sit | the bench keeps a seated figure's room clear; the rest are walk-past | — | — | fine | new in E4 (H-31) |
 | `string_course` | none | — | — | — | fine | — |
+| `striped_awning` | none | — | — | — | fine | new in E4 (H-31) |
+| `studs_out_shop_sign` | none | — | — | — | fine | new in E4 (H-31) |
 | `studs_up_snow_roof` | none | — | — | — | fine | — |
 | `sunken_pond_bank` | none | — | — | — | fine | — |
 | `surf_line` | none | — | — | — | fine | — |
@@ -358,12 +392,15 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `thick_wall` | none | — | — | — | fine | — |
 | `tile_brick_texture` | none | — | — | — | fine | — |
 | `tile_stripe_shingles` | none | — | — | — | fine | — |
+| `tiled_bed_with_rails` | none | — | — | — | fine | new in E4 (H-31) |
 | `tiled_floor` | walk-on | 2 plates thick, top at z + 2 | — | — | fine | — |
 | `tiled_pond_water` | none | — | — | — | fine | — |
 | `tiled_roof_panel` | none | — | — | — | fine | — |
+| `tiled_sidewalk_curb` | walk-on | tiled, 2 plates above the road; jumper spots for furniture | — | — | fine | new in E4 (H-31) |
 | `tilting_hood` | none | — | — | — | fine | — |
 | `timber_frame_panels` | none | — | — | — | fine | — |
 | `torch_sconce` | walk-past | clip brick in the course at z; torch a stud out of the wall (y - 1), reaching about 2 bricks above the course | — | doesn't return the torches' (x, y) | fine | — |
+| `tow_hitch_exhaust` | none | — | — | — | fine | new in E4 (H-31) |
 | `tower_crown` | none | — | — | — | fine | — |
 | `tower_setback_plinth` | none | — | — | — | fine | — |
 | `tower_side_fins` | none | — | — | — | fine | — |
@@ -381,6 +418,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `two_story_color_split` | none | — | — | — | fine | — |
 | `two_tone_masonry` | none | — | — | — | fine | — |
 | `upright_piano` | sit | played from a seat in front: keys (2431px0) top at z + 5 on the front row; knee gap between the 1 x 1 legs 2 studs wide (x + 1 to x + 3) and 3 plates high (shelf 3020 at z + 3); 4 x 2, lid top z + 11 | keys at 5 plates hard-coded (shelf at z + 3, tile at z + 4), matching table_and_chairs' 3-plate chair | doesn't return where the player's seat goes (in front of the keys' middle) | limited: played from a separate seat; whether a figure's knees fit under its keys is the chair's question | — |
+| `van_windscreen_front` | none | — | — | — | fine | new in E4 (H-31) |
 | `vent_fins` | none | — | — | — | fine | — |
 | `vintage_chassis` | none | — | — | — | fine | — |
 | `vintage_radiator` | none | — | — | — | fine | — |
@@ -398,12 +436,37 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `white_ashlar_wall` | none | — | — | — | fine | — |
 | `window_band` | sit | a passenger car's side 11 plates tall: brick course z, stripe plate z + 3, 1 x 2 x 2 windows z + 4 to z + 10, top plates z + 10 to z + 11; door bays 2 studs wide | window height (60592c01, 2 bricks) hard-coded; a door bay is two stacked dark 1 x 2 bricks (z + 4 to z + 10), a solid panel over the wall course, not an opening | doesn't return the door bays' x or the top as the roof's underside | fixed | says its door bays are panels, not openings; returns .doors |
 | `window_box` | none | — | — | — | fine | — |
+| `window_flower_box` | none | — | — | — | fine | new in E4 (H-31) |
 | `window_frame` | none | — | — | — | fine | — |
 | `window_hood` | none | — | — | — | fine | — |
 | `window_sill` | none | — | — | — | fine | — |
+| `window_surround_frame` | none | — | — | — | fine | new in E4 (H-31) |
 | `windscreen` | sit | windscreen 3823 2 x 4 x 2 at z; roof plate 4 x 4 at z + 6 (its underside), tiles on top to z + 8 | roof at z + 6 set by the part | returns the roof's top only, not the underside (z + 6) a seat fits under | fixed | returns .underside; the example is a cab a figure fits in |
 | `wing_plate_porch_roof` | walk-under | the wing at the caller's z, refused only under 3 plates over the ground; the example at 15 plates; its corbel needs a gap in the wall course | leaving out the corbel on a whole wall | the posts' positions and the underside | fixed | needs 5 bricks of headroom (was 3 plates); corbel=False for a whole wall; says where the door goes; tall posts split into steps (a float z broke them); returns .posts and .underside |
 | `wood_stove` | none | — | — | — | fine | — |
 | `wooden_hoarding` | walk-on | gallery floor top at z + 4 (beams z to z + 3, floor plate on them); roof plates at z + 10, so 6 plates clear; inside 1 stud deep (y - 1 to y) between the log front (y - 2) and the parapet (y) | beams are 1 x 3 bricks (3622) reaching 2 studs out; front and parapet are 2 courses and a plate (zr = zf + 7) | returns only the roof plates' top, not the gallery floor or the roof's underside | fixed | rows (5 by default, 5 to 8): 15 plates of headroom on the gallery (was 6); returns .floor and .underside |
 | `woodpile` | none | — | — | — | fine | — |
 | `worm_drive` | none | — | — | — | fine | — |
+
+## Session E4: the older techniques the style measures flag
+
+E4 measured the existing vehicle and town techniques that do a job one of its forty does (`docs/spec/sessions/E4.md`,
+old against new). These show studs on a body or use no shaping parts; each stays in the library, since models use
+them, and the guides now point at the newer one for a current-set look.
+
+| Older technique | What the measures flag | The newer one |
+|---|---|---|
+| front_bumper | 320 exposed studs per 100 parts in its example | `bumper_subassembly`, `inverted_curve_chin` |
+| light_bar | 233 per 100, no newer parts | `roof_light_bar` |
+| trailer_hitch | 300 per 100, no shaping parts | `tow_hitch_exhaust` |
+| car_wheels | 238 per 100 (the deck's studs) | `mudguard_wheel_arch` |
+| snot_side_skirt | 123 per 100 | `sill_cheese_rocker` |
+| curved_wedge_nose | 106 per 100, 63 % basic parts | `mudguard_wedge_nose` |
+| lift_off_roof_seat (as a roof) | 100 per 100, 83 % basic | `rounded_cab_roof` |
+| sidewalk | studded paving | `tiled_sidewalk_curb` |
+| lamp_post | a cone on a post | `modern_street_lamp` |
+| window_box, wall_top_cornice | flush, no studs-out relief | `window_flower_box`, `inverted_cornice` |
+
+`curved_hood` measures as well as `curved_slope_hood` (no studs either way); the newer one adds the roll into the grille
+and the stripe. `front_grille` shows fewer studs than `grille_light_cluster`, whose course leaves its top studs for the
+hood.
