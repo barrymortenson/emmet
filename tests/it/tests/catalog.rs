@@ -1,0 +1,172 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//! The official model catalog (session E6, D-61): a set's file split into its models, each classified, measured as
+//! `emmet check` measures it, and credited from its own header; a second build of the same cache writes the same
+//! catalog.
+
+use std::path::{Path, PathBuf};
+
+use emmet_core::data::DataDir;
+use emmet_core::index::Index;
+use emmet_core::ldraw::geometry::LibFiles;
+use emmet_core::parts_data::PartsData;
+use emmet_it::catalog::{self, Entry, Kind};
+use emmet_it::{emmet_in_data, repo, shared_data_with_parts, temp_dir};
+
+/// The fixtures as a fetch cache: the Patrol Car (a car, a gate, two figures) and two single-model sets.
+const FIXTURES: [(&str, &str, &str, u16, &str); 3] = [
+    ("official/4436-1.mpd", "4436-1", "Patrol Car", 2012, "City > Police"),
+    ("omr/544-1_Car.mpd", "544-1", "Basic Set", 1981, "Basic Set"),
+    ("omr/544-1_House.mpd", "544-1", "Basic Set", 1981, "Basic Set"),
+];
+
+fn cache() -> PathBuf {
+    let dir = temp_dir("catalog-cache");
+    std::fs::create_dir_all(dir.join("files")).unwrap();
+    let mut sets = Vec::new();
+    for (k, (path, set, name, year, theme)) in FIXTURES.iter().enumerate() {
+        let file = Path::new(path).file_name().unwrap().to_string_lossy().into_owned();
+        let id = 100 + k as u64;
+        std::fs::copy(
+            repo().join("tests/fixtures").join(path),
+            dir.join("files").join(format!("{id}-{file}")),
+        )
+        .unwrap();
+        sets.push(serde_json::json!({
+            "omr_id": k, "set_num": set, "name": name, "theme": theme, "year": year,
+            "models": [{ "id": id, "file": file, "url": format!("https://example.invalid/{file}"), "sha256": "x" }],
+        }));
+    }
+    std::fs::write(dir.join("sets.json"), serde_json::json!({ "sets": sets }).to_string()).unwrap();
+    dir
+}
+
+fn open(data: &Path) -> (Index, LibFiles, Option<PartsData>) {
+    let data = DataDir::at(data);
+    (
+        Index::ensure(&data).unwrap(),
+        LibFiles::probe(&data.ldraw()),
+        PartsData::open(&data).unwrap(),
+    )
+}
+
+fn build(data: &Path, cache: &Path) -> Vec<Entry> {
+    let (index, lib, pack) = open(data);
+    let (entries, skipped) = catalog::build(&index, &lib, pack.as_ref(), cache).unwrap();
+    assert!(skipped.is_empty(), "{skipped:?}");
+    entries
+}
+
+#[test]
+fn splits_a_set_into_its_models() {
+    let entries = build(shared_data_with_parts(), &cache());
+    let patrol: Vec<(Option<&str>, Kind)> = entries
+        .iter()
+        .filter(|e| e.set == "4436-1")
+        .map(|e| (e.submodel.as_deref(), e.kind))
+        .collect();
+    assert_eq!(
+        patrol,
+        [
+            (Some("4436 - Car.ldr"), Kind::Vehicle),
+            // The gate's barrier is filed as a door, so it lists with the buildings, where a street scene looks.
+            (Some("4436 - Gate.ldr"), Kind::Building),
+            (Some("4436 - Policeman.ldr"), Kind::Figure),
+            (Some("4436 - Prisoner.ldr"), Kind::Figure),
+        ]
+    );
+    let car = entries
+        .iter()
+        .find(|e| e.submodel.as_deref() == Some("4436 - Car.ldr"))
+        .unwrap();
+    assert_eq!(car.words, ["car", "city", "patrol", "police"]);
+    assert_eq!((car.parts, car.footprint[0], car.footprint[1]), (61, 6.0, 13.6));
+    // A set whose file holds one model is one entry, named by that model's submodel; a small car on wheels is still
+    // a vehicle.
+    let basic: Vec<(Option<&str>, Kind)> = entries
+        .iter()
+        .filter(|e| e.set == "544-1")
+        .map(|e| (e.submodel.as_deref(), e.kind))
+        .collect();
+    assert_eq!(
+        basic,
+        [
+            (Some("544-1 - Car.ldr"), Kind::Vehicle),
+            (Some("544-1 - Building.ldr"), Kind::Building)
+        ]
+    );
+}
+
+/// The catalog's measures are the validator's: the car on its own, as a project, checks to the same numbers.
+#[test]
+fn measures_match_check() {
+    let data = shared_data_with_parts();
+    let entries = build(data, &cache());
+    let car = entries
+        .iter()
+        .find(|e| e.submodel.as_deref() == Some("4436 - Car.ldr"))
+        .unwrap();
+    let text = std::fs::read_to_string(repo().join("tests/fixtures/official/4436-1.mpd")).unwrap();
+    let mpd = catalog::submodel_mpd(&text, "4436 - Car.ldr").expect("the car's submodel");
+    let dir = temp_dir("catalog-car");
+    let file = dir.join("car.mpd");
+    std::fs::write(&file, mpd).unwrap();
+    let project = dir.join("car");
+    let out = emmet_it::emmet()
+        .arg("--data-dir")
+        .arg(data)
+        .args(["new", "--import"])
+        .arg(&file)
+        .arg(&project)
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", emmet_it::text(&out));
+    let (v, code) = emmet_in_data(data, &project, &["check", "--json"]);
+    assert_eq!(code, 0, "{v}");
+    let style = &v["data"]["style"];
+    assert_eq!(style["parts"], car.parts, "{style}");
+    assert_eq!(style["exposed_per_100"], car.exposed_per_100, "{style}");
+    assert_eq!(style["shaping"], car.shaping, "{style}");
+    assert_eq!(style["basic"], car.basic, "{style}");
+    assert_eq!(style["footprint"]["length"], car.footprint[1], "{style}");
+}
+
+/// Every entry's credit is its file's own author and license lines.
+#[test]
+fn credits_match_the_files() {
+    for e in build(shared_data_with_parts(), &cache()) {
+        let path = FIXTURES.iter().find(|f| f.0.ends_with(&e.file)).unwrap().0;
+        let text = std::fs::read_to_string(repo().join("tests/fixtures").join(path)).unwrap();
+        assert!(
+            text.contains(&format!("0 Author: {}", e.author)),
+            "{}: {}",
+            e.file,
+            e.author
+        );
+        assert!(
+            text.contains(&format!("0 !LICENSE {}", e.license)),
+            "{}: {}",
+            e.file,
+            e.license
+        );
+        assert!(e.license.starts_with("Redistributable under CCAL"), "{}", e.license);
+    }
+}
+
+#[test]
+fn a_second_run_writes_the_same_catalog() {
+    let cache = cache();
+    let data = shared_data_with_parts();
+    let first = catalog::to_json(&build(data, &cache));
+    assert_eq!(first, catalog::to_json(&build(data, &cache)));
+    assert_eq!(first.lines().count(), build(data, &cache).len() + 2, "one model a line");
+    // A file the fetch couldn't get is listed, not dropped silently.
+    let sets = std::fs::read_to_string(cache.join("sets.json")).unwrap();
+    std::fs::write(
+        cache.join("sets.json"),
+        sets.replacen("\"sha256\":\"x\"", "\"sha256\":\"x\",\"missing\":true", 1),
+    )
+    .unwrap();
+    let (index, lib, pack) = open(data);
+    let (_, skipped) = catalog::build(&index, &lib, pack.as_ref(), &cache).unwrap();
+    assert_eq!(skipped.len(), 1, "{skipped:?}");
+}

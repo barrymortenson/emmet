@@ -1,0 +1,122 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
+// Fetches every model of the LDraw Official Model Repository (OMR) into a cache for the official model catalog
+// (session E6, D-61): the set index, each set's page (its models are named by their thumbnails there), and each model
+// file, one request a second. Writes <cache>/sets.json as it goes, so a stopped run picks up where it left off; a
+// file already cached with the sha256 recorded for it isn't fetched again, and a set page already read isn't read
+// again unless --refresh is given.
+//
+//   scripts/omr-catalog-fetch <cache dir> [--refresh] [--limit N]
+//
+// The files are only fetched and hashed here; catalog-official (tests/it/src/bin) reads them. Nothing here is
+// committed: the cache is the developer's (D-61).
+
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const BASE = "https://library.ldraw.org";
+const AGENT = "emmet-catalog (official model catalog; one request a second)";
+const args = process.argv.slice(2);
+const dir = args.find((a) => !a.startsWith("--"));
+if (!dir) {
+  console.error("usage: scripts/omr-catalog-fetch <cache dir> [--refresh] [--limit N]");
+  process.exit(2);
+}
+const refresh = args.includes("--refresh");
+const limitAt = args.indexOf("--limit");
+const limit = limitAt >= 0 ? Number(args[limitAt + 1]) : Infinity;
+mkdirSync(join(dir, "files"), { recursive: true });
+const out = join(dir, "sets.json");
+const sha = (buf) => createHash("sha256").update(buf).digest("hex");
+const clean = (s) =>
+  s
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&#0?39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&gt;/g, ">")
+    .replace(/&lt;/g, "<")
+    .replace(/\s+/g, " ")
+    .trim();
+
+let last = 0;
+async function get(url, binary = false) {
+  const wait = last + 1000 - Date.now();
+  if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+  last = Date.now();
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url, { headers: { "user-agent": AGENT } });
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return binary ? Buffer.from(await res.arrayBuffer()) : await res.text();
+    } catch (e) {
+      if (attempt >= 3) throw new Error(`${url}: ${e.message}`);
+      await new Promise((r) => setTimeout(r, 5000 * attempt));
+    }
+  }
+}
+
+function save(state) {
+  writeFileSync(`${out}.tmp`, JSON.stringify(state, null, 1));
+  renameSync(`${out}.tmp`, out);
+}
+
+const state = existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : { sets: [] };
+const known = new Map(state.sets.map((s) => [s.omr_id, s]));
+
+// The index: every set, page by page.
+if (refresh || !state.sets.length) {
+  const sets = [];
+  for (let n = 1; ; n++) {
+    const html = await get(`${BASE}/omr/sets?page=${n}`);
+    const rows = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].slice(1);
+    if (!rows.length) break;
+    for (const [, r] of rows) {
+      const cells = [...r.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(([, c]) => clean(c));
+      const id = Number(r.match(/omr\/sets\/(\d+)/)?.[1]);
+      if (!id) continue;
+      const prev = known.get(id);
+      sets.push({ omr_id: id, set_num: cells[1], name: cells[2], theme: cells[3], year: Number(cells[4]), models: prev?.models });
+    }
+  }
+  state.sets = sets;
+  save(state);
+  console.log(`omr-catalog-fetch: ${sets.length} sets in the index`);
+}
+
+let pages = 0;
+let fetched = 0;
+let kept = 0;
+let missing = 0;
+for (const set of state.sets.slice(0, limit)) {
+  if (refresh || !set.models) {
+    const html = await get(`${BASE}/omr/sets/${set.omr_id}`);
+    pages++;
+    const seen = new Map();
+    for (const [, id, name] of html.matchAll(/omr_models\/(\d+)\/([^"?<>\s]+)\.png/g)) {
+      seen.set(Number(id), decodeURIComponent(name));
+    }
+    set.models = [...seen].map(([id, name]) => ({ id, file: `${name}.mpd`, url: `${BASE}/media/omr_models/${id}/${name}.mpd` }));
+  }
+  for (const m of set.models) {
+    const path = join(dir, "files", `${m.id}-${m.file}`);
+    if (m.sha256 && existsSync(path) && sha(readFileSync(path)) === m.sha256) {
+      kept++;
+      continue;
+    }
+    const body = await get(m.url, true);
+    if (!body) {
+      m.missing = true;
+      missing++;
+      continue;
+    }
+    writeFileSync(path, body);
+    m.sha256 = sha(body);
+    delete m.missing;
+    fetched++;
+  }
+  save(state);
+}
+console.log(`omr-catalog-fetch: ${pages} set pages read, ${fetched} fetched, ${kept} already cached, ${missing} missing → ${out}`);

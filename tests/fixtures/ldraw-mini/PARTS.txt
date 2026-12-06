@@ -306,3 +306,8 @@
 76537         # Technic Shock Absorber 6.5L Extra Stiff (for 73129)
 14696         # Technic Chain Link Reinforced (for 3711)
 86208         # Minifig Torch without Grooves (for 3959)
+
+# The official model catalog's fixture (E6): the parts City 4436 Patrol Car (tests/fixtures/official/) uses that
+# ldraw-mini lacked: its car base, wheel holders, bracket, windscreen, curves, wheels, and its gate's and figures' parts
+52036 6157 52038 57783 88930 98281 6014 87697 44301 92690
+61482 62462 32014 32530 3829c01 30259 41334 60470a 92589 973p7s
