@@ -257,7 +257,7 @@ window.EMMET_STATUS = {
       ],
       note: "The dev pack in .dev-data is 2026-12-05 with part_use (built without --ldraw-mini: 7 c01 assemblies don't map, a pre-existing gap logged for 6A). data/palettes.json lists what City, Modular Buildings, and Creator sets use by job; E4's techniques should use those parts. search_parts results now carry recent_sets, last_year, and current."
     },
-    "E3": { status: "in-progress", branch: "bmortenson/se3-attach-mount-hinge", started: "2026-12-05" },
+    "E3": { status: "review", pr: 76, branch: "bmortenson/se3-attach-mount-hinge", started: "2026-12-05" },
     "E4": { status: "todo" },
     "E5": { status: "todo" },
     "E6": { status: "todo" },
