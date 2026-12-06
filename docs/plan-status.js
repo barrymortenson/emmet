@@ -276,7 +276,15 @@ window.EMMET_STATUS = {
       ],
       note: "The guides and the doctrine now point at the shaping techniques; E5 adds the expert review to the loop and reruns rung E (H-30). Data gaps found: 6141 has no stud in LDCad's data, 30413 no top studs, 2429/2430 no hinge connectors."
     },
-    "E5": { status: "review", pr: 78, branch: "bmortenson/se5-expert-review", started: "2026-12-05" },
+    "E5": {
+      status: "done", pr: 78, branch: "bmortenson/se5-expert-review", started: "2026-12-05",
+      evidence: [
+        "compare through MCP on both agents: agent_claude and agent_codex compare_after_a_first_draft_replays; mcp::compare (refusals, the newest photo); packages/viewer/test/angle.test.mjs",
+        "style::a_beginners_truck_gets_the_vehicle_warnings, each_vehicle_warning_goes_with_its_cause, references_and_a_part_with_no_current_alternate_give_none; the technique sweep in docs/spec/sessions/E5.md",
+        "Rung E after (docs/evals/2026-12-06-expert-after.md): the bar NOT met (expert style up on none, mean 3.25 to 3.5, the Bradbury Building down 2); Barry chose to merge E5 and change Phase E's approach (decisions, 2026-12-06)"
+      ],
+      note: "The miss led to research and two hand tests: a hand-built prototype scored as a beginner's build, and adapted official models from LDraw's OMR scored expert style 1 (\"on the right track\"). Barry chose official models (D-48 changed for geometry; Q-20 open before release). Phase E's next sessions are being re-planned around them."
+    },
     "E6": { status: "todo", note: "Waits on the hand-built prototype that follows rung E's miss (decisions, 2026-12-06): if it reaches 6 of 8, the plan changes before E6 starts." },
     "6A": { status: "todo" },
     "6B": { status: "todo" },
