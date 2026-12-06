@@ -7,7 +7,7 @@ title="Handlebars") takes what `suspension_fork` returned. With `rise` (3 to 8, 
 riser: a Technic axle joiner inline (59443) on its top and an axle `rise` studs long up out of it, for tall bars (a dirt
 bike's or an e-bike's). On each fork tube's top (or riser's), above the upper triple clamp, a Technic cross block 1 x 2
 (6536) turns the line to a pin hole across the bike a stud back of the tube, toward the rider; an axle 4 (3705) goes in
-from the inside and sticks 2.5 studs out: a bar, held by a half bush (32123a) on its inner end. On it, from the block
+from the inside and sticks 2.5 studs out: a bar, held by a half bush (32123b) on its inner end. On it, from the block
 out: a lever, a Technic beam 3 x 0.5 (6632) on its end axle hole, reaching 2 studs forward and `droop` degrees down; a
 stud of bare bar; and a grip, a Technic axle joiner inline (59443), 2 studs long, its inner half on the bar's last stud
 and its outer half past the end. It brings its own steps and returns the bar ends, (x, y, z) on the right then the
@@ -24,7 +24,7 @@ model file."""
 PARTS = [
     "6536",
     "3705",
-    "32123a",
+    "32123b",
     "6632",
     "59443",
     "4519",
@@ -94,7 +94,7 @@ def build(
             edge = bar.at[1] + s * bar.length / 2  # the block's outside face
             # A half bush on the bar's inner end, inside the block: with the lever outside, the bar can't slide out.
             m.add(
-                "32123a",
+                "32123b",
                 grip_color,
                 at=(bar.at[0], edge - s * 1.25, bar.at[2]),
                 rot=1,

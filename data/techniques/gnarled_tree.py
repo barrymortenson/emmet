@@ -5,7 +5,7 @@ ends; built apart and placed as a submodel.
 
 m.use("gnarled_tree", x, y, z, height=3, seed=1, bark="Reddish Brown", leaves=("Dark Green", "Green"), title="Old tree")
 stands a tree on the studs at height z (a baseplate is z = 0.5) over the 4 x 4 from (x, y): four Brick 2 x 2 Corner
-Round (3063b) with their round out and a round brick 2 x 2 in the hole they leave, the flared roots, then `height` round
+Round (85080) with their round out and a round brick 2 x 2 in the hole they leave, the flared roots, then `height` round
 bricks 2 x 2, each but the first set a stud aside from the one below (which way, seed picks), so the trunk twists as it
 rises. On it, two plates 2 x 8 crossed are the limbs, each with an inverted curved slope (24201) under it on both sides
 of the trunk, so the limbs' undersides curve; on each limb's end, a Plant Leaves 6 x 5 (2417), and on the crossing a
@@ -20,7 +20,7 @@ from emmet_dsl import frame
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10354. Not derived from any
 model file."""
 
-PARTS = ["3063b", "3941", "3034", "24201", "2417", "2423", "4032b"]
+PARTS = ["85080", "3941", "3034", "24201", "2417", "2423", "4032b"]
 
 BODIES = {
     "2417": [-48.0, 0.0, -68.0, 48.0, 8.0, 48.0],
@@ -46,7 +46,7 @@ def _tree(m, height, seed, bark, leaves, title):
         # A corner-round brick bulges back right at rot=0, a quarter on with each turn; the four leave a round hole in
         # the middle, which a round brick fills.
         for (rx, ry), rot in ROOTS:
-            m.add("3063b", bark, at=(rx, ry, 0), rot=rot)
+            m.add("85080", bark, at=(rx, ry, 0), rot=rot)
         m.add("3941", bark, at=(1, 1, 0))
     tx, ty, z = 1, 1, 3
     with m.step(f"{title}, trunk"):

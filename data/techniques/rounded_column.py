@@ -21,7 +21,7 @@ PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books
 from any model file."""
 
 PARTS = [
-    "3063b",
+    "85080",
     "5152",
     "2577",
     "3941",
@@ -35,7 +35,7 @@ PARTS = [
 
 # By size: the corner round brick, the round plate that ties a course, and the dome quarter and its height.
 SIZES = {
-    4: ("3063b", "60474", "5852", 2),
+    4: ("85080", "60474", "5852", 2),
     6: ("5152", "11213", "76797", 3),
     8: ("2577", "74611", "49612", 8),
 }

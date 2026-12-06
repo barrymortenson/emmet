@@ -4,7 +4,7 @@
 m.use("torch_sconce", x, y, z, length, at=None, color="Light Bluish Gray", torch="Reddish Brown", flame="Trans-Orange",
 title="Torches") lays one course of a wall 1 stud thick and `length` studs long along x from (x, y), from z, with a
 Brick 1 x 1 with Clip Vertical (60475b) at each of `at` (studs from the wall's start; by default one in the middle), its
-clip out front (-y). A minifig torch (3959) stands upright in each clip, its handle gripped by the clip, and a flame
+clip out front (-y). A minifig torch (86208) stands upright in each clip, its handle gripped by the clip, and a flame
 (64647) plugs into its head. Lay the courses below and above as usual; the torch and its flame reach about two bricks
 above the course, a stud out from the wall. Returns the z of the course's top.
 """
@@ -15,7 +15,7 @@ PROVENANCE = """Emmet's own (session 3C), written from general building knowledg
 
 PARTS = [
     "60475b",
-    "3959",
+    "86208",
     "64647",
     "3005",
     "3004",
@@ -67,7 +67,7 @@ def build(
     with m.step(f"{title}: torches"):
         for s in spots:
             # The torch's handle centered in the clip, half a stud in front of the wall.
-            t = m.add("3959", torch, at=(x + s - 0.15, y - 1, z), rot=UPRIGHT)
+            t = m.add("86208", torch, at=(x + s - 0.15, y - 1, z), rot=UPRIGHT)
             m.add("64647", flame, at=(x + s - 0.37, y - 0.7, t.max[2] - 1))
     return z + 3
 

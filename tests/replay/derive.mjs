@@ -77,6 +77,9 @@ const pick = (lines, pred, nth = 0) => {
 // then angle b as the next turn, run, and validate. The photos are placeholders, as transcripts keep them.
 const askAngle = "A first draft is up: 93 parts, 0 errors, with the depth a guess. Can you send a photo from the side?";
 const fromBoth = "Built it from both photos: 93 parts, 0 errors. Sliders: width, depth, wall rows, wall color, roof color, chimney.";
+// The review (E5, D-60): after the first full draft, compare the photo with the model from its angle.
+const compareArgs = { yaw: 30, pitch: 15, size: 128 };
+const reviewed = "Compared it with your photo: the roof is steeper than the photo's, and the door sits further left. Fixing both next.";
 const exit = (code, crash = false) => ({ t: 0, dir: "note", msg: { exit: { code, signal: null, ...(crash && { crash }) } } });
 
 // ---------------------------------------------------------------------------------------------------------- Claude
@@ -200,6 +203,23 @@ const exit = (code, crash = false) => ({ t: 0, dir: "note", msg: { exit: { code,
     result("toolu_validate", placeholder),
     text("msg_0008", fromBoth),
     done(fromBoth),
+    exit(0),
+  ]);
+
+  save("claude", "compare", "tool-call.jsonl", "the review: a photo, model.py written, run, compare from the photo's angle", [
+    meta,
+    photoUser("Build this.", "a"),
+    init,
+    use("msg_0001", "toolu_write", "Write", { file_path: "<WS>/project/model.py", content: cottage }),
+    result("toolu_write", "File created successfully at: <WS>/project/model.py"),
+    ...search("msg_0002", "toolu_search1", "mcp__emmet__run_model"),
+    use("msg_0003", "toolu_run", "mcp__emmet__run_model", {}),
+    result("toolu_run", placeholder),
+    ...search("msg_0004", "toolu_search2", "mcp__emmet__compare"),
+    use("msg_0005", "toolu_compare", "mcp__emmet__compare", compareArgs),
+    result("toolu_compare", placeholder),
+    text("msg_0006", reviewed),
+    done(reviewed),
     exit(0),
   ]);
 
@@ -432,6 +452,13 @@ const exit = (code, crash = false) => ({ t: 0, dir: "note", msg: { exit: { code,
     ...tool("emmet", "run_model", {}, 2),
     ...tool("emmet", "validate", {}, 3),
     ...finish(fromBoth),
+  ]);
+  save("codex", "compare", "tool-call.jsonl, permissions-untrusted.jsonl", "the review: a photo, model.py written, run, compare from the photo's angle", [
+    ...photoTurn(head, "Build this.", "a"),
+    ...write,
+    ...tool("emmet", "run_model", {}, 1),
+    ...tool("emmet", "compare", compareArgs, 2),
+    ...finish(reviewed),
   ]);
   const edit = change.map((l) => {
     const c = clone(l);

@@ -1321,3 +1321,45 @@ fn a_photo_reaches_codex_as_a_local_image() {
     );
     assert_eq!(crate::refs::has_metadata(&std::fs::read(&file).unwrap()), None);
 }
+
+/// E5's Done when 1 (D-60): the agent's compare call, after a first draft from a photo, goes through Emmet's real MCP
+/// server and comes back ok: the photo in refs/ beside the model from the photo's angle.
+#[test]
+fn compare_after_a_first_draft_replays() {
+    let rig = rig("codex-compare", "derived-compare");
+    rig.from_empty_template();
+    let saved = emmet_core::refs::save(&rig.project, "IMG_2424.jpg", &crate::refs::geotagged()).unwrap();
+    let (mut s, mut ev) = rig.start(CODEX);
+    s.send(UserTurn {
+        text: "Build this.".into(),
+        images: vec![rig.project.join(&saved.path)],
+    })
+    .unwrap();
+    let mut events = ev.turn();
+    while !events.iter().any(|e| matches!(e, AgentEvent::TurnDone { .. })) {
+        events.extend(ev.turn());
+    }
+    s.close();
+    let call = events
+        .iter()
+        .find_map(|e| match e {
+            AgentEvent::ToolCall { id, name, input } if name.ends_with("compare") => Some((id.clone(), input.clone())),
+            _ => None,
+        })
+        .unwrap_or_else(|| panic!("no compare call: {events:?}"));
+    assert_eq!(call.1["yaw"], 30, "{call:?}");
+    let result = events
+        .iter()
+        .find_map(|e| match e {
+            AgentEvent::ToolResult { id, ok, summary } if *id == call.0 => Some((*ok, summary.clone())),
+            _ => None,
+        })
+        .unwrap_or_else(|| panic!("no compare result: {events:?}"));
+    assert!(result.0, "{result:?}");
+    assert!(
+        result
+            .1
+            .contains(&format!("{} beside the model from yaw 30, pitch 15", saved.path)),
+        "{result:?}"
+    );
+}

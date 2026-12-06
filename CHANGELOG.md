@@ -265,6 +265,11 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   give a placed part's studs, anti-studs, bars, bar holders, clips, and hinge fingers; `m.attach` puts a part on them
   (a tile on a bracket's side studs, a bar in a clip at an angle), `m.mount` a submodel built in its own frame, and
   `m.hinge` a submodel on fingers or a clip at an angle. The validator checks the joints like any others.
+- The expert review in the build loop (session E5, D-60): a `compare` MCP tool sets the user's photo beside the model
+  rendered from its angle (a named view, or a yaw and pitch), as one image; four style warnings join the checks
+  (`exposed_studs`, `basic_parts`, and `out_of_class` for a System-built vehicle, `dated_part` with the parts pack),
+  each naming the technique to use; the doctrine's loop reviews the build against the photo and the warnings twice a
+  turn. The Cottage and ten techniques now use the current part where an older one had been replaced.
 
 ### Security
 

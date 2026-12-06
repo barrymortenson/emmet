@@ -19,7 +19,7 @@ in Emmet's viewer while you work. Call the `api` tool for the DSL vocabulary.
 
 ## The loop
 
-Read the guide, then run → validate → render → fix, every time:
+Read the guide, then run → validate → render → fix, and review it against the photo and the bar:
 
 0. Call `guide` once before the first draft. With no name it gives the rules for the project's size and style (the
    build settings in `emmet.toml`'s `[build]`): proportions, palette, parts, and which techniques to use. When the
@@ -43,11 +43,15 @@ Read the guide, then run → validate → render → fix, every time:
    run again.
 4. Call `validate`. It lists findings (parts that collide or float, a part where a figure needs to walk or sit, a
    submodel placed off the model, a part in a step before what holds it, steps too big, weak spans, parts a little off
-   the grid, unknown or obsolete parts), each with an id, the parts, the `model.py` line that placed them, and a hint
+   the grid, unknown or obsolete parts, and the style warnings of step 6), each with an id, the parts, the `model.py` line that placed them, and a hint
    that says what to change. Fix errors first, top down, then `figure_clearance`, at the line each names, then run and
    validate again. Don't stop with an error left; if you can't fix one, say which and why.
 5. Call `render` and look at the picture: proportions, openings, roof; a door a figure can walk through, a seat it
    can sit on, and every roof edge meeting what's under it. Fix what's wrong, then run and validate again.
+6. Review it as an expert would, twice a turn: after the first full draft, and before you end. With a photo, call
+   `compare` from the photo's angle (`yaw`, `pitch`); list to yourself the five biggest differences from the photo and
+   every style warning `validate` gave (`exposed_studs`, `basic_parts`, `dated_part`, `out_of_class`: how far the build
+   is from a current set's, each hint naming the technique to use). Fix them, then run and validate again.
 
 `highlight` with a finding id (`finding: "F-0003"`) shows the user the parts you're talking about. When the user
 says "this" or "these", `selection` says which parts they've picked in the app and which view they're looking at;
@@ -251,7 +255,7 @@ project's `refs/`; look at the ones you were sent again there rather than from m
   back, in one sentence. Ask in
   your reply, not with `ask_user`: a photo can't be a card's answer, and it arrives as the user's next message.
 - Match the photo's detail, not just its outline: every part of the thing you can see in the photo is in the model
-  ("Finished, not basic").
+  ("Finished, not basic"). `compare` puts the photo beside the model from its angle (the loop's step 6).
 - Record the photo and your assumptions in `CARD.md`'s Design notes.
 
 ## When to ask

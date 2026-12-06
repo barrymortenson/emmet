@@ -1224,3 +1224,17 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   `refs/`; `view` or `yaw` and `pitch` set the angle (yaw 0 from the front, 90 from the right; pitch 0 level, 90 from
   above). A path outside `refs/` is refused; no photos is NOT_FOUND; a view with yaw or pitch is PARAM_INVALID. The
   viewer composes the image, so no image library is added.
+- **compare's error codes are PARAM_INVALID**, not the NOT_FOUND and PATH_OUTSIDE_PROJECT in the approved sketch:
+  neither is in section 09's set, and every path refusal (refs, `m.use`) is PARAM_INVALID with a message that says
+  why. The sketch's other choices stand.
+- **The style warnings are scoped to what the bar measures.** `exposed_studs`, `basic_parts`, and `out_of_class` look at a
+  System-built vehicle only: 60 parts or more (a technique's example is too small to measure), a wheel or a tyre, no
+  baseplate, and Technic parts under a third (a Technic display bike isn't held to a City set's studs). The thresholds:
+  more than 25 exposed studs per 100 parts (E1's baselines showed 53 to 66), a shaping share under 0.5 (36 to 45 %),
+  and the vehicles guide's lengths by width class. `dated_part` looks at any model, but only where current sets use an
+  alternate. The Cottage (65.7 per 100, mostly studs on a building) and rung 2 give none, and so does every technique
+  example, on the full library with the pack.
+- **Older parts with a current replacement were swapped** where `dated_part` found them: 3063b → 85080 in the Cottage,
+  `bartizan`, `gnarled_tree`, `hover_stand`, `rounded_column`, and `rounded_pier_nose`; 32123a → 32123b, 73129 → 76537,
+  3711 → 14696, and 3959 → 86208 in the display-bike, gear, and castle techniques. Each still validates clean; the
+  Cottage's snapshots change only in those part numbers.

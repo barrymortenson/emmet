@@ -8,7 +8,7 @@ tops are at z: for corner="front-left", a front wall running +x from x and a lef
 corners ("front-right", "back-left", "back-right") turn it to match. A Plate 4 x 4 Round (60474) on the corner takes
 three of the walls' studs and overhangs both faces; an inverted double convex slope 2 x 2 (3676) hangs under its outer
 quarter as the corbel, its foot tucked into the corner. On the plate, `rows` rings of four Brick 2 x 2 Corner Round
-(3063b), a round plate over them to tie the ring, and a cone roof (3942c) with a cone 1 x 1 finial. Returns the z of the
+(85080), a round plate over them to tie the ring, and a cone roof (3942c) with a cone 1 x 1 finial. Returns the z of the
 roof's top.
 """
 
@@ -16,7 +16,7 @@ from emmet_dsl import Brick
 
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
-PARTS = ["60474", "3676", "3063b", "3942c", "4589"]
+PARTS = ["60474", "3676", "85080", "3942c", "4589"]
 
 QUARTERS = [
     ((0, 0), 0),
@@ -64,7 +64,7 @@ def build(
     for r in range(rows):
         with m.step(f"{title}, ring {r + 1}"):
             for (dx, dy), turn in QUARTERS:
-                m.add("3063b", color, at=(x + dx, y + dy, zr), rot=turn)
+                m.add("85080", color, at=(x + dx, y + dy, zr), rot=turn)
         zr += 3
     with m.step(f"{title}: roof"):
         m.add("60474", roof, at=(x - 2, y - 2, zr))

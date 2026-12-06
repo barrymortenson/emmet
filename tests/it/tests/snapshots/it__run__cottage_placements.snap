@@ -1,5 +1,6 @@
 ---
 source: tests/it/tests/run.rs
+assertion_line: 84
 expression: placements
 ---
 {
@@ -22558,7 +22559,7 @@ expression: placements
         -510,
         1
       ],
-      "part": "3063b",
+      "part": "85080",
       "src": "model.py:322",
       "step": 1,
       "submodel": [
@@ -22592,7 +22593,7 @@ expression: placements
         -530,
         1
       ],
-      "part": "3063b",
+      "part": "85080",
       "src": "model.py:322",
       "step": 1,
       "submodel": [
@@ -22626,7 +22627,7 @@ expression: placements
         -530,
         1
       ],
-      "part": "3063b",
+      "part": "85080",
       "src": "model.py:322",
       "step": 1,
       "submodel": [
@@ -22660,7 +22661,7 @@ expression: placements
         -510,
         1
       ],
-      "part": "3063b",
+      "part": "85080",
       "src": "model.py:322",
       "step": 1,
       "submodel": [

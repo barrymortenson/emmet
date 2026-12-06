@@ -8,7 +8,7 @@ so the fender has room above the tire): that puts a Technic cross block 2 x 2 (3
 lower clamp's bushes, with the tube, since nothing can slide onto a tube once it's in. Two friction pins (2780) from
 each block's twin pin holes hold a Technic L-liftarm 2 x 4 (32140) inside it, one leg along the tube and the other
 reaching 3 studs forward. Two axles cross between the liftarms' forward holes: an axle
-7 (44294) through their end axle holes, which grip it, and an axle 8 (3707) a stud behind, with a half bush (32123a) on
+7 (44294) through their end axle holes, which grip it, and an axle 8 (3707) a stud behind, with a half bush (32123b) on
 each end. On them, between the liftarms, four Technic bricks 1 x 4 with holes (3701) sit with their studs up the fork;
 on those, a blade of plates 4 wide and `length` studs long (6 or 8), from a stud behind the fork tubes forward, and
 tiles on top. On the narrower "motorcycle" fork the axles are a 5 (32073) and a 6 (3706). It brings its own steps and returns nothing.
@@ -28,7 +28,7 @@ PARTS = [
     "3707",
     "32073",
     "3706",
-    "32123a",
+    "32123b",
     "3701",
     "3020",
     "3022",
@@ -104,7 +104,7 @@ def build(
         m.insert(LOOSE[half], "Black", right.hole(4), out="+y", out_by=2 * half - 1.5)
         for s in (-1, 1):
             m.add(
-                "32123a",
+                "32123b",
                 "Light Bluish Gray",
                 at=along(pin, f=3, side=s * (half - 0.25)),
                 rot=1,

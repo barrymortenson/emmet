@@ -319,7 +319,7 @@ def tall_tree(m, trunk, thin, crown):
     with m.step("Roots"):
         # A corner-round brick bulges back right at rot=0, a quarter on with each turn.
         for (rx, ry), rot in (((0, 0), 2), ((2, 0), 3), ((2, 2), 0), ((0, 2), 1)):
-            m.add("3063b", bark, at=(rx, ry, 0), rot=rot)
+            m.add("85080", bark, at=(rx, ry, 0), rot=rot)
         m.add("3941", bark, at=(1, 1, 0))
     z = 3 + 3 * trunk
     with m.step("Trunk"):

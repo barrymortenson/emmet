@@ -52,11 +52,11 @@ def example(m):
     with m.step("Robot, body"):
         m.add("60474", "White", at=(cx - 1, cy - 1, top))  # Round plate 4 x 4
         m.add(
-            "3063b", "White", at=(cx + 1, cy + 1, top + 1), rot=0
+            "85080", "White", at=(cx + 1, cy + 1, top + 1), rot=0
         )  # Corner round bricks 2 x 2, a ring
-        m.add("3063b", "White", at=(cx - 1, cy + 1, top + 1), rot=1)
-        m.add("3063b", "White", at=(cx - 1, cy - 1, top + 1), rot=2)
-        m.add("3063b", "White", at=(cx + 1, cy - 1, top + 1), rot=3)
+        m.add("85080", "White", at=(cx - 1, cy + 1, top + 1), rot=1)
+        m.add("85080", "White", at=(cx - 1, cy - 1, top + 1), rot=2)
+        m.add("85080", "White", at=(cx + 1, cy - 1, top + 1), rot=3)
     with m.step("Robot, head"):
         m.add("60474", "White", at=(cx - 1, cy - 1, top + 4))
         for (i, j), rot in {(1, 1): 0, (0, 1): 1, (0, 0): 2, (1, 0): 3}.items():
