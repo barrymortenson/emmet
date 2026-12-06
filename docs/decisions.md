@@ -1212,3 +1212,6 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   from behind, so a front-facing feature is rendered head-on.
 - **The doctrine's "Build like a designer" became "Build like an expert"** at the same length (268 lines before and
   after); the vehicles guide's "City trucks show some studs" became "studs only where a set shows them".
+- **The search golden query "door" is split** (Barry, 2026-12-05, through AskUserQuestion: "Split the query"): E4's car
+  doors in ldraw-mini rank above the paned house door 60623 on name alone, so "door" now wants the 1 x 4 x 6 frame
+  60596 (first), and "door with panes" wants 60623. On the full library with the pack, "door" is unchanged.

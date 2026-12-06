@@ -660,7 +660,7 @@ async fn rules_and_api_return_the_doctrine_and_the_dsl() {
         "Finished, not basic",
         "Match the photo's detail",
         "Real parts for real things",
-        "Build like a designer",
+        "Build like an expert",
         "Sized for the figure",
         "never write it",
         "Say numbers",
