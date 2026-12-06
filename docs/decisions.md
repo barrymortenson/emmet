@@ -1192,3 +1192,10 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   44772c01), have no Rebrickable mapping in today's catalog or in the installed 2026-10-28 pack. E2's dev pack was built
   with `emmet parts-data build` without `--ldraw-mini`; the check itself is unchanged. 6A's publishing workflow needs
   it fixed (map the assemblies through their parts, or exempt them in the check, with Barry's say-so).
+
+## 2026-12-05, session E3
+
+- **D-59's signatures are approved as shown** (Barry, 2026-12-05, through AskUserQuestion: "Approve as shown"):
+  `Handle.connector(name)` and `Handle.connectors(kind=, facing=)`; `m.attach(part, color, onto, using=None, spin=0,
+  id=None)`; `m.mount(sub, onto, using, id=None)`; `m.hinge(sub, onto, using, angle, id=None)`. Existing calls are
+  unchanged. Rejected: folding hinge into mount with an `angle=`.

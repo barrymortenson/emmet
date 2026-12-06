@@ -12,6 +12,10 @@ in Emmet's viewer while you work. Call the `api` tool for the DSL vocabulary.
   `handle.max[2]`.
 - Every part has an id. Leave `id` out and it's `<step>/<n>`; give stable ids (`roof/ridge`) to parts the user may
   talk about. The viewer, highlight, and findings use these ids.
+- Anything sideways, on a clip, or on a hinge goes on by its connectors, not by coordinates:
+  `m.attach(part, color, onto=bracket.connectors(kind="stud", facing="+x"))` puts a tile on a bracket's side studs;
+  `m.mount` stands a panel you built flat on side studs; `m.hinge` tilts a windscreen on a click hinge.
+  `handle.connectors(kind=, facing=)` lists a part's studs, anti-studs, bars, clips, and fingers.
 
 ## The loop
 

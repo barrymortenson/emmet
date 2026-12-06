@@ -12,6 +12,7 @@ import pkgutil
 import re
 from dataclasses import dataclass, field
 
+from . import connect as _connect
 from . import frame
 from . import technic as _technic
 from .errors import EmmetError, caller
@@ -126,6 +127,32 @@ class Handle:
         if self._p.sub is not None or active is None:
             return []
         return _technic.world_holes(active, self._p)
+
+    def connector(self, name: str):
+        """The part's connector called `name`: "stud 1", "anti-stud 2", "bar 1", "bar-holder 1", "clip 1", or
+        "fingers 1", numbered within its kind by where it is on the part, from the bottom up, then along y, then along x
+        (Handle.connectors lists them); for a submodel copy, "<part id>:<name>"
+        of a part inside it. Where it is in the model: its start `.at` (a stud's base, an anti-stud's open end), its
+        `.axis` (a stud's points out of its part), `.facing` ("+x" … "-z"), `.kind`, and `.length` in studs. Put a part
+        on it with Model.attach, or a submodel with Model.mount or Model.hinge."""
+        file, line = caller()
+        ctx = active
+        rel = ctx.rel(file) if ctx else file
+        if ctx is None:
+            raise EmmetError(
+                "MODEL_EXEC_FAILED", "Handle.connector runs inside a model.", "Call it in model.py.", rel, line
+            )
+        return _connect.connector_of(ctx, self._p, name, rel, line)
+
+    def connectors(self, kind: str | None = None, facing: str | None = None) -> list:
+        """Every connector of the part (or of the parts in a submodel copy), where each is in the model (see
+        Handle.connector). kind: only that kind ("stud", "anti-stud", "bar", "bar-holder", "clip", "fingers").
+        facing: only those whose axis points that way ("+x" … "-z"): a bracket's side studs face sideways, its top
+        studs "+z"."""
+        if active is None:
+            return []
+        conns = _connect.world(active, self._p) or []
+        return [c for c in conns if (kind is None or c.kind == kind) and (facing is None or c.facing == facing)]
 
     def __repr__(self) -> str:
         return f"<{self._p.part} {self._p.id} at {self.min}>"
@@ -443,6 +470,108 @@ class Model:
         k = 0 if axis == "x" else 1
         self._posed(part, code, body, f"{id}-mirror-{axis}", rel, line, pose, reflect(params, k, about), reflect, rest)
         return first
+
+    def attach(self, part: str, color, onto, using=None, spin=0, id: str | None = None) -> Handle:
+        """Places a part so its connectors mate with others: a tile or a curve on a bracket's side studs, a 1 x 1 round
+        on a side stud, a clip on a bar, a part on studs anywhere they face. onto: a placed part's connector
+        (bracket.connector("stud 1")), or a list of them (a row of side studs): the first two fix the turn, and each
+        one must meet a connector of the part. using: the part's own connector names that go on them, in the same
+        order; by default the first that fit (for a list, the first pair the same distance apart that lands every
+        one). spin: a turn about the joint, in quarter turns, or in degrees for a
+        bar in a clip or hinge fingers; only with a single connector in onto. Studs go into anti-studs and bars into
+        clips and bar holders; the validator checks the joint like any other. Returns the part's Handle."""
+        file, line = caller()
+        ctx = self._ctx("Model.attach", file, line)
+        rel = ctx.rel(file)
+        if self._mirrors:
+            raise EmmetError(
+                "MODEL_EXEC_FAILED",
+                "attach can't be mirrored yet.",
+                "Attach the mirrored part outside the mirror block, onto the mirrored part's connector.",
+                rel,
+                line,
+            )
+        targets = _connect._resolve_onto(onto, rel, line)
+        if spin and len(targets) > 1:
+            raise EmmetError(
+                "MODEL_EXEC_FAILED",
+                "spin goes with a single connector in onto; a list already fixes the turn.",
+                "Drop spin=, or attach by one connector.",
+                rel,
+                line,
+            )
+        part_id = ctx.part_id(part, rel, line)
+        code = ctx.color(color, rel, line)
+        body = ctx.body(part_id, rel, line)
+        _count(ctx, 1, rel, line)
+
+        def pose(params):
+            mine = _connect.local(ctx, part_id)
+            if mine is None:
+                return None
+            return _connect.pose(mine, targets, using, spin, part_id, rel, line)
+
+        return self._posed(part_id, code, body, id, rel, line, pose, None, None, [])
+
+    def mount(self, sub: Submodel, onto, using, id: str | None = None) -> Handle:
+        """Places a submodel built in its own frame by its parts' connectors: a side panel built flat, then stood up
+        on a row of side-stud bricks; a nose built upside down, then turned onto the car. onto: a connector of a
+        placed part, or a list of them. using: the submodel's connectors that go on them, as "<part id>:<name>"
+        ("plate:anti-stud 1"), one for each in onto. Returns the copy's Handle, like Model.place."""
+        return self._mount("Model.mount", sub, onto, using, 0, id)
+
+    def hinge(self, sub: Submodel, onto, using, angle: float, id: str | None = None) -> Handle:
+        """Places a submodel on hinge fingers or a clip, turned `angle` degrees about the joint: a windscreen tilted
+        back on a click hinge, a hatch on clips and a bar. onto: the fingers, clip, or bar of a placed part. using:
+        the submodel's matching connector, "<part id>:<name>" ("top:fingers 1"). angle: degrees about the joint,
+        right-handed about onto's .axis; 0 is the two pieces lined up flat, and the other sign turns the other way.
+        Render it to see which way a hinge opens. Returns the copy's Handle."""
+        return self._mount("Model.hinge", sub, onto, using, angle, id)
+
+    def _mount(self, what, sub, onto, using, angle, id) -> Handle:
+        file, line = caller()
+        ctx = self._ctx(what, file, line)
+        rel = ctx.rel(file)
+        if not isinstance(sub, Submodel):
+            raise EmmetError(
+                "MODEL_EXEC_FAILED",
+                f"{sub!r} isn't a submodel.",
+                "Pass what m.submodel(...) returned.",
+                rel,
+                line,
+            )
+        if self._mirrors:
+            raise EmmetError(
+                "MODEL_EXEC_FAILED",
+                f"{what.split('.')[1]} can't be mirrored yet.",
+                "Place the mirrored copy outside the mirror block, onto the mirrored part's connector.",
+                rel,
+                line,
+            )
+        targets = _connect._resolve_onto(onto, rel, line)
+        if what == "Model.hinge" and len(targets) > 1:
+            raise EmmetError(
+                "MODEL_EXEC_FAILED",
+                "angle goes with a single connector in onto; a list already fixes the turn.",
+                "Hinge onto one set of fingers, one clip, or one bar.",
+                rel,
+                line,
+            )
+        if what == "Model.hinge" and targets[0].kind not in _connect.TURNING:
+            raise EmmetError(
+                "MODEL_EXEC_FAILED",
+                f"{targets[0].id}'s {targets[0].name} is a {targets[0].kind}, which doesn't turn.",
+                "Hinge onto fingers, a clip, or a bar; Model.mount places by studs.",
+                rel,
+                line,
+            )
+        _count(ctx, sub.size, rel, line)
+        body = frame.box_in_ldraw(*sub.box)
+        mine = _connect.sub_local(ctx, sub)
+        found = None if mine is None else _connect.pose(mine, targets, using, angle, sub.name, rel, line)
+        pos, r = found if found is not None else ((0.0, 0.0, 0.0), frame.quarter_turns(0))
+        box = frame.box_in_dsl(frame.transform_box(r, pos, body))
+        return self._record(Placed("", sub.file, 16, pos, r, body, box, rel, line, sub=sub), id, rel, line)
 
     def add_raw(self, part: str, color, matrix, id: str | None = None) -> Handle:
         """The escape hatch: places a part by an LDraw transform, in LDU in LDraw's frame (−Y up), as the 12 numbers

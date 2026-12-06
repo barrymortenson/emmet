@@ -13,6 +13,7 @@ mod check;
 mod cli;
 mod crates;
 mod dsl;
+mod dsl_attach;
 mod errors;
 mod eval;
 mod export;
