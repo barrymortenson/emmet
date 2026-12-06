@@ -2,11 +2,11 @@
 """Bumper subassembly: a vehicle's front bumper built flat on its own, a plate faced with tiles and a license plate,
 then stood up on brackets at the chassis's front edge.
 
-m.use("bumper_subassembly", x, y, z, width=6, color="Black", plate="White", title="Bumper") puts 1 x 2 - 1 x 2
-brackets along the chassis's front row (x, from y to y + width) on its studs at z, their upright faces to the front
-(-x), and mounts on their side studs a bumper built as a submodel: a 1 x `width` plate with tiles in `color` and a
-white 1 x 2 license plate in the middle. `width` is 4 or 6. Returns the z of the bracket plates' top, where the grille
-and lights course goes.
+m.use("bumper_subassembly", x, y, z, width=6, color="Black", plate="White", title="Bumper") puts 1 x 2 - 1 x 2 brackets
+along the chassis's front row (x, from y to y + width) on its studs at z, their upright faces to the front (-x), and
+mounts on their side studs a bumper built as a submodel: a 1 x `width` plate with tiles in `color` and a 1 x 2 license
+plate in `plate` in the middle. `width` is 4 or 6. Returns the z of the bracket plates' top, where the grille and lights
+course goes.
 """
 
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: current City cars build the bumper as a

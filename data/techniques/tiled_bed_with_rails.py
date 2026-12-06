@@ -4,12 +4,12 @@ tailgate on click hinges that stands closed or drops open.
 
 m.use("tiled_bed_with_rails", x, y, z, length=6, width=6, color="Blue", floor="Dark Bluish Gray", sides="panel",
 studded=False, open=0, title="Bed") builds on a bed's floor plates, whose studs are at z: side walls `length` studs
-along x from (x, y) on the outer rows y and y + width - 1 (sides "panel": 1 x 4 and 1 x 2 panels with rounded corners,
-a pickup's; "fence": 1 x 4 x 2 lattice fences, a stake bed's, `length` a multiple of 4), the floor between them tiled
-in `floor` (studded=True leaves the floor plates' studs bare for cargo to clip on: mark them with m.studded), and at the back
-(x + length) a tailgate as wide as the floor, its bottom edge two bars in clips, `open` degrees down from closed (0
-closed, 90 flat).
-`length` and `width` are even, 4 or more. Returns the z of the side walls' top.
+along x from (x, y) on the outer rows y and y + width - 1 (sides "panel": 1 x 4 and 1 x 2 panels with rounded corners, a
+pickup's; "fence": 1 x 4 x 2 lattice fences, a stake bed's, `length` a multiple of 4), the floor between them tiled in
+`floor` (studded=True leaves the floor plates' studs bare for cargo to clip on: mark them with m.studded), and at the
+back (x + length) a tailgate as wide as the floor, its bottom edge two bars in clips, `open` degrees down from closed (0
+closed, 90 flat). `length` is even, 4 or more; `width` is 6 or 8 (the tailgate comes in those). Returns the z of the
+side walls' top.
 """
 
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: the tiled bed, low rounded side
@@ -45,9 +45,9 @@ def build(
     title="Bed",
 ):
     """The side walls, the floor, and the tailgate; returns the z of the walls' top."""
-    if length < 4 or length % 2 or width < 4 or width % 2:
+    if length < 4 or length % 2 or width not in (6, 8):
         raise ValueError(
-            f"tiled_bed_with_rails takes an even length and width of 4 or more, not {length} x {width}"
+            f"tiled_bed_with_rails takes an even length of 4 or more and a width of 6 or 8, not {length} x {width}"
         )
     if sides not in ("panel", "fence") or (sides == "fence" and length % 4):
         raise ValueError(

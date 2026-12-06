@@ -3,12 +3,12 @@
 and reaching 3 studs out, a smooth fascia of tiles on brackets along its front, tiles on top.
 
 m.use("entrance_canopy", x, y, z, length=8, rows=8, offset=2, color="Tan", canopy="White", edge="Dark Blue",
-door_color="Dark Blue", title="Canopy") builds a front wall (its face to -y) one stud thick and `length` studs long
-from (x, y) with a door 1 x 4 x 6 `offset` studs from its start (door_frame, 6 rows), lays the canopy slab across the
-whole wall at the door's top, 4 studs deep (3 out, 1 in the wall), stands brackets along its front edge with 1 x 4 and
-1 x 2 tiles in `edge` on their side studs, tiles the rest of its top, and builds the wall on up from the slab to
-`rows` bricks over z (7 or more). `length` is even. A figure walks under it: it starts at the top of the door's kept-
-clear way. Returns the z of the wall's top, with .door_top and .door from door_frame.
+door_color="Dark Blue", title="Canopy") builds a front wall (its face to -y) one stud thick and `length` studs long from
+(x, y) with a door 1 x 4 x 6 `offset` studs from its start (door_frame, 6 rows), lays the canopy slab across the whole
+wall at the door's top, 4 studs deep (3 out, 1 in the wall), stands brackets along its front edge with 1 x 4 and 1 x 2
+tiles in `edge` on their side studs, tiles the rest of its top, and builds the wall on up from the slab to `rows` bricks
+over z (7 or more). `length` is even, 6 or more. A figure walks under it: it starts at the top of the door's kept- clear
+way. Returns the z of the wall's top, with .door_top and .door from door_frame.
 """
 
 from emmet_dsl import Plate, Tile

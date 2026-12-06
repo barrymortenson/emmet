@@ -34,6 +34,8 @@ def build(
     title="Flower box",
 ):
     """The side-stud course, the brackets, the box, and the flowers; returns the z of the course's top."""
+    if not flowers:
+        raise ValueError("window_flower_box needs at least one flower color")
     if length not in BOXES:
         raise ValueError(
             f"window_flower_box takes a length of 2, 4, or 6, not {length}"

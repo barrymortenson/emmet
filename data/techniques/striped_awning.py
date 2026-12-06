@@ -2,12 +2,13 @@
 """Striped awning: a cafe's or a grocer's awning over its shopfront, a panel of curved slopes in two alternating
 colors, built flat and hinged down from the wall on click hinges.
 
-m.use("striped_awning", x, y, z, length=8, angle=25, stripes=("Red", "White"), color="Tan", title="Awning") sets
-click hinge plates on the top of a front wall (its face to -y) `length` studs long from (x, y), whose top is z, their
-fingers out over its face, and hinges an awning on them, 4 studs deep: a plate, tiles over the hinges, and 2 x 2
-curved slopes along its front edge, the stripes 2 studs wide in turn, each tile and slope in its stripe's color, and
-the curve rolling down at the front. `angle` tilts it down from level, in degrees (0 to 45). A plate inside the wall
-top holds the hinges' back ends. `length` is even, 4 or more. Returns the z of the hinge plates' top.
+m.use("striped_awning", x, y, z, length=8, angle=25, stripes=("Red", "White"), color="Tan", title="Awning") sets click
+hinge plates on the top of a front wall (its face to -y) `length` studs long from (x, y), whose top is z, their fingers
+out over its face, and hinges an awning on them, 4 studs deep: a plate, tiles over the hinges, and 2 x 2 curved slopes
+along its front edge, the stripes 2 studs wide in turn, each tile and slope in its stripe's color, and the curve rolling
+down at the front. `angle` tilts it down from level, in degrees (0 to 40; steeper, its edge drops into the doorway
+beside it). A plate inside the wall top holds the hinges' back ends. `length` is even, 4 or more. Returns the z of the
+hinge plates' top.
 """
 
 from emmet_dsl import Plate
@@ -79,8 +80,10 @@ def build(
         raise ValueError(
             f"striped_awning takes an even length of 4 or more, not {length}"
         )
-    if not 0 <= angle <= 45:
-        raise ValueError(f"striped_awning tilts 0 to 45 degrees, not {angle}")
+    if len(stripes) != 2:
+        raise ValueError(f"striped_awning's stripes are two colors, not {stripes!r}")
+    if not 0 <= angle <= 40:
+        raise ValueError(f"striped_awning tilts 0 to 40 degrees, not {angle}")
     with m.step(f"{title}: hinge plates"):
         bases = [
             m.add("44301b", "Light Bluish Gray", at=(x + i, y - 0.7675, z), rot=2)

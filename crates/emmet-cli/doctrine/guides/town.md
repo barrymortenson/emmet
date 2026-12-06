@@ -46,8 +46,9 @@ of a tall one, its own 2 or 3 colors.
 - Shops: `modern_shop_window`, `shop_window`, `lattice_shopfront`, `storefront_pilasters`, `studs_out_shop_sign`,
   `striped_awning`, `scalloped_awning`, `signboard_beam`, `rounded_building_corner` (a corner shop), `round_corner_bay`.
 - The entrance carries a shop or a grand building: never a plain single door there. A shop gets `glass_double_doors`
-  under an `entrance_canopy`; a hotel, bank, or department store a `revolving_door`, a `grand_portico_entrance`
-  (columns, steps, a pediment; `fluted_snot_column`), or an `arched_entrance`.
+  (with a `door_hood` or `canopy` over it) or an `entrance_canopy` over its door; a hotel, bank, or department store a
+  `revolving_door`, a `grand_portico_entrance` (columns, steps, a pediment; `fluted_snot_column`), or an
+  `arched_entrance`. Each builds its own stretch of wall: pick one per doorway.
 - Relief on a modular's face: `snot_masonry_quoins` (a stone ground floor), `window_surround_frame`,
   `window_flower_box`, `inverted_cornice` at the roofline.
 

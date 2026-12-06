@@ -4,9 +4,8 @@ curves under instead of standing as a square block.
 
 m.use("inverted_curve_chin", x, y, z, width=6, length=4, color="Red", title="Chin") hangs a row of inverted curved
 slopes `width` studs across (along y from y) at the car's front edge x (the front is -x), their bellies curving up to
-the front from z: a 2 x 2 inverted curve for each pair of studs (a 2 x 1 for an odd one), its back step leveled with a plate,
-each under a plate `length`
-studs long (2 or more) that carries the nose above and reaches back to the chassis.
+the front from z: a 2 x 2 inverted curve for each pair of studs (a 2 x 1 for an odd one), its back step leveled with a
+plate, each under a plate `length` studs long (2 to 4) that carries the nose above and reaches back to the chassis.
 Returns the z of the plate's top, where the grille and lights go.
 """
 
@@ -24,9 +23,9 @@ PARTS = ["32803", "24201", "3023b", "3024", "3020", "3710", "3795", "3666"]
 
 def build(m, x, y, z, width=6, length=4, color="Red", title="Chin"):
     """The inverted curves and the plates over them; returns the z of their top."""
-    if width < 1 or length < 2:
+    if width < 1 or not 2 <= length <= 4:
         raise ValueError(
-            f"inverted_curve_chin takes a width of 1 or more and a length of 2 or more, not {width} x {length}"
+            f"inverted_curve_chin takes a width of 1 or more and a length of 2 to 4, not {width} x {length}"
         )
     groups, c = [], 0
     while c < width:
@@ -51,7 +50,7 @@ def example(m):
     """A 6-wide car's nose: the chin under it, headlights across its front, and a tiled hood level with them."""
     from emmet_dsl import Plate, Tile
 
-    top = m.use("inverted_curve_chin", x=0, y=0, z=0, width=6, length=5, color="Red")
+    top = m.use("inverted_curve_chin", x=0, y=0, z=0, width=6, length=4, color="Red")
     m.use("headlights", x=0, y=0, z=top, width=6, color="Red")
     with m.step("Hood"):
         for k in range(3):

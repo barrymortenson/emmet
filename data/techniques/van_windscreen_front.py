@@ -3,11 +3,12 @@
 up to the big 3 x 6 x 2 windscreen, and the roof plate joining over its top.
 
 m.use("van_windscreen_front", x, y, z, roof=4, color="White", lights="Trans-Clear", grille="Light Bluish Gray",
-glass="Trans-Black", title="Van front") builds a 6-wide van's front 5 studs (x to x + 5, its face to -x; y to y + 6)
-on the floor's studs at z: a course whose face is studs-out (a headlight brick at each end with a round clear lens,
-grille tiles on a side-stud brick between) and a brick behind it, 2 x 2 curved slopes falling to the face, a dash of
-two 1 x 6 plates and side rails, and the 3 x 6 x 2 windscreen (92583) on them, then a 6 x `roof` plate from the
-windscreen's top back over the cab, which the cab's walls or pillars hold behind it. Returns the z of the roof's top.
+glass="Trans-Black", title="Van front") builds a 6-wide van's front 5 studs (x to x + 5, its face to -x; y to y + 6) on
+the floor's studs at z: a course whose face is studs-out (a headlight brick at each end with a round clear lens, grille
+tiles on a side-stud brick between) and a brick behind it, 2 x 2 curved slopes falling to the face, a dash of two 1 x 6
+plates and side rails, and the 3 x 6 x 2 windscreen (92583) on them, then a 6 x `roof` plate (`roof` 2, 4, or 6) from
+the windscreen's top back over the cab, which the cab's walls or pillars hold behind it. Returns the z of the roof's
+top.
 """
 
 from emmet_dsl import Plate
@@ -48,9 +49,9 @@ def build(
     title="Van front",
 ):
     """The face, the cowl, the dash, the windscreen, and the roof; returns the z of the roof's top."""
-    if roof < 2:
+    if roof not in (2, 4, 6):
         raise ValueError(
-            f"van_windscreen_front's roof reaches 2 studs or more behind the windscreen, not {roof}"
+            f"van_windscreen_front's roof is 2, 4, or 6 studs behind the windscreen (the 6-wide plates), not {roof}"
         )
     with m.step(f"{title}: lights and grille"):
         for side in (y, y + 5):

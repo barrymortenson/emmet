@@ -11,8 +11,8 @@ Contemporary buildings: glass, flat roofs, clean lines, and few colors.
   thin parapet, or a shallow single pitch.
 - Big glass: window walls of 1 x 4 x 3 frames or glass panels side by side, a sliding door; at High detail, mullions
   of thin tiles over glass (`snot_panel`, `bracket_side_panel` for the smooth faces).
-- The entrance and the ground floor: `glass_double_doors` or a `revolving_door` under an `entrance_canopy`,
-  `modern_shop_window`, a `rounded_building_corner`.
+- The entrance and the ground floor: `glass_double_doors`, a `revolving_door`, or an `entrance_canopy` (each builds
+  its own stretch of wall), `modern_shop_window`, a `rounded_building_corner`.
 - Cantilevers and offsets: an upper floor that overhangs the one below, a carport, a deck (`jettied_floor`,
   `lift_off_floor`).
 - Shallow, flat, or green roofs: a roof terrace with a rail, planters, solar panels (`solar_panel`, `potted_plant`,

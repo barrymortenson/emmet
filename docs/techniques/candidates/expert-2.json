@@ -687,7 +687,7 @@
  },
  {
   "name": "street_furniture",
-  "title": "Small City street furniture: a bollard, a fire hydrant, a rubbish bin, a bike rack, or a bench, each a few current parts on one or two studs.",
+  "title": "Small City street furniture: a bollard, a fire hydrant, a trash can, a bike rack, or a bench, each a few current parts on one or two studs.",
   "why": "Filling a sidewalk's jumper spots and edges so a street looks used.",
   "feature": "The bollards, hydrants, bins, bike racks, and benches along current City sidewalks.",
   "params": [

@@ -5,9 +5,9 @@ studs-back, and curved slopes rolling down over the top to it.
 m.use("rounded_tail", x, y, z, width=6, color="Red", bumper="Black", lights="Trans-Red", plate="White", title="Tail")
 builds a vehicle's last 2 studs (x to x + 2, its back to +x) across `width` studs (y to y + width) on chassis studs at
 z: a bumper plate, then a course whose back face is studs-out (a headlight brick at each end with a round trans-red
-tile, side-stud bricks between with a white 1 x 2 license plate in the middle and tiles in the body color beside it),
-then 2 x 2 curved slopes over the top falling to the back. `width` is 4 or 6. Returns the z of the course's top, where
-the curves start (the roof or a rear window goes on the front column, x).
+tile, side-stud bricks between with a 1 x 2 license plate in `plate` in the middle and tiles in the body color beside
+it), then 2 x 2 curved slopes over the top falling to the back. `width` is 4 or 6. Returns the z of the course's top,
+where the curves start (the roof or a rear window goes on the front column, x).
 """
 
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: the rounded rear of current City

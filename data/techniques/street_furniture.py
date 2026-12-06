@@ -1,15 +1,14 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Street furniture: the small things a City sidewalk carries, a bollard, a fire hydrant, a rubbish bin, a bike rack,
+"""Street furniture: the small things a City sidewalk carries, a bollard, a fire hydrant, a trash can, a bike rack,
 or a bench, each a few current parts standing on one or two studs.
 
 m.use("street_furniture", kind, x, y, z, facing="front", color=None, title=None) stands one `kind` ("bollard",
-"hydrant", "bin", "bike_rack", "bench") on studs whose top is z: a bollard or a hydrant on the one stud of the cell
-(x, y) (give x + 0.5 for a jumper plate's center stud), the others on that stud and the next one along x (facing
-"front" or "back") or along y ("left" or "right"). A bollard is a round brick with a round tile cap; a hydrant a round
-brick, a round plate, and a cap, in red; a bin the 2 x 2 rubbish bin (92926); a bike rack a 1 x 4 x 2 bar hoop (6187)
-across the two studs; a bench an Up bracket on two round legs, its seat and back tiled, the seated figure facing
-`facing` (front is -y), with the figure's room kept clear. color overrides each kind's own. Returns the Handle of its
-top part.
+"hydrant", "bin", "bike_rack", "bench") on studs whose top is z: a bollard or a hydrant on the one stud of the cell (x,
+y) (give x + 0.5 for a jumper plate's center stud), the others on that stud and the next one along x (facing "front" or
+"back") or along y ("left" or "right"). A bollard is a round brick with a round tile cap; a hydrant a round brick, a
+round plate, and a cap, in red; a bin the 2 x 2 trash can (92926); a bike rack a 1 x 4 x 2 bar hoop (6187) across the
+two studs; a bench an Up bracket on two round legs, its seat and back tiled, the seated figure facing `facing` (front is
+-y), with the figure's room kept clear. color overrides each kind's own. Returns the Handle of its top part.
 """
 
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: small street furniture from a few

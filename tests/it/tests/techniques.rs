@@ -593,6 +593,61 @@ fn builds_clean(name: &str) {
     check_png(&png, 512);
 }
 
+/// E4's techniques with a choice (a kind, a side, a facing, a shape, open or shut) build clean at each choice, not only
+/// at the example's: each runs the technique's own example with that one setting overridden (PR #77's review found a
+/// ladder in a color the part never came in, and kinds whose parts weren't in ldraw-mini).
+#[test]
+fn e4_techniques_build_clean_at_each_choice() {
+    for (name, setting) in [
+        ("mudguard_wheel_arch", "kind=\"tall\""),
+        ("mudguard_wheel_arch", "kind=\"rounded\""),
+        ("mudguard_wedge_nose", "shape=\"sharp\""),
+        ("roof_rack_cargo", "cargo=\"ladder\""),
+        ("roof_rack_cargo", "cargo=None"),
+        ("current_car_doors", "open=True"),
+        ("current_car_doors", "open=\"right\""),
+        ("current_car_doors", "open=False"),
+        ("tow_hitch_exhaust", "exhaust=\"stack\""),
+        ("tow_hitch_exhaust", "exhaust=None"),
+        ("tiled_bed_with_rails", "open=90"),
+        ("tiled_bed_with_rails", "studded=True"),
+        ("striped_awning", "angle=40"),
+        ("striped_awning", "angle=0"),
+        ("curved_curb_corner", "corner=\"back-right\""),
+        ("modern_street_lamp", "facing=\"right\""),
+        ("curved_slope_hood", "stripe=\"White\""),
+    ] {
+        let dir = temp_dir(&format!("technique-choice-{name}")).join("p");
+        let out = emmet()
+            .arg("--data-dir")
+            .arg(shared_data())
+            .args(["new", "--template", "empty"])
+            .arg(&dir)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{}", text(&out));
+        std::fs::write(
+            dir.join("model.py"),
+            format!(
+                "from emmet_dsl import Model, model\nfrom emmet_dsl.techniques import {name} as technique\n\n\n@model\n\
+                 def example():\n    \"\"\"The technique with one choice changed.\"\"\"\n    m = Model()\n    _use = m.use\n    \
+                 m.use = lambda n, **kw: _use(n, **{{**kw, **(dict({setting}) if n == \"{name}\" else {{}})}})\n    \
+                 technique.example(m)\n    {GROUND}    return m\n"
+            ),
+        )
+        .unwrap();
+        let (v, code) = emmet_in(&dir, &["trust"]);
+        assert_eq!(code, 0, "{v}");
+        let (v, code) = emmet_in(&dir, &["check"]);
+        assert_eq!(code, 0, "{name} {setting}: {v}");
+        assert_eq!(
+            v["data"]["findings"],
+            serde_json::json!([]),
+            "{name} {setting} isn't clean: {v:#}"
+        );
+    }
+}
+
 /// A model of `body` (the lines of a @model function after `m = Model()`) on a baseplate, checked: every finding.
 fn findings_of(name: &str, body: &str) -> serde_json::Value {
     let (v, code) = check_of(name, body);

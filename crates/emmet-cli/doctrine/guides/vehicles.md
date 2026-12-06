@@ -44,7 +44,7 @@ racing-scale car's low-profile wheels and its base, and `four_wide_car` for a wh
 ## Shape it like a current City set
 
 A current City car, van, or truck is shaped part by part; a beginner's is stacked plates. Build each feature with its
-technique (each places its parts by their connectors, so it holds):
+technique:
 
 - Chassis and wheels: `low_car_base` (a 4-wide car on the one-piece base), `mudguard_wheel_arch` (a current mudguard
   over each wheel at 6 wide, the body's edge sweeping down either side), `brick_built_fender` (a classic pickup's
@@ -57,8 +57,8 @@ technique (each places its parts by their connectors, so it holds):
   `tow_hitch_exhaust`; a truck's `tiled_bed_with_rails` with a tailgate that drops.
 - Roof: `roof_light_bar` (police, tow, service), `roof_rack_cargo` (a camper's board, a work van's ladder).
 - When it moves or carries: `tilting_hood` (a hood that opens on the engine), `hinged_tailgate`, `rear_spoiler`,
-  `exhaust_stack` (a truck's upright pipe), `trailer_hitch`, `cargo_pallet`. `curved_hood` is the older studded
-  version of `curved_slope_hood`; use the new one.
+  `exhaust_stack` (a truck's upright pipe), `trailer_hitch`, `cargo_pallet`. `curved_hood` is the older, plainer
+  version of `curved_slope_hood` (no tiles, no roll into the grille, no stripe); use the new one.
 
 ## Other scales
 

@@ -16,7 +16,7 @@ from emmet_dsl.core import APPROACH, fit
 
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a revolving door as a glass drum
 standing half out of the facade, four glass wings around a post under a canopy, as grand hotel, bank, and department
-store entrances show it; a figure-scale answer to "a turnstile glass door or a grand entrance" (Barry, 2026-12-05).
+store entrances show it; a figure-scale answer to "a turnstile glass door or a grand entrance".
 Not derived from any model file."""
 
 PARTS = [

@@ -47,9 +47,9 @@ def build(
     title="Portico",
 ):
     """Steps, the wall and its door, the columns, the entablature, and the pediment; returns the wall's top."""
-    if length < 10 or length % 2:
+    if length < 10 or length % 2 or rows < 8:
         raise ValueError(
-            f"grand_portico_entrance takes an even length of 10 or more, not {length}"
+            f"grand_portico_entrance takes an even length of 10 or more and 8 rows or more, not {length}, {rows}"
         )
     for k in range(3):
         with m.step(f"{title}: step {k + 1}"):

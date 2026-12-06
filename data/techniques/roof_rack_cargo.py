@@ -2,11 +2,11 @@
 """Roof rack with cargo: two black crossbars standing on short legs over a smooth roof, carrying a surfboard laid along
 them or a ladder clipped to the front bar.
 
-m.use("roof_rack_cargo", x, y, z, width=6, cargo="board", color="Black", cargo_color="Orange", title="Roof rack")
+m.use("roof_rack_cargo", x, y, z, width=6, cargo="board", color="Black", cargo_color=None, title="Roof rack")
 stands two crossbars `width` studs across (along y from y) on round 1 x 1 legs on roof studs at z, at x and x + 3,
 and on them `cargo`: "board" a surfboard laid along the car on the bars' middle studs, "ladder" a ladder clipped by its
-end to a handle plate on the front bar and lying back along the roof, or None. `width` is 4 or 6. Returns the z of
-the bars' top.
+end to a handle plate on the front bar and lying back along the roof, or None. `cargo_color` defaults to Orange for
+the board and Light Gray for the ladder (a color each is made in). `width` is 4 or 6. Returns the z of the bars' top.
 """
 
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: the roof racks of current City vans
@@ -24,7 +24,7 @@ def build(
     width=6,
     cargo="board",
     color="Black",
-    cargo_color="Orange",
+    cargo_color=None,
     title="Roof rack",
 ):
     """The legs, the crossbars, and the cargo; returns the z of the bars' top."""
@@ -32,6 +32,8 @@ def build(
         raise ValueError(
             f"roof_rack_cargo takes a width of 4 or 6 and cargo 'board', 'ladder', or None, not {width}, {cargo!r}"
         )
+    if cargo_color is None:
+        cargo_color = "Light Gray" if cargo == "ladder" else "Orange"
     bars = []
     with m.step(f"{title}: legs and bars"):
         for a in (x, x + 3):

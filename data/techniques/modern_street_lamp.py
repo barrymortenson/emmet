@@ -3,11 +3,11 @@
 lamp under the arm's end, looking down, capped with a curved slope.
 
 m.use("modern_street_lamp", x, y, z, height=5, facing="front", color="Dark Bluish Gray", light="Trans-Clear",
-title="Street lamp") stands a lamp on the two studs at (x, y) and (x + 1, y + 1) (a 2 x 2 square from (x, y), z its
-top): a 2 x 2 round tile with a center stud for the foot (18674), a post of 1 x 1 round bricks `height` bricks tall
-(3 or more) on the foot's center, and at the top a 1 x 2 plate reaching a stud out toward `facing` ("front" is -y,
-"back" +y, "left" -x, "right" +x), with a round 1 x 1 plate (85861) in `light` under its far end and a curved 2 x 1 slope over
-it. The post's center is (x + 1, y + 1). Returns the z of the lamp's top.
+title="Street lamp") stands a lamp on a 2 x 2 area from (x, y) (z its top): a 2 x 2 round tile with a center stud for
+the foot (18674), a post of 1 x 1 round bricks `height` bricks tall (3 or more) on the foot's center, and at the top a 1
+x 2 plate reaching a stud out toward `facing` ("front" is -y, "back" +y, "left" -x, "right" +x), with a round 1 x 1
+plate (85861) in `light` under its far end and a curved 2 x 1 slope over it. The post's center is (x + 1, y + 1).
+Returns the z of the lamp's top.
 """
 
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a slim street lamp of round parts with

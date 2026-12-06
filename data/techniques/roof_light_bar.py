@@ -28,6 +28,10 @@ def build(
     """The riser, the bar, and its lenses; returns the z of the bar's top."""
     if length not in (4, 6):
         raise ValueError(f"roof_light_bar takes a length of 4 or 6, not {length}")
+    if not 1 <= len(colors) <= 2:
+        raise ValueError(
+            f"roof_light_bar's colors are one or two lens colors, not {colors!r}"
+        )
     colors = tuple(colors) * (2 if len(colors) == 1 else 1)
     mid = y + length // 2 - 1
     with m.step(f"{title}: riser and bar"):

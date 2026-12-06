@@ -3,12 +3,12 @@
 stands proud of the wall with a mortar line between courses, laid in running bond, with quoins at both ends, long and
 short in turn in a second shade.
 
-m.use("snot_masonry_quoins", x, y, z, length=8, rows=3, wall="Dark Bluish Gray", stone="Light Bluish Gray",
-quoin="Dark Tan", title="Masonry") builds a wall 1 stud thick and `length` studs long (5 or more) along x from (x, y),
-`rows` bricks tall from z, of bricks with studs on the side facing front (-y), and covers each course's side studs
-with tiles: stones in `stone`, 4 and 2 studs long, their joints staggered course to course; and at each end a quoin in
-`quoin`, 2 studs long on one course and 1 on the next, the ends swapping. The tiles stand a plate out from the wall,
-and the half plate between courses reads as mortar. Returns the z of the wall's top.
+m.use("snot_masonry_quoins", x, y, z, length=8, rows=3, wall="Dark Bluish Gray", stone="Light Bluish Gray", quoin="Dark
+Tan", title="Masonry") builds a wall 1 stud thick and `length` studs long (5 or more) along x from (x, y), `rows` bricks
+tall from z, of bricks with studs on the side facing front (-y), and covers each course's side studs with tiles: stones
+in `stone`, 4, 2, and 1 studs long, their joints staggered course to course; and at each end a quoin in `quoin`, 2 studs
+long on one course and 1 on the next, the ends swapping. The tiles stand a plate out from the wall, and the half plate
+between courses reads as mortar. Returns the z of the wall's top.
 """
 
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: stone cladding and corner quoins of
