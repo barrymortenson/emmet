@@ -8,7 +8,7 @@
 // A session Barry let start before its "after" sessions were done carries override: "<Barry's note>", which turns
 // plan-check's error into a warning.
 window.EMMET_STATUS = {
-  updated: "2026-12-05",
+  updated: "2026-12-06",
   sessions: {
     "0A": {
       status: "done", pr: 1, branch: "bmortenson/s0a-foundation", started: "2026-10-24",
@@ -276,7 +276,7 @@ window.EMMET_STATUS = {
       ],
       note: "The guides and the doctrine now point at the shaping techniques; E5 adds the expert review to the loop and reruns rung E (H-30). Data gaps found: 6141 has no stud in LDCad's data, 30413 no top studs, 2429/2430 no hinge connectors."
     },
-    "E5": { status: "review", pr: 78, branch: "bmortenson/se5-expert-review", started: "2026-12-05", updated: "2026-12-06" },
+    "E5": { status: "review", pr: 78, branch: "bmortenson/se5-expert-review", started: "2026-12-05" },
     "E6": { status: "todo", note: "Waits on the hand-built prototype that follows rung E's miss (decisions, 2026-12-06): if it reaches 6 of 8, the plan changes before E6 starts." },
     "6A": { status: "todo" },
     "6B": { status: "todo" },
