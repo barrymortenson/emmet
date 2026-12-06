@@ -276,7 +276,7 @@ window.EMMET_STATUS = {
       ],
       note: "The guides and the doctrine now point at the shaping techniques; E5 adds the expert review to the loop and reruns rung E (H-30). Data gaps found: 6141 has no stud in LDCad's data, 30413 no top studs, 2429/2430 no hinge connectors."
     },
-    "E5": { status: "todo" },
+    "E5": { status: "in-progress", branch: "bmortenson/se5-expert-review", started: "2026-12-05" },
     "E6": { status: "todo" },
     "6A": { status: "todo" },
     "6B": { status: "todo" },

@@ -1215,3 +1215,12 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
 - **The search golden query "door" is split** (Barry, 2026-12-05, through AskUserQuestion: "Split the query"): E4's car
   doors in ldraw-mini rank above the paned house door 60623 on name alone, so "door" now wants the 1 x 4 x 6 frame
   60596 (first), and "door with panes" wants 60623. On the full library with the pack, "door" is unchanged.
+
+## 2026-12-05, session E5
+
+- **The compare tool's shape is approved as shown** (Barry, 2026-12-05, through AskUserQuestion: "Approve as shown"):
+  `compare(photo=None, view=None, yaw=None, pitch=None, size=512, highlight=None)` returns one PNG, the photo on the
+  left and the render on the right at the same height, and a line naming both. `photo` defaults to the newest photo in
+  `refs/`; `view` or `yaw` and `pitch` set the angle (yaw 0 from the front, 90 from the right; pitch 0 level, 90 from
+  above). A path outside `refs/` is refused; no photos is NOT_FOUND; a view with yaw or pitch is PARAM_INVALID. The
+  viewer composes the image, so no image library is added.
