@@ -1269,3 +1269,18 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   removes and adds sections, and changes features. This changes D-48 for geometry. Open before anything ships: whether
   reusing LEGO's set designs this way is acceptable for a product (Q-20). The first test adapts City 60054 into the
   pickup and shows City 4436 as designed; Barry scores both before any plan changes. E5 still merges.
+
+## 2026-12-06, Phase E rethought
+
+- **D-61 and D-62 in the plan** (Barry 2026-12-06, on the decision pages after the prototype tests). D-61: a build
+  starts from the closest official model in LDraw's OMR, credited, and the agent adapts it; D-48 changes for geometry
+  only. D-62: the newest official model first, accepting about 1 on City's expert style until newer City models reach
+  the OMR. Rejected: expert platforms built by a person, pausing Phase E, and building official models from Barry's
+  instruction books.
+- **Phase E's sessions after E5:** E6 the official model catalog, E7 start from an official model (two MCP tools,
+  shown before building), E8 adapt, don't invent (the doctrine, the guides, and the style warnings retuned on official
+  sets), E9 rung E from official models (H-30). The old E6 (6C's technique library v2) becomes E10, unchanged, after
+  E9; 7B now follows E10.
+- **Q-20 is open:** whether a product may start users' builds from LEGO's set designs. E6 to E9 build and test the
+  approach meanwhile; it has to be settled before 6B's beta and 7B's launch.
+- **H-33:** Barry approves this rethink and merges its plan PR before E6 starts.

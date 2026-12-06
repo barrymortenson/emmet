@@ -480,7 +480,7 @@ Sections 02–18 are the specification: what to build and why. Sections 19–22 
 <tr><td class="id">D-45</td><td>Connector match tolerance</td><td>A connector pair seats within 1 LDU across its axis for round joints (pins, axles, bars, clips, hinge fingers, generic plugs) and within 0.5 LDU for studs. Official files place round joints by hand, often 1 LDU off; injected faults are 4 LDU or more. LDCad data found wrong for a part gets an exact override, never a looser rule (3A).</td><td><span class="pill decided">Barry 2026-10-28</span></td></tr>
 <tr><td class="id">D-46</td><td>Collision threshold</td><td>A collision is an overlap of more than 1 LDU between collision proxies, which are 1 LDU voxels: past the measurement's own resolution, so touching slopes and hand-placement slop don't read as collisions. Injected faults overlap by 8 LDU or more (3A).</td><td><span class="pill decided">Barry 2026-10-28</span></td></tr>
 <tr><td class="id">D-47</td><td>Nightly corpus upkeep</td><td>A nightly model with a false error gets the gap fixed when the part is one agents will use (an exact override or a rule fix, with a test). A model whose only errors are file faults or rare parts comes off <code>tests/fixtures/omr/nightly.json</code> with its reason and an issue for the gap, and a clean model from the cached OMR pool replaces it to keep 20–40. A rule is never suppressed to make a model pass (3A).</td><td><span class="pill decided">Barry 2026-10-28</span></td></tr>
-<tr><td class="id">D-48</td><td>Mined techniques and OMR models</td><td>Techniques aren't derived from OMR models. The mining over the OMR corpus only ranks which sub-assemblies recur; each technique is written from general building knowledge and Barry's own instruction books (read for methods, never copied into the repo), and its provenance note says so (ADR 0003, 3C).</td><td><span class="pill decided">Barry 2026-10-28</span></td></tr>
+<tr><td class="id">D-48</td><td>Mined techniques and OMR models</td><td>Techniques aren't derived from OMR models (D-61 lets a build start from an OMR model's geometry; techniques still aren't derived from them). The mining over the OMR corpus only ranks which sub-assemblies recur; each technique is written from general building knowledge and Barry's own instruction books (read for methods, never copied into the repo), and its provenance note says so (ADR 0003, 3C).</td><td><span class="pill decided">Barry 2026-10-28</span></td></tr>
 <tr><td class="id">D-49</td><td>3C's eval check</td><td>No rung 2 eval exists before 5A, so 3C proves "no regression" with the rung 1 dry-run eval on both fake agents, the replay suites, and the rung 2 reference model clean at every param. The real rung 2 scores are 5A's and G2's.</td><td><span class="pill decided">Barry 2026-10-28</span></td></tr>
 <tr><td class="id">D-50</td><td>E2E beside Barry's work</td><td>CI's Mac E2E stays on the self-hosted Mac, and its app stays out of Barry's way there: the E2E build (the <code>webdriver</code> feature, debug only) doesn't take focus at launch, has no Dock icon or Cmd-Tab entry, and keeps drawing while other windows cover it, through WKWebView's private <code>_setWindowOcclusionDetectionEnabled:</code>. That one call needs unsafe code, so the workspace lint is <code>deny</code> instead of <code>forbid</code>, the call allows it in <code>apps/desktop/src-tauri/src/e2e.rs</code>, and <code>scripts/unsafe-check.mjs</code> in <code>just check</code> keeps every other file free of it. Rejected: the hosted <code>macos-latest</code> (a trial run shrank the window to 1024 × 674, so the window baselines couldn't be shared, took 7.5 minutes of specs to the Mac's 4, and needed two retries), and only stopping the app from taking focus. Superseded for CI on 2026-11-06 (D-13): CI's Mac E2E runs on hosted <code>macos-15</code> in a 1024 × 640 window on every machine, with window baselines shrunk by the screen's pixel ratio, so one set holds on both. The E2E build keeps its manners for a local <code>just e2e</code>.</td><td><span class="pill decided">Barry 2026-10-29</span></td></tr>
 <tr><td class="id">D-51</td><td>Session 3D before 4B</td><td>Before 4B, a session reads all of Barry's instruction books (92 booklets) for techniques and the rules of each scale and style, adds a build guide per scale, style, and subject that the agent reads through <code>guide</code>, and rebuilds the Cottage as a detailed figure-scale model with landscaping, a furnished interior, and a lift-off roof. The books are read for methods only, as in D-48.</td><td><span class="pill decided">Barry 2026-10-29</span></td></tr>
@@ -492,6 +492,8 @@ Sections 02–18 are the specification: what to build and why. Sections 19–22 
 <tr><td class="id">D-57</td><td>The expert bar</td><td>Expert means what current figure-scale City, Creator, and Friends sets do (<code>docs/spec/expert-style.md</code>, E1), checked by style measures (exposed studs on the body, the shaping, basic, newer, and dated shares, length for the width class; the newer share added in E1) and a fourth rung score, expert style, 0 to 2, from Barry. The measures report first (E1) and become warnings only in E5.</td><td><span class="pill decided">Barry 2026-12-05</span></td></tr>
 <tr><td class="id">D-58</td><td>Modern parts from Rebrickable's set inventories</td><td>The parts pack adds Rebrickable's themes, and search ranks by use in sets since 2015 after name and size match. It keeps D-48: no OMR model file reaches the agent; the counts are facts about which parts sets use, under Rebrickable's terms (Q-02, Q-14).</td><td><span class="pill decided">Barry 2026-12-05</span></td></tr>
 <tr><td class="id">D-59</td><td>Placement by connection</td><td>The DSL gains <code>handle.connectors()</code>, <code>m.attach</code>, <code>m.mount</code>, and <code>m.hinge</code>, which place a part or a submodel by mating connectors from the validator's connector data. <code>m.add</code> and <code>at=</code> are unchanged. E3 shows the signatures before building them.</td><td><span class="pill decided">Barry 2026-12-05</span></td></tr>
+<tr><td class="id">D-61</td><td>Builds start from official models</td><td>After rung E's miss and two hand tests, a build starts from the closest official model in LDraw's OMR (CC BY, credited by set, model, and author in the project and every export), and the agent adapts it: recolors it, removes what the subject doesn't have, and adds or swaps sections. It builds from scratch only when nothing is close. Model files stay in the user's data folder, downloaded on first use; the repo holds only the catalog's facts. Rejected: expert platforms built by a person, and pausing Phase E to rethink what Emmet promises.</td><td><span class="pill decided">Barry 2026-12-06</span></td></tr>
+<tr><td class="id">D-62</td><td>The newest official model first</td><td>Where several official models fit, the agent starts from the newest. The OMR's newest City vehicles are from 2014 to 2016, so City subjects score about 1 on expert style until newer ones reach the OMR; Speed Champions and Creator Expert from 2019 to 2021 are used where they fit. Rejected for now: building official models from Barry's instruction books.</td><td><span class="pill decided">Barry 2026-12-06</span></td></tr>
 <tr><td class="id">D-60</td><td>The compare tool and style findings</td><td>A <code>compare</code> MCP tool returns the reference photo and the render from its angle side by side, and the build loop uses it twice a turn (after the first full draft, and before ending). Four style warnings (<code>exposed_studs</code>, <code>basic_parts</code>, <code>dated_part</code>, <code>out_of_class</code>) join the checks. E5 shows the tool's shape before building it.</td><td><span class="pill decided">Barry 2026-12-05</span></td></tr>
 </table></div>
 </section>
@@ -2606,11 +2608,13 @@ pass in about an hour, then wait for my results and fix what I find before openi
 <div class="ph-top"><span class="pnum">Phase E</span><h3>Build like an expert</h3></div>
 <div class="pbar"><i></i></div>
 <p>Emmet's builds look like a beginner's: stacked plain bricks and plates, studs everywhere, few curves, and few of the parts current sets are made of. The work truck of 2026-12-04 is the example: 252 parts in 47 kinds, mostly 1 x 6 plates, 2 x 6 plates, and 2 x 2 round bricks, only 6 curved slopes, and no inverted curves, brackets, or 2 x 2 and 3 x 1 curves. The causes are in Emmet, not in the agent: the technique library was mined from a corpus that is mostly 1980s to 2000s Town (76 City models, 2 of them from 2016 on), part search ranks by name and not by what current sets use, the DSL places every part by coordinates (so building sideways, on clips, or at an angle is hand geometry an agent avoids), the guides ask for studs ("City trucks show some studs"), and nothing checks a build against an expert's eye. Phase E fixes each one, in order: measure the gap (E1), teach the modern parts (E2), make expert techniques easy to write (E3), build the shaping library and rewrite the guides (E4), and add the expert review to the build loop and prove it on the same subjects (E5). E6 is 6C, moved here (D-56): many ways to build each thing. The phase runs now, alongside 5A and 5B, and the beta (6B) waits for E5.</p>
+<div class="callout"><b>Rethought after E5 (2026-12-06, D-61):</b> E2 to E5 gave the agent modern parts, shaping techniques, style warnings, and a review step, and rung E's expert style didn't move (<code>docs/evals/2026-12-06-expert-after.md</code>). A pickup and a police car hand-built to official proportions on an official chassis still scored as beginner's builds. The same subjects adapted from official LEGO models in LDraw's OMR scored "much better ... on the right track". The limit is design ability, not guidance, so E6 to E9 give the agent official models to start from and adapt, and the variety work moves to E10.</div>
 <div class="ph-you"><b>Your steps for this phase</b><ul>
 <li><span class="pill you">YOU</span> <b>H-32</b>: approve this phase (D-57 to D-60), answer Q-17 to Q-19, and merge its plan PR. Done 2026-12-05: approved and answered, and Barry let the agent merge the plan PR once CI is green.</li>
 <li><span class="pill you">YOU</span> <b>H-30</b>: score rung E's builds against their photos (proportions, recognizability, buildability, and expert style, 0 to 2 each): the baseline in E1 and the after runs in E5.</li>
 <li><span class="pill you">YOU</span> <b>H-31</b>: accept or reject E4's shaping techniques, in batches of 20, each with its render beside the set feature it copies the look of.</li>
-<li><span class="pill you">YOU</span> <b>H-28</b> and <b>H-29</b>: as before, for E6 (it was 6C).</li>
+<li><span class="pill you">YOU</span> <b>H-33</b>: approve the rethink after rung E's miss (D-61, D-62, Q-20 open), and merge its plan PR.</li>
+<li><span class="pill you">YOU</span> <b>H-28</b> and <b>H-29</b>: as before, for E10 (it was 6C, then E6).</li>
 </ul></div>
 <div class="table-wrap"><table>
 <tr><th>Session</th><th>Builds</th><th>After</th><th>Can run alongside</th><th>Size</th></tr>
@@ -2618,8 +2622,12 @@ pass in about an hour, then wait for my results and fix what I find before openi
 <tr data-session="E2"><td><a href="#session-e2">E2</a></td><td>The modern parts: what current sets use, in search and the guides</td><td>E1</td><td>E3</td><td>M</td></tr>
 <tr data-session="E3"><td><a href="#session-e3">E3</a></td><td>Build sideways and on connections: attach, mount, and hinge in the DSL</td><td>E1</td><td>E2</td><td>L</td></tr>
 <tr data-session="E4"><td><a href="#session-e4">E4</a></td><td>The shaping library and expert guides</td><td>E2, E3</td><td>5A, 5B</td><td>L</td></tr>
-<tr data-session="E5"><td><a href="#session-e5">E5</a></td><td>The expert review in the build loop, and rung E after</td><td>E4</td><td>E6</td><td>M</td></tr>
-<tr data-session="E6"><td><a href="#session-e6">E6</a></td><td>Technique library v2: builds that don't look alike (was 6C)</td><td>E5</td><td>6A, 6B</td><td>L</td></tr>
+<tr data-session="E5"><td><a href="#session-e5">E5</a></td><td>The expert review in the build loop, and rung E after</td><td>E4</td><td>&nbsp;</td><td>M</td></tr>
+<tr data-session="E6"><td><a href="#session-e6">E6</a></td><td>The official model catalog</td><td>E5</td><td>6A, 6B</td><td>M</td></tr>
+<tr data-session="E7"><td><a href="#session-e7">E7</a></td><td>Start from an official model</td><td>E6</td><td>6A, 6B</td><td>M</td></tr>
+<tr data-session="E8"><td><a href="#session-e8">E8</a></td><td>Adapt, don't invent</td><td>E7</td><td>6A, 6B</td><td>S</td></tr>
+<tr data-session="E9"><td><a href="#session-e9">E9</a></td><td>Rung E from official models</td><td>E8</td><td>6A, 6B</td><td>S</td></tr>
+<tr data-session="E10"><td><a href="#session-e10">E10</a></td><td>Technique library v2: builds that don't look alike (was 6C, then E6)</td><td>E9</td><td>6A, 6B</td><td>L</td></tr>
 </table></div>
 
 <div class="session" id="session-e1" data-session="E1" data-phase="E" data-title="The expert bar, style measures, and rung E's baseline" data-after="3E 4D 4G 4H" data-waits="H-32" data-waits-merge="H-30" data-read="02, 03, 11, 12, 16, 21">
@@ -2737,7 +2745,7 @@ accept. Keep the doctrine's length the same.</code></pre></details>
 </div>
 
 <div class="session" id="session-e5" data-session="E5" data-phase="E" data-title="The expert review in the build loop, and rung E after" data-after="E4" data-waits="" data-waits-merge="H-30" data-read="09, 10, 11, 13, 16">
-<h4><span class="s-id">E5</span> The expert review in the build loop, and rung E after<span class="s-meta">after E4 · alongside E6 · size M · YOU: H-30 before merge</span></h4>
+<h4><span class="s-id">E5</span> The expert review in the build loop, and rung E after<span class="s-meta">after E4 · size M · YOU: H-30 before merge</span></h4>
 <p class="goal"><b>Goal:</b> The agent checks its build the way an expert would, against the photo and against the bar, and fixes what falls short before it says it's done. On rung E's subjects, Barry scores the new builds clearly better than the baseline, and they could stand beside a current set.</p>
 <div class="s-dh">What gets built</div>
 <ul class="build">
@@ -2762,8 +2770,123 @@ accept. Keep the doctrine's length the same.</code></pre></details>
 Cottage and the library stay clean; never weaken a measure to get there. Ask before each live run with its count
 and cost (D-38). If rung E doesn't clear its bar, stop and show me the report before changing anything else.</code></pre></details>
 </div>
-<div class="session" id="session-e6" data-session="E6" data-phase="E" data-title="Technique library v2: builds that don't look alike" data-after="E5" data-waits="H-28" data-waits-merge="H-29" data-read="03, 07, 08, 09, 10, 11, 12, 16, 21">
-<h4><span class="s-id">E6</span> Technique library v2: builds that don't look alike (was 6C)<span class="s-meta">after E5 · alongside 6A, 6B · size L · YOU: H-28 before start, H-29 before merge</span></h4>
+<div class="session" id="session-e6" data-session="E6" data-phase="E" data-title="The official model catalog" data-after="E5" data-waits="H-33" data-waits-merge="" data-read="03, 08, 11, 12, 16">
+<h4><span class="s-id">E6</span> The official model catalog<span class="s-meta">after E5 · size M · YOU: H-33 before start</span></h4>
+<p class="goal"><b>Goal:</b> Emmet knows every official vehicle and building that LDraw's Official Model Repository (OMR) has: what each one is, its line and year, its size, a render, and its credit. That way an agent can start from the closest real set instead of a blank file (D-61).</p>
+<div class="s-dh">What gets built</div>
+<ul class="build">
+<li><code>scripts/omr-catalog</code>: reads the OMR's set index (cached, one request a second) and fetches each set's file into a cache with its sha256, as <code>scripts/omr-corpus</code> does.</li>
+<li>For each set, it splits out the models: each top-level submodel that is a vehicle, building, or other build. Minifigures, loose props, and stickers are left out.</li>
+<li>For each model it records the set number, name, theme, and year; the submodel; the part count; the footprint in studs and plates; E1's style measures; a subject from the names, the theme, and the part categories (wheels make a vehicle, doors and windows a building); and the license and author, from the file's own header.</li>
+<li>The catalog: <code>data/official/catalog.json</code>, committed. It holds only these facts, never geometry. Model files stay in the user's data folder and are downloaded on first use, the way the LDraw library is (D-61).</li>
+<li>A render of each model at 256 px, made by the app's render mode and kept in the data folder beside the file.</li>
+</ul>
+<div class="s-dh">Done when</div>
+<ul class="done">
+<li>The catalog lists every OMR set's models with the fields above. The session spec gives the count by subject and line, and every model's credit matches its file's header (a test on fixtures).</li>
+<li>Splitting and measuring are tested on three committed OMR fixtures, one a vehicle with props and minifigures; the measures match <code>emmet check</code> on the same submodel.</li>
+<li>The catalog script is rerunnable: a second run fetches nothing new and writes the same file.</li>
+<li><code>just ci</code> passes.</li>
+</ul>
+<div class="s-dh">What good looks like</div>
+<ul class="good">
+<li>For each of rung E's four subjects, the catalog's five closest models (by subject and size) include at least one Barry would start from.</li>
+</ul>
+<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session E6. Read each OMR file's license header and keep its credit with the model; never commit model
+files or renders. Show me the five closest models for each rung E subject before the session ends.</code></pre></details>
+</div>
+<div class="session" id="session-e7" data-session="E7" data-phase="E" data-title="Start from an official model" data-after="E6" data-waits="" data-waits-merge="" data-read="08, 09, 10, 11, 12, 16">
+<h4><span class="s-id">E7</span> Start from an official model<span class="s-meta">after E6 · size M</span></h4>
+<p class="goal"><b>Goal:</b> The agent finds the official models closest to a request, sees them, and starts a project from one, in an editable model.py that it can adapt part by part, with the credit carried into the project and every export.</p>
+<div class="s-dh">What gets built</div>
+<ul class="build">
+<li>Two MCP tools (section 09; shapes shown to Barry before building):
+<ul>
+<li><code>official_models(subject?, words?, width?, length?, limit?)</code>: the closest catalog models, with their renders, sizes, years, and credits.</li>
+<li><code>start_from(model)</code>: downloads the model if needed and writes model.py.</li>
+</ul>
+The CLI has the same, as <code>emmet official</code>.</li>
+<li>The model.py that <code>start_from</code> writes:
+<ul>
+<li>every part as an <code>m.add_raw</code> line, grouped into the original's steps, so the agent can delete, move, recolor, or replace any of them;</li>
+<li>a color map;</li>
+<li>a header naming the set, the model, its author, and its license.</li>
+</ul>
+Primitives and parts the library lacks are reported, not dropped silently.</li>
+<li>The credit goes into the project's CARD.md, every export (.mpd, .ldr, instructions), and the Parts tab.</li>
+<li>A <code>leftover_part</code> warning: a part the original set used for a feature the adapted model no longer has. Examples are a clip with nothing in it, a turntable with nothing on it, and a beacon base without its beacon. Barry flagged these as "random pieces".</li>
+</ul>
+<div class="s-dh">Done when</div>
+<ul class="done">
+<li>Both tools work through MCP on both agents (replay fixtures), and <code>start_from</code> on each fixture builds a model.py whose placements match the original's (test).</li>
+<li>The credit is in CARD.md and in each export format (tests).</li>
+<li><code>leftover_part</code> has tests on the 60054 pickup adaptation (its crane's clips) and gives none on every official fixture as designed.</li>
+<li><code>just ci</code> passes.</li>
+</ul>
+<div class="s-dh">What good looks like</div>
+<ul class="good">
+<li>Starting from a model and recoloring it takes the agent one tool call and one edit.</li>
+</ul>
+<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session E7. Show me the two tools' shapes before building them (section 09). Never drop a part
+silently when converting a model.</code></pre></details>
+</div>
+<div class="session" id="session-e8" data-session="E8" data-phase="E" data-title="Adapt, don't invent" data-after="E7" data-waits="" data-waits-merge="" data-read="10, 11, 16, 21">
+<h4><span class="s-id">E8</span> Adapt, don't invent<span class="s-meta">after E7 · size S</span></h4>
+<p class="goal"><b>Goal:</b> The doctrine and the guides tell the agent to start from the closest official model and adapt it. It builds from scratch only when nothing in the catalog is close, and even then it reuses official sections.</p>
+<div class="s-dh">What gets built</div>
+<ul class="build">
+<li>The doctrine's loop starts with <code>official_models</code>. It picks the closest model, prefers the newest where several fit (D-62), and adapts it:
+<ul>
+<li>recolor to the photo, using colors the parts are made in;</li>
+<li>remove what the subject doesn't have, and clear <code>leftover_part</code>;</li>
+<li>add or swap sections for what it does have;</li>
+<li>resize only along the original's own sections.</li>
+</ul>
+The compare review from E5 stays.</li>
+<li>The vehicle, town, and modern guides lead with this. Their technique lists become additions to an official model, not a way to build one.</li>
+<li>The style warnings that misjudge official sets are retuned on the catalog's measures, not on our own builds:
+<ul>
+<li><code>basic_parts</code>: official City vehicles are 18 to 23 % plain parts, and their shaping share is under the current bar.</li>
+<li><code>out_of_class</code>: props are counted in the size.</li>
+</ul>
+Never weaken a measure to get a build through.</li>
+</ul>
+<div class="s-dh">Done when</div>
+<ul class="done">
+<li>The doctrine and the guides say this, with tests that they name the tools (as the technique-naming tests do).</li>
+<li>The style warnings give none on every official vehicle in the catalog as designed (test on fixtures, and a sweep in the session spec).</li>
+<li><code>just ci</code> passes.</li>
+</ul>
+<div class="s-dh">What good looks like</div>
+<ul class="good">
+<li>The doctrine stays near its length (272 lines).</li>
+</ul>
+<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session E8. Retune the style warnings on official sets' measures only; never loosen one to pass our own
+builds.</code></pre></details>
+</div>
+<div class="session" id="session-e9" data-session="E9" data-phase="E" data-title="Rung E from official models" data-after="E8" data-waits="" data-waits-merge="H-30" data-read="11, 13, 16">
+<h4><span class="s-id">E9</span> Rung E from official models<span class="s-meta">after E8 · size S · YOU: H-30 before merge</span></h4>
+<p class="goal"><b>Goal:</b> Rung E's four subjects are built by the agent from official models, scored by Barry against the baseline and E5's after runs.</p>
+<div class="s-dh">What gets built</div>
+<ul class="build">
+<li>The same four subjects and prompts, run as E5's were (hand sessions on Barry's plan, through the app), each run's starting model named in the report.</li>
+<li>The report <code>docs/evals/&lt;date&gt;-expert-official.md</code> beside the baseline and the after report, each subject with its starting model's credit.</li>
+</ul>
+<div class="s-dh">Done when</div>
+<ul class="done">
+<li>Expert style is 1 or more on every vehicle, and no subject's total falls below the baseline.</li>
+<li>The mean total rises by at least 1.5 of 8 over the baseline. Buildability counts only where Barry scores it.</li>
+<li>Rung 1, rung P, and T1 to T5 don't regress; <code>just ci</code> passes.</li>
+</ul>
+<div class="s-dh">What good looks like</div>
+<ul class="good">
+<li>Barry says at least one build could stand beside a current set of its subject.</li>
+</ul>
+<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session E9. Ask before each live run with its count and cost (D-38). If rung E doesn't clear its bar,
+stop and show me the report before changing anything else.</code></pre></details>
+</div>
+<div class="session" id="session-e10" data-session="E10" data-phase="E" data-title="Technique library v2: builds that don't look alike" data-after="E9" data-waits="H-28" data-waits-merge="H-29" data-read="03, 07, 08, 09, 10, 11, 12, 16, 21">
+<h4><span class="s-id">E10</span> Technique library v2: builds that don't look alike (was 6C)<span class="s-meta">after E9 · alongside 6A, 6B · size L · YOU: H-28 before start, H-29 before merge</span></h4>
 <p class="goal"><b>Goal:</b> Emmet knows several ways to build each common thing, including the ways builders explain online, and treats techniques as starting points, not templates: it varies them, combines them, and designs its own, so two builds of the same subject don't look alike. The eval shows the library is used and helps. 3D already read Barry's instruction books and wrote the guides for every scale and style; E6 adds range within each job, not more scales.</p>
 <div class="s-dh">What gets built</div>
 <ul class="build">
@@ -2793,7 +2916,7 @@ and cost (D-38). If rung E doesn't clear its bar, stop and show me the report be
 <li>A builder who knows the hobby recognizes the techniques and finds a few they didn't know.</li>
 <li>Every technique says where its method came from, and nothing is copied from any source.</li>
 </ul>
-<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session E6 (it was 6C; D-56). Measure first: score technique use from rung E's transcripts (E1, E5) before adding anything. Read
+<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session E10 (it was 6C, then E6; D-56, D-61). Measure first: score technique use from rung E's transcripts (E1, E5) before adding anything. Read
 LEGO's terms for its building instructions before using them, and stop if they don't allow it. Collect from every
 source in D-54, starting with my list (H-28), and record each in sources.json without copying text, pictures, or
 names; ask me before any new tool for videos. Present candidates in batches of 20 grouped by job, and turn only
@@ -2813,12 +2936,12 @@ run (show the run count and cost).</code></pre></details>
 </ul></div>
 <div class="table-wrap"><table>
 <tr><th>Session</th><th>Builds</th><th>After</th><th>Can run alongside</th><th>Size</th></tr>
-<tr data-session="6A"><td><a href="#session-6a">6A</a></td><td>Release pipeline and updates</td><td>5A, 5B</td><td>6B, E6</td><td>M</td></tr>
-<tr data-session="6B"><td><a href="#session-6b">6B</a></td><td>Beta readiness and the beta</td><td>5A, 5B, E5</td><td>6A, E6</td><td>M</td></tr>
+<tr data-session="6A"><td><a href="#session-6a">6A</a></td><td>Release pipeline and updates</td><td>5A, 5B</td><td>6B, E6 to E10</td><td>M</td></tr>
+<tr data-session="6B"><td><a href="#session-6b">6B</a></td><td>Beta readiness and the beta</td><td>5A, 5B, E5</td><td>6A, E6 to E10</td><td>M</td></tr>
 </table></div>
 
 <div class="session" id="session-6a" data-session="6A" data-phase="6" data-title="Release pipeline and updates" data-after="5A 5B" data-waits="H-09" data-waits-merge="H-13" data-read="15, 17">
-<h4><span class="s-id">6A</span> Release pipeline and updates<span class="s-meta">after 5A, 5B · alongside 6B, E6 · size M · YOU: G2 (H-09) before start, H-13 before merge</span></h4>
+<h4><span class="s-id">6A</span> Release pipeline and updates<span class="s-meta">after 5A, 5B · alongside 6B, E6 to E10 · size M · YOU: G2 (H-09) before start, H-13 before merge</span></h4>
 <p class="goal"><b>Goal:</b> One tag produces signed, notarized, auto-updating builds for both platforms in a draft release that Barry publishes. Rollback is rehearsed.</p>
 <div class="s-dh">What gets built</div>
 <ul class="build">
@@ -2850,7 +2973,7 @@ the rc drafts afterwards with my approval.</code></pre></details>
 </div>
 
 <div class="session" id="session-6b" data-session="6B" data-phase="6" data-title="Beta readiness and the beta" data-after="5A 5B E5" data-waits="H-09" data-waits-merge="H-12" data-read="02, 14, 15">
-<h4><span class="s-id">6B</span> Beta readiness and the beta<span class="s-meta">after 5A, 5B, E5 · alongside 6A, E6 · size M · YOU: G2 (H-09) before start, H-12 before merge</span></h4>
+<h4><span class="s-id">6B</span> Beta readiness and the beta<span class="s-meta">after 5A, 5B, E5 · alongside 6A, E6 to E10 · size M · YOU: G2 (H-09) before start, H-12 before merge</span></h4>
 <p class="goal"><b>Goal:</b> A stranger can install Emmet, connect their agent, and build their first model without help, and the beta shows where they still get stuck.</p>
 <div class="s-dh">What gets built</div>
 <ul class="build">
@@ -2891,7 +3014,7 @@ feedback into issues as it arrives; fix blockers first, and keep the fix pass to
 <div class="table-wrap"><table>
 <tr><th>Session</th><th>Builds</th><th>After</th><th>Can run alongside</th><th>Size</th></tr>
 <tr data-session="7A"><td><a href="#session-7a">7A</a></td><td>emmetbuilder.com</td><td>6A, 6B</td><td>&nbsp;</td><td>M</td></tr>
-<tr data-session="7B"><td><a href="#session-7b">7B</a></td><td>Public launch</td><td>7A, E6</td><td>&nbsp;</td><td>M</td></tr>
+<tr data-session="7B"><td><a href="#session-7b">7B</a></td><td>Public launch</td><td>7A, E10</td><td>&nbsp;</td><td>M</td></tr>
 </table></div>
 
 <div class="session" id="session-7a" data-session="7A" data-phase="7" data-title="emmetbuilder.com" data-after="6A 6B" data-waits="H-15" data-waits-merge="" data-read="02, 03, 14, 15, 17">
@@ -2922,8 +3045,8 @@ Write the copy from docs/design/content.md and the guide; no claim the app can't
 the Workers project or any DNS record (show exact commands), and ask Q-10 (analytics) with AskUserQuestion.</code></pre></details>
 </div>
 
-<div class="session" id="session-7b" data-session="7B" data-phase="7" data-title="Public launch" data-after="7A E6" data-waits="" data-waits-merge="" data-read="03, 10, 15, 17, 22">
-<h4><span class="s-id">7B</span> Public launch<span class="s-meta">after 7A, E6 · size M · YOU: H-19 after merge</span></h4>
+<div class="session" id="session-7b" data-session="7B" data-phase="7" data-title="Public launch" data-after="7A E10" data-waits="" data-waits-merge="" data-read="03, 10, 15, 17, 22">
+<h4><span class="s-id">7B</span> Public launch<span class="s-meta">after 7A, E10 · size M · YOU: H-19 after merge</span></h4>
 <p class="goal"><b>Goal:</b> 1.0.0 ships with the site, the posts, and the demo ready, and the terms, notices, and settings are current.</p>
 <div class="s-dh">What gets built</div>
 <ul class="build">
@@ -3063,10 +3186,11 @@ misses section 13's budgets. Ask me to pick the rung 4 subject, and ask before e
 <tr data-h="H-23"><td>H-23</td><td>Photograph three subjects for the photo rung, two angles each: real objects of different kinds, none of them brick models (done 2026-11-04: four subjects, web photos kept outside the repo)</td><td>4D start</td><td>Any phone camera; Emmet strips EXIF</td></tr>
 <tr data-h="H-25"><td>H-25</td><td>Install the Antigravity CLI on this Mac and sign in with your Google account (not needed for the MVP, D-43)</td><td>after the MVP</td><td><a href="#g-h25">guide</a></td></tr>
 <tr data-h="H-24"><td>H-24</td><td>Not needed: no note to Rebrickable. Its downloads terms allow the pack with credit, and Q-14 is settled by reading its Terms (Barry 2026-10-24)</td><td>—</td><td>—</td></tr>
-<tr data-h="H-28"><td>H-28</td><td>List the videos, forums, and blogs you've learned building techniques from (roads, track dressing, …)</td><td>E6 start</td><td>A list in chat: links, or the names of the channels, forums, and blogs</td></tr>
-<tr data-h="H-29"><td>H-29</td><td>Accept or reject E6's (was 6C's) technique candidates, in batches of 20 grouped by job, and judge its variety page</td><td>E6 merge</td><td>Review pages in <code>docs/techniques/candidates/</code></td></tr>
+<tr data-h="H-28"><td>H-28</td><td>List the videos, forums, and blogs you've learned building techniques from (roads, track dressing, …)</td><td>E10 start</td><td>A list in chat: links, or the names of the channels, forums, and blogs</td></tr>
+<tr data-h="H-29"><td>H-29</td><td>Accept or reject E10's (was 6C's, then E6's) technique candidates, in batches of 20 grouped by job, and judge its variety page</td><td>E10 merge</td><td>Review pages in <code>docs/techniques/candidates/</code></td></tr>
 <tr data-h="H-30"><td>H-30</td><td>Score rung E's builds against their photos: proportions, recognizability, buildability, and expert style, 0 to 2 each</td><td>E1 merge, E5 merge</td><td>The compare page in <code>docs/evals/</code></td></tr>
 <tr data-h="H-31"><td>H-31</td><td>Accept or reject E4's shaping techniques, in batches of 20, each render beside the set feature it builds</td><td>E4 merge</td><td>Review pages in <code>docs/techniques/candidates/</code></td></tr>
+<tr data-h="H-33"><td>H-33</td><td>Approve the rethink after rung E's miss: E6 to E9 start from official models (D-61, D-62), with Q-20 open until release; merge its plan PR</td><td>E6 start</td><td>Asked when the plan PR opens</td></tr>
 <tr data-h="H-32"><td>H-32</td><td>Approve Phase E (the Proposed rows D-57 to D-60), answer Q-17 to Q-19, and merge its plan PR</td><td>E1 start</td><td>Asked when the plan PR opens</td></tr>
 </table></div>
 
@@ -3223,6 +3347,7 @@ misses section 13's budgets. Ask me to pick the rung 4 subject, and ask before e
 <tr><td>Q-17</td><td>Rung E's photos: your truck photo (branding painted out) and your photos of a LEGO City pickup. Commit them, or keep them local by hash as rung P's are?</td><td>Keep them local: <code>data/ladder/expert/local/</code>, gitignored, with their SHA-256 hashes committed, as rung P does (Barry 2026-12-05).</td><td><span class="pill decided">Decided</span></td></tr>
 <tr><td>Q-18</td><td>Rung E's live runs: on the eval API keys (billed per run, D-37, D-38), or as hand sessions on your Claude plan, driven through the app as the 2026-12-04 screencast was?</td><td>Hand sessions on Barry's Claude plan, driven through the app as the 2026-12-04 screencast was; no API bill. Each batch is still asked for first, with its run count (Barry 2026-12-05).</td><td><span class="pill decided">Decided</span></td></tr>
 <tr><td>Q-19</td><td>Rung E's subjects.</td><td>The work truck (Barry's photo for colors and subject, his LEGO City pickup photos for the style), rung P's pickup truck and Bradbury Building, and "a police car" from a prompt with no photo (Barry 2026-12-05).</td><td><span class="pill decided">Decided</span></td></tr>
+<tr><td>Q-20</td><td>Is it acceptable for a product to start users' builds from LEGO's own set designs (the OMR models' geometry, credited under CC BY), and to show renders of them? The OMR's license covers the files; the set designs are the LEGO Group's.</td><td>Before 6B's beta and 7B's launch (ask; a lawyer's read if needed). E6 to E9 build and test the approach meanwhile.</td><td><span class="pill open">Open</span></td></tr>
 </table></div>
 </section>
 

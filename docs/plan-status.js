@@ -285,7 +285,11 @@ window.EMMET_STATUS = {
       ],
       note: "The miss led to research and two hand tests: a hand-built prototype scored as a beginner's build, and adapted official models from LDraw's OMR scored expert style 1 (\"on the right track\"). Barry chose official models (D-48 changed for geometry; Q-20 open before release). Phase E's next sessions are being re-planned around them."
     },
-    "E6": { status: "todo", note: "Waits on the hand-built prototype that follows rung E's miss (decisions, 2026-12-06): if it reaches 6 of 8, the plan changes before E6 starts." },
+    "E6": { status: "todo" },
+    "E7": { status: "todo" },
+    "E8": { status: "todo" },
+    "E9": { status: "todo" },
+    "E10": { status: "todo", note: "Was 6C, then E6; moved after E9 by D-61 (2026-12-06), its content, steps (H-28, H-29), and sources (D-54) unchanged." },
     "6A": { status: "todo" },
     "6B": { status: "todo" },
     "7A": { status: "todo" },
@@ -329,6 +333,7 @@ window.EMMET_STATUS = {
     "H-29": { status: "todo" },
     "H-30": { status: "done", date: "2026-12-06", note: "E1 baseline scored by Barry 2026-12-05 (docs/evals/2026-12-05-expert.md): work truck 4 of 8, pickup 1, police car 1, Bradbury 7. E5's after runs scored 2026-12-06 (docs/evals/2026-12-06-expert-after.md): 4, 3, 2, 5; rung E's bar not cleared." },
     "H-31": { status: "done", date: "2026-12-05", note: "Barry accepted all 40 candidates (expert-1 vehicles, expert-2 buildings and street)." },
+    "H-33": { status: "done", date: "2026-12-06", note: "Barry approved D-61, D-62, and E6 to E10 on the approval page, and let the agent merge the plan PR once CI is green. Lands with this PR." },
     "H-32": { status: "done", date: "2026-12-05", note: "Barry approved D-57 to D-60 and answered Q-17 (local photos), Q-18 (hand sessions on his plan), and Q-19 (truck, pickup, Bradbury, police car); he let the agent merge the plan PR once CI is green. Lands with this PR." }
   },
   blockers: [],
