@@ -2,7 +2,7 @@
 
 This directory is a subset of the **LDraw.org Parts Library**, release 2026-10, from
 https://library.ldraw.org/library/updates/complete.zip (sha256 `023083918da2d3697c794fb4267975509584f3611b993095874206a803fa610f`). It is a test fixture for Emmet
-(plan section 12): 510 parts, their subparts and primitives, and the library's `LDConfig.ldr`.
+(plan section 12): 533 parts, their subparts and primitives, and the library's `LDConfig.ldr`.
 
 - **Creators:** each file's `0 Author:` line, repeated in the table below. LDraw.org's `CAreadme.txt` names
   "The LDraw Parts Library" as sufficient attribution in place of a full list of authors.
@@ -40,6 +40,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/1-4con0.dat | Cone  0 x 0.25 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/1-4con10.dat | Cone 10 x 0.25 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/1-4con4.dat | Cone  4 x 0.25 | Steve Bliss [sbliss] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/1-4con5.dat | Cone  5 x 0.25 | Franklin W. Cain [fwcain] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/1-4cylc.dat | Cylinder Closed 0.25 | Mark Kennedy [mkennedy] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/1-4cylh.dat | Cylinder Helical 0.25 | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/1-4cyli.dat | Cylinder 0.25 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -111,6 +112,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/2-4ring2.dat | Ring  2 x 0.5 | Chris Dee [cwdee] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/2-4ring3.dat | Ring  3 x 0.5 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/2-4ring4.dat | Ring  4 x 0.5 | Paul Easter [pneaster] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/2-4ring6.dat | Ring  6 x 0.5 | Niels Karsdorp [nielsk] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/2-4ring7.dat | Ring  7 x 0.5 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/2-4ring8.dat | Ring  8 x 0.5 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/2-4ring9.dat | Ring  9 x 0.5 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -122,6 +124,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/3-16con5.dat | Cone  5 x 0.1875 | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/3-16cyli.dat | Cylinder 0.1875 | Mark Kennedy [mkennedy] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/3-16cylo.dat | Cylinder Open 0.1875 | J.C. Tchang [tchang] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/3-16cyls.dat | Cylinder Sloped 0.1875 | Niels Karsdorp [nielsk] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/3-16cys2.dat | Cylinder Sloped 0.1875 Convex | Donald Sutter [technog] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/3-16disc.dat | Disc 0.1875 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/3-16edge.dat | Circle 0.1875 | Donald Sutter [technog] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -149,6 +152,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/3-4ring2.dat | Ring  2 x 0.75 | Mark Kennedy [mkennedy] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/3-4ring3.dat | Ring  3 x 0.75 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/3-8chrd.dat | Chord 0.375 | Donald Sutter [technog] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/3-8con12.dat | Cone 12 x 0.375 | Max Martin Richter [MMR1988] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/3-8con3.dat | Cone  3 x 0.375 | Ulrich RÃ¶der [UR] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/3-8cyli.dat | Cylinder 0.375 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/3-8cylo.dat | Cylinder Open 0.375 | J.C. Tchang [tchang] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -161,6 +165,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/4-4con0.dat | Cone  0 x 1.0 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4con1.dat | Cone  1 x 1.0 | Steve Bliss [sbliss] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4con10.dat | Cone 10 x 1.0 | Niels Karsdorp [nielsk] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/4-4con12.dat | Cone 12 x 1.0 | Orion Pobursky [OrionP] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4con19.dat | Cone 19 x 1.0 | Niels Karsdorp [nielsk] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4con2.dat | Cone  2 x 1.0 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4con20.dat | Cone 20 x 1.0 | Michael Heidemann [mikeheide] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -185,6 +190,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/4-4rin10.dat | ~Ring 10 x 1.0 (Obsolete) | Paul Easter [pneaster] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4ring1.dat | Ring  1 x 1.0 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4ring10.dat | Ring 10 x 1.0 | Paul Easter [pneaster] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/4-4ring11.dat | Ring 11 x  1.0 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4ring12.dat | Ring 12 x 1.0 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4ring14.dat | Ring 14 x 1.0 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4ring15.dat | Ring 15 x 1.0 | Mark Kennedy [mkennedy] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -198,6 +204,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/4-4ring34.dat | Ring 34 x 1.0 | Michael Heidemann [mikeheide] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4ring35.dat | Ring 35 x 1.0 | Evert-Jan Boer [ejboer] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4ring4.dat | Ring  4 x 1.0 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/4-4ring40.dat | Ring 40 x 1.0 | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4ring5.dat | Ring  5 x 1.0 | Mark Kennedy [mkennedy] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4ring6.dat | Ring  6 x 1.0 | Mark Kennedy [mkennedy] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/4-4ring7.dat | Ring  7 x 1.0 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -260,6 +267,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/48/1-8ring5.dat | Hi-Res Ring  5 x 0.125 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/1-8ring7.dat | Hi-Res Ring  7 x 0.125 | Alex Taylor [anathema] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/1-8ring8.dat | Hi-Res Ring  8 x 0.125 | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/48/1-8sphe.dat | Hi-Res Sphere 0.125 | Travis Cobbs [tcobbs] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/1-8tang.dat | Hi-Res Disc Negative Tangent 0.125 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/2-4cyli.dat | Hi-Res Cylinder 0.5 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/2-4cylo.dat | Hi-Res Cylinder Open 0.5 | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -291,6 +299,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/48/4-4ring15.dat | Hi-Res Ring 15 x 1.0 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/4-4ring16.dat | Hi-Res Ring 16 x 1.0 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/4-4ring17.dat | Hi-Res Ring 17 x 1.0 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/48/4-4ring2.dat | Hi-Res Ring  2 x 1.0 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/4-4ring20.dat | Hi-Res Ring 20 x 1.0 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/4-4ring26.dat | Hi-Res Ring 26 x 1.0 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/4-4ring27.dat | Hi-Res Ring 27 x 1.0 | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -301,6 +310,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/48/4-4ring6.dat | Hi-Res Ring  6 x 1.0 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/4-4ring7.dat | Hi-Res Ring  7 x 1.0 | Mark Kennedy [mkennedy] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/4-4ring9.dat | Hi-Res Ring  9 x 1.0 | Paul Easter [pneaster] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/48/4-8sphe.dat | Hi-Res Sphere 0.5 | Paul Easter [pneaster] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/5-48chrd.dat | Hi-Res Chord 0.1042 | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/5-48cyli.dat | Hi-Res Cylinder 0.10417 | Alex Taylor [anathema] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/48/5-48cylo.dat | Hi-Res Cylinder Open 0.10417 | Max Martin Richter [MMR1988] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -314,6 +324,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/5-16edge.dat | Circle 0.3125 | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/5-16ndis.dat | Disc Negative 0.3125 | Max Martin Richter [MMR1988] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/5-16ring3.dat | Ring  3 x 0.3125 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/5-16ring5.dat | Ring  5 x 0.3125 | Alex Taylor [anathema] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/5-8cyli.dat | Cylinder 0.625 | Mark Kennedy [mkennedy] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/5-8cylo.dat | Cylinder Open 0.625 | J.C. Tchang [tchang] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/5-8edge.dat | Circle 0.625 | Mark Kennedy [mkennedy] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -425,6 +436,8 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/clh6c.dat | Click Lock Hinge Single Finger for Plate Ends - Common Parts | Gerald Lasser [GeraldLasser] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/clip1.dat | Vertical Clip for Flags | Mark Kennedy [mkennedy] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/clip2.dat | Vertical Clip for Bricks | J.C. Tchang [tchang] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/clip3.dat | Clip Horizontal with Parallel Sides | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/clip4.dat | Clip for Roadsign and Click-Hinge | Franklin W. Cain [fwcain] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/clip5.dat | Clip Symmetrical with Rounded Sides | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/clip6.dat | Clip Horizontal with Rounded Sides | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/confric10.dat | Technic Friction Pin 1.0 with Base Collar and Rectangular Centre Hole | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -441,6 +454,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/connectcollar1.dat | Technic Pin Collar Half with Rectangular Hole and Short Slit | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/connhol2.dat | Technic Connector Hole Long with Extended End | Santeri Piippo [arezey] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/connhole.dat | Technic Connector Hole Long | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/cylj4x6.dat | Cylinder Joint  4 to  6 | J.C. Tchang [tchang] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/cylj4x8.dat | Cylinder Joint  4 to  8 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/empty.dat | Empty | Steffen [Steffen] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/filstud3.dat | Stud Filler with 3 Ribs for Hollow Studs | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -480,6 +494,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/ridgea.dat | Underside Stud Holder Ridge without Base Edges | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/ridges.dat | Underside Stud Holder Ridge Slope | Vincent Messenet [Cheenzo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/ring3.dat | ~Moved to 4-4ring3 | [PTadmin] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/st4jfil2.dat | Stud Tube Open to Fillet Narrow (2LDu) Joint | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/st4jfil4.dat | Stud Tube Open to Fillet Wide (4LDu) Joint | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/stud.dat | Stud | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/stud10.dat | Stud Truncated Laterally Curved 40D for Round  2 x  2 Parts | Orion Pobursky [OrionP] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -496,6 +511,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | p/stud3a.dat | Stud Tube Solid without Base Edges | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/stud4.dat | Stud Tube Open | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/stud4a.dat | Stud Tube Open without Base Edges | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
+| p/stud4f2n.dat | Stud Tube Open with  2 Fillets Narrow Opposite | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/stud4f2w.dat | Stud Tube Open with  2 Fillets Wide Opposite | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/stud4h.dat | Stud Tube Open with Extended Hole | Tim Gould [timgould] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | p/stud4o.dat | Stud Tube Open without Outer Cylinder | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -698,6 +714,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/3023b.dat | Plate  1 x  2 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/3024.dat | Plate  1 x  1 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/30245.dat | ~Glass for Door  1 x  4 x  6 with 3 Panes | Ildefonso Zanette [izanette] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
+| parts/30259.dat | ~Roadsign Clip-on  2.2 x  2.667 Triangular (Obsolete) | John Van Zwieten [jvan] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/3027.dat | Plate  6 x 16 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/3028.dat | Plate  6 x 12 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/3029.dat | Plate  4 x 12 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -746,6 +763,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/3186.dat | Gate  1 x  4 x  2 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/3187.dat | Gate  1 x  4 x  2 Base | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/32002.dat | Technic Pin  3/4 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/32014.dat | Technic Angle Connector #6 (90 degree) | Lutz Uhlmann [El-Lutzo] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/32028.dat | Plate  1 x  2 with Door Rail | Remco Braak [remco1974] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/32039.dat | Technic Connector (Axle/Bush) Type 1 | Guy Vivan [guyvivan] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/32054.dat | Technic Pin Long with Stop Bush | Guy Vivan [guyvivan] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
@@ -764,6 +782,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/32524.dat | Technic Beam  7 | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/32525.dat | Technic Beam 11 | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/32526.dat | Technic Beam  3 x  5 Bent 90 | Jonathan P. Brown | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
+| parts/32530.dat | Technic Tile  1 x  2 with Two Holes | Michael Heidemann [mikeheide] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/32607.dat | Plate  1 x  1 Round with  3 Leaves | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/32803.dat | Slope Brick Curved  2 x  2 Inverted | Gerald Lasser [GeraldLasser] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/32952.dat | Brick  1 x  1 x  1.667 with Studs on 1 Side | Gerald Lasser [GeraldLasser] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -837,6 +856,9 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/3821.dat | Door  1 x  3 x  1 Right | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/3822.dat | Door  1 x  3 x  1 Left | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/3823.dat | Windscreen  2 x  4 x  2 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/3828.dat | ~Car Steering Wheel | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/3829a.dat | ~Car Steering Wheel Stand | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/3829c01.dat | Car Steering Stand and Wheel (Complete) | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/3832.dat | Plate  2 x 10 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/38320.dat | Window  1 x  2 x  2 Pane Lattice Diamond | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/3853.dat | Window  1 x  4 x  3 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -871,6 +893,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/4081b.dat | Plate  1 x  1 with Clip Light Type 2 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/4085c.dat | Plate  1 x  1 with Clip Vertical (Thick U-Clip) | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/41239.dat | Technic Beam 13 | Guy Vivan [guyvivan] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
+| parts/41334.dat | Minifig Hat Knit Cap | Paul Easter [pneaster] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/4150.dat | Tile  2 x  2 Round with Cross Underside Stud | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/41539.dat | Plate  8 x  8 | Martin G Cormier | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/4161.dat | Slope Brick 33  3 x  3 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -898,6 +921,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/43723.dat | ~Moved to 43723a | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/43723a.dat | Wing  2 x  3 Left without Chamfer | Donald Sutter [technog] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/44294.dat | Technic Axle  7 | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/44301.dat | ~Moved to 44301a | [PTadmin] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/44301a.dat | Hinge Plate  1 x  2 Locking with Groove with Single Finger on End Vertical | Chris Dee [cwdee] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/44301b.dat | Hinge Plate  1 x  2 Locking without Groove with Single Finger on End Vertical | Vincent Messenet [Cheenzo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/44302a.dat | Hinge Plate  1 x  2 Locking with Dual Finger on End Vertical with Groove on Short Side | Chris Dee [cwdee] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -934,6 +958,8 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/50451.dat | Technic Axle 16 | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/50745.dat | Car Mudguard  4 x  2.5 x  2 | Bernd Broich [bbroich] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/50950.dat | Slope Brick Curved  3 x  1 | Orion Pobursky [OrionP] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/52036.dat | Car Base  4 x 12 x  0.667 | Thomas Burger [grapeape] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
+| parts/52038.dat | Bracket  2 x  4 x  0.667 with Front Studs and Shallow Arches | Thomas Burger [grapeape] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/52501.dat | Slope Brick 45  6 x  1 Double Inverted with Open Centre | Michael Heidemann [mikeheide] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/53400.dat | Train Track 6 Studs Wide Curved | Ronald Vallenduuk [Duq] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/53401.dat | Train Track 6 Studs Wide Straight | Ronald Vallenduuk [Duq] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -944,6 +970,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/5520.dat | Tile  2 x  2 with Rounded End | Gerald Lasser [GeraldLasser] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/55981.dat | Wheel Rim 14 x 18 with Holes on Both Sides (Needs Work) | Michael Heidemann [mikeheide] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/55982.dat | Wheel Rim 14 x 18 with Axlehole | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/57783.dat | Windscreen  3 x  4 x  1.333 | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/57895.dat | Glass for Window  1 x  4 x  6 | Michael Heidemann [mikeheide] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/58090.dat | Tyre 14/ 50 x 17 VR | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/5841.dat | Brick  2 x  1 x  1 with Curved Top | Jeff Jones [notmaster] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -954,7 +981,10 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/59443.dat | Technic Axle Joiner Inline Smooth | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/6003.dat | Plate  6 x  6 with  4 x  4 Round Corner | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/6005.dat | Arch  1 x  3 x  2 with Curved Top | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/6014.dat | ~Moved to 6014a | [PTadmin] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/6014a.dat | Wheel Rim 12 x 11 with Round Hole | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/6020.dat | Bar  7 x  3 with Double Clips | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/60470a.dat | Plate  1 x  2 with  2 Clips Horizontal (Thick U-Clips) | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/60474.dat | Plate  4 x  4 Round with Hole and Snapstud | Alex Taylor [anathema] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/60475b.dat | Brick  1 x  1 with Clip Vertical (Thick C-Clip) and Hollow Stud | Owen Burgoyne [C3POwen] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/60479.dat | Plate  1 x 12 | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -979,11 +1009,14 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/6134.dat | Hinge  2 x  2 Top | Chris BÃ¶hnke [KnightOfTarenta] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/6141.dat | Plate  1 x  1 Round | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/6143.dat | Brick  2 x  2 Round Reinforced | Steve Bliss [sbliss] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/61482.dat | Minifig Handcuffs | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/6157.dat | Plate  2 x  2 with 2 Wheel Pins Extended without Wishbones | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/61678.dat | Slope Brick Curved  4 x  1 | Tim Gould [timgould] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/6183.dat | Arch  1 x  6 x  2 with Curved Top | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/6187.dat | Bar  1 x  4 x  2 | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/6192b.dat | Brick  2 x  4 with Curved Top and Groove | Jeff Jones [notmaster] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/62360.dat | Windscreen  3 x  6 x  1 Curved | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/62462.dat | Technic Pin Joiner Round with Slot | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/6254.dat | Minifig Food Ice Cream Scoops | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/6255.dat | Plant  1 x  1 x  0.667 Round with 3 Large Leaves | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/63864.dat | Tile  1 x  3 | Tim Gould [timgould] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -1042,15 +1075,19 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/87087.dat | Brick  1 x  1 with Stud on 1 Side | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/87552.dat | Panel  1 x  2 x  2 Reinforced | J.C. Tchang [tchang] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/87580.dat | Plate  2 x  2 with Groove with 1 Centre Stud | Joerg Sommerer [Brickaneer] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
+| parts/87697.dat | Tyre 12/ 40 x 11 Wide with Centre Band | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/87994.dat | Bar  3L | Chris Dee [cwdee] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/88517.dat | Wheel 17 x 75 Motorcycle with Holes in Rim | Ronald Vallenduuk [Duq] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/88517c01.dat | Wheel 17 x 75 Motorcycle with Holes in Rim w Tyre 19/ 67 x 75 | Steffen [Steffen] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/88930.dat | Slope Brick Curved  2 x  4 with Underside Studs | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/90397.dat | Minifig Surf Board  2 x  6.5 | Joerg Sommerer [Brickaneer] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/90398.dat | Minifig Statuette | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/91405.dat | Plate 16 x 16 with Underside Ribs | Donald Sutter [technog] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/91988.dat | Plate  2 x 14 | Owen Burgoyne [C3POwen] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/92438.dat | Plate  8 x 16 | Rolf Osterthun [Rolf] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/92583.dat | Windscreen  3 x  6 x  2 | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/92589.dat | Door  1 x  4 x  6 Lattice | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/92690.dat | Bar  1L with Top Stud and Two Side Studs | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/92926.dat | Container  2 x  2 Rubbish Bin with  4 Cover Holders | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/92947.dat | Brick  2 x  2 Round with Grille | Joerg Sommerer [Brickaneer] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/92950.dat | Arch  1 x  6 Raised | Alex Taylor [anathema] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -1059,8 +1096,10 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/94925.dat | Technic Gear 16 Tooth Reinforced | J.C. Tchang [tchang] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/95228.dat | Minifig Bottle  1 x  1 x  2 Cylindrical | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/973.dat | Minifig Torso | Steve Bliss [sbliss] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/973p7s.dat | Minifig Torso with Prisoner and "50380" Pattern | Nils Schmidt [BlackBrick89] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/98138.dat | Tile  1 x  1 Round with Groove | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/98138p07.dat | Tile  1 x  1 Round with Eye Pattern | Nils Schmidt [BlackBrick89] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/98281.dat | Wedge  6 x  4 x  0.667 Quadruple Curved | Maciej Kowalik [Madmaks] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/98282.dat | Car Mudguard  4 x  2.5 x  1 | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/98283.dat | Brick  1 x  2 with Embossed Bricks | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/98835.dat | Car Mudguard  3 x  4 x  1.667 with Curved Front | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -1132,6 +1171,8 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/s/30176s01.dat | ~Bamboo Leaf | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/3023bs01.dat | ~Plate  1 x  2 without Front Face | Massimo Maso [Sirio] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/3024s01.dat | ~Plate  1 x  1 without Front Face | Tore Eriksson [Tore_Eriksson] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/s/30259s01.dat | ~Roadsign Clip-on  2.2 x  2.667 Triangular without Front Face (Obsolete) | John Van Zwieten [jvan] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
+| parts/s/30259s02.dat | ~Roadsign Clip-on  2.2 x  2.667 Triangular without Front Face without Clip | Vincent Messenet [Cheenzo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/30367as01.dat | ~Cylinder  2 x  2 with Dome Top with Blocked Stud | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/30367cs01.dat | ~Cylinder  2 x  2 with Dome Top with Axle Hole and Hollow Stud | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/30367s01.dat | ~Cylinder  2 x  2 with Dome Top Subpart - Quarter | Steve Bliss [sbliss] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -1151,6 +1192,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/s/3068bs01.dat | ~Tile  2 x  2 with Groove without Face | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/3069bs01.dat | ~Tile  1 x  2 with Groove without Top Face | Santeri Piippo [arezey] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/3070bs01.dat | ~Tile  1 x  1 with Groove without Top Face | Chris Dee [cwdee] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/s/32013s01.dat | ~Technic Angle Connector Half | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/32039s01.dat | ~Technic Connector (Axle/Bush) without Inner Wall | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/32064s01.dat | ~Technic Brick  1 x  2 with Axlehole | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/32316s01.dat | ~Technic Beam  5 without Side | Jens BrÃ¼hl [jb70] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -1251,11 +1293,15 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/s/5520s02.dat | ~Tile  2 x  2 Round Underside - 1/8th | Gerald Lasser [GeraldLasser] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/55981s01.dat | ~Hole Detail for Wheel Rims 18D | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/55981s02.dat | ~Spokes for Wheel Rims 18D | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/s/57783s01.dat | ~Windscreen  3 x  4 x  1.333 without Front | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/s/57783s02.dat | ~Windscreen  3 x  4 x  1.333 Front | Willy Tschager [Holly-Wood] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/57895s01.dat | ~Glass for Window  1 x  4 x  6 without Front | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/5848s01.dat | ~Brick  1 x  1 x  1 Round Quarter Dome with Curved Top without Patternable Faces | Rene Rechthaler [Blechtaler] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/5852s01.dat | ~Brick  2 x  2 x  0.667 Quarter Circle with Curved Top - Half | Gerald Lasser [GeraldLasser] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/5906s01.dat | ~Brick 2 x 2 x 1.667 Corner Round with Curved Top - Half | Gerald Lasser [GeraldLasser] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/59349s01.dat | ~Panel  1 x  6 x  5 without Front Surface | Gerald Lasser [GeraldLasser] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/s/6014s01.dat | ~Wheel Rim 12 x 11 without Centre | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/s/6015s02.dat | ~Tyre 12/ 40 x 11 Wide - Quarter Side Wall | Evert-Jan Boer [ejboer] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/60474s01.dat | ~Plate  4 x  4 Round - 1/8 | Alex Taylor [anathema] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/60481as01.dat | ~Slope Brick 65  2 x  1 x  2 with Symmetric Stud Holder without Outside Faces | J.C. Tchang [tchang] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/60483s01.dat | ~Technic Beam  2 Liftarm without Side | Jens BrÃ¼hl [jb70] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -1263,6 +1309,8 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/s/60601s01.dat | ~Glass for Window  1 x  2 x  2 without Front Surface | Ulrich RÃ¶der [UR] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/60616s01.dat | ~Door  1 x  4 x  6 Smooth Hinge | Max Martin Richter [MMR1988] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/6081s01.dat | ~Brick  2 x  4 x  1.333 with Curved Top without Patternable Surface | Takeshi Takahashi [RainbowDolphin] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/s/61068s01.dat | ~Slope Brick Curved  2 x  4 without Top Patternable Surface | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/s/61068s02.dat | ~Slope Brick Curved  2 x  4 without Top and Back Patternable Surfaces | Massimo Maso [Sirio] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/6143s01.dat | ~Brick  2 x  2 Round Reinforced without Outer Surface | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/6143s02.dat | ~Brick  2 x  2 Round Reinforced without Outer Surface - 1/4 | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/61678s01.dat | ~Slope Brick Curved  4 x  1 without Top Surface | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
@@ -1304,23 +1352,28 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/s/87081s01.dat | ~Brick  4 x  4 Round - 1/8 | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/87082s01.dat | ~Technic Pin Long with Pin Hole without Pins | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/87552s01.dat | ~Panel  1 x  2 x  2 Reinforced without Front Face | J.C. Tchang [tchang] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/s/87697s01.dat | ~Tyre 12/ 40 x 11 Wide with Centre Band - 1/36 | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/88517s01.dat | ~Wheel 17 x 75 Motorcycle with Holes in Rim Subpart 1 | Ronald Vallenduuk [Duq] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/88517s02.dat | ~Wheel 17 x 75 Motorcycle with Holes in Rim Subpart 2 | Ronald Vallenduuk [Duq] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/88517s03.dat | ~Wheel 17 x 75 Motorcycle with Holes in Rim Subpart 3 | Ronald Vallenduuk [Duq] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/s/88930s01.dat | ~Slope Brick Curved  2 x  4 Underside Stud | J.C. Tchang [tchang] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/90397s01.dat | ~Minifig Surf Board  2 x  6.5 - Body without Upper Surface | Joerg Sommerer [Brickaneer] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/s/90397s02.dat | ~Minifig Surf Board  2 x  6.5 - Half | Joerg Sommerer [Brickaneer] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/s/90398s01.dat | ~Minifig Statuette without Front Surface | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/90398s02.dat | ~Minifig Statuette Head without Face | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/91405s01.dat | ~Plate 16 x 16 Rib with 1 Quarter Stud | Donald Sutter [technog] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/91405s02.dat | ~Plate 16 x 16 Rib with 2 Quarter Studs | Donald Sutter [technog] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/s/92589s01.dat | ~Door  1 x  4 x  6 Lattice Corner | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/92947s00.dat | ~Brick  2 x  2 Round with Grille 1/8 | Joerg Sommerer [Brickaneer] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/s/92950s01.dat | ~Arch  1 x  6 Raised without Front Face | Vincent Messenet [Cheenzo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/93587s01.dat | ~Car Mudguard  3 x  4 x  1.667 Curved Without Top and Front | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/93606s01.dat | ~Slope Brick Curved  4 x  2 without Top Surface | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/95228s01.dat | ~Minifig Bottle  1 x  1 x  2 Cylindrical without Patterned Area | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/s/973p7sa.dat | ~Minifig Torso with Prisoner Pattern - Collar | Nils Schmidt [BlackBrick89] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/973s01.dat | ~Minifig Torso without Front or Back | Steve Bliss [sbliss] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/98138s01.dat | ~Tile  1 x  1 Round with Groove with Partial Top Face | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/98138s02.dat | ~Tile  1 x  1 Round with Groove without Complete Top Face | Magnus Forsberg [MagFors] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/s/98281s01.dat | ~Wedge  6 x  4 x  0.667 Quadruple Curved - Corner | Maciej Kowalik [Madmaks] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/s/98835s01.dat | ~Car Mudguard  3 x  4 x  1.667 with Curved Front without Patternable Areas | Philippe Hurbain [Philo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/u9074s01.dat | ~Train Track  9V Switch Command Rod Conductor Plate, Half | Max Martin Richter [MMR1988] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/s/u9097s01.dat | ~Train Track  9V Switch Right - Curved Metal Rail, End Section of Main Rail without End Connector | Max Martin Richter [MMR1988] | Licensed under CC BY 4.0 : see CAreadme.txt |

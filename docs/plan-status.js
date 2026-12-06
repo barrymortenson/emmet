@@ -285,7 +285,16 @@ window.EMMET_STATUS = {
       ],
       note: "The miss led to research and two hand tests: a hand-built prototype scored as a beginner's build, and adapted official models from LDraw's OMR scored expert style 1 (\"on the right track\"). Barry chose official models (D-48 changed for geometry; Q-20 open before release). Phase E's next sessions are being re-planned around them."
     },
-    "E6": { status: "todo" },
+    "E6": {
+      status: "done", pr: 80, branch: "bmortenson/se6-official-catalog", started: "2026-12-06",
+      evidence: [
+        "data/official/catalog.json: 3,396 models listed (1,731 vehicles, 323 buildings, 1,342 other) of 7,825 in 1,861 OMR files; counts in docs/spec/sessions/E6.md",
+        "catalog:: tests (8): splits_a_set_into_its_models, measures_match_check, credits_match_the_files, a_second_run_writes_the_same_catalog, floors_that_stand_on_each_other_are_one_model, stacking_joins_through_floors_and_leaves_vehicles_apart, a_part_the_library_lacks_is_counted_once, the_committed_catalog_is_whole",
+        "Rerun: the fetch's second run fetched 0 of 1,869; a second catalog build was byte-identical",
+        "Barry's picks among the five closest (2026-12-06): work truck 5765-1, police car 4436-1, Bradbury 10297-1 (needs parts the library lacks), pickup none"
+      ],
+      note: "783 listed models (23%) use parts the library lacks, mostly the newest sets (8 of 12 Speed Champions, 16 of 36 Modular Buildings): E7 has to support a model's own parts for D-62's newest-first to reach them. The pickup has no close model: E8's path that builds from scratch."
+    },
     "E7": { status: "todo" },
     "E8": { status: "todo" },
     "E9": { status: "todo" },

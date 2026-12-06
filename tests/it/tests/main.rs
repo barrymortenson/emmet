@@ -8,6 +8,7 @@ mod agent_sentinel;
 mod bom;
 mod bus;
 mod cancel;
+mod catalog;
 mod chatgpt;
 mod check;
 mod cli;

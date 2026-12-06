@@ -10,6 +10,7 @@
 //! with [`shared_data_with_parts`], a second data dir next to it with the pack built from rebrickable-mini.
 
 pub mod agents;
+pub mod catalog;
 pub mod chatgpt;
 pub mod corpus;
 pub mod schema;
