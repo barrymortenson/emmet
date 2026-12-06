@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-or-later
 """A beginner's truck for the style warnings (session E5): 6 wide, plain plates and bricks stacked on car_wheels,
 studs showing on top. `length` sets the body's length (26 is too long for 6 wide, 20 isn't); `studded` marks every
 part's studs as shown on purpose; `base` stands it on a baseplate."""
