@@ -39,3 +39,42 @@ fn a_project_to_open_and_finders_launch_argument() {
     assert_eq!(a.open.as_deref(), Some(std::path::Path::new("some/project")));
     assert!(a.render.is_none());
 }
+
+#[test]
+fn an_angle_and_a_photo_instead_of_a_view() {
+    let r = args(&[
+        "--render",
+        "p",
+        "--yaw",
+        "30",
+        "--pitch",
+        "15",
+        "--photo",
+        "refs/a.jpg",
+        "--out",
+        "x.png",
+    ])
+    .unwrap()
+    .render
+    .unwrap();
+    assert_eq!((r.yaw, r.pitch), (Some(30.0), Some(15.0)));
+    assert_eq!(r.photo.as_deref(), Some(std::path::Path::new("refs/a.jpg")));
+    let r = args(&["--render", "p", "--yaw", "-45", "--out", "x.png"])
+        .unwrap()
+        .render
+        .unwrap();
+    assert_eq!((r.yaw, r.pitch), (Some(-45.0), None));
+    let refused = |list: &[&str], says: &str| {
+        let e = args(list).unwrap_err();
+        assert!(e.contains(says), "{list:?}: {e}");
+    };
+    refused(
+        &["--render", "p", "--view", "top", "--yaw", "30", "--out", "x.png"],
+        "not both",
+    );
+    refused(&["--render", "p", "--pitch", "91", "--out", "x.png"], "-90 to 90");
+    refused(&["--render", "p", "--yaw", "abc", "--out", "x.png"], "--yaw");
+    refused(&["--render", "p", "--yaw", "NaN", "--out", "x.png"], "--yaw");
+    refused(&["--yaw", "30"], "go with --render");
+    refused(&["--photo", "refs/a.jpg", "some/project"], "go with --render");
+}

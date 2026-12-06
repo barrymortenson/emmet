@@ -433,6 +433,10 @@ export type BusRender = {
 	size: number,
 	highlight: string[],
 	scene: Scene | null,
+	/**  The camera's angle in degrees instead of `view`, and a photo (base64) for the render's left (session E5). */
+	yaw: number | null,
+	pitch: number | null,
+	photo: string | null,
 };
 
 export type ChangeKind = "added" | "modified" | "removed";
@@ -850,6 +854,10 @@ export type RenderJob = {
 	highlight: string[],
 	/**  A book's pictures to draw instead (`--instructions`). */
 	book: Jobs | null,
+	/**  The camera's angle in degrees instead of `view`, and a photo (base64) for the render's left (session E5). */
+	yaw: number | null,
+	pitch: number | null,
+	photo: string | null,
 };
 
 /**  One scene's steps: the main model's, or one copy of a sub-assembly's. */

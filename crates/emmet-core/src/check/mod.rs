@@ -58,10 +58,14 @@ pub enum Rule {
     ObsoletePart,
     AliasPart,
     FigureClearance,
+    ExposedStuds,
+    BasicParts,
+    DatedPart,
+    OutOfClass,
 }
 
 impl Rule {
-    pub const ALL: [Rule; 13] = [
+    pub const ALL: [Rule; 17] = [
         Rule::UnknownPart,
         Rule::Collision,
         Rule::Floating,
@@ -75,6 +79,10 @@ impl Rule {
         Rule::ObsoletePart,
         Rule::AliasPart,
         Rule::FigureClearance,
+        Rule::ExposedStuds,
+        Rule::BasicParts,
+        Rule::DatedPart,
+        Rule::OutOfClass,
     ];
 
     pub fn name(self) -> &'static str {
@@ -92,6 +100,10 @@ impl Rule {
             Rule::ObsoletePart => "obsolete_part",
             Rule::AliasPart => "alias_part",
             Rule::FigureClearance => "figure_clearance",
+            Rule::ExposedStuds => "exposed_studs",
+            Rule::BasicParts => "basic_parts",
+            Rule::DatedPart => "dated_part",
+            Rule::OutOfClass => "out_of_class",
         }
     }
 
@@ -116,7 +128,11 @@ impl Rule {
             | Rule::PartUnavailable
             | Rule::ColorUnavailable
             | Rule::ObsoletePart
-            | Rule::FigureClearance => Severity::Warning,
+            | Rule::FigureClearance
+            | Rule::ExposedStuds
+            | Rule::BasicParts
+            | Rule::DatedPart
+            | Rule::OutOfClass => Severity::Warning,
             Rule::AliasPart => Severity::Info,
         }
     }
@@ -425,6 +441,7 @@ pub fn validate(
         raw.extend(clearance::figure_clearance(&model, &options.keep_clear));
     }
     let style = style::measure(&model, index, pack, options, &ground);
+    raw.extend(style::findings(&model, index, pack, options, &ground, &style, &on)?);
     let mut validation = finish(placed, raw, &options.allow, inputs_hash);
     validation.style = Some(style);
     Ok(validation)

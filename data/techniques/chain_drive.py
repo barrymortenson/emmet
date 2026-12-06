@@ -6,7 +6,7 @@ m.use("chain_drive", frame=frame, swingarm=swingarm, pedals=True, ring_color="Bl
 crank_color="Black", title="Chain") takes what `motorbike_frame` and `swingarm_shock` returned, the swingarm made with
 its sprocket (`sprocket=True`, the default: a gear 16 tooth on the rear axle inside the right arm, which goes on with
 the wheel, before the axle closes). A gear 24 tooth (3648b), the chainring, goes on the frame's crank axle in the same
-plane, outside the frame and the tire, before the crank arms close the axle's ends. Technic chain links (3711) run
+plane, outside the frame and the tire, before the crank arms close the axle's ends. Technic chain links (14696) run
 round them: two straight runs, each tangent to both, and round each gear, the loop's length split into whole links
 (about 0.8 studs each), each link turned toward the next, so each one clips to the next and the gears hold the loop.
 With pedals, a crank arm on each end of the crank axle (a Technic beam 3 x 0.5, 6632) holds the axle's end and carries
@@ -22,7 +22,7 @@ from emmet_dsl.core import in_steps
 PROVENANCE = """Emmet's own (session 4G), written from general building knowledge of Technic motorbikes. Not derived
 from any model file."""
 
-PARTS = ["3648b", "3711", "6632", "3749"]
+PARTS = ["3648b", "14696", "6632", "3749"]
 
 RING, SPROCKET = 1.5, 1.0  # the 24- and 16-tooth gears' pitch radii, in studs
 PITCH = 0.8  # a chain link's, in studs
@@ -103,7 +103,9 @@ def build(
         turn = math.atan2(-(qz - pz), -(qx - px))
         c, s = math.cos(turn), math.sin(turn)
         at = dsl_frame.to_ldraw_point((px, plane, 2.5 * pz))
-        return lambda: m.add_raw("3711", chain_color, [*at, 1, 0, 0, 0, c, s, 0, -s, c])
+        return lambda: m.add_raw(
+            "14696", chain_color, [*at, 1, 0, 0, 0, c, s, 0, -s, c]
+        )
 
     in_steps(m, f"{title}: links", [(1, link(i)) for i in range(len(points))])
     if pedals:

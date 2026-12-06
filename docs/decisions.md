@@ -1215,3 +1215,57 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
 - **The search golden query "door" is split** (Barry, 2026-12-05, through AskUserQuestion: "Split the query"): E4's car
   doors in ldraw-mini rank above the paned house door 60623 on name alone, so "door" now wants the 1 x 4 x 6 frame
   60596 (first), and "door with panes" wants 60623. On the full library with the pack, "door" is unchanged.
+
+## 2026-12-05, session E5
+
+- **The compare tool's shape is approved as shown** (Barry, 2026-12-05, through AskUserQuestion: "Approve as shown"):
+  `compare(photo=None, view=None, yaw=None, pitch=None, size=512, highlight=None)` returns one PNG, the photo on the
+  left and the render on the right at the same height, and a line naming both. `photo` defaults to the newest photo in
+  `refs/`; `view` or `yaw` and `pitch` set the angle (yaw 0 from the front, 90 from the right; pitch 0 level, 90 from
+  above). A path outside `refs/` is refused; no photos is NOT_FOUND; a view with yaw or pitch is PARAM_INVALID (the codes became PARAM_INVALID throughout; the next entry says why). The
+  viewer composes the image, so no image library is added.
+- **compare's error codes are PARAM_INVALID**, not the NOT_FOUND and PATH_OUTSIDE_PROJECT in the approved sketch:
+  neither is in section 09's set, and every path refusal (refs, `m.use`) is PARAM_INVALID with a message that says
+  why. The sketch's other choices stand.
+- **The style warnings are scoped to what the bar measures.** `exposed_studs`, `basic_parts`, and `out_of_class` look at a
+  System-built vehicle only: 60 parts or more (a technique's example is too small to measure), a wheel or a tire, no
+  baseplate, and Technic parts under a third (a Technic display bike isn't held to a City set's studs). The thresholds:
+  more than 25 exposed studs per 100 parts (E1's baselines showed 53 to 66), a shaping share under 0.5 (36 to 45 %),
+  and the vehicles guide's lengths by width class. `dated_part` looks at any model, but only where current sets use an
+  alternate. The Cottage (65.7 per 100, mostly studs on a building) and rung 2 give none, and so does every technique
+  example, on the full library with the pack.
+- **Older parts with a current replacement were swapped** where `dated_part` found them: 3063b → 85080 in the Cottage,
+  `bartizan`, `gnarled_tree`, `hover_stand`, `rounded_column`, and `rounded_pier_nose`; 32123a → 32123b, 73129 → 76537,
+  3711 → 14696, and 3959 → 86208 in the display-bike, gear, and castle techniques. Each still validates clean; the
+  Cottage's snapshots change only in those part numbers.
+- **Rung E after didn't clear its bar** (docs/evals/2026-12-06-expert-after.md; Barry's scores, H-30, 2026-12-06):
+  expert style rose on no subject, the mean total rose 0.25 of 8 (3.25 to 3.5), and the Bradbury Building fell from 7
+  to 5. Exposed studs fell on every subject, but nothing moved expert style. As E5's prompt asks, the work stopped and
+  the report went to Barry before anything else changed.
+- **A rethink, not more of the same** (Barry, 2026-12-06, on a decision page after the report): research into official
+  vehicles and buildings across LEGO's lines, and into AI and expert-builder methods, found the failure is
+  composition. Nothing fixes the scale and the silhouette before the detail; the after vehicles are about 1.5 times
+  official size (a City car is 6 x 16, a City truck about 20 long, from LEGO's product pages); official sets start
+  from a platform (a one-piece chassis, mudguards, and wheels), and buildings put depth and a focal corner before
+  texture. The proposal: a design sheet checked before detail, expert platforms Barry approves, rules for each
+  section, and a separate critic. Barry chose:
+  - **Prototype by hand first** (over rewriting the plan now): the pickup and the police car built the proposed way,
+    by hand, and scored by Barry. Only if they reach 6 of 8 does the plan change and the tooling get built. E6 waits.
+  - **Official set models may be measured and shown** (over measuring only, and over D-48 as it stood): Emmet may
+    read LDraw's OMR models of official sets for size tables (length, width, wheelbase, height for each line and
+    subject) and may show the agent a render of the closest official model while it designs, credited by set number
+    and the model's license. No OMR geometry, technique, or file goes into the repo or into a build; D-48 stands for
+    techniques.
+  - **Vehicles first** (over both together, and buildings first).
+  - **E5 merges as built** (over holding it and over dropping the warnings now): the compare tool serves any approach;
+    the four style warnings stay until the new approach replaces them with proportion checks.
+- **The hand-built prototype didn't clear the bar** (Barry, 2026-12-06, on the prototype's scoring page: "very bad, not
+  getting any better"). A pickup and a police car built by hand the proposed way (a design sheet, a City platform on
+  the one-piece car base, about 70 parts, the official sets' size) still read as beginner builds. The limit is design
+  ability, not guidance, so more rules, techniques, or checks won't close it.
+- **Expert designs start from official set models** (Barry, 2026-12-06, on a decision page; over expert platforms built
+  by a person, and over pausing Phase E to rethink what Emmet promises). Emmet may start from the closest official
+  model in LDraw's OMR (CC BY 2.0 or 4.0, credited by set, model, and author) and the agent adapts it: recolors it,
+  removes and adds sections, and changes features. This changes D-48 for geometry. Open before anything ships: whether
+  reusing LEGO's set designs this way is acceptable for a product (Q-20). The first test adapts City 60054 into the
+  pickup and shows City 4436 as designed; Barry scores both before any plan changes. E5 still merges.

@@ -108,6 +108,28 @@ pub struct RenderArgs {
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+pub struct CompareArgs {
+    /// A photo the user attached, as refs/<name>.jpg; the newest in refs/ when left out.
+    #[serde(default)]
+    pub photo: Option<String>,
+    /// A named view for the render: iso, front, back, left, right, or top. Or give yaw and pitch instead.
+    #[serde(default)]
+    pub view: Option<String>,
+    /// Degrees around the model to match the photo's angle: 0 from the front, 90 from the right, 180 from the back.
+    #[serde(default)]
+    pub yaw: Option<f64>,
+    /// Degrees down onto the model: 0 level, 90 from above.
+    #[serde(default)]
+    pub pitch: Option<f64>,
+    /// The image's height in pixels, 64 to 2048 (default 512); the photo beside the render makes it wider.
+    #[serde(default)]
+    pub size: Option<u32>,
+    /// Emmet ids (or a finding id) to highlight in the render.
+    #[serde(default)]
+    pub highlight: Option<Vec<String>>,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
 pub struct HighlightArgs {
     /// Emmet ids to highlight in the open app's viewer; an empty list clears the highlight.
     #[serde(default)]
@@ -460,10 +482,38 @@ impl EmmetMcp {
         call
     }
 
+    /// Compare the model with the user's photo: one image, the photo from the project's refs/ on the left and the model
+    /// rendered from the photo's angle (a named view, or yaw and pitch) on the right, at the same height. Use it after
+    /// the first full draft and before you end: list the biggest differences, then fix them.
+    #[tool(output_schema = schema_for_output::<Envelope<crate::render::Rendered>>())]
+    async fn compare(&self, Parameters(args): Parameters<CompareArgs>) -> CallToolResult {
+        let started = Instant::now();
+        let (data, me) = (self.data.clone(), self.clone());
+        let (out, root) = blocking(
+            move || with_project(&me, |p| crate::render::compare(&data, p, &args)),
+            |e| (Err(e), None),
+        )
+        .await;
+        let image = out.as_ref().ok().map(|png| emmet_core::base64::encode(&png.bytes));
+        let mut call = result(started, out.map(|png| png.info), RunMeta::default(), root, |r| {
+            format!(
+                "{} beside the model from {}, at {} px.",
+                r.photo.as_deref().unwrap_or("The photo"),
+                r.view,
+                r.size
+            )
+        });
+        if let Some(png) = image {
+            call.content.insert(0, ContentBlock::image(png, "image/png"));
+        }
+        call
+    }
+
     /// Check the model: collisions, floating parts, submodels placed off the model, build steps (order and size),
-    /// weak spans, parts a little off the grid, parts or colors never made, and unknown or obsolete parts. Runs the model first if build/ is out
-    /// of date, or with `params` when given. Each finding has an id, the parts, the model.py line that placed them,
-    /// and a hint that says what to change.
+    /// weak spans, parts a little off the grid, parts or colors never made, unknown or obsolete parts, and the style
+    /// warnings (a vehicle's exposed studs, plain parts, and length; parts with a current replacement). Runs the model
+    /// first if build/ is out of date, or with `params` when given. Each finding has an id, the parts, the model.py
+    /// line that placed them, and a hint that says what to change.
     #[tool(output_schema = schema_for_output::<Envelope<Checked>>())]
     async fn validate(&self, Parameters(args): Parameters<ValidateArgs>) -> CallToolResult {
         let started = Instant::now();

@@ -7,9 +7,9 @@ m.use("swingarm_shock", frame=frame, reach=8, wheel="fat", disc=True, sprocket=T
 axle_color="Black", bush_color="Black", disc_color="Light Bluish Gray", sprocket_color="Light Bluish Gray",
 title="Swingarm") takes the frame `motorbike_frame` returned. Two beams, one outside each side of
 the frame, hang on the pivot axle and slope down to the rear axle `reach` studs back (6 to 14, even: a 9-hole beam's 8
-at the default), at the angle the frame chose so the shock fits: a shock absorber 6.5L (73129, its holes 5.5 studs
+at the default), at the angle the frame chose so the shock fits: a shock absorber 6.5L (76537, its holes 5.5 studs
 apart) in the center plane, from an axle 12 (3708) through the arms' second holes, a stud behind the pivot, to the
-frame's shock mount: an axle 6 (3706) pushed in through the right down tube, a half bush (32123a), the shock's eye,
+frame's shock mount: an axle 6 (3706) pushed in through the right down tube, a half bush (32123b), the shock's eye,
 another half bush, and the left down tube. `wheel` is "fat" (an off-road wheel and
 tire, 44772c01: 11.84 studs across, 5.5 wide), "motorcycle" (88517c01, 12.6 across, 2.4 wide), or None for the axle
 alone; the rear axle is an axle 12 through the arms' end holes and the wheel's hub. With `disc`, a brake disc 6 x 6
@@ -34,13 +34,13 @@ PARTS = [
     "32525",
     "41239",
     "32278",
-    "73129",
+    "76537",
     "3708",
     "3706",
     "3713",
     "65416",
     "4019",
-    "32123a",
+    "32123b",
     "44772c01",
     "88517c01",
 ]
@@ -118,9 +118,9 @@ def build(
         )
         bushes(shock_low)
         mount = frame["shock_mount"]
-        m.beam("73129", shock_color, at=shock_low, to=mount, holes=(1, 2))
+        m.beam("76537", shock_color, at=shock_low, to=mount, holes=(1, 2))
         # Either side of its eye, so it can't slide along the mount axle
-        bushes(mount, part="32123a", at=0.75)
+        bushes(mount, part="32123b", at=0.75)
         # The mount axle, in last, through the down tubes, the half bushes, and the shock's eye
         hole = frame["shock_mount_hole"]
         m.insert(

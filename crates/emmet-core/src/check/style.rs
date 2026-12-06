@@ -15,6 +15,13 @@
 //!   style measure never fails the validation it rides in.
 //! - The footprint: the model's width and length in studs (width the shorter) and its height in plates, over the
 //!   parts the index knows.
+//!
+//! Session E5 (D-60) turns four into warnings, with hints that name the technique to use. Three are for vehicles (a
+//! System-built model of [`MIN_PARTS`] or more with a wheel or a tire and no baseplate): `exposed_studs` (more than
+//! [`EXPOSED_BAR`] per 100 parts), `basic_parts` (a shaping share under [`SHAPING_BAR`]), and `out_of_class` (a length
+//! outside its width class's range, the vehicles guide's table). One is for any model: `dated_part`, a part no set has
+//! used after 2010 when current sets use an alternate of it. The bar is a vehicle's, measured against current sets; a
+//! building's studs and plain walls are another matter, and a technique's example is too small to measure.
 
 use std::collections::HashSet;
 
@@ -23,7 +30,8 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use super::connectors::{Gender, Kind};
-use super::{Model, Options};
+use super::{Model, Options, Raw, Rule};
+use crate::envelope::Result;
 use crate::index::Index;
 use crate::parts_data::PartsData;
 
@@ -73,6 +81,22 @@ pub struct Footprint {
     /// In plates.
     pub height: f64,
 }
+
+/// The fewest parts a model has before the style warnings measure it: a whole vehicle, not a technique's example.
+pub const MIN_PARTS: usize = 60;
+/// The most exposed studs per 100 parts a vehicle shows before `exposed_studs` warns: a current City vehicle shows
+/// studs on its bed or deck (marked `m.studded`) and few elsewhere; E1's baseline builds showed 53 to 66.
+pub const EXPOSED_BAR: f64 = 25.0;
+/// The shaping share under which `basic_parts` warns on a vehicle: a current set's is about half or more; E1's
+/// baseline builds were 36 to 45 %.
+pub const SHAPING_BAR: f64 = 0.5;
+/// The vehicles guide's width classes at figure scale: (widest footprint for the class, its name, its length range).
+/// A footprint is a little wider than the body (mirrors, wheels), so each class takes up to 1.5 studs more.
+const CLASSES: [(f64, &str, f64, f64); 3] = [
+    (5.5, "a 4-wide", 10.0, 18.0),
+    (7.5, "a 6-wide", 14.0, 22.0),
+    (9.5, "an 8-wide", 18.0, 22.0),
+];
 
 /// Whether a part with these first and last set years is newer, and whether it's dated.
 pub fn years_class([first, last]: [u16; 2]) -> (bool, bool) {
@@ -130,20 +154,7 @@ pub(super) fn measure(m: &Model, index: &Index, pack: Option<&PartsData>, option
     let n = known.len();
     let share = |k: usize| if n == 0 { 0.0 } else { round2(k as f64 / n as f64) };
 
-    let studded: HashSet<&str> = options.studded.iter().map(String::as_str).collect();
-    let mut exposed = 0;
-    for c in &m.conns {
-        let i = c.part;
-        if ground[i] || studded.contains(m.placed[i].p.id.as_str()) || !is_up_stud(&c.c) {
-            continue;
-        }
-        let base = c.c.pos;
-        let tip = base + c.c.axis * c.c.len();
-        if mated(m, i, base, tip) || covered(m, i, tip + UP * COVER) {
-            continue;
-        }
-        exposed += 1;
-    }
+    let exposed: usize = exposed_by_part(m, options, ground).values().sum();
 
     let mut shaped = 0;
     let mut plain = 0;
@@ -215,6 +226,157 @@ pub(super) fn measure(m: &Model, index: &Index, pack: Option<&PartsData>, option
         dated: pack.and_then(|_| of_pack(dated, in_pack)),
         footprint,
     }
+}
+
+/// Each part's exposed studs (see the module doc), by placement index; parts with none are left out.
+fn exposed_by_part(m: &Model, options: &Options, ground: &[bool]) -> std::collections::HashMap<usize, usize> {
+    let studded: HashSet<&str> = options.studded.iter().map(String::as_str).collect();
+    let mut out = std::collections::HashMap::new();
+    for c in &m.conns {
+        let i = c.part;
+        if ground[i] || studded.contains(m.placed[i].p.id.as_str()) || !is_up_stud(&c.c) {
+            continue;
+        }
+        let base = c.c.pos;
+        let tip = base + c.c.axis * c.c.len();
+        if mated(m, i, base, tip) || covered(m, i, tip + UP * COVER) {
+            continue;
+        }
+        *out.entry(i).or_insert(0) += 1;
+    }
+    out
+}
+
+/// Whether the model is a vehicle the style warnings measure: [`MIN_PARTS`] or more, a wheel or a tire, no baseplate,
+/// and built in System bricks (Technic parts under a third: a Technic display bike or car isn't held to a City set's
+/// studs and shaping).
+fn is_vehicle(m: &Model, style: &Style) -> bool {
+    let has = |cat: &str| (0..m.placed.len()).any(|i| m.kind(i).is_some_and(|k| k.category == cat));
+    let technic = (0..m.placed.len())
+        .filter(|&i| m.kind(i).is_some_and(|k| k.category.starts_with("Technic")))
+        .count();
+    style.parts >= MIN_PARTS && (has("Wheel") || has("Tyre")) && !has("Baseplate") && technic * 3 < style.parts
+}
+
+/// The style warnings (session E5, D-60): see the module doc.
+pub(super) fn findings(
+    m: &Model,
+    index: &Index,
+    pack: Option<&PartsData>,
+    options: &Options,
+    ground: &[bool],
+    style: &Style,
+    on: &dyn Fn(Rule) -> bool,
+) -> Result<Vec<Raw>> {
+    let mut out = Vec::new();
+    let center = |parts: &[usize]| -> [f64; 3] {
+        let b = parts
+            .iter()
+            .filter_map(|&i| m.boxes[i].as_ref())
+            .fold(None::<(DVec3, DVec3)>, |acc, b| {
+                Some(acc.map_or((b.min, b.max), |(lo, hi)| (lo.min(b.min), hi.max(b.max))))
+            });
+        b.map_or([0.0; 3], |(lo, hi)| ((lo + hi) / 2.0).to_array())
+    };
+    let pct = |x: f64| format!("{:.0} %", x * 100.0);
+    if is_vehicle(m, style) {
+        if on(Rule::ExposedStuds) && style.exposed_per_100 > EXPOSED_BAR {
+            let mut by: Vec<(usize, usize)> = exposed_by_part(m, options, ground).into_iter().collect();
+            by.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+            let parts: Vec<usize> = by.iter().take(8).map(|&(i, _)| i).collect();
+            out.push(Raw::new(
+                Rule::ExposedStuds,
+                parts.clone(),
+                center(&parts),
+                format!(
+                    "{} studs show on the vehicle ({} per 100 parts); a current set's shows {} or fewer per 100, on \
+                     its bed or deck. These parts show the most.",
+                    style.exposed_studs, style.exposed_per_100, EXPOSED_BAR
+                ),
+                "Cover them: tiles on tops (curved_slope_hood for the hood, rounded_cab_roof), smooth_side_stripe or \
+                 tiles on side studs for the sides. Mark a bed or deck that shows studs on purpose with m.studded."
+                    .into(),
+            ));
+        }
+        if on(Rule::BasicParts) && style.shaping < SHAPING_BAR {
+            let plain: Vec<usize> = (0..m.placed.len())
+                .filter(|&i| m.kind(i).is_some_and(|k| basic(&k.name)))
+                .take(8)
+                .collect();
+            out.push(Raw::new(
+                Rule::BasicParts,
+                plain.clone(),
+                center(&plain),
+                format!(
+                    "Shaping parts are {} of the vehicle and plain bricks and plates {}; a current set's vehicle is \
+                     about half shaping parts. Some of the plain ones are listed.",
+                    pct(style.shaping),
+                    pct(style.basic)
+                ),
+                "Shape it: curved_slope_hood, inverted_curve_chin, mudguard_wheel_arch, rounded_cab_roof, \
+                 rounded_tail, sill_cheese_rocker (guide vehicles has the rest)."
+                    .into(),
+            ));
+        }
+        if on(Rule::OutOfClass) {
+            let f = style.footprint;
+            if let Some(&(_, class, lo, hi)) = CLASSES.iter().find(|c| f.width <= c.0)
+                && (f.length < lo || f.length > hi)
+            {
+                out.push(Raw::new(
+                    Rule::OutOfClass,
+                    Vec::new(),
+                    [0.0; 3],
+                    format!(
+                        "The vehicle is {} studs long at {} wide; {class} vehicle is {lo} to {hi} studs long.",
+                        f.length, f.width
+                    ),
+                    if f.length > hi {
+                        "Compress its length as sets do: a shorter hood, cab, and bed (guide vehicles).".into()
+                    } else {
+                        "Give it its class's length, or build it narrower (guide vehicles).".into()
+                    },
+                ));
+            }
+        }
+    }
+    if on(Rule::DatedPart)
+        && let Some(pack) = pack
+    {
+        let mut done = HashSet::new();
+        for i in 0..m.placed.len() {
+            let part = m.placed[i].p.part.as_str();
+            if m.kind(i).is_none() || !done.insert(part) {
+                continue;
+            }
+            // A pack that can't answer is an error, as it is for part_unavailable, not a clean bill.
+            let Some(years) = pack.set_years(index, part)? else {
+                continue;
+            };
+            if !years_class(years).1 {
+                continue;
+            }
+            let Some(current) = pack.current_for(index, part)? else {
+                continue;
+            };
+            let parts: Vec<usize> = (0..m.placed.len()).filter(|&j| m.placed[j].p.part == part).collect();
+            let name = m.kind(i).map_or("", |k| k.name.as_str());
+            let theirs = index
+                .part(&current)?
+                .map_or_else(|| "a current part".to_string(), |p| p.name);
+            out.push(Raw::new(
+                Rule::DatedPart,
+                parts.clone(),
+                center(&parts),
+                format!(
+                    "{part} ({name}) hasn't been in a set since {}; current sets use {current} ({theirs}) for it.",
+                    years[1]
+                ),
+                format!("Use {current} instead."),
+            ));
+        }
+    }
+    Ok(out)
 }
 
 /// A male cylinder of a stud's size, running up from its base.

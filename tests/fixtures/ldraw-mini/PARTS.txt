@@ -300,3 +300,9 @@
 50745 35789   # Car Mudguard 4 x 2.5 x 2, and with rounded ends (mudguard_wheel_arch's tall and rounded kinds)
 98835         # Car Mudguard 3 x 4 x 1.667 with Curved Front (mudguard_wedge_nose's sharp shape)
 6020          # Bar 7 x 3 with Double Clips, a ladder (roof_rack_cargo)
+
+# Session E5: the current parts the dated_part warning points older techniques at
+32123b        # Technic Bush 1/2 Smooth with Axle Hole Semi-Reduced (for 32123a)
+76537         # Technic Shock Absorber 6.5L Extra Stiff (for 73129)
+14696         # Technic Chain Link Reinforced (for 3711)
+86208         # Minifig Torch without Grooves (for 3959)

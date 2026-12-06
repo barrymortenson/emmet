@@ -329,6 +329,10 @@ pub struct RenderJob {
     pub highlight: Vec<String>,
     /// A book's pictures to draw instead (`--instructions`).
     pub book: Option<emmet_core::instructions::Jobs>,
+    /// The camera's angle in degrees instead of `view`, and a photo (base64) for the render's left (session E5).
+    pub yaw: Option<f64>,
+    pub pitch: Option<f64>,
+    pub photo: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, specta::Type, tauri_specta::Event)]
@@ -358,6 +362,10 @@ pub struct BusRender {
     pub size: u32,
     pub highlight: Vec<String>,
     pub scene: Option<Scene>,
+    /// The camera's angle in degrees instead of `view`, and a photo (base64) for the render's left (session E5).
+    pub yaw: Option<f64>,
+    pub pitch: Option<f64>,
+    pub photo: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, specta::Type, tauri_specta::Event)]
@@ -935,6 +943,9 @@ pub fn on_bus(app: &AppHandle, msg: emmet_bus::Message) -> emmet_bus::Reply {
             view,
             size,
             highlight,
+            yaw,
+            pitch,
+            photo,
         } => {
             if !is_open(&project) {
                 return Reply::undelivered("that project isn't open in Emmet");
@@ -959,6 +970,9 @@ pub fn on_bus(app: &AppHandle, msg: emmet_bus::Message) -> emmet_bus::Reply {
                 size,
                 highlight: highlight.clone(),
                 scene,
+                yaw,
+                pitch,
+                photo,
             };
             if event.emit(app).is_err() {
                 state.pending.lock().expect("pending").remove(&id);
@@ -1194,21 +1208,21 @@ pub fn render_failed(message: String) {
 }
 
 /// The render mode's job from `--render <project>`: the project's last build.
-pub fn render_job_for(
-    dir: &Path,
-    view: &str,
-    size: u32,
-    highlight: Vec<String>,
-    instructions: Option<&Path>,
-) -> Result<RenderJob, String> {
-    let project = Project::find(Some(dir)).map_err(|e| e.message)?;
+pub fn render_job_for(args: &crate::RenderArgs) -> Result<RenderJob, String> {
+    let project = Project::find(Some(&args.project)).map_err(|e| e.message)?;
     let scene = read_scene(&project.root).ok_or_else(|| {
         format!(
             "{} has no build/placements.json; run emmet run first.",
             project.root.display()
         )
     })?;
-    let book = match instructions {
+    let photo = match &args.photo {
+        Some(path) => Some(emmet_core::base64::encode(
+            &std::fs::read(path).map_err(|e| format!("{}: {e}", path.display()))?,
+        )),
+        None => None,
+    };
+    let book = match args.instructions.as_deref() {
         Some(path) => {
             let text = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
             Some(serde_json::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?)
@@ -1217,9 +1231,12 @@ pub fn render_job_for(
     };
     Ok(RenderJob {
         scene,
-        view: view.into(),
-        size,
-        highlight,
+        view: args.view.clone(),
+        size: args.size,
+        highlight: args.highlight.clone(),
         book,
+        yaw: args.yaw,
+        pitch: args.pitch,
+        photo,
     })
 }

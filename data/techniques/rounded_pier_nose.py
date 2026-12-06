@@ -4,7 +4,7 @@ core, so the water parts around its nose.
 
 m.use("rounded_pier_nose", x, y, z, length=8, courses=3, both=True, stone="Tan", core="Light Bluish Gray", title="Pier")
 builds, on the studs at height z, a pier `length` studs along x (6 or more) and 4 across from (x, y), `courses` bricks
-tall. Each course's upstream end (-x) is two 2 x 2 quarter-round bricks (3063b) whose curves make a half circle 4 studs
+tall. Each course's upstream end (-x) is two 2 x 2 quarter-round bricks (85080) whose curves make a half circle 4 studs
 across, with a 2 x 2 round brick in `core` filling the round hole they leave; with both, the downstream end is the same.
 Between them the walls are 1 x n bricks along the sides, every other course starting a stud on so the joints miss, and
 the middle is filled in `core`. The top is capped smooth: quarter-round tiles on the noses, a round tile on each core,
@@ -17,7 +17,7 @@ PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books
 model file."""
 
 PARTS = [
-    "3063b",
+    "85080",
     "3941",
     "27925",
     "14769",
@@ -61,8 +61,8 @@ def build(
         zc = z + 3 * c
         with m.step(f"{title}, course {c + 1}: noses"):
             for ex, side in ends:
-                m.add("3063b", stone, at=(ex, y, zc), rot=TURN[(side, 1)])
-                m.add("3063b", stone, at=(ex, y + 2, zc), rot=TURN[(side, 0)])
+                m.add("85080", stone, at=(ex, y, zc), rot=TURN[(side, 1)])
+                m.add("85080", stone, at=(ex, y + 2, zc), rot=TURN[(side, 0)])
                 m.add("3941", core, at=(ex + 1 if side else ex - 1, y + 1, zc))
         with m.step(f"{title}, course {c + 1}: walls"):
             first = 2 if c % 2 and hi - lo > 2 else None

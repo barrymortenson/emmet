@@ -17,7 +17,7 @@ from emmet_dsl import frame
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 
-PARTS = ["3701", "3710", "3706", "32073", "3713", "32123a", "4716", "3648b"]
+PARTS = ["3701", "3710", "3706", "32073", "3713", "32123b", "4716", "3648b"]
 
 
 def _raw(m, part, color, center, z=0):
@@ -58,9 +58,9 @@ def build(
         m.add("3701", color, at=(x, y + 2, z + 5), rot=1)
     with m.step(f"{title}: output axle and gear"):
         _raw(m, "32073", axle_color, (x + 2, y + 1.5, high))
-        _raw(m, "32123a", axle_color, (x + 2, y + 0.25, high), z=90)
+        _raw(m, "32123b", axle_color, (x + 2, y + 0.25, high), z=90)
         _raw(m, "3648b", gear_color, (x + 2, y + 1, high), z=90)
-        _raw(m, "32123a", axle_color, (x + 2, y + 1.75, high), z=90)
+        _raw(m, "32123b", axle_color, (x + 2, y + 1.75, high), z=90)
     return (x + 2, y + 4, high)
 
 

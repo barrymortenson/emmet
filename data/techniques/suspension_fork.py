@@ -7,14 +7,14 @@ springs.
 m.use("suspension_fork", frame=frame, swingarm=swingarm, wheel="fat", discs=True, fender=False, color="Black",
 tube_color="Black", shock_color="Red", axle_color="Black", bush_color="Light Bluish Gray", disc_color="Light Bluish
 Gray", bracket_color="Black", title="Fork") takes what `motorbike_frame` and `swingarm_shock` returned. An axle 4 (3705), the steerer, goes through the frame's head bearing along the steering axis,
-with a half bush (32123a) on each end; on it, a stud above and a stud below the bearing, the upper and lower triple
+with a half bush (32123b) on each end; on it, a stud above and a stud below the bearing, the upper and lower triple
 clamps, a 9-hole beam (40490; 7-hole, 32524, for the "motorcycle" wheel) across the bike with the steerer through its
 middle hole. The fork turns on the steerer alone. The fork tubes, an axle 16 (50451) through each clamp's end holes,
 run down along the steering axis, locked to the clamps by a half bush above the upper one and one below the lower one;
 their tops stand above the upper clamp for `handlebars`. Low on each tube a Technic cross block 1 x 2 (6536), the
 slider, slides on the tube by its pin hole; the front axle, an axle 12 (3708; 10, 3737, for the narrower fork), goes
 through the sliders' axle holes a stud forward of the tubes, so they carry it, and through the wheel's hub. Higher up
-each tube another cross block is fixed by its axle hole, and a shock absorber 6.5L (73129) runs from a pin in it down
+each tube another cross block is fixed by its axle hole, and a shock absorber 6.5L (76537) runs from a pin in it down
 to the front axle outside the slider, so the shocks are the springs that hold the wheel down the fork. The sliders sit
 so the front axle is level with the rear one. With `discs`, a brake disc 6 x 6 (65416) is on the front axle against the
 inside of each slider, which stands in for the caliper; with `fender`, a Technic cross block 2 x 2 (32291) is on each
@@ -40,12 +40,12 @@ ends are closed (the discs from the retired disc_brake, the fender's brackets). 
 
 PARTS = [
     "3705",
-    "32123a",
+    "32123b",
     "40490",
     "32524",
     "50451",
     "6536",
-    "73129",
+    "76537",
     "2780",
     "3708",
     "3737",
@@ -113,7 +113,7 @@ def build(
         )
 
     def bush(t, side):
-        return m.add("32123a", bush_color, at=along(t, side=side), rot=lean, hole="1")
+        return m.add("32123b", bush_color, at=along(t, side=side), rot=lean, hole="1")
 
     with m.step(f"{title}: steerer and triple clamps"):
         m.insert("3705", axle_color, steering, out=down, out_by=1.5)
@@ -177,7 +177,7 @@ def build(
             )
             shocks.append(
                 m.beam(
-                    "73129",
+                    "76537",
                     shock_color,
                     at=along(travel, f=1, side=s * (half + 1)),
                     to=along(travel - SHOCK, f=1, side=s * (half + 1)),
@@ -212,7 +212,7 @@ def build(
         )
         for s in (-1, 1):
             m.add(
-                "32123a",
+                "32123b",
                 bush_color,
                 at=along(travel, f=1, side=s * (half + 1.75)),
                 rot=1,

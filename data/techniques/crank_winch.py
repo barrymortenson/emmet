@@ -5,7 +5,7 @@ m.use("crank_winch", x, y, z, crank=30, color="Light Bluish Gray", drum_color="R
 title="Winch") builds, from z, two Technic bricks 1 x 2 with a hole (3700) along y from (x, y), at x and x + 3, and
 runs an axle 6L (3706) along x through their holes, 1.75 plates above z. Between the bricks it threads the drum on the
 axle: a 2 x 2 round plate (4032a) as a flange each side and a 2 x 2 round brick (3941) between, all on their sides. A
-bush (3713) holds the axle's left end; on the right a half bush (32123a) spaces the crank off the brick: a thin
+bush (3713) holds the axle's left end; on the right a half bush (32123b) spaces the crank off the brick: a thin
 liftarm 1 x 2 (41677) with an axle pin (3749) in its outer hole as the handle, the arm turned `crank` degrees from
 straight up toward the front (-y). The drum reaches 0.75 plates below z, so stand the bricks on something that leaves
 it room. It brings its own steps and returns the z of the bricks' top (z + 3).
@@ -18,7 +18,7 @@ from emmet_dsl import Rot, frame
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 
-PARTS = ["3700", "3706", "3713", "4032a", "3941", "32123a", "41677", "3749"]
+PARTS = ["3700", "3706", "3713", "4032a", "3941", "32123b", "41677", "3749"]
 
 ON_SIDE = Rot(y=90)  # a round part on its side, its top to +x
 
@@ -66,7 +66,7 @@ def build(
         m.add("4032a", drum_color, at=(x + 2.6, yc - 1, zc - 2.5), rot=ON_SIDE)
     with m.step(f"{title}: bushes and crank"):
         _raw(m, "3713", axle_color, (x - 0.5, yc, zc), frame.rotation())
-        _raw(m, "32123a", axle_color, (x + 4.25, yc, zc), frame.rotation())
+        _raw(m, "32123b", axle_color, (x + 4.25, yc, zc), frame.rotation())
         # The arm: its holes' axis along x, its length turned up, then `crank` degrees toward the front.
         arm = _mul(frame.rotation(crank, 0, 0), frame.rotation(0, 90, 0))
         _raw(m, "41677", color, (x + 4.75, yc, zc), arm)

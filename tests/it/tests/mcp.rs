@@ -127,6 +127,7 @@ async fn lists_exactly_the_tools_built_so_far() {
             "api",
             "bom",
             "camera",
+            "compare",
             "get_params",
             "guide",
             "highlight",
@@ -351,6 +352,98 @@ async fn render() {
     let c = client.call("render", json!({ "view": "sideways" })).await;
     assert!(c.is_error);
     assert_eq!(c.envelope["error"]["code"], "PARAM_INVALID");
+}
+
+/// compare (session E5, D-60) through render mode: the newest photo in refs/ on the left and the model from the photo's
+/// angle on the right, one PNG at the asked height and wider than tall; a photo outside the project, a view with an
+/// angle, and a project with no photo are refused.
+#[tokio::test]
+async fn compare() {
+    let dir = project("scene-colors");
+    let client = connect(Some(&dir)).await;
+    assert_matches_committed(&client, "compare");
+    let c = client.call("compare", json!({})).await;
+    assert!(c.is_error);
+    assert_eq!(c.envelope["error"]["code"], "PARAM_INVALID");
+    assert_eq!(
+        c.envelope["error"]["message"],
+        "There's no photo in the project's refs/ to compare with."
+    );
+
+    std::fs::create_dir_all(dir.join("refs")).unwrap();
+    std::fs::copy(
+        repo().join("tests/fixtures/photos/angle-a.jpg"),
+        dir.join("refs/truck-0a1b.jpg"),
+    )
+    .unwrap();
+    for (args, from) in [
+        (json!({ "view": "front", "size": 128 }), "front"),
+        (json!({ "yaw": 30, "pitch": 15, "size": 128 }), "yaw 30, pitch 15"),
+    ] {
+        let c = client.call("compare", args).await;
+        assert!(!c.is_error, "{}", c.envelope);
+        assert_eq!(c.envelope["data"]["photo"], "refs/truck-0a1b.jpg");
+        assert_eq!(c.envelope["data"]["view"], from);
+        assert_eq!(
+            c.text,
+            format!("refs/truck-0a1b.jpg beside the model from {from}, at 128 px.")
+        );
+        let [(png, mime)] = c.images.as_slice() else {
+            panic!("one image, not {:?}", c.images.len())
+        };
+        assert_eq!(mime, "image/png");
+        let bytes = emmet_core::base64::decode(png).expect("base64");
+        let (w, h) = png_size(&bytes);
+        assert_eq!(h, 128, "the render's height");
+        assert!(w > 128 + 32, "the photo beside a 128 px render, not {w} wide");
+    }
+    // The newest photo it can use: a later one wins, and a dotfile or a folder named .jpg, newer still, is passed over.
+    let later = std::time::SystemTime::now() + std::time::Duration::from_secs(60);
+    let newest = dir.join("refs/cab-2c3d.jpg");
+    std::fs::copy(repo().join("tests/fixtures/photos/angle-a.jpg"), &newest).unwrap();
+    std::fs::File::options()
+        .write(true)
+        .open(&newest)
+        .unwrap()
+        .set_modified(later)
+        .unwrap();
+    let hidden = dir.join("refs/.later.jpg");
+    std::fs::copy(repo().join("tests/fixtures/photos/angle-a.jpg"), &hidden).unwrap();
+    std::fs::File::options()
+        .write(true)
+        .open(&hidden)
+        .unwrap()
+        .set_modified(later + std::time::Duration::from_secs(60))
+        .unwrap();
+    std::fs::create_dir(dir.join("refs/folder.jpg")).unwrap();
+    let c = client.call("compare", json!({ "view": "front", "size": 128 })).await;
+    assert!(!c.is_error, "{}", c.envelope);
+    assert_eq!(c.envelope["data"]["photo"], "refs/cab-2c3d.jpg");
+    for (args, says) in [
+        (json!({ "photo": "../secret.jpg" }), "is outside the project"),
+        (json!({ "photo": "/etc/hosts" }), "is outside the project"),
+        (json!({ "photo": "refs/missing.jpg" }), "isn't a photo in this project"),
+        (json!({ "view": "front", "yaw": 30 }), "not both"),
+        (json!({ "pitch": 120 }), "-90 to 90"),
+        (json!({ "photo": "C:/photos/x.jpg" }), "is outside the project"),
+        (json!({ "photo": "refs\\..\\..\\x.jpg" }), "is outside the project"),
+    ] {
+        let c = client.call("compare", args.clone()).await;
+        assert!(c.is_error, "{args}");
+        assert_eq!(c.envelope["error"]["code"], "PARAM_INVALID", "{args}");
+        assert!(
+            c.envelope["error"]["message"].as_str().unwrap().contains(says),
+            "{args}: {}",
+            c.envelope
+        );
+    }
+}
+
+/// A PNG's width and height, from its IHDR.
+fn png_size(bytes: &[u8]) -> (u32, u32) {
+    assert_eq!(&bytes[..8], b"\x89PNG\r\n\x1a\n", "a PNG");
+    let be = |i: usize| u32::from_be_bytes(bytes[i..i + 4].try_into().unwrap());
+    (be(16), be(20))
 }
 
 /// With no app open, highlight says so instead of failing.

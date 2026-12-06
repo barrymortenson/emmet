@@ -5,7 +5,7 @@
 // the viewer's top, and first run as one card over everything until a project is open. What the viewer carries over the model (the hovered part, a step's parts
 // box, pins, the cut-away's bar) is ViewerLayer's (4C). Every action (keys, macOS's menu bar, Windows' title-row
 // menus, the project chip's menu) goes through `run`.
-import { createViewer, type Pace, type Preset, type Quality, type Theme, type View, type Viewer } from "@emmet/viewer";
+import { createViewer, sideBySide, type Pace, type Preset, type Quality, type Theme, type View, type Viewer } from "@emmet/viewer";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { Toast, Tooltip } from "radix-ui";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -36,7 +36,7 @@ import { FirstRun, libraryFailure, type Step, useSetup } from "./FirstRun";
 import { diagnosticsText, seen } from "./diagnostics";
 import { drawBook } from "./instructions";
 import { type Action, actionFor } from "./keys";
-import { base64, json, library, placements } from "./library";
+import { base64, fromBase64, json, library, placements } from "./library";
 import { rebuildRequest, rebuildWords } from "./Options";
 import { Panel, type Tab, type TipId } from "./Panel";
 import { type Pop, Titlebar } from "./Titlebar";
@@ -364,8 +364,15 @@ export function App() {
             await show(scene, null, "build");
           }
           // Only the ids the request names are highlighted in the render, whatever the window shows.
-          const { png, camera } = await v.render({ view: payload.view as View, size: payload.size, highlight: payload.highlight });
-          await commands.busReply(payload.id, base64(png), json(camera), null);
+          const angled = payload.yaw != null || payload.pitch != null;
+          const { png, camera } = await v.render({
+            ...(angled ? { yaw: payload.yaw ?? 0, pitch: payload.pitch ?? 0 } : { view: payload.view as View }),
+            size: payload.size,
+            highlight: payload.highlight,
+          });
+          // compare (session E5): the photo on the render's left, at its height.
+          const out = payload.photo ? await sideBySide(fromBase64(payload.photo), png) : png;
+          await commands.busReply(payload.id, base64(out), json(camera), null);
         } catch (e) {
           await commands.busReply(payload.id, null, null, e instanceof Error ? e.message : String(e));
         }
