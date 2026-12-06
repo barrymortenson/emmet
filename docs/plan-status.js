@@ -266,7 +266,7 @@ window.EMMET_STATUS = {
       ],
       note: "Connectors are named by kind and number in position order (z, y, x). Hinge fingers meet start to start, running opposite ways; angle is right-handed about onto's axis. attach, mount, and hinge refuse mirror blocks for now. E4's techniques should place SNOT, clip, and hinge details with these calls."
     },
-    "E4": { status: "todo" },
+    "E4": { status: "in-progress", branch: "bmortenson/se4-shaping-library", started: "2026-12-05" },
     "E5": { status: "todo" },
     "E6": { status: "todo" },
     "6A": { status: "todo" },
