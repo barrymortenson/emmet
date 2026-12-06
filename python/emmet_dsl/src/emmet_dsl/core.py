@@ -474,9 +474,10 @@ class Model:
     def attach(self, part: str, color, onto, using=None, spin=0, id: str | None = None) -> Handle:
         """Places a part so its connectors mate with others: a tile or a curve on a bracket's side studs, a 1 x 1 round
         on a side stud, a clip on a bar, a part on studs anywhere they face. onto: a placed part's connector
-        (bracket.connector("stud 1")), or a list of them, which fixes the turn (two studs side by side). using: the
-        part's own connector names that go on them, in the same order; by default its first that fits (for a list,
-        the first pair the same distance apart). spin: a turn about the joint, in quarter turns, or in degrees for a
+        (bracket.connector("stud 1")), or a list of them (a row of side studs): the first two fix the turn, and each
+        one must meet a connector of the part. using: the part's own connector names that go on them, in the same
+        order; by default the first that fit (for a list, the first pair the same distance apart that lands every
+        one). spin: a turn about the joint, in quarter turns, or in degrees for a
         bar in a clip or hinge fingers; only with a single connector in onto. Studs go into anti-studs and bars into
         clips and bar holders; the validator checks the joint like any other. Returns the part's Handle."""
         file, line = caller()
@@ -548,6 +549,14 @@ class Model:
                 line,
             )
         targets = _connect._resolve_onto(onto, rel, line)
+        if what == "Model.hinge" and len(targets) > 1:
+            raise EmmetError(
+                "MODEL_EXEC_FAILED",
+                "angle goes with a single connector in onto; a list already fixes the turn.",
+                "Hinge onto one set of fingers, one clip, or one bar.",
+                rel,
+                line,
+            )
         if what == "Model.hinge" and targets[0].kind not in _connect.TURNING:
             raise EmmetError(
                 "MODEL_EXEC_FAILED",

@@ -86,8 +86,9 @@ def _about(axis, degrees):
 
 
 def _named(entries):
-    """(name, kind, pos, axis, length, group) for each connector, numbered within its kind by where it is in the part's
-    own frame: from the bottom up, then along y, then along x, so "anti-stud 1" is the lowest, front-most one."""
+    """(name, kind, pos, axis, length, group) for each connector, numbered within its kind by where it is in the
+    part's own frame: by z, then y, then x, lowest first, so "anti-stud 1" is the one with the lowest z, then the
+    lowest y, then the lowest x."""
     counts: dict[str, int] = {}
     out = []
 
@@ -197,12 +198,33 @@ def _seat(kind, mate_kind, pos, axis, length):
     return pos
 
 
+class _Miss(Exception):
+    """A candidate set of connectors that doesn't fit: the next one is tried, and the last one's error is raised."""
+
+    def __init__(self, error):
+        self.error = error
+
+
 def pose(mine, targets, using, spin, what: str, rel: str, line: int):
     """The LDraw (pos, rotation) that mates the connectors `mine` (name, kind, pos, axis, length, group, in the piece's
-    own frame) named in `using` with `targets`, turned `spin` about the joint."""
+    own frame) named in `using`, or the first that fit, with `targets`, turned `spin` about the joint. Two or more
+    targets fix the turn by their first two; every one must then land on a connector of the piece."""
     if any(t.pending for t in targets):
         return None
-    chosen = _choose(mine, targets, using, what, rel, line)
+    miss = None
+    for chosen in _choose(mine, targets, using, what, rel, line):
+        try:
+            return _solve(mine, chosen, targets, using is None, spin, what, rel, line)
+        except _Miss as m:
+            miss = m.error
+    raise miss
+
+
+def _err(message, hint, rel, line):
+    return EmmetError("MODEL_EXEC_FAILED", message, hint, rel, line)
+
+
+def _solve(mine, chosen, targets, auto: bool, spin, what: str, rel: str, line: int):
     n1, t1 = chosen[0], targets[0]
     # Hinge fingers run opposite ways from a shared start (one piece turned to face the other); the rest the same way.
     flip = -1 if t1.kind == "fingers" else 1
@@ -216,13 +238,14 @@ def pose(mine, targets, using, spin, what: str, rel: str, line: int):
         vp = _t._add(v, ax, -_t._dot(v, ax))
         wp = _t._add(w, ax, -_t._dot(w, ax))
         if abs(_t._dot(v, ax) - _t._dot(w, ax)) > 0.5 or abs(math.dist(vp, (0, 0, 0)) - math.dist(wp, (0, 0, 0))) > 0.5:
-            raise EmmetError(
-                "MODEL_EXEC_FAILED",
-                f"{what}'s {n1[0]} and {n2[0]} are {frame.num(math.dist(n1[2], n2[2]) / STUD)} studs apart, and the "
-                f"connectors they go on are {frame.num(math.dist(t1._pos, t2._pos) / STUD)}.",
-                "Pick connectors the same distance apart, or attach by one and give spin=.",
-                rel,
-                line,
+            raise _Miss(
+                _err(
+                    f"{what}'s {n1[0]} and {n2[0]} are {frame.num(math.dist(n1[2], n2[2]) / STUD)} studs apart, and "
+                    f"the connectors they go on are {frame.num(math.dist(t1._pos, t2._pos) / STUD)}.",
+                    "Pick connectors the same distance apart, or attach by one and give spin=.",
+                    rel,
+                    line,
+                )
             )
         angle = 0.0
         if math.dist(vp, (0, 0, 0)) > 1e-6:
@@ -233,23 +256,41 @@ def pose(mine, targets, using, spin, what: str, rel: str, line: int):
     else:
         degrees = spin if t1.kind in TURNING else 90 * spin
         r = _mul(_about(t1._dir, degrees), r)
-    # Every chosen pair must face the same way once turned.
-    for n, t in zip(chosen, targets, strict=True):
-        if flip * _t._dot(_t._unit(_t._apply(r, n[3])), t._dir) < 0.99:
-            raise EmmetError(
-                "MODEL_EXEC_FAILED",
-                f"{what}'s {n[0]} and {t.id}'s {t.name} don't face the same way once the first pair is joined.",
-                "Pick connectors that point the same way on both, or attach by one.",
-                rel,
-                line,
-            )
     seat_mine = _seat(n1[1], t1.kind, n1[2], _t._unit(n1[3]), n1[4])
     seat_target = _seat(t1.kind, n1[1], t1._pos, t1._dir, t1._len)
     pos = _t._add(seat_target, _t._apply(r, seat_mine), -1)
+    # Every pair must meet once the piece is placed: the same start (fingers' too), and facing the same way (fingers
+    # the opposite way). The targets past the first two take whatever connector of the piece lands on them.
+    placed = [(c, _t._apply(r, c[2], pos), _t._unit(_t._apply(r, c[3]))) for c in mine]
+    for i, t in enumerate(targets):
+        want = chosen[i] if i < len(chosen) else None
+        hit = None
+        for c, at, ax in placed:
+            if (want is None and auto and c[1] in MATES[t.kind]) or c is want:
+                lands = t.kind in TURNING or math.dist(at, t._pos) < 0.5
+                if lands and flip * _t._dot(ax, t._dir) > 0.99:
+                    hit = c
+                    break
+        if hit is None:
+            raise _Miss(
+                _err(
+                    (
+                        f"{what}'s {want[0]} doesn't meet {t.id}'s {t.name} once the first pair is joined (it must "
+                        "start where it does and face the same way)."
+                        if want
+                        else f"{what} has no connector that lands on {t.id}'s {t.name} once the first two are joined."
+                    ),
+                    "Pick connectors laid out the same on both, or attach by fewer.",
+                    rel,
+                    line,
+                )
+            )
     return pos, _t._snap_m(r)
 
 
 def _choose(mine, targets, using, what: str, rel: str, line: int):
+    """The piece's connectors to try against the first targets (all of them, with `using`): with `using`, the ones it
+    names; else each that fits the first target, and for two or more targets each pair the same distance apart."""
     by_name = {c[0]: c for c in mine}
 
     def fits(c, t):
@@ -258,8 +299,7 @@ def _choose(mine, targets, using, what: str, rel: str, line: int):
     if using is not None:
         names = [using] if isinstance(using, str) else list(using)
         if len(names) != len(targets):
-            raise EmmetError(
-                "MODEL_EXEC_FAILED",
+            raise _err(
                 f"using names {len(names)} connectors for {len(targets)} to go on.",
                 "Give one of the piece's connectors for each one in onto, in the same order.",
                 rel,
@@ -269,16 +309,9 @@ def _choose(mine, targets, using, what: str, rel: str, line: int):
         for name, t in zip(names, targets, strict=True):
             c = by_name.get(name)
             if c is None:
-                raise EmmetError(
-                    "MODEL_EXEC_FAILED",
-                    f"{what} has no connector '{name}'.",
-                    _offer_local(mine),
-                    rel,
-                    line,
-                )
+                raise _err(f"{what} has no connector '{name}'.", _offer_local(mine), rel, line)
             if not fits(c, t):
-                raise EmmetError(
-                    "MODEL_EXEC_FAILED",
+                raise _err(
                     f"{what}'s {name} doesn't mate with {t.id}'s {t.name}: "
                     f"a {t.kind} takes {' or '.join(MATES[t.kind])}.",
                     _offer_local(mine, MATES[t.kind]),
@@ -286,11 +319,11 @@ def _choose(mine, targets, using, what: str, rel: str, line: int):
                     line,
                 )
             out.append(c)
-        return out
+        yield out
+        return
     first = [c for c in mine if fits(c, targets[0])]
     if not first:
-        raise EmmetError(
-            "MODEL_EXEC_FAILED",
+        raise _err(
             f"{what} has nothing that mates with {targets[0].id}'s {targets[0].name}: a {targets[0].kind} takes "
             f"{' or '.join(MATES[targets[0].kind])}.",
             _offer_local(mine),
@@ -298,20 +331,24 @@ def _choose(mine, targets, using, what: str, rel: str, line: int):
             line,
         )
     if len(targets) == 1:
-        return [first[0]]
+        yield [first[0]]
+        return
     span = math.dist(targets[0]._pos, targets[1]._pos)
-    for c1 in first:
-        for c2 in mine:
-            if c2 is not c1 and fits(c2, targets[1]) and abs(math.dist(c1[2], c2[2]) - span) < 0.5:
-                return [c1, c2]
-    raise EmmetError(
-        "MODEL_EXEC_FAILED",
-        f"{what} has no two connectors {frame.num(span / STUD)} studs apart that mate with {targets[0].name} and "
-        f"{targets[1].name}.",
-        "Name them with using=, or attach by one connector and give spin=.",
-        rel,
-        line,
-    )
+    pairs = [
+        [c1, c2]
+        for c1 in first
+        for c2 in mine
+        if c2 is not c1 and fits(c2, targets[1]) and abs(math.dist(c1[2], c2[2]) - span) < 0.5
+    ]
+    if not pairs:
+        raise _err(
+            f"{what} has no two connectors {frame.num(span / STUD)} studs apart that mate with {targets[0].name} and "
+            f"{targets[1].name}.",
+            "Name them with using=, or attach by one connector and give spin=.",
+            rel,
+            line,
+        )
+    yield from pairs
 
 
 def _offer_local(mine, kinds=None) -> str:
