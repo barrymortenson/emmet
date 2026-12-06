@@ -171,7 +171,7 @@ fn floors_that_stand_on_each_other_are_one_model() {
     // A 4 x 10 floor of 20 bricks 1 x 2 (3004), as a submodel; two of them, one on the other, and one 400 LDU away.
     let mut floor = String::from("0 FILE floor.ldr\n0 floor\n");
     for k in 0..20 {
-        let (x, z) = (20 * (k % 2) as i32 * 2 - 20, 20 * (k / 2) as i32 - 90);
+        let (x, z) = (40 * (k % 2) - 20, 20 * (k / 2) - 90);
         floor.push_str(&format!("1 4 {x} 0 {z} 1 0 0 0 1 0 0 0 1 3004.dat\n"));
     }
     let text = format!(
