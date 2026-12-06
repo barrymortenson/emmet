@@ -34,6 +34,9 @@ pub struct Rendered {
     /// Where the PNG was written (CLI only).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub path: Option<String>,
+    /// compare's photo, project-relative (`refs/<name>.jpg`), on the image's left.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub photo: Option<String>,
     pub bytes: usize,
 }
 
@@ -42,8 +45,122 @@ pub struct Png {
     pub info: Rendered,
 }
 
+/// Where the camera is and what goes beside the render: a named view, or an angle and a photo (session E5's compare).
+#[derive(Debug, Clone, Default)]
+pub struct Shot {
+    pub view: String,
+    pub yaw: Option<f64>,
+    pub pitch: Option<f64>,
+    /// A photo in the project's refs/ (checked), set on the render's left.
+    pub photo: Option<PathBuf>,
+}
+
+impl Shot {
+    /// What the render is from, as its line and `view` say it.
+    fn label(&self) -> String {
+        if self.yaw.is_some() || self.pitch.is_some() {
+            format!("yaw {}, pitch {}", deg(self.yaw), deg(self.pitch))
+        } else {
+            self.view.clone()
+        }
+    }
+}
+
 /// Renders the project's current model, running it first if build/ is missing or out of date.
 pub fn render(data: &DataDir, project: &Project, view: &str, size: u32, highlight: &[String]) -> Result<Png> {
+    let shot = Shot {
+        view: view.into(),
+        ..Shot::default()
+    };
+    render_shot(data, project, &shot, size, highlight)
+}
+
+/// `compare` (MCP, session E5, D-60): a photo from the project's refs/ (the newest when `photo` is None) on the left
+/// and the model rendered from `view`, or from `yaw` and `pitch`, on the right, at one height: one PNG.
+pub fn compare(data: &DataDir, project: &Project, args: &crate::mcp::CompareArgs) -> Result<Png> {
+    let (view, yaw, pitch) = (args.view.as_deref(), args.yaw, args.pitch);
+    let (size, highlight) = (args.size.unwrap_or(512), args.highlight.clone().unwrap_or_default());
+    if view.is_some() && (yaw.is_some() || pitch.is_some()) {
+        return Err(Error::new(
+            ErrorCode::ParamInvalid,
+            "compare takes a view or a yaw and pitch, not both.",
+            "Leave out view to give the photo's angle, or leave out yaw and pitch for a named view.",
+        ));
+    }
+    if pitch.is_some_and(|p| !(-90.0..=90.0).contains(&p)) || yaw.is_some_and(|y| !y.is_finite()) {
+        return Err(Error::new(
+            ErrorCode::ParamInvalid,
+            "compare's pitch is from -90 to 90 degrees (0 level, 90 from above), and yaw a number of degrees.",
+            "Yaw 0 is from the front, 90 from the right, 180 from the back.",
+        ));
+    }
+    let rel = match args.photo.as_deref() {
+        Some(p) => {
+            // A path that leaves the project says so; refs::resolve then holds the rest to refs/<name>.jpg.
+            let leaves = Path::new(p).is_absolute() || p.split(['/', '\\']).any(|c| c == "..") || p.contains(':');
+            if leaves {
+                return Err(Error::new(
+                    ErrorCode::ParamInvalid,
+                    format!("{p} is outside the project; compare reads photos from its refs/ only."),
+                    "Give a photo the user attached, as refs/<name>.jpg, or leave photo out for the newest.",
+                ));
+            }
+            p.to_string()
+        }
+        None => newest_ref(&project.root).ok_or_else(|| {
+            Error::new(
+                ErrorCode::ParamInvalid,
+                "There's no photo in the project's refs/ to compare with.",
+                "Ask the user to attach a photo of the subject in the chat.",
+            )
+        })?,
+    };
+    let path = emmet_core::refs::resolve(&project.root, &rel)?;
+    let shot = Shot {
+        view: view
+            .unwrap_or(if yaw.is_some() || pitch.is_some() {
+                "iso"
+            } else {
+                "front"
+            })
+            .into(),
+        yaw,
+        pitch,
+        photo: Some(path),
+    };
+    let mut png = render_shot(data, project, &shot, size, &highlight)?;
+    png.info.photo = Some(rel);
+    Ok(png)
+}
+
+/// The newest photo in the project's refs/, as `refs/<name>.jpg`.
+fn newest_ref(root: &Path) -> Option<String> {
+    std::fs::read_dir(root.join(emmet_core::refs::DIR))
+        .ok()?
+        .flatten()
+        .filter(|e| e.file_name().to_string_lossy().ends_with(".jpg") && e.file_type().is_ok_and(|t| t.is_file()))
+        .filter_map(|e| {
+            Some((
+                e.metadata().ok()?.modified().ok()?,
+                e.file_name().to_string_lossy().into_owned(),
+            ))
+        })
+        .max()
+        .map(|(_, name)| format!("{}/{name}", emmet_core::refs::DIR))
+}
+
+/// Degrees as a short number: 30, 12.5.
+fn deg(d: Option<f64>) -> String {
+    let d = d.unwrap_or(0.0);
+    if d.fract() == 0.0 {
+        format!("{d:.0}")
+    } else {
+        format!("{d}")
+    }
+}
+
+fn render_shot(data: &DataDir, project: &Project, shot: &Shot, size: u32, highlight: &[String]) -> Result<Png> {
+    let view = shot.view.as_str();
     if !VIEWS.contains(&view) {
         return Err(Error::new(
             ErrorCode::ParamInvalid,
@@ -55,6 +172,16 @@ pub fn render(data: &DataDir, project: &Project, view: &str, size: u32, highligh
     emmet_core::ops::ensure_built(data, project)?;
     let highlight = &expand_findings(project, highlight)?;
     let root = project.root.display().to_string();
+    let photo = match &shot.photo {
+        Some(p) => Some(emmet_core::base64::encode(&std::fs::read(p).map_err(|e| {
+            Error::new(
+                ErrorCode::IoError,
+                format!("Can't read {}: {e}", p.display()),
+                "Attach the photo again.",
+            )
+        })?)),
+        None => None,
+    };
     let reply = emmet_bus::send(
         data,
         Message::Render {
@@ -62,6 +189,9 @@ pub fn render(data: &DataDir, project: &Project, view: &str, size: u32, highligh
             view: view.into(),
             size,
             highlight: highlight.to_vec(),
+            yaw: shot.yaw,
+            pitch: shot.pitch,
+            photo,
         },
         BUS_TIMEOUT,
     );
@@ -75,12 +205,12 @@ pub fn render(data: &DataDir, project: &Project, view: &str, size: u32, highligh
             .and_then(emmet_core::base64::decode)
             .ok_or_else(|| unavailable("The Emmet app replied without a PNG."))?;
         return Ok(Png {
-            info: info(view, size, "app", reply.camera, reply.highlighted, &bytes),
+            info: info(&shot.label(), size, "app", reply.camera, reply.highlighted, &bytes),
             bytes,
         });
     }
     let why = reply.reason.unwrap_or_default();
-    render_mode(data, project, view, size, highlight).map_err(|mut e| {
+    render_mode(data, project, shot, size, highlight).map_err(|mut e| {
         // Say why the open app wasn't used, too.
         e.message = format!("{} (The open app wasn't used: {why}.)", e.message);
         e
@@ -102,6 +232,7 @@ fn info(
         camera,
         highlighted,
         path: None,
+        photo: None,
         bytes: bytes.len(),
     }
 }
@@ -166,10 +297,19 @@ fn app_binary() -> Option<PathBuf> {
 }
 
 /// `Emmet --render <project> --view … --size … --out …` in a hidden window, then the PNG it wrote.
-fn render_mode(data: &DataDir, project: &Project, view: &str, size: u32, highlight: &[String]) -> Result<Png> {
+fn render_mode(data: &DataDir, project: &Project, shot: &Shot, size: u32, highlight: &[String]) -> Result<Png> {
     let out = scratch(project, "png")?;
     run_app(data, project, &out, RENDER_MODE_TIMEOUT, "The render", |cmd| {
-        cmd.args(["--view", view, "--size", &size.to_string()]);
+        if shot.yaw.is_some() || shot.pitch.is_some() {
+            cmd.args(["--yaw", &shot.yaw.unwrap_or(0.0).to_string()]);
+            cmd.args(["--pitch", &shot.pitch.unwrap_or(0.0).to_string()]);
+        } else {
+            cmd.args(["--view", &shot.view]);
+        }
+        cmd.args(["--size", &size.to_string()]);
+        if let Some(p) = &shot.photo {
+            cmd.arg("--photo").arg(p);
+        }
         if !highlight.is_empty() {
             cmd.args(["--highlight", &highlight.join(",")]);
         }
@@ -181,7 +321,7 @@ fn render_mode(data: &DataDir, project: &Project, view: &str, size: u32, highlig
         .and_then(|t| serde_json::from_str(&t).ok());
     let _ = std::fs::remove_file(out.with_extension("json"));
     Ok(Png {
-        info: info(view, size, "render-mode", camera, highlight.to_vec(), &bytes),
+        info: info(&shot.label(), size, "render-mode", camera, highlight.to_vec(), &bytes),
         bytes,
     })
 }

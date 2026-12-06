@@ -82,6 +82,10 @@ export interface UpdateOptions {
 
 export interface RenderOptions {
   view?: View;
+  /** Instead of `view`, the camera's angle in degrees: `yaw` around the model (0 from the front, 90 from the right, 180
+   * from the back) and `pitch` down onto it (0 level, 90 from above). Session E5's compare matches a photo's angle. */
+  yaw?: number;
+  pitch?: number;
   /** Width and height in pixels (default 768). */
   size?: number;
   highlight?: string[];
@@ -125,7 +129,8 @@ export interface Sighting {
 
 /** Where a render's camera was, in the viewer's frame (Y up, LDraw units). */
 export interface RenderCamera {
-  view: View;
+  /** The named view, or "yaw <deg>, pitch <deg>" for an angle. */
+  view: View | string;
   position: [number, number, number];
   target: [number, number, number];
   fov: number;
@@ -1549,8 +1554,10 @@ class EmmetViewer implements Viewer {
     const failed = this.failedHere();
     if (failed.length) throw new Error(`can't render: ${failed.map(([id, why]) => `${id} (${why})`).join("; ")}`);
     const size = Math.round(Math.min(Math.max(options.size ?? 768, 16), 4096));
-    const name = options.view ?? "iso";
-    const view = VIEWS[name];
+    const angled = options.yaw !== undefined || options.pitch !== undefined;
+    if (angled && options.view !== undefined) throw new Error("give a view or a yaw and pitch, not both");
+    const name = angled ? `yaw ${options.yaw ?? 0}, pitch ${options.pitch ?? 0}` : (options.view ?? "iso");
+    const view = angled ? angleView(options.yaw ?? 0, options.pitch ?? 0) : VIEWS[name as View];
     if (!view) throw new Error(`there's no view '${String(name)}'`);
     const turn = new Quaternion().setFromAxisAngle(new Vector3(0, 1, 0), (Math.round(options.turn ?? 0) * Math.PI) / 2);
     const dir = view.dir.clone().applyQuaternion(turn);
@@ -2091,6 +2098,40 @@ function extremeY(p: Placement, part: PartGeometry | undefined, largest: boolean
     out += largest ? Math.max(a, c) : Math.min(a, c);
   }
   return out;
+}
+
+/** The camera's direction and up for a yaw and pitch in degrees (RenderOptions), in the viewer's frame: yaw 0 looks
+ * from the front (DSL -y, the viewer's -X), 90 from the right (DSL +x, +Z); pitch 0 is level, 90 from above. */
+function angleView(yaw: number, pitch: number): { dir: Vector3; up: Vector3 } {
+  if (!Number.isFinite(yaw) || !Number.isFinite(pitch) || pitch < -90 || pitch > 90) {
+    throw new Error(`a yaw and a pitch from -90 to 90 degrees, not ${yaw}, ${pitch}`);
+  }
+  const [y, p] = [(yaw * Math.PI) / 180, (Math.min(pitch, 89.9) * Math.PI) / 180];
+  const dir = new Vector3(-Math.cos(y) * Math.cos(p), Math.sin(p), Math.sin(y) * Math.cos(p)).normalize();
+  return { dir, up: new Vector3(0, 1, 0) };
+}
+
+/** One PNG: `photo` (any image the webview decodes: a refs/ JPEG) scaled to `render`'s height on the left, the render
+ * on the right (session E5's compare). */
+export async function sideBySide(photo: Uint8Array, render: Uint8Array): Promise<Uint8Array> {
+  const [a, b] = await Promise.all([
+    createImageBitmap(new Blob([photo as BlobPart])),
+    createImageBitmap(new Blob([render as BlobPart], { type: "image/png" })),
+  ]);
+  const h = b.height;
+  const w = Math.round((a.width * h) / a.height);
+  const canvas = document.createElement("canvas");
+  canvas.width = w + b.width;
+  canvas.height = h;
+  const g = canvas.getContext("2d");
+  if (!g) throw new Error("the webview has no 2D canvas");
+  g.fillStyle = "#ffffff";
+  g.fillRect(0, 0, canvas.width, h);
+  g.drawImage(a, 0, 0, w, h);
+  g.drawImage(b, w, 0);
+  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
+  if (!blob) throw new Error("the webview couldn't encode the PNG");
+  return new Uint8Array(await blob.arrayBuffer());
 }
 
 async function toPng(r: WebGLRenderer): Promise<Uint8Array> {

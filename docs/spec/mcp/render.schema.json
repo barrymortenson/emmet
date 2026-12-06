@@ -191,6 +191,13 @@
               "null"
             ]
           },
+          "photo": {
+            "description": "compare's photo, project-relative (`refs/<name>.jpg`), on the image's left.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "size": {
             "format": "uint32",
             "minimum": 0,

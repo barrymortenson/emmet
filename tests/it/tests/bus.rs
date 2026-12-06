@@ -48,6 +48,9 @@ fn a_message_reaches_the_handler_and_its_reply_comes_back() {
             view: "iso".into(),
             size: 64,
             highlight: vec![],
+            yaw: None,
+            pitch: None,
+            photo: None,
         },
         Duration::from_secs(5),
     );

@@ -38,13 +38,21 @@ pub struct Info {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum Message {
-    /// Render the project through the open viewer and return the PNG.
+    /// Render the project through the open viewer and return the PNG. With `yaw` or `pitch` (degrees), from that
+    /// angle instead of `view`; with `photo` (a base64 JPEG from the project's refs/), that photo on the render's left at
+    /// its height, as one PNG (session E5's compare).
     Render {
         project: String,
         view: String,
         size: u32,
         #[serde(default)]
         highlight: Vec<String>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        yaw: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        pitch: Option<f64>,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        photo: Option<String>,
     },
     /// Highlight parts by Emmet id in the open viewer. `from` is the agent asking, as its MCP client names itself
     /// ("claude-code"), for the viewer to say who is pointing.

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Render mode (ADR 0005): a hidden window renders the project's last build through viewer.render, hands the PNG to
 // the host, and the host writes it and exits; or, for emmet export --format pdf, draws a book's pictures.
-import { createViewer } from "@emmet/viewer";
+import { createViewer, sideBySide } from "@emmet/viewer";
 import { commands } from "./bindings";
 import { drawBook } from "./instructions";
-import { base64, json, library, placements } from "./library";
+import { base64, fromBase64, json, library, placements } from "./library";
 
 export async function renderMode(): Promise<void> {
   try {
@@ -20,12 +20,15 @@ export async function renderMode(): Promise<void> {
     document.body.append(canvas);
     const viewer = createViewer(canvas, { partSource: library, theme: "light" });
     await viewer.load(placements(job.scene));
+    const angled = job.yaw != null || job.pitch != null;
     const { png, camera } = await viewer.render({
-      view: job.view as Parameters<typeof viewer.setView>[0],
+      ...(angled ? { yaw: job.yaw ?? 0, pitch: job.pitch ?? 0 } : { view: job.view as Parameters<typeof viewer.setView>[0] }),
       size: job.size,
       highlight: job.highlight,
     });
-    await commands.renderDone(base64(png), json(camera));
+    // compare (session E5): the photo on the render's left, at its height.
+    const out = job.photo ? await sideBySide(fromBase64(job.photo), png) : png;
+    await commands.renderDone(base64(out), json(camera));
   } catch (e) {
     await commands.renderFailed(e instanceof Error ? e.message : String(e));
   }
