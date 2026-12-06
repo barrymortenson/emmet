@@ -12,7 +12,7 @@ use emmet_core::parts_data::PartsData;
 use emmet_it::catalog::{self, Entry, Kind};
 use emmet_it::{emmet_in_data, repo, shared_data_with_parts, temp_dir};
 
-/// The fixtures as a fetch cache: the Patrol Car (a car, a gate, two figures) and two single-model sets.
+/// The fixtures as a fetch cache: the Patrol Car (a car, a gate, two figures) and two single-model files of one set.
 const FIXTURES: [(&str, &str, &str, u16, &str); 3] = [
     ("official/4436-1.mpd", "4436-1", "Patrol Car", 2012, "City > Police"),
     ("omr/544-1_Car.mpd", "544-1", "Basic Set", 1981, "Basic Set"),
@@ -33,7 +33,7 @@ fn cache() -> PathBuf {
         .unwrap();
         sets.push(serde_json::json!({
             "omr_id": k, "set_num": set, "name": name, "theme": theme, "year": year,
-            "models": [{ "id": id, "file": file, "url": format!("https://example.invalid/{file}"), "sha256": "x" }],
+            "models": [{ "id": id, "file": file, "url": format!("https://example.invalid/{file}"), "sha256": format!("{id:064}") }],
         }));
     }
     std::fs::write(dir.join("sets.json"), serde_json::json!({ "sets": sets }).to_string()).unwrap();
@@ -130,6 +130,7 @@ fn credits_match_the_files() {
     for e in build(shared_data_with_parts(), &cache()) {
         let path = FIXTURES.iter().find(|f| f.0.ends_with(&e.file)).unwrap().0;
         let text = std::fs::read_to_string(repo().join("tests/fixtures").join(path)).unwrap();
+        assert!(!e.author.is_empty() && !e.license.is_empty(), "{}: no credit", e.file);
         assert!(
             text.contains(&format!("0 Author: {}", e.author)),
             "{}: {}",
@@ -154,12 +155,10 @@ fn a_second_run_writes_the_same_catalog() {
     assert_eq!(first, catalog::to_json(&build(data, &cache)));
     assert_eq!(first.lines().count(), build(data, &cache).len() + 2, "one model a line");
     // A file the fetch couldn't get is listed, not dropped silently.
-    let sets = std::fs::read_to_string(cache.join("sets.json")).unwrap();
-    std::fs::write(
-        cache.join("sets.json"),
-        sets.replacen("\"sha256\":\"x\"", "\"sha256\":\"x\",\"missing\":true", 1),
-    )
-    .unwrap();
+    let mut sets: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(cache.join("sets.json")).unwrap()).unwrap();
+    sets["sets"][0]["models"][0]["missing"] = true.into();
+    std::fs::write(cache.join("sets.json"), sets.to_string()).unwrap();
     let (index, lib, pack) = open(data);
     let (_, skipped) = catalog::build(&index, &lib, pack.as_ref(), &cache).unwrap();
     assert_eq!(skipped.len(), 1, "{skipped:?}");
@@ -201,21 +200,107 @@ fn floors_that_stand_on_each_other_are_one_model() {
     assert_eq!(entries[0].author, "A Builder [builder]");
 }
 
-/// A part the library lacks (here one the file carries inside itself) is counted, so the agent isn't offered a model
-/// it can't run.
+/// A part the library lacks is counted once a placement: one the file marks as a part (placed as a part), and one it
+/// carries unmarked inside a submodel (flattened, so counted from the file's structure), each on its own model.
 #[test]
-fn a_part_the_library_lacks_is_counted() {
+fn a_part_the_library_lacks_is_counted_once() {
     let text = "0 FILE main.ldr\n0 Main\n0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt\n\
-                1 4 0 0 0 1 0 0 0 1 0 0 0 1 3004.dat\n1 4 0 -24 0 1 0 0 0 1 0 0 0 1 1-1 - new.dat\n\
-                0 FILE 1-1 - new.dat\n0 A newer part\n3 16 0 0 0 20 0 0 0 0 20\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 4-4edge.dat\n";
+                1 16 0 0 0 1 0 0 0 1 0 0 0 1 wall.ldr\n1 16 400 0 0 1 0 0 0 1 0 0 0 1 gate.ldr\n\
+                0 FILE wall.ldr\n0 Wall\n1 4 0 0 0 1 0 0 0 1 0 0 0 1 3004.dat\n\
+                1 4 0 -24 0 1 0 0 0 1 0 0 0 1 1-1 - marked.dat\n\
+                0 FILE gate.ldr\n0 Gate\n1 4 0 0 0 1 0 0 0 1 0 0 0 1 3004.dat\n\
+                1 4 0 -24 0 1 0 0 0 1 0 0 0 1 1-1 - plain.dat\n\
+                0 FILE 1-1 - marked.dat\n0 A newer part\n0 !LDRAW_ORG Unofficial_Part\n3 16 0 0 0 20 0 0 0 0 20\n\
+                0 FILE 1-1 - plain.dat\n0 Another\n3 16 0 0 0 20 0 0 0 0 20\n\
+                1 16 0 0 0 1 0 0 0 1 0 0 0 1 4-4edge.dat\n";
     let (index, lib, pack) = open(shared_data_with_parts());
-    let set: catalog::CachedSet = serde_json::from_value(serde_json::json!({
-        "omr_id": 1, "set_num": "1-1", "name": "Wall", "theme": "Town", "year": 2020,
+    let entries = catalog::entries(&index, &lib, pack.as_ref(), &set("Wall"), &file(), text).unwrap();
+    let missing: Vec<(String, usize)> = entries
+        .iter()
+        .map(|e| (e.submodels.join(" "), e.missing_parts))
+        .collect();
+    assert_eq!(missing, [("gate.ldr".to_string(), 1), ("wall.ldr".to_string(), 1)]);
+}
+
+/// Floors join through each other (a third on the second), and a vehicle parked inside a building's plan stays its
+/// own model.
+#[test]
+fn stacking_joins_through_floors_and_leaves_vehicles_apart() {
+    let mut text = String::from(
+        "0 FILE main.ldr\n0 Main\n0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt\n\
+         1 16 0 0 0 1 0 0 0 1 0 0 0 1 a.ldr\n1 16 0 -24 0 1 0 0 0 1 0 0 0 1 b.ldr\n\
+         1 16 0 -48 0 1 0 0 0 1 0 0 0 1 c.ldr\n1 16 0 -72 0 1 0 0 0 1 0 0 0 1 car.ldr\n",
+    );
+    for name in ["a", "b", "c"] {
+        text.push_str(&floor(&format!("{name}.ldr")));
+    }
+    // A car: two wheel-pin plates with a wheel on each pin, on the same plan as the floors.
+    text.push_str("0 FILE car.ldr\n0 Car\n");
+    for z in [-40, 40] {
+        text.push_str(&format!("1 0 0 0 {z} 1 0 0 0 1 0 0 0 1 4600.dat\n"));
+        text.push_str(&format!("1 0 30 6 {z} 1 0 0 0 1 0 0 0 1 4624.dat\n"));
+        text.push_str(&format!("1 0 -30 6 {z} 1 0 0 0 1 0 0 0 1 4624.dat\n"));
+    }
+    let (index, lib, pack) = open(shared_data_with_parts());
+    let entries = catalog::entries(&index, &lib, pack.as_ref(), &set("Street"), &file(), &text).unwrap();
+    let models: Vec<(String, Kind)> = entries.iter().map(|e| (e.submodels.join(" "), e.kind)).collect();
+    assert_eq!(
+        models,
+        [
+            ("a.ldr b.ldr c.ldr".to_string(), Kind::Other),
+            ("car.ldr".to_string(), Kind::Vehicle)
+        ]
+    );
+}
+
+/// The committed catalog reads as entries, sorted and unique, every one listed and credited.
+#[test]
+fn the_committed_catalog_is_whole() {
+    let text = std::fs::read_to_string(repo().join("data/official/catalog.json")).unwrap();
+    let entries: Vec<Entry> = serde_json::from_str(&text).expect("the catalog parses");
+    assert!(entries.len() > 3000, "{} entries", entries.len());
+    assert_eq!(
+        catalog::to_json(&entries),
+        text,
+        "written as catalog-official writes it"
+    );
+    let key = |e: &Entry| (e.set.clone(), e.file.clone(), e.submodels.clone(), e.model_id);
+    for w in entries.windows(2) {
+        assert!(
+            key(&w[0]) < key(&w[1]),
+            "sorted and unique: {:?} then {:?}",
+            key(&w[0]),
+            key(&w[1])
+        );
+    }
+    for e in &entries {
+        assert!(e.listed(), "{} {:?} is a {:?}", e.set, e.submodels, e.kind);
+        assert!(
+            e.sha256.len() == 64 && !e.license.is_empty(),
+            "{} {}: no hash or license",
+            e.set,
+            e.file
+        );
+    }
+}
+
+fn set(name: &str) -> catalog::CachedSet {
+    serde_json::from_value(serde_json::json!({
+        "omr_id": 1, "set_num": "1-1", "name": name, "theme": "Town", "year": 2020,
     }))
-    .unwrap();
-    let file: catalog::CachedFile =
-        serde_json::from_value(serde_json::json!({ "id": 1, "file": "1-1.mpd", "url": "x", "sha256": "x" })).unwrap();
-    let entries = catalog::entries(&index, &lib, pack.as_ref(), &set, &file, text).unwrap();
-    let missing: Vec<usize> = entries.iter().map(|e| e.missing_parts).collect();
-    assert_eq!(missing.iter().sum::<usize>(), 1, "{missing:?}");
+    .unwrap()
+}
+
+fn file() -> catalog::CachedFile {
+    serde_json::from_value(serde_json::json!({ "id": 1, "file": "1-1.mpd", "url": "x", "sha256": "x" })).unwrap()
+}
+
+/// A 4 x 10 floor of 20 bricks 1 x 2 (3004), as a submodel.
+fn floor(name: &str) -> String {
+    let mut out = format!("0 FILE {name}\n0 floor\n");
+    for k in 0..20 {
+        let (x, z) = (40 * (k % 2) - 20, 20 * (k / 2) - 90);
+        out.push_str(&format!("1 4 {x} 0 {z} 1 0 0 0 1 0 0 0 1 3004.dat\n"));
+    }
+    out
 }

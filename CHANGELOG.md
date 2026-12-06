@@ -270,10 +270,11 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   (`exposed_studs`, `basic_parts`, and `out_of_class` for a System-built vehicle, `dated_part` with the parts pack),
   each naming the technique to use; the doctrine's loop reviews the build against the photo and the warnings twice a
   turn. The Cottage and thirteen techniques now use the current part where an older one had been replaced.
-- The official model catalog (session E6, D-61): `data/official/catalog.json` lists every model in LDraw's Official
-  Model Repository (each set's file split into its models). For each it gives what the model is (vehicle, building,
-  figure, prop, other), its set, theme, and year, words for search, its size and style measures, and its author and
-  license. It holds facts only; `scripts/omr-catalog-fetch` and the `catalog-official` dev tool build it.
+- The official model catalog (session E6, D-61): `data/official/catalog.json` lists the vehicles, buildings, and other
+  builds in LDraw's Official Model Repository, each set's file split into its models (figures and small props are
+  counted, not listed). For each it gives its kind, set, theme, and year, words for search, its size and style
+  measures, how many of its parts the library lacks, and its author and license. It holds facts only;
+  `scripts/omr-catalog-fetch` and the `catalog-official` dev tool build it.
 
 ### Security
 

@@ -21,7 +21,7 @@ use emmet_core::ldraw::{self, placements::Placement};
 use emmet_core::parts_data::PartsData;
 use serde::{Deserialize, Serialize};
 
-/// The fewest parts a vehicle or building has; fewer is a prop.
+/// Below this many parts a model is a prop, unless it's on wheels (a small car stays a vehicle).
 pub const MIN_PARTS: usize = 15;
 
 /// One set in the fetch cache's sets.json.
@@ -72,22 +72,23 @@ pub struct Entry {
     pub model_id: u64,
     pub file: String,
     pub sha256: String,
-    /// The submodels the set's main model places for this model: one, or a building's floors, stacked; empty for the
-    /// main model's own parts.
+    /// The submodels the set's main model places for this model: one, or several joined because they stand on each
+    /// other (a building's floors). Empty for the main model's own parts when they're a model of their own.
     pub submodels: Vec<String>,
     pub kind: Kind,
     /// Lowercase words from the set's name, its theme, and the submodel's name, for search.
     pub words: Vec<String>,
     pub parts: usize,
-    /// Parts the LDraw library doesn't have (most often a newer part the file carries inside itself): a model with
-    /// any can't be started from until the library has them, and its measures leave them out.
+    /// Parts the LDraw library doesn't have (most often a newer part the file carries inside itself). A model with any
+    /// can't be started from as is: the library has to gain them, or E7 has to support the file's own parts. Its
+    /// measures leave them out.
     pub missing_parts: usize,
     pub footprint: [f64; 3],
     pub exposed_per_100: f64,
     pub shaping: f64,
     pub basic: f64,
     pub newer: Option<f64>,
-    /// The file's own `0 Author:` and `0 !LICENSE` lines.
+    /// The file's first `0 Author:` and `0 !LICENSE` lines, without their keywords.
     pub author: String,
     pub license: String,
 }
@@ -116,8 +117,11 @@ pub fn split(placements: Vec<Placement>) -> Vec<Model> {
 /// Joins the models that stand on each other into one: a building's floors, its roof, a stand under a display. Two
 /// buildings or other builds join when their plans (the parts' origins, seen from above) overlap by half the smaller
 /// one; vehicles, figures, and props stay their own, so a figure in a car's seat isn't part of the car.
-pub fn stack(index: &Index, models: Vec<Model>) -> Vec<Model> {
-    let kinds: Vec<Kind> = models.iter().map(|m| classify(index, &m.placements)).collect();
+pub fn stack(index: &Index, models: Vec<Model>) -> Result<Vec<Model>, String> {
+    let kinds: Vec<Kind> = models
+        .iter()
+        .map(|m| classify(index, &m.placements))
+        .collect::<Result<_, _>>()?;
     let plans: Vec<[f64; 4]> = models.iter().map(|m| plan(&m.placements)).collect();
     let mut group: Vec<usize> = (0..models.len()).collect();
     fn root(g: &[usize], mut i: usize) -> usize {
@@ -147,7 +151,7 @@ pub fn stack(index: &Index, models: Vec<Model>) -> Vec<Model> {
             }
         }
     }
-    out.into_values().collect()
+    Ok(out.into_values().collect())
 }
 
 /// The box of the parts' origins seen from above, in LDU: [min x, min z, max x, max z].
@@ -168,7 +172,7 @@ fn overlap(a: &[f64; 4], b: &[f64; 4]) -> f64 {
     w * d / area(a).min(area(b))
 }
 
-/// The `0 Author:` and `0 !LICENSE` lines of a file's first model, as written.
+/// The first `0 Author:` and `0 !LICENSE` lines anywhere in the file, without their keywords.
 pub fn credit(text: &str) -> (String, String) {
     let mut author = String::new();
     let mut license = String::new();
@@ -191,13 +195,14 @@ pub fn credit(text: &str) -> (String, String) {
     (author, license)
 }
 
-/// What a model is from its parts' categories: figure when most are minifigure parts, vehicle with two or more wheels
-/// or tires (a small car too), prop under MIN_PARTS, building with a door or a window (or a baseplate), else other.
-pub fn classify(index: &Index, placements: &[Placement]) -> Kind {
+/// What a model is from its parts' categories: a figure when most are minifigure parts; a vehicle with two or more
+/// wheels or tires, or one on a model under MIN_PARTS (an old car's wheels come on their holder as one part); a prop
+/// under MIN_PARTS; a building with a door, a window, or a baseplate; else other. An error when the index can't be read.
+pub fn classify(index: &Index, placements: &[Placement]) -> Result<Kind, String> {
     let mut counts: BTreeMap<String, usize> = BTreeMap::new();
     let mut wheels = 0;
     for p in placements {
-        if let Some((category, name)) = category(index, &p.part) {
+        if let Some((category, name)) = category(index, &p.part)? {
             // An old car's wheels come on their holder as one part, filed under Car.
             if category.starts_with("Wheel") || category.starts_with("Tyre") || name.contains("Wheel") {
                 wheels += 1;
@@ -213,7 +218,7 @@ pub fn classify(index: &Index, placements: &[Placement]) -> Kind {
             .map(|(_, k)| k)
             .sum()
     };
-    if n > 0 && of(&["Minifig"]) * 2 > n {
+    Ok(if n > 0 && of(&["Minifig"]) * 2 > n {
         Kind::Figure
     } else if wheels >= 2 || (wheels >= 1 && n < MIN_PARTS) {
         Kind::Vehicle
@@ -223,16 +228,22 @@ pub fn classify(index: &Index, placements: &[Placement]) -> Kind {
         Kind::Building
     } else {
         Kind::Other
-    }
+    })
 }
 
-/// A part's category and name, through a moved part to the one it moved to, and "Minifig" for an obsolete or moved part whose
-/// name says it is one (old minifigure parts are filed under Obsolete).
-fn category(index: &Index, id: &str) -> Option<(String, String)> {
-    let mut part = index.part(id).ok().flatten()?;
+/// A part's category and name, through a moved part to the one it moved to, and "Minifig" for an obsolete or moved
+/// part whose name says it is one (old minifigure parts are filed under Obsolete).
+/// None for a part the library doesn't have; an error when the index can't be read.
+fn category(index: &Index, id: &str) -> Result<Option<(String, String)>, String> {
+    let look = |id: &str| {
+        index
+            .part(id)
+            .map_err(|e| format!("the parts index, looking up {id}: {e}"))
+    };
+    let Some(mut part) = look(id)? else { return Ok(None) };
     for _ in 0..3 {
-        match part.alias_of.as_deref() {
-            Some(to) if matches!(part.category.as_str(), "Moved" | "Obsolete") => match index.part(to).ok().flatten() {
+        match part.alias_of.clone() {
+            Some(to) if matches!(part.category.as_str(), "Moved" | "Obsolete") => match look(&to)? {
                 Some(p) => part = p,
                 None => break,
             },
@@ -240,12 +251,13 @@ fn category(index: &Index, id: &str) -> Option<(String, String)> {
         }
     }
     if matches!(part.category.as_str(), "Moved" | "Obsolete") && part.name.contains("Minifig") {
-        return Some(("Minifig".into(), part.name));
+        return Ok(Some(("Minifig".into(), part.name)));
     }
-    Some((part.category, part.name))
+    Ok(Some((part.category, part.name)))
 }
 
-/// Lowercase words for search: letters only, three or more of them, without the set number and LDraw's file words.
+/// Lowercase words for search: runs of letters (so no numbers), three or more long, minus "ldr", "mpd", "dat", "main",
+/// "model", and "the".
 pub fn words(parts: &[&str]) -> Vec<String> {
     const SKIP: [&str; 6] = ["ldr", "mpd", "dat", "main", "model", "the"];
     let mut out = BTreeSet::new();
@@ -273,7 +285,11 @@ pub fn entries(
     let (author, license) = credit(text);
     let embedded = Embedded::of(text);
     let mut out = Vec::new();
-    for m in stack(index, split(ldraw::placements::placements(&doc))) {
+    let sha256 = file
+        .sha256
+        .clone()
+        .ok_or_else(|| "no sha256: the fetch didn't finish it".to_string())?;
+    for m in stack(index, split(ldraw::placements::placements(&doc)))? {
         let style = measure(index, lib, pack, &m.placements)?;
         let sub = m.submodels.join(" ");
         out.push(Entry {
@@ -283,17 +299,12 @@ pub fn entries(
             year: set.year,
             model_id: file.id,
             file: file.file.clone(),
-            sha256: file.sha256.clone().unwrap_or_default(),
+            sha256: sha256.clone(),
             submodels: m.submodels.clone(),
-            kind: classify(index, &m.placements),
+            kind: classify(index, &m.placements)?,
             words: words(&[&set.name, &set.theme, &sub]),
             parts: style.parts,
-            missing_parts: embedded.count(&m.submodels)
-                + m.placements
-                    .iter()
-                    .filter(|p| !p.submodel.iter().any(|s| s.to_lowercase().ends_with(".dat")))
-                    .filter(|p| !matches!(index.part(&p.part), Ok(Some(_))))
-                    .count(),
+            missing_parts: embedded.count(&m.submodels)? + unknown(index, &m.placements)?,
             footprint: [style.footprint.width, style.footprint.length, style.footprint.height],
             exposed_per_100: style.exposed_per_100,
             shaping: style.shaping,
@@ -306,22 +317,68 @@ pub fn entries(
     Ok(out)
 }
 
-/// The parts a file carries inside itself (`0 FILE x.dat`, most often a part newer than the library), and how many
-/// times each of its models places one. The parser flattens them like submodels, so their drawn geometry is no part
-/// at all to the measures; this counts them from the file's structure instead.
+/// The placements of parts the library doesn't have: an embedded part the file marks as one (`0 !LDRAW_ORG
+/// Unofficial_Part`, which the parser places as a part), or a part id the library lacks. Primitives inside an
+/// unmarked embedded file are left to Embedded, which counts that file once.
+fn unknown(index: &Index, placements: &[Placement]) -> Result<usize, String> {
+    let mut n = 0;
+    for p in placements {
+        if p.submodel.iter().any(|s| norm(s).ends_with(".dat")) {
+            continue;
+        }
+        if index
+            .part(&p.part)
+            .map_err(|e| format!("the parts index, looking up {}: {e}", p.part))?
+            .is_none()
+        {
+            n += 1;
+        }
+    }
+    Ok(n)
+}
+
+/// A file name as references and `0 FILE` lines are compared: lowercase, with forward slashes.
+fn norm(name: &str) -> String {
+    name.trim().to_lowercase().replace('\\', "/")
+}
+
+/// The parts a file carries inside itself without marking them as parts (`0 FILE x.dat` with no `!LDRAW_ORG` part
+/// line): the parser flattens those like submodels, so their drawn geometry is no part at all to the measures. This
+/// counts how many times each model places one, from the file's structure. Marked ones are counted by `unknown`.
 struct Embedded {
     files: BTreeMap<String, Vec<String>>,
+    marked: BTreeSet<String>,
     main: String,
 }
 
 impl Embedded {
     fn of(text: &str) -> Self {
         let mut files: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        let mut marked = BTreeSet::new();
         let mut current: Option<String> = None;
         let mut main = String::new();
         for line in text.lines() {
+            if let Some(kind) = line.trim().strip_prefix("0 !LDRAW_ORG ")
+                && let Some(c) = &current
+            {
+                let kind = kind.split_whitespace().next().unwrap_or("");
+                let kind = kind.strip_prefix("Unofficial_").unwrap_or(kind);
+                if [
+                    "Part",
+                    "Subpart",
+                    "Primitive",
+                    "8_Primitive",
+                    "48_Primitive",
+                    "Shortcut",
+                ]
+                .contains(&kind)
+                {
+                    marked.insert(c.clone());
+                }
+                continue;
+            }
             if let Some(n) = line.trim().strip_prefix("0 FILE ") {
-                let n = n.trim().to_lowercase();
+                let n = norm(n);
                 if main.is_empty() {
                     main = n.clone();
                 }
@@ -334,42 +391,48 @@ impl Embedded {
                 && fields.len() > 14
                 && let Some(c) = &current
             {
-                files
-                    .get_mut(c)
-                    .expect("current file")
-                    .push(fields[14..].join(" ").to_lowercase());
+                files.entry(c.clone()).or_default().push(norm(&fields[14..].join(" ")));
             }
         }
-        Self { files, main }
+        Self { files, marked, main }
+    }
+
+    /// An embedded file this counts: a `.dat` the file holds and doesn't mark as a part.
+    fn counts(&self, r: &str) -> bool {
+        r.ends_with(".dat") && self.files.contains_key(r) && !self.marked.contains(r)
     }
 
     /// How many embedded parts a model places: through its submodels, or the main model's own lines when it has none.
-    fn count(&self, submodels: &[String]) -> usize {
+    fn count(&self, submodels: &[String]) -> Result<usize, String> {
         if submodels.is_empty() {
-            return self.files.get(&self.main).map_or(0, |refs| {
-                refs.iter()
-                    .filter(|r| r.ends_with(".dat") && self.files.contains_key(*r))
-                    .count()
-            });
+            return Ok(self
+                .files
+                .get(&self.main)
+                .map_or(0, |refs| refs.iter().filter(|r| self.counts(r)).count()));
         }
-        submodels.iter().map(|s| self.within(&s.to_lowercase(), 0)).sum()
+        let mut n = 0;
+        for s in submodels {
+            n += self.within(&norm(s), &mut Vec::new())?;
+        }
+        Ok(n)
     }
 
-    fn within(&self, file: &str, depth: usize) -> usize {
-        let Some(refs) = self.files.get(file) else { return 0 };
-        if depth > 32 {
-            return 0;
+    fn within(&self, file: &str, path: &mut Vec<String>) -> Result<usize, String> {
+        if path.iter().any(|f| f == file) {
+            return Err(format!("{file} places itself (through {})", path.join(" → ")));
         }
-        refs.iter()
-            .filter(|r| self.files.contains_key(*r))
-            .map(|r| {
-                if r.ends_with(".dat") {
-                    1
-                } else {
-                    self.within(r, depth + 1)
-                }
-            })
-            .sum()
+        let Some(refs) = self.files.get(file) else { return Ok(0) };
+        path.push(file.to_string());
+        let mut n = 0;
+        for r in refs {
+            if self.counts(r) {
+                n += 1;
+            } else if !r.ends_with(".dat") && self.files.contains_key(r) {
+                n += self.within(r, path)?;
+            }
+        }
+        path.pop();
+        Ok(n)
     }
 }
 
@@ -393,17 +456,32 @@ pub fn build(
     pack: Option<&PartsData>,
     cache: &Path,
 ) -> Result<(Vec<Entry>, Vec<String>), String> {
-    let sets: serde_json::Value = serde_json::from_slice(
-        &std::fs::read(cache.join("sets.json")).map_err(|e| format!("{}: {e}", cache.display()))?,
-    )
-    .map_err(|e| e.to_string())?;
-    let sets: Vec<CachedSet> = serde_json::from_value(sets["sets"].clone()).map_err(|e| e.to_string())?;
+    let path = cache.join("sets.json");
+    let bytes = std::fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let sets: serde_json::Value = serde_json::from_slice(&bytes).map_err(|e| format!("{}: {e}", path.display()))?;
+    let sets: Vec<CachedSet> =
+        serde_json::from_value(sets["sets"].clone()).map_err(|e| format!("{}: its \"sets\": {e}", path.display()))?;
+    if sets.is_empty() {
+        return Err(format!(
+            "{} lists no sets: run scripts/omr-catalog-fetch first",
+            path.display()
+        ));
+    }
     let mut out = Vec::new();
     let mut skipped = Vec::new();
+    // The OMR has a few models twice, under two ids: the same file is read once.
+    let mut seen = BTreeSet::new();
     for set in &sets {
         for file in set.models.iter().flatten() {
             if file.missing {
                 skipped.push(format!("{} {}: not on the OMR", set.set_num, file.file));
+                continue;
+            }
+            let Some(sha) = &file.sha256 else {
+                skipped.push(format!("{} {}: not fetched yet", set.set_num, file.file));
+                continue;
+            };
+            if !seen.insert(sha.clone()) {
                 continue;
             }
             let path = cache.join("files").join(format!("{}-{}", file.id, file.file));
@@ -420,7 +498,7 @@ pub fn build(
             }
         }
     }
-    out.sort_by(|a, b| (&a.set, &a.file, &a.submodels).cmp(&(&b.set, &b.file, &b.submodels)));
+    out.sort_by(|a, b| (&a.set, &a.file, &a.submodels, a.model_id).cmp(&(&b.set, &b.file, &b.submodels, b.model_id)));
     Ok((out, skipped))
 }
 
@@ -443,8 +521,9 @@ pub fn to_json(entries: &[Entry]) -> String {
     out
 }
 
-/// One model of an .mpd as an .mpd of its own: the named submodel first, as the main model, with every file it
-/// places after it, in the original's order and unchanged.
+/// One model of an .mpd as an .mpd of its own: the named submodel first, as the main model, then every file it
+/// places, directly or through others, in the order they're first reached. Lines are kept as written, each ended
+/// with `\n`.
 pub fn submodel_mpd(text: &str, name: &str) -> Option<String> {
     let mut files: Vec<(String, Vec<&str>)> = Vec::new();
     for line in text.lines() {

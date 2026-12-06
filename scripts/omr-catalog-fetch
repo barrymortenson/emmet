@@ -4,7 +4,9 @@
 // (session E6, D-61): the set index, each set's page (its models are named by their thumbnails there), and each model
 // file, one request a second. Writes <cache>/sets.json as it goes, so a stopped run picks up where it left off; a
 // file already cached with the sha256 recorded for it isn't fetched again, and a set page already read isn't read
-// again unless --refresh is given.
+// again unless --refresh is given (which reads every page again and so fetches every file again). A set page with no
+// models, a page that's gone, and a download that isn't an LDraw file are reported and fail the run, and are tried
+// again next time.
 //
 //   scripts/omr-catalog-fetch <cache dir> [--refresh] [--limit N]
 //
@@ -26,6 +28,10 @@ if (!dir) {
 const refresh = args.includes("--refresh");
 const limitAt = args.indexOf("--limit");
 const limit = limitAt >= 0 ? Number(args[limitAt + 1]) : Infinity;
+if (!(limit === Infinity || (Number.isInteger(limit) && limit > 0))) {
+  console.error("omr-catalog-fetch: --limit needs a number of sets");
+  process.exit(2);
+}
 mkdirSync(join(dir, "files"), { recursive: true });
 const out = join(dir, "sets.json");
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
@@ -63,23 +69,41 @@ function save(state) {
   renameSync(`${out}.tmp`, out);
 }
 
-const state = existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : { sets: [] };
+let state = { sets: [] };
+if (existsSync(out)) {
+  try {
+    state = JSON.parse(readFileSync(out, "utf8"));
+  } catch (e) {
+    console.error(`omr-catalog-fetch: ${out} isn't readable JSON (${e.message}); move it aside to start over`);
+    process.exit(1);
+  }
+}
 const known = new Map(state.sets.map((s) => [s.omr_id, s]));
 
 // The index: every set, page by page.
 if (refresh || !state.sets.length) {
   const sets = [];
-  for (let n = 1; ; n++) {
+  for (let n = 1; n <= 500; n++) {
     const html = await get(`${BASE}/omr/sets?page=${n}`);
-    const rows = [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].slice(1);
-    if (!rows.length) break;
+    const rows = html ? [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].slice(1) : [];
+    if (!rows.length) {
+      // The first page always has sets: none there means the page changed, not that the OMR is empty.
+      if (n === 1) throw new Error("the OMR's set index has no sets on its first page: its layout may have changed");
+      break;
+    }
     for (const [, r] of rows) {
       const cells = [...r.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(([, c]) => clean(c));
       const id = Number(r.match(/omr\/sets\/(\d+)/)?.[1]);
       if (!id) continue;
+      if (!cells[1] || !Number.isFinite(Number(cells[4]))) {
+        throw new Error(`the set index's row for set ${id} doesn't read as number, name, theme, year: its layout may have changed`);
+      }
       const prev = known.get(id);
       sets.push({ omr_id: id, set_num: cells[1], name: cells[2], theme: cells[3], year: Number(cells[4]), models: prev?.models });
     }
+  }
+  if (state.sets.length && sets.length < state.sets.length * 0.9) {
+    throw new Error(`the index lists ${sets.length} sets, far fewer than the ${state.sets.length} cached; not replacing them`);
   }
   state.sets = sets;
   save(state);
@@ -90,13 +114,34 @@ let pages = 0;
 let fetched = 0;
 let kept = 0;
 let missing = 0;
+const empty = [];
 for (const set of state.sets.slice(0, limit)) {
-  if (refresh || !set.models) {
+  if (refresh || !set.models?.length) {
     const html = await get(`${BASE}/omr/sets/${set.omr_id}`);
     pages++;
+    if (!html) {
+      empty.push(`${set.set_num}: its page is gone`);
+      continue;
+    }
     const seen = new Map();
-    for (const [, id, name] of html.matchAll(/omr_models\/(\d+)\/([^"?<>\s]+)\.png/g)) {
-      seen.set(Number(id), decodeURIComponent(name));
+    for (const [, id, raw] of html.matchAll(/omr_models\/(\d+)\/([^"?<>\s]+)\.png/g)) {
+      let name;
+      try {
+        name = decodeURIComponent(raw);
+      } catch {
+        name = raw;
+      }
+      // The name becomes a file in the cache: nothing that could leave it.
+      if (/[\\/]|\.\./.test(name)) {
+        empty.push(`${set.set_num}: model ${id}'s name ${JSON.stringify(name)} isn't a plain file name`);
+        continue;
+      }
+      seen.set(Number(id), name);
+    }
+    // No models found is reported and left to read again next run, never cached as done.
+    if (!seen.size) {
+      empty.push(`${set.set_num}: no models on its page`);
+      continue;
     }
     set.models = [...seen].map(([id, name]) => ({ id, file: `${name}.mpd`, url: `${BASE}/media/omr_models/${id}/${name}.mpd` }));
   }
@@ -112,6 +157,11 @@ for (const set of state.sets.slice(0, limit)) {
       missing++;
       continue;
     }
+    // An error page served as a 200 is no model: an LDraw file starts with a 0 line.
+    if (!/^\uFEFF?\s*0 /.test(body.subarray(0, 200).toString("utf8"))) {
+      empty.push(`${set.set_num}: ${m.url} didn't return an LDraw file`);
+      continue;
+    }
     writeFileSync(path, body);
     m.sha256 = sha(body);
     delete m.missing;
@@ -120,3 +170,5 @@ for (const set of state.sets.slice(0, limit)) {
   save(state);
 }
 console.log(`omr-catalog-fetch: ${pages} set pages read, ${fetched} fetched, ${kept} already cached, ${missing} missing → ${out}`);
+for (const e of empty) console.error(`omr-catalog-fetch: ${e}`);
+if (empty.length) process.exitCode = 1;
