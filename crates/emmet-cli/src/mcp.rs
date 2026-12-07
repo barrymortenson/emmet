@@ -208,6 +208,9 @@ pub struct Checked {
     pub allowed: Vec<emmet_core::check::Allowed>,
     /// No errors and no warnings.
     pub clean: bool,
+    /// Rules that couldn't run, and why: a rule skipped isn't one passed.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub notes: Vec<String>,
     /// The rules checked, when the call named some; empty when every rule ran.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub only: Vec<String>,
@@ -582,6 +585,7 @@ impl EmmetMcp {
                 warnings: count(emmet_core::check::Severity::Warning),
                 allowed: v.allowed.clone(),
                 clean: v.clean,
+                notes: v.notes.clone(),
                 findings: v.findings.into_iter().take(MAX_FINDINGS).collect(),
                 only,
             }
@@ -747,8 +751,8 @@ impl EmmetMcp {
     }
 
     /// The official LEGO models closest to the subject, from LDraw's Official Model Repository: each one's id for
-    /// start_from, set, year, part count, size, credit, and its render (one image each, in order). Newest first among
-    /// close matches. Look before you build: starting from an official model and adapting it beats inventing one.
+    /// start_from, set, year, part count, size, and credit, and an image of each model whose render could be fetched,
+    /// in the same order (a missing one is in the notes). Newest first among close matches. Look before you build: starting from an official model and adapting it beats inventing one.
     #[tool(output_schema = schema_for_output::<Envelope<emmet_core::official::Officials>>())]
     async fn official_models(&self, Parameters(args): Parameters<OfficialArgs>) -> CallToolResult {
         let started = Instant::now();
@@ -779,8 +783,9 @@ impl EmmetMcp {
         call
     }
 
-    /// Start the project from an official model (an id official_models gave): model.py becomes every part of it as
-    /// an m.add_raw line in the original's steps, with a COLORS map to recolor it and its credit, which also goes
+    /// Start the project from an official model (an id official_models gave): model.py becomes every part of that
+    /// model (not the set's whole file) as an m.add_raw line in the original's steps, parts it can't place left as
+    /// comments, with a COLORS map to recolor it and its credit, which also goes
     /// into emmet.toml, CARD.md, and every export. The old model.py is saved as a version first. Then adapt it:
     /// recolor, remove what the subject doesn't have, and add what it does.
     #[tool(output_schema = schema_for_output::<Envelope<emmet_core::official::Started>>())]
@@ -909,6 +914,15 @@ fn bom_text(b: &emmet_core::bom::Bom) -> String {
 /// first and in source order, each `F-0001 error floating model.py:41 at (3, 4, 2): message Hint.`, and what to do
 /// next.
 fn validate_text(c: &Checked) -> String {
+    let mut text = findings_text(c);
+    for n in &c.notes {
+        text.push('\n');
+        text.push_str(n);
+    }
+    text
+}
+
+fn findings_text(c: &Checked) -> String {
     let allowed = match c.allowed.len() {
         0 => String::new(),
         1 => " (1 allowed)".into(),
@@ -1010,7 +1024,19 @@ pub fn officials_text(o: &emmet_core::official::Officials) -> String {
         let head = format!("The {} closest official models (of {}):", o.models.len(), o.catalog);
         lines.insert(0, head);
         if shown > 0 {
-            lines.push(format!("{shown} renders follow, in the same order."));
+            let missing: Vec<String> = o
+                .models
+                .iter()
+                .enumerate()
+                .filter(|(_, m)| m.render.is_none())
+                .map(|(i, _)| (i + 1).to_string())
+                .collect();
+            let without = if missing.is_empty() {
+                String::new()
+            } else {
+                format!(" (none for {})", missing.join(", "))
+            };
+            lines.push(format!("{shown} renders follow, in the same order{without}."));
         }
     }
     lines.extend(o.notes.iter().cloned());

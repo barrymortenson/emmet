@@ -115,6 +115,13 @@ pub struct BuildConfig {
     pub style: Option<String>,
 }
 
+impl Config {
+    /// The official model the project started from: a project starts from one at most, so the first `[[credit]]`.
+    pub fn credit(&self) -> Option<&Credit> {
+        self.credit.first()
+    }
+}
+
 impl BuildConfig {
     fn is_empty(&self) -> bool {
         *self == Self::default()

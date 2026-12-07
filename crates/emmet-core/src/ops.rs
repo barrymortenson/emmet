@@ -549,10 +549,17 @@ pub fn check_build(
         rules.to_vec()
     };
     let mut options = check_options(project)?;
+    let mut notes = Vec::new();
     if rules.contains(&crate::check::Rule::LeftoverPart) {
-        options.original = crate::official::original(data, project).unwrap_or_default();
+        // The original can't be read (offline, with its file not fetched yet): the other rules still run, and the
+        // validation says leftover_part didn't, so a skipped rule doesn't pass for a clean one.
+        match crate::official::original(data, project) {
+            Ok(original) => options.original = original.unwrap_or_default(),
+            Err(e) => notes.push(format!("leftover_part didn't run: {} {}", e.message, e.hint)),
+        }
     }
-    let validation = validate_placements(data, &placements, &rules, &options, hash)?;
+    let mut validation = validate_placements(data, &placements, &rules, &options, hash)?;
+    validation.notes = notes;
     if all {
         let text = serde_json::to_string_pretty(&validation).expect("validation serializes") + "\n";
         crate::fsx::write_atomic(&project.root.join("build/validation.json"), text.as_bytes())?;

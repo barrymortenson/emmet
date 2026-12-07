@@ -1,6 +1,6 @@
 {
   "name": "official_models",
-  "description": "The official LEGO models closest to the subject, from LDraw's Official Model Repository: each one's id for\nstart_from, set, year, part count, size, credit, and its render (one image each, in order). Newest first among\nclose matches. Look before you build: starting from an official model and adapting it beats inventing one.",
+  "description": "The official LEGO models closest to the subject, from LDraw's Official Model Repository: each one's id for\nstart_from, set, year, part count, size, and credit, and an image of each model whose render could be fetched,\nin the same order (a missing one is in the notes). Newest first among close matches. Look before you build: starting from an official model and adapting it beats inventing one.",
   "input": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {

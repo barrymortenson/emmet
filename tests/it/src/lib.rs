@@ -258,11 +258,20 @@ pub fn seed_official(data: &Path, file: &str, renders: &[u64]) {
     let bytes = std::fs::read(fixture("official").join(file)).expect("official fixture");
     let models = data.join("official/models");
     std::fs::create_dir_all(&models).expect("create official/models");
-    std::fs::write(models.join(format!("{}.mpd", sha256(&bytes))), &bytes).expect("seed model");
+    // Tests seed while others read: a file that's there is left alone, and a new one appears whole (by rename).
+    let put = |path: PathBuf, bytes: &[u8]| {
+        if std::fs::read(&path).is_ok_and(|b| b == bytes) {
+            return;
+        }
+        let tmp = path.with_extension(format!("{}.tmp", std::process::id()));
+        std::fs::write(&tmp, bytes).expect("seed");
+        std::fs::rename(&tmp, &path).expect("seed");
+    };
+    put(models.join(format!("{}.mpd", sha256(&bytes))), &bytes);
     let dir = data.join("official/renders");
     std::fs::create_dir_all(&dir).expect("create official/renders");
     for id in renders {
-        std::fs::write(dir.join(format!("{id}.png")), TINY_PNG).expect("seed render");
+        put(dir.join(format!("{id}.png")), TINY_PNG);
     }
 }
 

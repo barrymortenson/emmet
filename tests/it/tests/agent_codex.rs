@@ -1401,6 +1401,7 @@ fn official_start_replays() {
     }
     let py = std::fs::read_to_string(rig.project.join("model.py")).unwrap();
     assert!(py.contains("Based on LEGO set 4436-1 Patrol Car"), "{py}");
+    assert_eq!(py.matches("m.add_raw(").count(), 61, "every part of the car");
     let toml = std::fs::read_to_string(rig.project.join("emmet.toml")).unwrap();
     assert!(toml.contains("[[credit]]"), "{toml}");
 }

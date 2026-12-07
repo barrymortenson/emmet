@@ -39,7 +39,8 @@ pub struct Pack {
     pub missing: BTreeMap<String, Vec<String>>,
 }
 
-/// Lowercase `/`-separated path inside the library → the file.
+/// Lowercase `/`-separated path inside the library or the own parts folder → the file (the library's, for a name
+/// both have).
 type Files = HashMap<String, PathBuf>;
 
 /// When `library.json` and the own parts' `own.json` last changed.

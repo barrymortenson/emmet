@@ -187,6 +187,10 @@ pub struct Validation {
     pub counts: BTreeMap<String, usize>,
     pub findings: Vec<Finding>,
     pub allowed: Vec<Allowed>,
+    /// Rules that couldn't run, and why (leftover_part without its official model's file): a rule skipped isn't one
+    /// passed.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub notes: Vec<String>,
     /// The style measures (session E1, `docs/spec/expert-style.md`): numbers, not findings.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub style: Option<style::Style>,
@@ -219,8 +223,8 @@ pub struct Options {
     pub keep_clear: Vec<KeepClear>,
     /// The Size build setting is one no figure fits (micro, micropolis, midi, 1:8): figure_clearance is off.
     pub no_figures: bool,
-    /// The official model the project started from, as it was designed (session E7): leftover_part compares with it.
-    /// Empty for a project that didn't start from one.
+    /// Every part of the official model's file the project started from, as designed (session E7): the whole file,
+    /// not only the model started from. leftover_part compares with it. Empty for a project that didn't start from one.
     pub original: Vec<Placement>,
 }
 
@@ -731,6 +735,7 @@ fn finish(placed: &[Placed], raw: Vec<Raw>, allow: &[Allow], inputs_hash: Option
         counts,
         findings,
         allowed,
+        notes: Vec::new(),
         style: None,
     }
 }

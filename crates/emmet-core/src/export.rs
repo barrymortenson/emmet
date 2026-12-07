@@ -42,7 +42,8 @@ pub struct Exported {
     /// The official model's credit, in the file's header.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub credit: Option<String>,
-    /// The own parts the model uses (D-63): inside an .mpd; an .ldr needs them beside it.
+    /// The own parts the model uses (D-63), by part id, not their subparts or primitives: an .mpd carries them and
+    /// what they use; an .ldr needs them beside it.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub own_parts: Vec<String>,
 }
@@ -60,18 +61,18 @@ pub fn export(data: &DataDir, project: &Project, format: Format, out: Option<&Pa
         .and_then(|f| f.name.as_deref())
         .map_or("model", |n| n.trim_end_matches(".ldr"))
         .to_string();
-    let credit = project.config.credit.first();
+    let credit = project.config.credit();
     let header: Vec<String> = credit
         .map(|c| vec![format!("0 // {}", c.line()), format!("0 // Source: {}", c.source)])
         .unwrap_or_default();
     let lib = crate::ldraw::geometry::LibFiles::probe_data(data);
-    let own = own_parts(&lib, &doc);
+    let own = own_parts(&lib, &doc)?;
     let text = match format {
         Format::Ldr => with_header(&flat(&doc, &model), &header),
         Format::Mpd | Format::Lpub3d => {
             let mut text = with_header(&ldraw::write(&clean(&doc, format == Format::Lpub3d)), &header);
-            for (name, body) in &own {
-                text.push_str(&format!("\n0 FILE {name}\n{}", body.trim_end()));
+            for f in &own {
+                text.push_str(&format!("\n0 FILE {}\n{}", f.name, f.text.trim_end()));
                 text.push('\n');
             }
             text
@@ -95,8 +96,8 @@ pub fn export(data: &DataDir, project: &Project, format: Format, out: Option<&Pa
         credit: credit.map(|c| c.line()),
         own_parts: own
             .iter()
-            .filter(|(n, _)| !n.contains(['/', '\\']))
-            .map(|(n, _)| n.trim_end_matches(".dat").to_string())
+            .filter(|f| f.part)
+            .map(|f| f.name.trim_end_matches(".dat").to_string())
             .collect(),
     })
 }
@@ -129,9 +130,18 @@ fn with_header(text: &str, lines: &[String]) -> String {
     out
 }
 
-/// The own parts (D-63) the model uses, and every own file they use in turn, as (LDraw name, text), in the order
-/// found. Library files stay out: every LDraw tool has the library.
-fn own_parts(lib: &crate::ldraw::geometry::LibFiles, doc: &Document) -> Vec<(String, String)> {
+/// One own file an .mpd export carries: its LDraw name, its text, and whether it's a part (in the own `parts/`
+/// folder, not a subpart or primitive).
+struct OwnFile {
+    name: String,
+    text: String,
+    part: bool,
+}
+
+/// The own parts (D-63) the model uses, and every own file they use in turn, sorted by name. Library files stay out:
+/// every LDraw tool has the library. An own file that can't be read fails the export rather than leave the .mpd
+/// without it.
+fn own_parts(lib: &crate::ldraw::geometry::LibFiles, doc: &Document) -> Result<Vec<OwnFile>> {
     let mut todo: Vec<String> = ldraw::placements::placements(doc)
         .iter()
         .map(|p| format!("{}.dat", p.part))
@@ -145,19 +155,26 @@ fn own_parts(lib: &crate::ldraw::geometry::LibFiles, doc: &Document) -> Vec<(Str
         let Some(path) = lib.path(&name).filter(|p| lib.is_own(p)) else {
             continue;
         };
-        let Ok(text) = std::fs::read_to_string(&path) else {
-            continue;
-        };
+        let bytes = std::fs::read(&path).map_err(|e| Error::io(&path, e))?;
+        let text = String::from_utf8_lossy(&bytes).into_owned();
         for l in text.lines() {
             let f: Vec<&str> = l.split_whitespace().collect();
             if f.first() == Some(&"1") && f.len() > 14 {
                 todo.push(ldraw::normalize_ref(&f[14..].join(" ")));
             }
         }
-        out.push((name.replace('/', "\\"), text));
+        let part = lib
+            .own
+            .as_ref()
+            .is_some_and(|own| path.parent() == Some(own.join("parts").as_path()));
+        out.push(OwnFile {
+            name: name.replace('/', "\\"),
+            text,
+            part,
+        });
     }
-    out.sort();
-    out
+    out.sort_by(|a, b| a.name.cmp(&b.name));
+    Ok(out)
 }
 
 fn emmet_line(line: &Line) -> bool {

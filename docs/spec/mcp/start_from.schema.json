@@ -1,6 +1,6 @@
 {
   "name": "start_from",
-  "description": "Start the project from an official model (an id official_models gave): model.py becomes every part of it as\nan m.add_raw line in the original's steps, with a COLORS map to recolor it and its credit, which also goes\ninto emmet.toml, CARD.md, and every export. The old model.py is saved as a version first. Then adapt it:\nrecolor, remove what the subject doesn't have, and add what it does.",
+  "description": "Start the project from an official model (an id official_models gave): model.py becomes every part of that\nmodel (not the set's whole file) as an m.add_raw line in the original's steps, parts it can't place left as\ncomments, with a COLORS map to recolor it and its credit, which also goes\ninto emmet.toml, CARD.md, and every export. The old model.py is saved as a version first. Then adapt it:\nrecolor, remove what the subject doesn't have, and add what it does.",
   "input": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {

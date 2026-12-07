@@ -240,6 +240,10 @@ fn own_parts_run_check_and_export() {
     run(&dir);
     let c = check(&dir);
     assert!(c["counts"].get("unknown_part").is_none(), "{c}");
+    let (v, code) = official(&["export", "--format", "lpub3d"], Some(&dir), false, None);
+    assert_eq!(code, 0, "{v}");
+    let lpub = std::fs::read_to_string(v["data"]["path"].as_str().unwrap()).unwrap();
+    assert!(lpub.contains("0 FILE 3816bp8a.dat"), "the LPub3D .mpd carries them too");
     let (v, code) = official(&["export", "--format", "mpd"], Some(&dir), false, None);
     assert_eq!(code, 0, "{v}");
     assert_eq!(v["data"]["own_parts"], serde_json::json!(["3816bp8a", "3817bp8a"]));
@@ -388,14 +392,6 @@ fn search_finds_the_closest_and_checks_its_values() {
     assert_eq!(models.len(), 5);
     assert!(models.iter().any(|m| m["id"] == CAR), "{v}");
     assert!(models.iter().all(|m| m["kind"] == "vehicle" && m["missing_parts"] == 0));
-    let years: Vec<u64> = models.iter().map(|m| m["year"].as_u64().unwrap()).collect();
-    assert!(
-        models[0]["score"].as_f64().unwrap()
-            >= 0.85 * models.iter().map(|m| m["score"].as_f64().unwrap()).fold(0.0, f64::max)
-    );
-    assert!(
-        years.windows(2).take(1).all(|w| w[0] >= w[1]) || models[1]["score"].as_f64() < models[0]["score"].as_f64()
-    );
 
     let (v, _) = official(
         &["official", "search", "police", "car", "--width", "6", "--length", "14"],
@@ -504,7 +500,8 @@ fn downloads_once_and_checks_the_file() {
     let (v, code) = official_in(&data, &["official", "start", CAR], Some(&dir), false, Some(&url));
     assert_eq!(code, 0, "{v}");
     assert_eq!(hits.load(Ordering::SeqCst), 1);
-    let file = data.join("official/models/db901fbecf98a6ae669259e255e555c3b4f01047718f09b72ea247c9d4c3cd68.mpd");
+    let sha = emmet_it::sha256(&std::fs::read(fixture("official/4436-1.mpd")).unwrap());
+    let file = data.join(format!("official/models/{sha}.mpd"));
     assert!(file.is_file());
     assert!(!dir.join("4436-1.mpd").exists());
     let (v, code) = official_in(&data, &["official", "start", CAR], Some(&dir), false, Some(&url));
@@ -541,9 +538,15 @@ fn downloads_once_and_checks_the_file() {
     );
     assert_eq!(code, 0, "{v}");
     let render = v["data"]["models"][0]["render"].as_str().expect("a render path");
-    assert!(
-        Path::new(render).starts_with(data.join("official/renders")) || render.contains("official"),
-        "{render}"
+    let cat = emmet_core::official::catalog().unwrap();
+    let id = cat
+        .get(v["data"]["models"][0]["id"].as_str().unwrap())
+        .unwrap()
+        .1
+        .model_id;
+    assert_eq!(
+        Path::new(render),
+        std::path::absolute(data.join(format!("official/renders/{id}.png"))).unwrap()
     );
     let before = hits.load(Ordering::SeqCst);
     official_in(
@@ -554,4 +557,127 @@ fn downloads_once_and_checks_the_file() {
         Some(&url),
     );
     assert_eq!(hits.load(Ordering::SeqCst), before, "renders are fetched once");
+}
+
+/// D-62's order, on a catalog made for it: among close matches the newest first, then the rest by score; a size asked
+/// for counts; and `runnable` leaves out a model with parts nowhere.
+#[test]
+fn search_puts_the_newest_close_match_first() {
+    let entry = |set: &str, year: u16, words: &[&str], footprint: [f64; 3], missing: usize| {
+        serde_json::json!({
+            "set": set, "set_name": set, "theme": "City", "year": year, "model_id": 1, "file": format!("{set}.mpd"),
+            "sha256": "x", "submodels": [format!("{set} - car.ldr")], "kind": "vehicle", "words": words, "parts": 60,
+            "main_parts": false, "own_parts": 0, "missing_parts": missing, "footprint": footprint,
+            "exposed_per_100": 0, "shaping": 0.5, "basic": 0, "newer": null, "author": "A Builder", "license": "CC BY 4.0",
+        })
+    };
+    let catalog = serde_json::json!([
+        entry("1-1", 2010, &["police", "car"], [6.0, 14.0, 6.0], 0),
+        entry("2-1", 2016, &["police", "car"], [6.0, 14.0, 6.0], 0),
+        entry("3-1", 2014, &["police", "car"], [6.0, 14.0, 6.0], 0),
+        entry("4-1", 2020, &["police", "boat"], [8.0, 30.0, 6.0], 0),
+        entry("5-1", 2021, &["police", "car"], [6.0, 14.0, 6.0], 3),
+    ]);
+    let path = temp_dir("official-order").join("catalog.json");
+    std::fs::write(&path, catalog.to_string()).unwrap();
+    let search = |args: &[&str]| {
+        let mut cmd = emmet();
+        cmd.arg("--json")
+            .arg("--data-dir")
+            .arg(official_data())
+            .args(["official", "search"])
+            .args(args);
+        cmd.env("EMMET_OFFICIAL_CATALOG", &path)
+            .env("EMMET_OMR_URL", "http://127.0.0.1:9/omr");
+        let (v, code) = envelope(&cmd.output().unwrap());
+        assert_eq!(code, 0, "{v}");
+        v["data"]["models"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|m| m["set"].as_str().unwrap().to_string())
+            .collect::<Vec<_>>()
+    };
+    // The cars match both words: close, newest first. The boat matches one: after them. 5-1 has parts nowhere.
+    assert_eq!(search(&["police", "car"]), ["2-1", "3-1", "1-1", "4-1"]);
+    assert_eq!(search(&["police", "car", "--all", "--limit", "2"]), ["5-1", "2-1"]);
+    // Asked for the boat's size, its 30-stud length outweighs the cars' match.
+    assert_eq!(search(&["police", "--width", "8", "--length", "30"])[0], "4-1");
+}
+
+/// D-63: own.json keeps every record when two starts install at once, gets back a record a stopped install lost, and
+/// an own part another model installed with other content is kept and reported.
+#[test]
+fn own_parts_are_recorded_and_kept() {
+    let data = temp_dir("official-own-json").join("data");
+    std::fs::create_dir_all(&data).unwrap();
+    emmet_it::install_library(&data);
+    seed_official(&data, "10297-1-trimmed.mpd", &[]);
+    let start = |data: PathBuf, n: usize| {
+        let dir = temp_dir("official-own-json").join(format!("p{n}"));
+        let out = emmet()
+            .arg("--data-dir")
+            .arg(&data)
+            .arg("new")
+            .arg(&dir)
+            .output()
+            .unwrap();
+        assert!(out.status.success());
+        official_in(&data, &["official", "start", HOTEL], Some(&dir), true, None)
+    };
+    let threads: Vec<_> = (0..2)
+        .map(|n| {
+            let data = data.clone();
+            std::thread::spawn(move || start(data, n))
+        })
+        .collect();
+    for t in threads {
+        let (v, code) = t.join().unwrap();
+        assert_eq!(code, 0, "{v}");
+    }
+    let list = data.join("own-parts/own.json");
+    let records = |path: &Path| -> Value { serde_json::from_str(&std::fs::read_to_string(path).unwrap()).unwrap() };
+    for part in ["parts/3816bp8a.dat", "parts/3817bp8a.dat"] {
+        assert_eq!(records(&list)[part]["author"], "Philippe Hurbain [Philo]", "{part}");
+    }
+    assert!(!data.join("own-parts/.lock").exists());
+
+    std::fs::remove_file(&list).unwrap();
+    let (v, code) = start(data.clone(), 2);
+    assert_eq!(code, 0, "{v}");
+    assert_eq!(
+        records(&list)["parts/3816bp8a.dat"]["from"],
+        "10297-1/10297-1-trimmed.mpd"
+    );
+
+    let legs = data.join("own-parts/parts/3816bp8a.dat");
+    std::fs::write(&legs, "0 Another model's 3816bp8a\n").unwrap();
+    let (v, code) = start(data.clone(), 3);
+    assert_eq!(code, 0, "{v}");
+    assert_eq!(v["data"]["kept"], serde_json::json!(["3816bp8a"]));
+    assert_eq!(std::fs::read_to_string(&legs).unwrap(), "0 Another model's 3816bp8a\n");
+}
+
+/// leftover_part on a project that didn't start from an official model finds nothing and notes nothing, and one whose
+/// original can't be read says the rule didn't run instead of passing for clean.
+#[test]
+fn leftover_part_says_when_it_cannot_run() {
+    seed();
+    let plain = emmet_it::project_for("dsl-v1", official_data());
+    let c = check(&plain);
+    assert!(
+        c["counts"].get("leftover_part").is_none() && c.get("notes").is_none(),
+        "{c}"
+    );
+
+    let (dir, _) = started("official-no-original", TRUCK, false);
+    let toml = std::fs::read_to_string(dir.join("emmet.toml")).unwrap();
+    let toml = toml.replace("model = \"60054-1/60054 - car.ldr\"", "model = \"9999-1/gone.ldr\"");
+    std::fs::write(dir.join("emmet.toml"), toml).unwrap();
+    let c = check(&dir);
+    let notes = c["notes"].as_array().expect("a note");
+    assert!(
+        notes[0].as_str().unwrap().starts_with("leftover_part didn't run:"),
+        "{c}"
+    );
 }

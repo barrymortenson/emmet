@@ -5,7 +5,9 @@ catalog's tests (session E6, D-61; ADR 0003) and for starting a project from an 
 keeps its header, author, and license line, and all but one are unmodified: `10297-1-trimmed.mpd` is the Boutique
 Hotel's file cut down to two of its models (the bow window and the barista) and the parts the file carries for them,
 with a comment line in its main model saying so. `catalog.json` lists the trimmed file for the tests (with its own
-sha256), with the 4436-1 and 60054-1 entries copied from `data/official/catalog.json`. The parts they use are in `tests/fixtures/ldraw-mini/`. The catalog's other fixtures are the OMR fixtures in
+sha256), with the 4436-1 and 60054-1 entries copied from `data/official/catalog.json`.
+
+The parts the files use are in `tests/fixtures/ldraw-mini/`. The catalog's other fixtures are the OMR fixtures in
 `tests/fixtures/omr/`.
 
 | File | Model | Author | License | Source | sha256 |

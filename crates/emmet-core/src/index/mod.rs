@@ -521,7 +521,7 @@ pub fn build(data: &DataDir) -> Result<usize> {
     conn.execute_batch(DDL).map_err(db)?;
     let tx = conn.transaction().map_err(db)?;
     {
-        insert_parts(&tx, &rows)?;
+        insert_parts(&tx, &rows, false)?;
         let mut ins = tx
             .prepare("INSERT INTO colors(code, name, rgb, edge_rgb, finish, aliases) VALUES (?, ?, ?, ?, ?, ?)")
             .map_err(db)?;
@@ -554,12 +554,15 @@ pub fn build(data: &DataDir) -> Result<usize> {
     Ok(rows.len())
 }
 
-fn insert_parts(tx: &rusqlite::Transaction, rows: &[Row]) -> Result<()> {
+/// Inserts the rows; `replace` lets a row take the place of one with its id (own parts added again), which a fresh
+/// build never needs, so there a repeated id is an error.
+fn insert_parts(tx: &rusqlite::Transaction, rows: &[Row], replace: bool) -> Result<()> {
+    let verb = if replace { "INSERT OR REPLACE" } else { "INSERT" };
     let mut ins = tx
-        .prepare(
-            "INSERT OR REPLACE INTO parts(id, name, category, keywords, size_x, size_y, size_z, studs_top, flags,
-             alias_of, body_box, file_rel) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?)",
-        )
+        .prepare(&format!(
+            "{verb} INTO parts(id, name, category, keywords, size_x, size_y, size_z, studs_top, flags,
+             alias_of, body_box, file_rel) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?)"
+        ))
         .map_err(db)?;
     for r in rows {
         let size = r.body.as_ref().map(Size::of);
@@ -603,7 +606,7 @@ pub fn add_own(data: &DataDir, names: &[String]) -> Result<usize> {
     let mut conn = Connection::open(&path).map_err(db)?;
     conn.busy_timeout(std::time::Duration::from_secs(10)).map_err(db)?;
     let tx = conn.transaction().map_err(db)?;
-    insert_parts(&tx, &rows)?;
+    insert_parts(&tx, &rows, true)?;
     tx.execute_batch("INSERT INTO parts_fts(parts_fts) VALUES ('rebuild');")
         .map_err(db)?;
     tx.commit().map_err(db)?;

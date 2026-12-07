@@ -72,11 +72,12 @@ impl Entry {
         }
     }
 
-    pub fn credit(&self) -> Credit {
+    /// The model's credit, `id` being its id in the catalog.
+    pub fn credit(&self, id: &str) -> Credit {
         Credit {
             set: self.set.clone(),
             name: self.set_name.clone(),
-            model: String::new(),
+            model: id.to_string(),
             file: self.file.clone(),
             author: self.author.clone(),
             license: self.license.clone(),
@@ -305,7 +306,7 @@ pub fn search(q: &Query) -> Result<Vec<Found>> {
             height: e.footprint[2],
             own_parts: e.own_parts,
             missing_parts: e.missing_parts,
-            credit: e.credit().line(),
+            credit: e.credit(id).line(),
             score: (score * 1000.0).round() / 1000.0,
             render: None,
         });
@@ -353,11 +354,26 @@ pub fn find(data: &DataDir, q: &Query, renders: bool) -> Result<Officials> {
         );
     }
     if renders {
+        let mut unreachable = false;
         for f in &mut models {
             let Some((_, e)) = cat.get(&f.id) else { continue };
+            if unreachable {
+                if let Some(p) = cached_render(data, e) {
+                    f.render = Some(p.display().to_string());
+                }
+                continue;
+            }
             match fetch_render(data, e) {
                 Ok(p) => f.render = Some(p.display().to_string()),
-                Err(err) => notes.push(format!("No render for {}: {}", f.id, err.message)),
+                // The OMR can't be reached: say so once, and show only the renders already fetched.
+                Err(Fetch::Unreachable(err)) => {
+                    unreachable = true;
+                    notes.push(format!(
+                        "No renders: {} The models are listed without them.",
+                        err.message
+                    ));
+                }
+                Err(Fetch::Failed(err)) => notes.push(format!("No render for {}: {}", f.id, err.message)),
             }
         }
     }
@@ -386,30 +402,51 @@ fn base() -> String {
     std::env::var("EMMET_OMR_URL").unwrap_or_else(|_| OMR.to_string())
 }
 
-fn get(url: &str) -> Result<Vec<u8>> {
+/// Why a download failed: the OMR couldn't be reached at all, or it answered with something else.
+enum Fetch {
+    Unreachable(Error),
+    Failed(Error),
+}
+
+impl Fetch {
+    fn error(self) -> Error {
+        match self {
+            Fetch::Unreachable(e) | Fetch::Failed(e) => e,
+        }
+    }
+}
+
+fn get(url: &str) -> std::result::Result<Vec<u8>, Fetch> {
     if !crate::library::allowed_url(url) {
-        return Err(Error::new(
+        return Err(Fetch::Failed(Error::new(
             ErrorCode::IoError,
             format!("Refusing to download over plain HTTP: {url}"),
             "Use an https:// URL.",
-        ));
+        )));
     }
-    let fail = |e: String| {
+    let fail = |e: String, hint: &str| {
         Error::new(
             ErrorCode::IoError,
-            format!("The download from {url} failed: {e}"),
-            "Check the internet connection and try again.",
+            format!("The download from {url} failed: {e}."),
+            hint,
         )
     };
-    let mut resp = crate::library::agent()
-        .get(url)
-        .call()
-        .map_err(|e| fail(e.to_string()))?;
+    let offline = "Check the internet connection and try again.";
+    let mut resp = match crate::library::agent().get(url).call() {
+        Ok(r) => r,
+        Err(ureq::Error::StatusCode(code)) => {
+            return Err(Fetch::Failed(fail(
+                format!("the OMR answered {code}"),
+                "The OMR may have moved or removed the file; pick another model.",
+            )));
+        }
+        Err(e) => return Err(Fetch::Unreachable(fail(e.to_string(), offline))),
+    };
     resp.body_mut()
         .with_config()
         .limit(64 << 20)
         .read_to_vec()
-        .map_err(|e| fail(e.to_string()))
+        .map_err(|e| Fetch::Unreachable(fail(e.to_string(), offline)))
 }
 
 /// Where a model's file goes in the data folder: by its sha256, so a changed file is a new one.
@@ -424,7 +461,7 @@ pub fn fetch_model(data: &DataDir, e: &Entry) -> Result<PathBuf> {
         return Ok(path);
     }
     let url = format!("{}/{}/{}", base(), e.model_id, encode(&e.file));
-    let body = get(&url)?;
+    let body = get(&url).map_err(Fetch::error)?;
     if fsx::sha256_hex(&body) != e.sha256 {
         return Err(Error::new(
             ErrorCode::IoError,
@@ -439,9 +476,17 @@ pub fn fetch_model(data: &DataDir, e: &Entry) -> Result<PathBuf> {
     Ok(path)
 }
 
+fn render_path(data: &DataDir, e: &Entry) -> PathBuf {
+    data.official().join("renders").join(format!("{}.png", e.model_id))
+}
+
+fn cached_render(data: &DataDir, e: &Entry) -> Option<PathBuf> {
+    Some(render_path(data, e)).filter(|p| p.is_file())
+}
+
 /// The OMR's render of the model's file, downloaded on first use into `official/renders/`.
-pub fn fetch_render(data: &DataDir, e: &Entry) -> Result<PathBuf> {
-    let path = data.official().join("renders").join(format!("{}.png", e.model_id));
+fn fetch_render(data: &DataDir, e: &Entry) -> std::result::Result<PathBuf, Fetch> {
+    let path = render_path(data, e);
     if path.is_file() {
         return Ok(path);
     }
@@ -449,13 +494,13 @@ pub fn fetch_render(data: &DataDir, e: &Entry) -> Result<PathBuf> {
     let url = format!("{}/{}/{}.png", base(), e.model_id, encode(stem));
     let body = get(&url)?;
     if !body.starts_with(b"\x89PNG\r\n\x1a\n") {
-        return Err(Error::new(
+        return Err(Fetch::Failed(Error::new(
             ErrorCode::IoError,
             format!("{url} didn't return a PNG."),
             "The render is only for looking; start_from works without it.",
-        ));
+        )));
     }
-    write_atomic(&path, &body)?;
+    write_atomic(&path, &body).map_err(Fetch::Failed)?;
     Ok(path)
 }
 
@@ -603,6 +648,7 @@ fn install_own(data: &DataDir, e: &Entry, files: &[OwnFile]) -> Result<Vec<Strin
         return Ok(Vec::new());
     }
     let own = data.own_parts();
+    let _lock = OwnLock::take(&own)?;
     let list = own.join("own.json");
     let mut records: BTreeMap<String, OwnRecord> = match std::fs::read_to_string(&list) {
         Ok(t) => serde_json::from_str(&t).map_err(|err| {
@@ -623,22 +669,21 @@ fn install_own(data: &DataDir, e: &Entry, files: &[OwnFile]) -> Result<Vec<Strin
         }
         let path = own.join(&rel);
         let sha = fsx::sha256_hex(f.text.as_bytes());
-        if path.is_file() {
-            if fsx::sha256_file(&path)? != sha {
-                kept.push(f.target.trim_end_matches(".dat").to_string());
-            }
+        if path.is_file() && fsx::sha256_file(&path)? != sha {
+            kept.push(f.target.trim_end_matches(".dat").to_string());
             continue;
         }
-        write_atomic(&path, f.text.as_bytes())?;
-        records.insert(
-            rel,
-            OwnRecord {
-                sha256: sha,
-                from: format!("{}/{}", e.set, e.file),
-                author: e.author.clone(),
-                license: e.license.clone(),
-            },
-        );
+        if !path.is_file() {
+            write_atomic(&path, f.text.as_bytes())?;
+        }
+        // A file already there with this content keeps its record, or gets one if a stopped install lost it: the
+        // record is the part's credit.
+        records.entry(rel).or_insert_with(|| OwnRecord {
+            sha256: sha,
+            from: format!("{}/{}", e.set, e.file),
+            author: e.author.clone(),
+            license: e.license.clone(),
+        });
     }
     let json = serde_json::to_string_pretty(&records).expect("own.json");
     write_atomic(&list, json.as_bytes())?;
@@ -647,8 +692,57 @@ fn install_own(data: &DataDir, e: &Entry, files: &[OwnFile]) -> Result<Vec<Strin
         .filter(|f| f.dir == "parts" && !f.target.contains('/'))
         .map(|f| f.target.clone())
         .collect();
-    crate::index::add_own(data, &parts)?;
+    let added = crate::index::add_own(data, &parts)?;
+    if added != parts.len() {
+        return Err(Error::internal(format!(
+            "the parts index took {added} of the {} own parts installed ({})",
+            parts.len(),
+            parts.join(", ")
+        )));
+    }
     Ok(kept)
+}
+
+/// The own parts folder's lock, held while own.json is read, changed, and written, so two starts at once don't lose
+/// each other's records. A lock older than a minute is from a process that stopped, and is taken over.
+struct OwnLock(PathBuf);
+
+impl OwnLock {
+    fn take(own: &Path) -> Result<Self> {
+        std::fs::create_dir_all(own).map_err(|e| Error::io(own, e))?;
+        let path = own.join(".lock");
+        let started = std::time::Instant::now();
+        loop {
+            match std::fs::OpenOptions::new().write(true).create_new(true).open(&path) {
+                Ok(_) => return Ok(Self(path)),
+                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
+                    let stale = std::fs::metadata(&path)
+                        .and_then(|m| m.modified())
+                        .ok()
+                        .and_then(|t| t.elapsed().ok())
+                        .is_some_and(|age| age > std::time::Duration::from_secs(60));
+                    if stale {
+                        let _ = std::fs::remove_file(&path);
+                    } else if started.elapsed() > std::time::Duration::from_secs(30) {
+                        return Err(Error::new(
+                            ErrorCode::IoError,
+                            format!("{} is held by another start_from.", path.display()),
+                            "Try again when it's done.",
+                        ));
+                    } else {
+                        std::thread::sleep(std::time::Duration::from_millis(50));
+                    }
+                }
+                Err(e) => return Err(Error::io(&path, e)),
+            }
+        }
+    }
+}
+
+impl Drop for OwnLock {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.0);
+    }
 }
 
 /// The original's parts, in its steps, as the walk finds them.
@@ -833,34 +927,52 @@ fn walk(
     Ok((w.steps, w.rows))
 }
 
-/// Every part of the official model's file, in the frame `start_from` writes model.py in: for the validator's
-/// `leftover_part`, which compares the adapted model with it. The whole file, not only the model started from, since
-/// a model's clips can hold what its set places beside it (60054's car holds the set's wrench and mallet). None when
-/// the project didn't start from an official model, or its file isn't in the data folder.
-pub fn original(data: &DataDir, project: &Project) -> Option<Vec<Placement>> {
-    let credit = project.config.credit.first()?;
-    let (_, e) = catalog().ok()?.get(&credit.model)?;
-    let text = std::fs::read(model_path(data, e)).ok()?;
-    let text = String::from_utf8_lossy(&text);
-    let doc = ldraw::parse(&text).ok()?;
+/// Every part of the official model's file the project started from, in LDraw's frame (LDU, -Y up) as model.py
+/// places them: for the validator's `leftover_part`, which compares the adapted model with it. The whole file, not
+/// only the model started from, since a model's clips can hold what its set places beside it (60054's car holds the
+/// set's spanner and mallet). Parts the walk can't place are left out. The file is downloaded again when the data
+/// folder lacks it (a project moved to another computer). None when the project didn't start from an official model;
+/// an error when it did and the original can't be read.
+pub fn original(data: &DataDir, project: &Project) -> Result<Option<Vec<Placement>>> {
+    let Some(credit) = project.config.credit() else {
+        return Ok(None);
+    };
+    let Some((_, e)) = catalog()?.get(&credit.model) else {
+        return Err(Error::new(
+            ErrorCode::ParamInvalid,
+            format!(
+                "emmet.toml's credit names {:?}, which isn't in this Emmet's official catalog.",
+                credit.model
+            ),
+            "Start from the model again, or remove the [[credit]] if the model isn't from it any more.",
+        ));
+    };
+    let path = fetch_model(data, e)?;
+    let bytes = std::fs::read(&path).map_err(|err| Error::io(&path, err))?;
+    let text = String::from_utf8_lossy(&bytes);
+    let doc = ldraw::parse(&text).map_err(|err| Error::internal(format!("{} doesn't read as LDraw: {err}", e.file)))?;
     let lib = LibFiles::probe_data(data);
     let (rename, _) = own_files(&text, &e.set, &lib);
+    // The whole file: every submodel the main model places, and its own parts.
     let mut all = e.clone();
     all.main_parts = Some(true);
     all.submodels = doc
         .files
-        .first()?
-        .lines
-        .iter()
-        .filter_map(|l| match l {
-            Line::Sub { file, .. } if !normalize_ref(file).ends_with(".dat") && doc.file(file).is_some() => {
-                Some(file.clone())
-            }
-            _ => None,
+        .first()
+        .map(|f| {
+            f.lines
+                .iter()
+                .filter_map(|l| match l {
+                    Line::Sub { file, .. } if !normalize_ref(file).ends_with(".dat") && doc.file(file).is_some() => {
+                        Some(file.clone())
+                    }
+                    _ => None,
+                })
+                .collect()
         })
-        .collect();
-    let (_, rows) = walk(&doc, &all, &lib, &rename).ok()?;
-    Some(
+        .unwrap_or_default();
+    let (_, rows) = walk(&doc, &all, &lib, &rename)?;
+    Ok(Some(
         rows.iter()
             .filter(|r| r.why.is_none())
             .enumerate()
@@ -875,7 +987,7 @@ pub fn original(data: &DataDir, project: &Project) -> Option<Vec<Placement>> {
                 src: String::new(),
             })
             .collect(),
-    )
+    ))
 }
 
 /// A Python string literal.
@@ -890,8 +1002,7 @@ fn doc_text(s: &str) -> String {
 
 /// model.py for the walked model.
 fn model_py(e: &Entry, id: &str, steps: &[String], rows: &[Row], names: &HashMap<u32, String>) -> String {
-    let mut credit = e.credit();
-    credit.model = id.to_string();
+    let credit = e.credit(id);
     let spdx = match credit.license.to_lowercase() {
         l if l.contains("4.0") => "# SPDX-License-Identifier: CC-BY-4.0\n",
         l if l.contains("2.0") => "# SPDX-License-Identifier: CC-BY-2.0\n",
@@ -949,7 +1060,8 @@ fn model_py(e: &Entry, id: &str, steps: &[String], rows: &[Row], names: &HashMap
     out
 }
 
-/// Writes the credit into CARD.md: a `## Credit` section, replacing one that's there, else before the design notes.
+/// Writes the credit into CARD.md: a `## Credit` section, replacing one that's there, else before the first of
+/// `## Design notes`, `## Don't`, and the auto block, else at the end.
 pub fn card_credit(card: &str, credit: &Credit) -> String {
     let section = format!("## Credit\n\n{}\n\n", credit.card_line());
     if let Some(start) = card.find("## Credit\n") {
@@ -1010,8 +1122,7 @@ pub fn start_from(data: &DataDir, project: &mut Project, id: &str) -> Result<Sta
         None
     };
     write_atomic(&project.root.join("model.py"), text.as_bytes())?;
-    let mut credit = e.credit();
-    credit.model = id.to_string();
+    let credit = e.credit(id);
     project.config.credit = vec![credit.clone()];
     project.write_config()?;
     let card_path = project.root.join("CARD.md");

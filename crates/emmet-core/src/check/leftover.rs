@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //! leftover_part (session E7): in a model adapted from an official one, a part still where the original had it whose
-//! clip, bar, pin, finger, or turntable joint held a part the model no longer has, and which now holds nothing there:
+//! holding joint (a clip, hinge fingers, a generic connector, a pin, axle, or bar in a hole, or any joint of a
+//! turntable) held a part the model no longer has, and which now holds nothing there:
 //! a clip with nothing in it, a turntable with nothing on it ("random pieces", Barry on the first adaptation).
 //!
 //! The original's placements are every part of the official model's file (`Options::original`), not only the model the

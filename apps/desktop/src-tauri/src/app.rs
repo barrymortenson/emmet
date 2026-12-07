@@ -682,7 +682,7 @@ fn annotate(data: &DataDir, root: &Path, scene: &mut Scene) {
         },
     });
     let names = emmet_core::bom::ColorNames::preferred(data);
-    let credit = project.config.credit.first().map(|c| c.line());
+    let credit = project.config.credit().map(|c| c.line());
     scene.bom = Some(match emmet_core::ops::bom_build(data, &project, names) {
         Ok(b) => Bom {
             credit,

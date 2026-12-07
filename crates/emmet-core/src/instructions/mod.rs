@@ -275,7 +275,7 @@ pub fn write(
     }
     check(jobs, drawn)?;
     let bom = crate::ops::bom_build(data, project, crate::bom::ColorNames::preferred(data))?;
-    let credit = project.config.credit.first().map(|c| c.card_line());
+    let credit = project.config.credit().map(|c| c.card_line());
     let book = book(
         &Sources {
             title: &project.config.name,
