@@ -295,7 +295,18 @@ window.EMMET_STATUS = {
       ],
       note: "783 listed models (23%) use parts the library lacks, mostly the newest sets (8 of 12 Speed Champions, 16 of 36 Modular Buildings): E7 has to support a model's own parts for D-62's newest-first to reach them. The pickup has no close model: E8's path that builds from scratch."
     },
-    "E7": { status: "review", pr: 81, branch: "bmortenson/se7-start-official", started: "2026-12-06" },
+    "E7": {
+      status: "done", pr: 81, branch: "bmortenson/se7-start-official", started: "2026-12-06",
+      evidence: [
+        "official_models and start_from through MCP on both agents: agent_claude::official_start_replays, agent_codex::official_start_replays, mcp::official_tools",
+        "model.py placements match the original's on 4436-1, 60054-1, and a trimmed 10297-1: official::start_from_matches_the_original; recoloring is one edit: official::recolor_is_one_edit",
+        "The credit in emmet.toml, CARD.md, model.py, .ldr, .mpd, LPub3D, the instructions' last page, and the Parts tab: official::the_credit_reaches_card_and_every_export, the_credit_goes_on_the_last_page",
+        "leftover_part on the 60054 pickup (the clips that held the set's spanner and mallet) and none on the originals: official::leftover_part_on_the_pickup_adaptation, official::no_leftover_part_on_the_originals",
+        "A model's own parts (D-63) start, run, check, render, and export: official::own_parts_run_check_and_export, official::own_parts_render, official::own_parts_are_recorded_and_kept, paths::the_library_protocol_serves_own_parts_after_the_library",
+        "PR #81's ci check green on macOS and Windows, E2E included"
+      ],
+      note: "With own parts counted apart, 98 of 3,396 catalog models still have parts nowhere (were 783); all 12 Speed Champions and 35 of 36 Modular Buildings can be started from. official_models returns one image per model, not one combined image (no PNG decoder without a new dependency)."
+    },
     "E8": { status: "todo" },
     "E9": { status: "todo" },
     "E10": { status: "todo", note: "Was 6C, then E6; moved after E9 by D-61 (2026-12-06), its content, steps (H-28, H-29), and sources (D-54) unchanged." },
