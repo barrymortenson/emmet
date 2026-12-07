@@ -307,7 +307,15 @@ window.EMMET_STATUS = {
       ],
       note: "With own parts counted apart, 98 of 3,396 catalog models still have parts nowhere (were 783); all 12 Speed Champions and 35 of 36 Modular Buildings can be started from. official_models returns one image per model, not one combined image (no PNG decoder without a new dependency)."
     },
-    "E8": { status: "review", pr: 82, branch: "bmortenson/se8-adapt-official", started: "2026-12-07" },
+    "E8": {
+      status: "done", pr: 82, branch: "bmortenson/se8-adapt-official", started: "2026-12-07",
+      evidence: [
+        "The doctrine's Adapt, don't invent (before the loop) and the vehicles, town, and modern guides lead with official_models and start_from: guides::the_doctrine_and_the_guides_start_from_an_official_model, guides::every_technique_a_guide_names_exists, mcp::rules_and_api_return_the_doctrine_and_the_dsl",
+        "No style warning on official vehicles as designed (D-64): official::official_vehicles_as_designed_get_no_style_warning, style::a_beginners_truck_gets_basic_parts, style::basic_parts_goes_with_its_cause, style::tests::basic_parts_passes_a_share_at_the_bar; style-sweep over the OMR: 0 of 311 vehicles from 2010 on warn (was 126), 0 of the 72 current figure-scale ones (was 65)",
+        "PR #82's ci check green on macOS and Windows, E2E included"
+      ],
+      note: "D-64 (Barry 2026-12-07): basic_parts warns over a 46 % plain share; exposed_studs and out_of_class are measures only. Leaving props out of the footprint was built and dropped (no rule left to serve, 1,540 catalog footprints changed). The doctrine is 282 lines (was 272)."
+    },
     "E9": { status: "todo" },
     "E10": { status: "todo", note: "Was 6C, then E6; moved after E9 by D-61 (2026-12-06), its content, steps (H-28, H-29), and sources (D-54) unchanged." },
     "6A": { status: "todo" },
