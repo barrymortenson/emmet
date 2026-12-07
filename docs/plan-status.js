@@ -295,7 +295,7 @@ window.EMMET_STATUS = {
       ],
       note: "783 listed models (23%) use parts the library lacks, mostly the newest sets (8 of 12 Speed Champions, 16 of 36 Modular Buildings): E7 has to support a model's own parts for D-62's newest-first to reach them. The pickup has no close model: E8's path that builds from scratch."
     },
-    "E7": { status: "in-progress", branch: "bmortenson/se7-start-official", started: "2026-12-06" },
+    "E7": { status: "review", pr: 81, branch: "bmortenson/se7-start-official", started: "2026-12-06" },
     "E8": { status: "todo" },
     "E9": { status: "todo" },
     "E10": { status: "todo", note: "Was 6C, then E6; moved after E9 by D-61 (2026-12-06), its content, steps (H-28, H-29), and sources (D-54) unchanged." },
