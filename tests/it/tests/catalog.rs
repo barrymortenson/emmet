@@ -201,7 +201,8 @@ fn floors_that_stand_on_each_other_are_one_model() {
 }
 
 /// A part the library lacks is counted once a placement: one the file marks as a part (placed as a part), and one it
-/// carries unmarked inside a submodel (flattened, so counted from the file's structure), each on its own model.
+/// carries unmarked inside a submodel (flattened, so counted from the file's structure), each on its own model, as
+/// the file's own; and a part neither has, as missing (E7, D-63).
 #[test]
 fn a_part_the_library_lacks_is_counted_once() {
     let text = "0 FILE main.ldr\n0 Main\n0 !LICENSE Licensed under CC BY 4.0 : see CAreadme.txt\n\
@@ -210,16 +211,17 @@ fn a_part_the_library_lacks_is_counted_once() {
                 1 4 0 -24 0 1 0 0 0 1 0 0 0 1 1-1 - marked.dat\n\
                 0 FILE gate.ldr\n0 Gate\n1 4 0 0 0 1 0 0 0 1 0 0 0 1 3004.dat\n\
                 1 4 0 -24 0 1 0 0 0 1 0 0 0 1 1-1 - plain.dat\n\
+                1 4 0 -48 0 1 0 0 0 1 0 0 0 1 99999x.dat\n\
                 0 FILE 1-1 - marked.dat\n0 A newer part\n0 !LDRAW_ORG Unofficial_Part\n3 16 0 0 0 20 0 0 0 0 20\n\
                 0 FILE 1-1 - plain.dat\n0 Another\n3 16 0 0 0 20 0 0 0 0 20\n\
                 1 16 0 0 0 1 0 0 0 1 0 0 0 1 4-4edge.dat\n";
     let (index, lib, pack) = open(shared_data_with_parts());
     let entries = catalog::entries(&index, &lib, pack.as_ref(), &set("Wall"), &file(), text).unwrap();
-    let missing: Vec<(String, usize)> = entries
+    let counts: Vec<(String, usize, usize)> = entries
         .iter()
-        .map(|e| (e.submodels.join(" "), e.missing_parts))
+        .map(|e| (e.submodels.join(" "), e.own_parts, e.missing_parts))
         .collect();
-    assert_eq!(missing, [("gate.ldr".to_string(), 1), ("wall.ldr".to_string(), 1)]);
+    assert_eq!(counts, [("gate.ldr".to_string(), 1, 1), ("wall.ldr".to_string(), 1, 0)]);
 }
 
 /// Floors join through each other (a third on the second), and a vehicle parked inside a building's plan stays its

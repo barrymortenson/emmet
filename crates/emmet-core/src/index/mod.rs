@@ -442,11 +442,18 @@ fn row(lib: &LibFiles, m: &mut Measurer, reference: &str, path: &Path) -> Row {
     if header.kind.starts_with("Shortcut") {
         flags.push("shortcut");
     }
-    let file_rel = path
-        .strip_prefix(&lib.root)
-        .unwrap_or(path)
-        .to_string_lossy()
-        .replace('\\', "/");
+    // An own part (D-63) is `own:` and its path in the own parts folder; a library part, its path in the library.
+    let (base, mark) = match &lib.own {
+        Some(own) if lib.is_own(path) => (own.as_path(), "own:"),
+        _ => (lib.root.as_path(), ""),
+    };
+    let file_rel = format!(
+        "{mark}{}",
+        path.strip_prefix(base)
+            .unwrap_or(path)
+            .to_string_lossy()
+            .replace('\\', "/")
+    );
     Row {
         body: m.body_box(reference),
         id,
@@ -462,7 +469,8 @@ fn row(lib: &LibFiles, m: &mut Measurer, reference: &str, path: &Path) -> Row {
 pub fn build(data: &DataDir) -> Result<usize> {
     let info = crate::library::require(data)?;
     let root = data.ldraw();
-    let lib = LibFiles::scan(&root).map_err(|e| Error::io(&root, e))?;
+    let own = data.own_parts();
+    let lib = LibFiles::scan_with(&root, Some(&own)).map_err(|e| Error::io(&root, e))?;
     let parts = lib.parts();
     let threads = std::thread::available_parallelism().map_or(4, |n| n.get()).min(16);
     let chunk = parts.len().div_ceil(threads).max(1);
@@ -513,29 +521,7 @@ pub fn build(data: &DataDir) -> Result<usize> {
     conn.execute_batch(DDL).map_err(db)?;
     let tx = conn.transaction().map_err(db)?;
     {
-        let mut ins = tx
-            .prepare(
-                "INSERT INTO parts(id, name, category, keywords, size_x, size_y, size_z, studs_top, flags, alias_of,
-                 body_box, file_rel) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?)",
-            )
-            .map_err(db)?;
-        for r in &rows {
-            let size = r.body.as_ref().map(Size::of);
-            ins.execute(params![
-                r.id,
-                r.header.name,
-                r.header.category,
-                r.header.keywords.join(", "),
-                size.map(|s| s.x),
-                size.map(|s| s.y),
-                size.map(|s| s.z),
-                r.flags.join(","),
-                r.alias_of,
-                r.body.as_ref().map(box_to_blob),
-                r.file_rel,
-            ])
-            .map_err(db)?;
-        }
+        insert_parts(&tx, &rows)?;
         let mut ins = tx
             .prepare("INSERT INTO colors(code, name, rgb, edge_rgb, finish, aliases) VALUES (?, ?, ?, ?, ?, ?)")
             .map_err(db)?;
@@ -565,5 +551,61 @@ pub fn build(data: &DataDir) -> Result<usize> {
     conn.execute_batch("VACUUM;").map_err(db)?;
     drop(conn);
     crate::fsx::rename(&tmp, &final_path).map_err(|e| Error::io(&final_path, e))?;
+    Ok(rows.len())
+}
+
+fn insert_parts(tx: &rusqlite::Transaction, rows: &[Row]) -> Result<()> {
+    let mut ins = tx
+        .prepare(
+            "INSERT OR REPLACE INTO parts(id, name, category, keywords, size_x, size_y, size_z, studs_top, flags,
+             alias_of, body_box, file_rel) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?)",
+        )
+        .map_err(db)?;
+    for r in rows {
+        let size = r.body.as_ref().map(Size::of);
+        ins.execute(params![
+            r.id,
+            r.header.name,
+            r.header.category,
+            r.header.keywords.join(", "),
+            size.map(|s| s.x),
+            size.map(|s| s.y),
+            size.map(|s| s.z),
+            r.flags.join(","),
+            r.alias_of,
+            r.body.as_ref().map(box_to_blob),
+            r.file_rel,
+        ])
+        .map_err(db)?;
+    }
+    Ok(())
+}
+
+/// Adds own parts (D-63) to the index, by reference name (`12345.dat`), without rebuilding it: the rows a rebuild
+/// would give them, which it then keeps. A name the library has is the library's and isn't touched. Returns how many
+/// rows it wrote.
+pub fn add_own(data: &DataDir, names: &[String]) -> Result<usize> {
+    Index::ensure(data)?;
+    let lib = LibFiles::probe_data(data);
+    let mut m = Measurer::new(&lib);
+    let rows: Vec<Row> = names
+        .iter()
+        .filter_map(|n| {
+            let n = crate::ldraw::normalize_ref(n);
+            let path = lib.path(&n)?;
+            lib.is_own(&path).then(|| row(&lib, &mut m, &n, &path))
+        })
+        .collect();
+    if rows.is_empty() {
+        return Ok(0);
+    }
+    let path = data.index();
+    let mut conn = Connection::open(&path).map_err(db)?;
+    conn.busy_timeout(std::time::Duration::from_secs(10)).map_err(db)?;
+    let tx = conn.transaction().map_err(db)?;
+    insert_parts(&tx, &rows)?;
+    tx.execute_batch("INSERT INTO parts_fts(parts_fts) VALUES ('rebuild');")
+        .map_err(db)?;
+    tx.commit().map_err(db)?;
     Ok(rows.len())
 }

@@ -65,6 +65,33 @@ pub struct TechniqueArgs {
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+pub struct OfficialArgs {
+    /// What the subject is, in a few words: "police car", "fire station", "pickup truck".
+    pub words: String,
+    /// vehicle, building, or other.
+    #[serde(default)]
+    pub kind: Option<String>,
+    /// The width to aim for, in studs (a City car is 6 to 8).
+    #[serde(default)]
+    pub width: Option<f64>,
+    /// The length to aim for, in studs.
+    #[serde(default)]
+    pub length: Option<f64>,
+    /// How many models, 1 to 10 (default 5).
+    #[serde(default)]
+    pub limit: Option<usize>,
+    /// Only models whose every part the library or the model's own file has (default true).
+    #[serde(default)]
+    pub runnable: Option<bool>,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct StartFromArgs {
+    /// An id official_models gave, like "4436-1/4436 - Car.ldr".
+    pub model: String,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
 pub struct GuideArgs {
     /// A scale, style, or subject, like "micro", "blocky", or "vehicles"; leave it out for the guides for the
     /// project's build settings.
@@ -719,6 +746,61 @@ impl EmmetMcp {
         })
     }
 
+    /// The official LEGO models closest to the subject, from LDraw's Official Model Repository: each one's id for
+    /// start_from, set, year, part count, size, credit, and its render (one image each, in order). Newest first among
+    /// close matches. Look before you build: starting from an official model and adapting it beats inventing one.
+    #[tool(output_schema = schema_for_output::<Envelope<emmet_core::official::Officials>>())]
+    async fn official_models(&self, Parameters(args): Parameters<OfficialArgs>) -> CallToolResult {
+        let started = Instant::now();
+        let data = self.data.clone();
+        let q = emmet_core::official::Query {
+            words: args.words,
+            kind: args.kind,
+            width: args.width,
+            length: args.length,
+            limit: args.limit.unwrap_or(5),
+            runnable: args.runnable.unwrap_or(true),
+        };
+        let out = blocking(move || emmet_core::official::find(&data, &q, true), Err).await;
+        let images: Vec<String> = out
+            .as_ref()
+            .map(|o| {
+                o.models
+                    .iter()
+                    .filter_map(|m| m.render.as_ref())
+                    .filter_map(|p| std::fs::read(p).ok())
+                    .map(|b| emmet_core::base64::encode(&b))
+                    .collect()
+            })
+            .unwrap_or_default();
+        let mut call = result(started, out, RunMeta::default(), None, officials_text);
+        call.content
+            .extend(images.into_iter().map(|png| ContentBlock::image(png, "image/png")));
+        call
+    }
+
+    /// Start the project from an official model (an id official_models gave): model.py becomes every part of it as
+    /// an m.add_raw line in the original's steps, with a COLORS map to recolor it and its credit, which also goes
+    /// into emmet.toml, CARD.md, and every export. The old model.py is saved as a version first. Then adapt it:
+    /// recolor, remove what the subject doesn't have, and add what it does.
+    #[tool(output_schema = schema_for_output::<Envelope<emmet_core::official::Started>>())]
+    async fn start_from(&self, Parameters(args): Parameters<StartFromArgs>) -> CallToolResult {
+        let started = Instant::now();
+        let (data, me) = (self.data.clone(), self.clone());
+        let (out, root) = blocking(
+            move || match me.find_project() {
+                Ok(mut p) => {
+                    let root = Some(p.root.display().to_string());
+                    (emmet_core::official::start_from(&data, &mut p, &args.model), root)
+                }
+                Err(e) => (Err(e), None),
+            },
+            |e| (Err(e), None),
+        )
+        .await;
+        result(started, out, RunMeta::default(), root, started_text)
+    }
+
     /// The technique library: proven building blocks (gable roof, SNOT panel, window frame, track curve, …) that
     /// `m.use(name, …)` applies. With no name, the list; with a name, its doc, an example to copy, and its parts.
     #[tool(output_schema = schema_for_output::<Envelope<emmet_core::technique::Techniques>>())]
@@ -891,6 +973,87 @@ fn validate_text(c: &Checked) -> String {
     };
     lines.push(format!("{more}{next}"));
     lines.join("\n")
+}
+
+/// `official_models`' summary: one line a model, then any notes.
+pub fn officials_text(o: &emmet_core::official::Officials) -> String {
+    let n = |v: f64| emmet_core::ldraw::num((v * 10.0).round() / 10.0);
+    let mut lines: Vec<String> = o
+        .models
+        .iter()
+        .enumerate()
+        .map(|(i, m)| {
+            let own = if m.own_parts > 0 {
+                format!(", {} of its own parts", m.own_parts)
+            } else {
+                String::new()
+            };
+            format!(
+                "{}. {} {}: {} ({}, {}), {}, {} parts{own}, {} x {} studs. id: {:?}. {}",
+                i + 1,
+                m.set,
+                m.name,
+                m.model,
+                m.theme,
+                m.year,
+                m.kind,
+                m.parts,
+                n(m.width),
+                n(m.length),
+                m.id,
+                m.credit
+            )
+        })
+        .collect();
+    if !o.models.is_empty() {
+        let shown = o.models.iter().filter(|m| m.render.is_some()).count();
+        let head = format!("The {} closest official models (of {}):", o.models.len(), o.catalog);
+        lines.insert(0, head);
+        if shown > 0 {
+            lines.push(format!("{shown} renders follow, in the same order."));
+        }
+    }
+    lines.extend(o.notes.iter().cloned());
+    lines.join("\n")
+}
+
+/// `start_from`'s summary.
+pub fn started_text(s: &emmet_core::official::Started) -> String {
+    let mut out = format!(
+        "model.py now builds {} {}'s {}: {} parts in {} steps, {} colors. Adapt it: change COLORS to recolor, delete or \
+         move parts, add steps of your own; then run_model.",
+        s.set,
+        s.name,
+        s.model,
+        s.parts,
+        s.steps,
+        s.colors.len()
+    );
+    if !s.own_parts.is_empty() {
+        out.push_str(&format!(" Its own parts, installed: {}.", s.own_parts.join(", ")));
+    }
+    if !s.kept.is_empty() {
+        out.push_str(&format!(
+            " Own parts already installed from another model with other shapes, kept: {}.",
+            s.kept.join(", ")
+        ));
+    }
+    if !s.unplaced.is_empty() {
+        let list: Vec<String> = s
+            .unplaced
+            .iter()
+            .map(|u| format!("{} x{} ({})", u.part, u.count, u.why))
+            .collect();
+        out.push_str(&format!(
+            " Not placed, left as comments in model.py: {}.",
+            list.join("; ")
+        ));
+    }
+    if let Some(v) = s.saved_version {
+        out.push_str(&format!(" The old model.py is version {v}."));
+    }
+    out.push_str(&format!(" Credit: {}", s.credit));
+    out
 }
 
 fn with_project<T>(me: &EmmetMcp, f: impl FnOnce(&Project) -> Result<T>) -> (Result<T>, Option<String>) {

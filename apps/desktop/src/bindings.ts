@@ -381,6 +381,8 @@ export type Bom = {
 	parts_data: boolean,
 	/**  Why there's no parts list for a build that ran (a damaged parts data pack, say), or null. */
 	problem: string | null,
+	/**  The official model the project started from, credited under the list (session E7), or null. */
+	credit: string | null,
 };
 
 export type BomLine = {

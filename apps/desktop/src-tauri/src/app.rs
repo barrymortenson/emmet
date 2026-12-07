@@ -239,6 +239,8 @@ pub struct Bom {
     pub parts_data: bool,
     /// Why there's no parts list for a build that ran (a damaged parts data pack, say), or null.
     pub problem: Option<String>,
+    /// The official model the project started from, credited under the list (session E7), or null.
+    pub credit: Option<String>,
 }
 
 /// Settings → Data: the parts data pack and the BOM's color naming.
@@ -680,8 +682,10 @@ fn annotate(data: &DataDir, root: &Path, scene: &mut Scene) {
         },
     });
     let names = emmet_core::bom::ColorNames::preferred(data);
+    let credit = project.config.credit.first().map(|c| c.line());
     scene.bom = Some(match emmet_core::ops::bom_build(data, &project, names) {
         Ok(b) => Bom {
+            credit,
             pieces: b.totals.pieces as u32,
             parts: b.totals.parts as u32,
             parts_data: b.parts_data.is_some(),
@@ -708,6 +712,7 @@ fn annotate(data: &DataDir, root: &Path, scene: &mut Scene) {
             parts: 0,
             parts_data: false,
             problem: Some(format!("{} {}", e.message, e.hint)),
+            credit,
         },
     });
 }

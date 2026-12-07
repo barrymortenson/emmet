@@ -65,6 +65,17 @@ impl DataDir {
         self.root.join("ldraw.sha256")
     }
 
+    /// A model's own parts (D-63, session E7): the newer parts official models carry inside their files, installed
+    /// as an LDraw folder (`parts/`, `p/`) that everything reading the library reads after it.
+    pub fn own_parts(&self) -> PathBuf {
+        self.root.join("own-parts")
+    }
+
+    /// The official models fetched on first use (`models/`) and their OMR renders (`renders/`), session E7.
+    pub fn official(&self) -> PathBuf {
+        self.root.join("official")
+    }
+
     pub fn index(&self) -> PathBuf {
         self.root.join("parts.sqlite")
     }

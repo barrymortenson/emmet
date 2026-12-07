@@ -329,7 +329,7 @@ pub fn run() {
     };
     let rendering = render.is_some();
     let specta = specta();
-    let library = Arc::new(library::Library::new(data.ldraw()));
+    let library = Arc::new(library::Library::with_own(data.ldraw(), Some(data.own_parts())));
     let builder = tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .register_asynchronous_uri_scheme_protocol("emmet-lib", move |_ctx, request, responder| {

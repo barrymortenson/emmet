@@ -31,6 +31,64 @@ pub struct Config {
     pub check: CheckConfig,
     #[serde(default, skip_serializing_if = "BuildConfig::is_empty")]
     pub build: BuildConfig,
+    /// `[[credit]]`: the official model the project started from (session E7, D-61), which CARD.md and every export
+    /// carry.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub credit: Vec<Credit>,
+}
+
+/// An official model a project started from, and its author's credit (the OMR's CC BY license needs it kept).
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, schemars::JsonSchema)]
+pub struct Credit {
+    /// The set number ("4436-1").
+    pub set: String,
+    /// The set's name ("Patrol Car").
+    pub name: String,
+    /// The model's id in Emmet's official catalog ("4436-1/4436 - Car.ldr").
+    pub model: String,
+    /// The OMR file it's in.
+    pub file: String,
+    pub author: String,
+    /// The file's license line ("Redistributable under CCAL version 2.0 : see CAreadme.txt").
+    pub license: String,
+    /// The file's address on the OMR.
+    pub source: String,
+    pub sha256: String,
+}
+
+impl Credit {
+    /// The license without its "see CAreadme.txt" pointer, which only means something beside the library.
+    pub fn license_short(&self) -> String {
+        let l = self.license.split(" : see ").next().unwrap_or(&self.license).trim();
+        let l = l.strip_prefix("Redistributable under ").unwrap_or(l);
+        l.replace("CCAL version 2.0", "CC BY 2.0")
+    }
+
+    /// One line: what the model is based on, by whom, under what license.
+    pub fn line(&self) -> String {
+        let model = self
+            .model
+            .split_once('/')
+            .map(|(_, m)| format!(" (\"{}\")", m.split('#').next().unwrap_or(m)))
+            .unwrap_or_default();
+        format!(
+            "Based on LEGO set {} {}{model}, an LDraw model from the Official Model Repository by {}, {}.",
+            self.set,
+            self.name,
+            self.author,
+            self.license_short()
+        )
+    }
+
+    /// CARD.md's credit: the line, where the file is, and the trademark notice.
+    pub fn card_line(&self) -> String {
+        format!(
+            "{} Source: {}. LEGO is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this \
+             model.",
+            self.line(),
+            self.source
+        )
+    }
 }
 
 /// `[build]`: the build settings (plan section 14's Options tab), which steer the agent; each is Any until set. The

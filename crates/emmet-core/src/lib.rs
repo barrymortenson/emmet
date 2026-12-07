@@ -15,6 +15,7 @@ pub mod index;
 pub mod instructions;
 pub mod ldraw;
 pub mod library;
+pub mod official;
 pub mod ops;
 pub mod parts_data;
 pub mod project;

@@ -168,6 +168,12 @@ enum Command {
         #[arg(long)]
         out: Option<PathBuf>,
     },
+    /// Official LEGO models from LDraw's Official Model Repository: find the closest to a subject, or start the
+    /// project from one (the same as the MCP `official_models` and `start_from` tools).
+    Official {
+        #[command(subcommand)]
+        action: OfficialAction,
+    },
     /// The technique library: the list, or one technique's doc, example, and parts.
     Technique { name: Option<String> },
     /// The build guide for a scale, style, or subject (the same text as the MCP `guide` tool); with no name, the
@@ -333,6 +339,38 @@ enum VersionAction {
     Restore { n: u32 },
     /// Copy version N out to a new project in DIR (missing or empty).
     Open { n: u32, dir: PathBuf },
+}
+
+#[derive(Subcommand)]
+enum OfficialAction {
+    /// The official models closest to a subject, newest first among close matches.
+    Search {
+        /// What the subject is, like "police car".
+        words: Vec<String>,
+        /// vehicle, building, or other.
+        #[arg(long)]
+        kind: Option<String>,
+        /// The width to aim for, in studs.
+        #[arg(long)]
+        width: Option<f64>,
+        /// The length to aim for, in studs.
+        #[arg(long)]
+        length: Option<f64>,
+        /// How many models (1 to 10).
+        #[arg(long, default_value_t = 5)]
+        limit: usize,
+        /// Include models with parts neither the library nor their file has.
+        #[arg(long)]
+        all: bool,
+        /// Fetch each model's OMR render into the data folder.
+        #[arg(long)]
+        renders: bool,
+    },
+    /// Start the project from an official model: model.py becomes its parts, the old one saved as a version.
+    Start {
+        /// An id `emmet official search` gave, like "4436-1/4436 - Car.ldr".
+        model: String,
+    },
 }
 
 #[derive(Subcommand)]
@@ -760,6 +798,39 @@ fn main() -> ExitCode {
                 format!("Exported {} parts as {} → {}", e.parts, e.format, e.path)
             })
         }
+        Command::Official { action } => match action {
+            OfficialAction::Search {
+                words,
+                kind,
+                width,
+                length,
+                limit,
+                all,
+                renders,
+            } => {
+                let q = emmet_core::official::Query {
+                    words: words.join(" "),
+                    kind: kind.clone(),
+                    width: *width,
+                    length: *length,
+                    limit: *limit,
+                    runnable: !all,
+                };
+                let out = data.and_then(|d| emmet_core::official::find(&d, &q, *renders));
+                finish(&cli, started, Output::from(out), mcp::officials_text)
+            }
+            OfficialAction::Start { model } => {
+                let mut root = None;
+                let out = data.and_then(|d| {
+                    let mut project = Project::find(cli.project.as_deref())?;
+                    root = Some(project.root.display().to_string());
+                    emmet_core::official::start_from(&d, &mut project, model)
+                });
+                let mut out = Output::from(out);
+                out.project = root;
+                finish(&cli, started, out, mcp::started_text)
+            }
+        },
         Command::Technique { name } => finish(
             &cli,
             started,

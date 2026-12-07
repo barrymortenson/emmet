@@ -131,7 +131,18 @@ pub fn install(
     Ok(status(data))
 }
 
-fn agent() -> ureq::Agent {
+/// HTTPS, or plain HTTP only to this machine, for tests. The host is the whole authority, so
+/// "http://localhost:@elsewhere" (a user name before the real host) doesn't count as local.
+pub(crate) fn allowed_url(url: &str) -> bool {
+    let local = url.strip_prefix("http://").is_some_and(|rest| {
+        let authority = rest.split('/').next().unwrap_or("");
+        let host = authority.rsplit_once(':').map_or(authority, |(h, _)| h);
+        !authority.contains('@') && (host == "127.0.0.1" || host == "localhost")
+    });
+    url.starts_with("https://") || local
+}
+
+pub(crate) fn agent() -> ureq::Agent {
     let tls = ureq::tls::TlsConfig::builder()
         .root_certs(ureq::tls::RootCerts::PlatformVerifier)
         .build();
@@ -153,14 +164,7 @@ fn download_err(message: String) -> Error {
 
 /// Streams `url` into `downloads/complete-<release>.zip.part`, resuming from what's there with a Range request.
 fn download(data: &DataDir, release: &str, url: &str, progress: &mut dyn FnMut(u64, Option<u64>)) -> Result<PathBuf> {
-    // Plain HTTP only to this machine, for tests. The host is the whole authority, so "http://localhost:@elsewhere"
-    // (a user name before the real host) doesn't count as local.
-    let local = url.strip_prefix("http://").is_some_and(|rest| {
-        let authority = rest.split('/').next().unwrap_or("");
-        let host = authority.rsplit_once(':').map_or(authority, |(h, _)| h);
-        !authority.contains('@') && (host == "127.0.0.1" || host == "localhost")
-    });
-    if !url.starts_with("https://") && !local {
+    if !allowed_url(url) {
         return Err(Error::new(
             ErrorCode::LibraryMissing,
             format!("Refusing to download the library over plain HTTP: {url}"),
