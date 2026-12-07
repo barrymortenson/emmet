@@ -324,6 +324,15 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
 
 ### Changed
 
+- The agent starts from an official model and adapts it (session E8, D-61): the doctrine's new "Adapt, don't invent"
+  calls `official_models` before the first draft, then `start_from`, and adapts in order (recolor, remove and clear
+  `leftover_part`, add or swap sections, resize along the original's sections); it builds from scratch only when
+  nothing is close, still keeping the nearest model's sections. The vehicles, town, and modern guides lead with it.
+- The style warnings pass every current figure-scale official vehicle as designed (D-64): `basic_parts` warns when
+  plain bricks and plates are over 46 % of a vehicle, the most any of them has, instead of when the shaping share is
+  under half; `exposed_studs` and `out_of_class` are no longer warnings (official sets span both), and their measures
+  stay in the style block.
+
 - Copy diagnostics adds what draws the window (the graphics card or software renderer, the quality picked) and how
   fast it has been: start-up, the last build's run and draw times, and the last motion's frame time (5B).
 - The perf spec checks section 13's budgets at about 100, about 500, and 2,000 parts, on any machine with a

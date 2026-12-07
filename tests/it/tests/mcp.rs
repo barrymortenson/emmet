@@ -818,6 +818,7 @@ async fn rules_and_api_return_the_doctrine_and_the_dsl() {
     let doctrine = emmet().arg("rules").output().unwrap();
     let doctrine = String::from_utf8_lossy(&doctrine.stdout);
     for must in [
+        "Adapt, don't invent",
         "Build in visible stages",
         "Run → validate → render → fix",
         "Show a draft in the first minute",

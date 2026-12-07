@@ -142,7 +142,10 @@ fn with_no_name_it_gives_the_guides_for_the_build_settings() {
 fn every_technique_a_guide_names_exists() {
     let (v, code) = emmet_json(&["guide"]);
     assert_eq!(code, 0, "{v:#}");
-    let have: BTreeSet<&str> = TECHNIQUES.iter().map(|(n, _)| *n).collect();
+    let mut have: BTreeSet<&str> = TECHNIQUES.iter().map(|(n, _)| *n).collect();
+    // A guide may also name a tool or a validator rule (E8: official_models, start_from, leftover_part).
+    have.extend(OFFICIAL_TOOLS);
+    have.extend(emmet_core::check::Rule::ALL.iter().map(|r| r.name()));
     for g in v["data"]["list"].as_array().unwrap() {
         let name = g["name"].as_str().unwrap();
         let text = guide(name)["text"].as_str().unwrap().to_string();
@@ -160,6 +163,50 @@ fn every_technique_a_guide_names_exists() {
         assert!(
             missing.is_empty(),
             "the {name} guide names techniques that don't exist: {missing:?}"
+        );
+    }
+}
+
+/// The agent's tools for starting from an official model (session E7).
+const OFFICIAL_TOOLS: [&str; 2] = ["official_models", "start_from"];
+
+/// The doctrine's loop starts from the closest official model and adapts it, and the vehicle, town, and modern guides
+/// lead with that, before any technique (session E8, D-61): each names the tools and the rule that checks the
+/// adaptation, the way the technique-naming tests hold the guides to the library.
+#[test]
+fn the_doctrine_and_the_guides_start_from_an_official_model() {
+    let out = emmet().arg("rules").output().unwrap();
+    let doctrine = String::from_utf8_lossy(&out.stdout).into_owned();
+    let adapt = doctrine
+        .find("## Adapt, don't invent")
+        .expect("the doctrine has an adapt section");
+    assert!(
+        adapt < doctrine.find("## The loop").unwrap(),
+        "the doctrine adapts before its loop"
+    );
+    let named = |text: &str, what: &str| {
+        for word in OFFICIAL_TOOLS.iter().chain(&["leftover_part", "COLORS"]) {
+            assert!(text.contains(&format!("`{word}`")), "{what} doesn't name `{word}`");
+        }
+        assert!(text.contains("newest"), "{what} doesn't prefer the newest (D-62)");
+    };
+    named(
+        &doctrine[adapt..doctrine.find("## The loop").unwrap()],
+        "the doctrine's adapt section",
+    );
+    let have: BTreeSet<&str> = TECHNIQUES.iter().map(|(n, _)| *n).collect();
+    for name in ["vehicles", "town", "modern"] {
+        let text = guide(name)["text"].as_str().unwrap().to_string();
+        named(&text, &format!("the {name} guide"));
+        let first_technique = text
+            .split('`')
+            .enumerate()
+            .find(|(k, t)| k % 2 == 1 && have.contains(t))
+            .map(|(k, _)| text.split('`').take(k).map(|t| t.len() + 1).sum::<usize>())
+            .expect("the guide names techniques");
+        assert!(
+            text.find("`official_models`").unwrap() < first_technique,
+            "the {name} guide names a technique before official_models"
         );
     }
 }

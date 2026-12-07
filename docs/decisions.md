@@ -1293,3 +1293,15 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   for LDraw to publish the parts). The newer parts an official file carries inside itself install into the data
   folder's `own-parts/` beside the library and are read as library parts; a library part of the same name wins. E7
   becomes size L.
+
+## 2026-12-07, E8's style warnings
+
+- **D-64, the style warnings pass current figure-scale sets** (Barry, on the E8 decision page; over every official
+  vehicle of every year, and over keeping E5's bars). E8's sweep ran E5's vehicle warnings over every model in the
+  OMR as designed: they fired on 472 of 902 official vehicles, 65 of the 72 current figure-scale ones (2010 on; City,
+  Town, Friends, Creator, Speed Champions), including the Patrol Car he picked to start from, while our own builds sat
+  inside the official range on every measure. So the bar is those 72 vehicles: `basic_parts` fires on a plain-brick
+  share above theirs (over 46 %) instead of a shaping share under half; `exposed_studs` and `out_of_class` stop being
+  warnings (they show 0 to 420 studs per 100 parts and run 8 to 32 studs long at 6 wide), and their measures stay in
+  the style block. Older sets aren't held to the bar. Leaving loose props out of the footprint was tried and dropped:
+  with `out_of_class` gone it served no rule, and it shrank 1,540 catalog footprints, some wrongly.

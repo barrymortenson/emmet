@@ -20,11 +20,9 @@ const RULES: Record<string, [tag: string, headline: (n: number) => string]> = {
   obsolete_part: ["Obsolete", (n) => (n === 1 ? "1 part is obsolete" : `${n} parts are obsolete`)],
   alias_part: ["Renamed", (n) => (n === 1 ? "1 part has a newer number" : `${n} parts have newer numbers`)],
   figure_clearance: ["No room for a figure", (n) => (n === 1 ? "1 part stands where a figure needs room" : `${n} parts stand where a figure needs room`)],
-  // The style warnings (session E5): how far the build is from a current set's.
-  exposed_studs: ["Studs showing", () => "More studs show than a set's vehicle would"],
-  basic_parts: ["Too few shaping parts", () => "Mostly plain bricks and plates where a set shapes"],
+  // The style warnings (session E5, retuned on official sets in E8): how far the build is from a current set's.
+  basic_parts: ["Too many plain parts", () => "More plain bricks and plates than any current set's vehicle"],
   dated_part: ["Older part", (n) => (n === 1 ? "1 part has a current replacement" : `${n} parts have current replacements`)],
-  out_of_class: ["Out of proportion", () => "Longer or shorter than its width class"],
 };
 
 const rule = (r: string): [string, (n: number) => string] => RULES[r] ?? [r.replaceAll("_", " "), (n) => `${n} parts need a look`];

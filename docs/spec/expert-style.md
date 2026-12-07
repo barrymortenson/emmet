@@ -47,3 +47,22 @@ Where they stand before Phase E changes anything (E1's baseline, `docs/evals/202
 
 Most plain parts are still in current sets, so the dated share stays near zero; what sets a beginner's build apart is
 which parts it reaches for (the newer and basic shares) and how much of it shows studs.
+
+## Measured on official sets (E8, D-64)
+
+Traits 1, 4, and 5 above are what to aim for, read through Barry's scores; their measures aren't warnings (below).
+
+E8 measured every model in the OMR as designed (`style-sweep`, `docs/spec/sessions/E8.md`). The 72 current
+figure-scale vehicles (2010 on; City, Town, Friends, Creator, Speed Champions) span:
+
+| Measure | Lowest | Most (10th to 90th percentile) | Highest |
+|---|---|---|---|
+| Exposed studs per 100 parts | 0 | 16 to 100 | 420 (a trailer's deck) |
+| Shaping | 14 % | 35 to 56 % | 78 % |
+| Basic | 6 % | 17 to 37 % | 46 % |
+| Length at 6 wide | 8.2 | 12 to 21 | 32.3 (a trailer) |
+
+So the exposed studs, the shaping share, and the class length are measures to read, not bars: an official set shows
+studs and runs long as often as a beginner's build. The basic share is the one a set never goes above, and
+`basic_parts` warns over 46 %. What a measure can't see (proportions, recognizability, expert style) is why the agent
+starts from an official model and adapts it (D-61).

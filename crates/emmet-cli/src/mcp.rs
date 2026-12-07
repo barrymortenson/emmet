@@ -541,7 +541,8 @@ impl EmmetMcp {
 
     /// Check the model: collisions, floating parts, submodels placed off the model, build steps (order and size),
     /// weak spans, parts a little off the grid, parts or colors never made, unknown or obsolete parts, and the style
-    /// warnings (a vehicle's exposed studs, plain parts, and length; parts with a current replacement). Runs the model
+    /// warnings (a vehicle with more plain bricks and plates than a current set's; parts with a current replacement;
+    /// in a model started from an official one, a part left holding nothing). Runs the model
     /// first if build/ is out of date, or with `params` when given. Each finding has an id, the parts, the model.py
     /// line that placed them, and a hint that says what to change.
     #[tool(output_schema = schema_for_output::<Envelope<Checked>>())]

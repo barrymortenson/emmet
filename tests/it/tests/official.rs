@@ -375,6 +375,36 @@ fn no_leftover_part_on_the_originals() {
     }
 }
 
+/// Session E8's Done when 2 on the fixtures: the Patrol Car and the Light Repair Truck, started from and checked as
+/// designed, get no style warning (basic_parts or dated_part, the style rules there are; leftover_part has its own
+/// test). Before E8 the truck got basic_parts (its shaping share was 49 %), and both got warnings E8 retired; the sweep
+/// over the whole catalog is in docs/spec/sessions/E8.md.
+#[test]
+fn official_vehicles_as_designed_get_no_style_warning() {
+    seed();
+    for (name, model) in [("style-car", CAR), ("style-truck", TRUCK)] {
+        let (dir, _) = started(name, model, false);
+        run(&dir);
+        let v = check(&dir);
+        assert!(
+            v["style"]["parts"].as_u64().unwrap() >= 60,
+            "{model} is measured as a vehicle: {v}"
+        );
+        let style: Vec<&Value> = v["findings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|f| f["rule"] == "basic_parts" || f["rule"] == "dated_part")
+            .collect();
+        assert!(style.is_empty(), "{model}: {style:#?}");
+        assert!(
+            v["style"]["basic"].as_f64().unwrap() <= 0.3,
+            "{model} is well under the bar: {}",
+            v["style"]
+        );
+    }
+}
+
 /// official_models' search: the closest models, newest first among close ones, each with an id start_from takes;
 /// bad values are PARAM_INVALID, and nothing close says so.
 #[test]
