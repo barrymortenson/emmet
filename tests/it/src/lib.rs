@@ -263,7 +263,13 @@ pub fn seed_official(data: &Path, file: &str, renders: &[u64]) {
         if std::fs::read(&path).is_ok_and(|b| b == bytes) {
             return;
         }
-        let tmp = path.with_extension(format!("{}.tmp", std::process::id()));
+        // Unique per call: tests in this process seed the same file from several threads at once.
+        static SEEDS: AtomicU32 = AtomicU32::new(0);
+        let tmp = path.with_extension(format!(
+            "{}-{}.tmp",
+            std::process::id(),
+            SEEDS.fetch_add(1, Ordering::SeqCst)
+        ));
         std::fs::write(&tmp, bytes).expect("seed");
         std::fs::rename(&tmp, &path).expect("seed");
     };
