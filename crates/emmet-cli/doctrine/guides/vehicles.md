@@ -1,8 +1,19 @@
 # Vehicles
 Also: vehicle, car, cars, truck, trucks, van, bus, train, trains, kart, racing car, sports car
 
-Cars, trucks, and trains at every scale. Pick the width class first: it decides the wheels, the lights, the glass,
-and where the figure sits.
+Cars, trucks, and trains at every scale.
+
+## Start from an official model
+
+At figure scale, LEGO has built nearly every vehicle: City's police cars, tow trucks, vans, and campers, Speed
+Champions' cars, Creator's trucks. Call `official_models` first (`kind: "vehicle"`, the width and length you want)
+and `start_from` the closest, the newest where several fit. Then adapt it (the doctrine's order): recolor in
+`COLORS`, remove what the subject lacks and clear `leftover_part`, add or swap sections, and resize along its own
+sections (a longer bed, a longer wheelbase), never by stretching. A police car becomes a taxi by its colors, its
+light bar, and its sign; a tow truck becomes a pickup by its bed.
+
+When nothing is close, start from the nearest vehicle of the same width class and keep its chassis, wheels, and
+cab. The width class decides the wheels, the lights, the glass, and where the figure sits.
 
 ## Width classes (figure scale)
 
@@ -43,8 +54,8 @@ racing-scale car's low-profile wheels and its base, and `four_wide_car` for a wh
 
 ## Shape it like a current City set
 
-A current City car, van, or truck is shaped part by part; a beginner's is stacked plates. Build each feature with its
-technique:
+The official model you start from is already shaped part by part; a beginner's is stacked plates. These techniques
+are additions to it, the section a subject has and the model doesn't, or the parts you build when nothing was close:
 
 - Chassis and wheels: `low_car_base` (a 4-wide car on the one-piece base), `mudguard_wheel_arch` (a current mudguard
   over each wheel at 6 wide, the body's edge sweeping down either side), `brick_built_fender` (a classic pickup's

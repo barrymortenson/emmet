@@ -64,14 +64,14 @@ fn the_pack_gives_the_newer_and_dated_shares() {
     }
 }
 
-/// The style warnings a check gives (session E5, D-60), by rule.
+/// The style warnings a check gives (session E5, D-60; E8, D-64), by rule.
 fn style_rules(v: &Value) -> Vec<String> {
     let mut out: Vec<String> = v["data"]["findings"]
         .as_array()
         .unwrap()
         .iter()
         .map(|f| f["rule"].as_str().unwrap().to_string())
-        .filter(|r| ["exposed_studs", "basic_parts", "dated_part", "out_of_class"].contains(&r.as_str()))
+        .filter(|r| ["basic_parts", "dated_part"].contains(&r.as_str()))
         .collect();
     out.sort();
     out
@@ -86,50 +86,44 @@ fn finding<'a>(v: &'a Value, rule: &str) -> &'a Value {
         .unwrap_or_else(|| panic!("no {rule}: {v:#}"))
 }
 
-/// A beginner's truck (6 wide, 26 long, plain plates and bricks, its roof's studs showing) gets the three vehicle
-/// warnings, each saying how far it is from a set's and naming the techniques that fix it.
+/// A beginner's truck (plain plates and bricks on car_wheels) has more plain parts than any current set's vehicle, so
+/// it gets basic_parts, which says how far it is from a set's and sends the agent to an official model first. Its
+/// showing studs and its length are measures only (E8): official City vehicles show as many and run as long.
 #[test]
-fn a_beginners_truck_gets_the_vehicle_warnings() {
+fn a_beginners_truck_gets_basic_parts() {
     let dir = project("style-truck");
     let (v, code) = emmet_in(&dir, &["check"]);
     assert_eq!(code, 0, "{v}");
-    assert_eq!(
-        style_rules(&v),
-        ["basic_parts", "exposed_studs", "out_of_class"],
-        "{v:#}"
-    );
-    let f = finding(&v, "exposed_studs");
+    assert_eq!(style_rules(&v), ["basic_parts"], "{v:#}");
+    let f = finding(&v, "basic_parts");
     assert_eq!(f["severity"], "warning");
+    let message = f["message"].as_str().unwrap();
     assert!(
-        f["message"]
-            .as_str()
-            .unwrap()
-            .contains("a current set's shows 25 or fewer per 100"),
+        message.contains("no current City, Creator, or Friends vehicle has more than 46 %"),
         "{f}"
     );
-    assert!(f["hint"].as_str().unwrap().contains("curved_slope_hood"), "{f}");
-    let shown = f["parts"].as_array().unwrap();
-    assert!((1..=8).contains(&shown.len()), "the parts showing the most: {f}");
+    let basic = (style(&v)["basic"].as_f64().unwrap() * 100.0).round();
     assert!(
-        finding(&v, "basic_parts")["hint"]
-            .as_str()
-            .unwrap()
-            .contains("mudguard_wheel_arch")
+        message.starts_with(&format!("Plain bricks and plates are {basic:.0} %")),
+        "{f}"
     );
-    assert_eq!(
-        finding(&v, "out_of_class")["message"],
-        "The vehicle is 26 studs long at 6.9 wide; a 6-wide vehicle is 14 to 22 studs long."
+    let hint = f["hint"].as_str().unwrap();
+    assert!(
+        hint.contains("official_models") && hint.contains("mudguard_wheel_arch"),
+        "{f}"
     );
+    let shown = f["parts"].as_array().unwrap();
+    assert!((1..=8).contains(&shown.len()), "some of the plain parts: {f}");
 }
 
-/// Each warning goes when its cause does: a class length, studs marked as shown on purpose, or a baseplate under it
-/// (then it isn't a vehicle the bar measures).
+/// On a baseplate the truck isn't a vehicle the bar measures, and neither its length nor its studs bring a warning
+/// back.
 #[test]
-fn each_vehicle_warning_goes_with_its_cause() {
+fn basic_parts_goes_with_its_cause() {
     for (setting, want) in [
-        ("length=20", vec!["basic_parts", "exposed_studs"]),
-        ("studded=true", vec!["basic_parts", "out_of_class"]),
         ("base=true", vec![]),
+        ("length=20", vec!["basic_parts"]),
+        ("studded=true", vec!["basic_parts"]),
     ] {
         let dir = project("style-truck");
         let (v, code) = emmet_in(&dir, &["params", "--set", setting]);

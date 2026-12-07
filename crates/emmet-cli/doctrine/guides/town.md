@@ -4,6 +4,15 @@ Also: city, village, houses, house, cottage, modular, street, shop, shops
 Houses, cottages, shops, and streets at figure scale (`guide figure-scale` for the sizes). What makes a building read
 as a real one with character, not a box with holes in it.
 
+## Start from an official model
+
+The Modular Buildings and Creator houses are the bar for a town building. Call `official_models` first
+(`kind: "building"`, the footprint you want) and `start_from` the closest, the newest where several fit: a hotel, a
+shop, a corner building, a cottage. Adapt it (the doctrine's order): recolor its walls and roof in `COLORS`, remove
+what the subject lacks and clear `leftover_part`, swap its facade's sections (a shopfront, a floor, a roof) for the
+subject's, and resize by whole bays or floors, never by stretching. The techniques below are additions to it, or
+what you build from when nothing is close; then keep the closest model's floors, stairs, and roof seat.
+
 ## Character
 
 - No face is symmetric. One big feature per face (a bay window, a porch, a cross gable, a chimney), never two at the

@@ -375,6 +375,30 @@ fn no_leftover_part_on_the_originals() {
     }
 }
 
+/// Session E8's Done when 2 on the fixtures: the Patrol Car and the Light Repair Truck, started from and checked as
+/// designed, get no style warning. Before E8 both got exposed_studs, the car out_of_class (13.6 studs at 6 wide), and
+/// the truck basic_parts (its shaping share was 49 %); the sweep over the whole catalog is in docs/spec/sessions/E8.md.
+#[test]
+fn official_vehicles_as_designed_get_no_style_warning() {
+    seed();
+    for (name, model) in [("style-car", CAR), ("style-truck", TRUCK)] {
+        let (dir, _) = started(name, model, false);
+        run(&dir);
+        let v = check(&dir);
+        assert!(
+            v["style"]["parts"].as_u64().unwrap() >= 60,
+            "{model} is measured as a vehicle: {v}"
+        );
+        let style: Vec<&Value> = v["findings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|f| f["rule"] == "basic_parts" || f["rule"] == "dated_part")
+            .collect();
+        assert!(style.is_empty(), "{model}: {style:#?}");
+    }
+}
+
 /// official_models' search: the closest models, newest first among close ones, each with an id start_from takes;
 /// bad values are PARAM_INVALID, and nothing close says so.
 #[test]

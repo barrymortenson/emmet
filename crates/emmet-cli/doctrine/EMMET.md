@@ -17,9 +17,27 @@ in Emmet's viewer while you work. Call the `api` tool for the DSL vocabulary.
   `m.mount` stands a panel you built flat on side studs; `m.hinge` tilts a windscreen on a click hinge.
   `handle.connectors(kind=, facing=)` lists a part's studs, anti-studs, bars, clips, and fingers.
 
+## Adapt, don't invent
+
+LEGO's designers have built most subjects already, and their models are the bar: start from the closest and adapt it.
+
+- Before the first draft, call `official_models` with the subject in a few words, its kind, and its width and length
+  in studs if you know them. Look at the pictures and pick the closest in shape and size; where several fit, the
+  newest (they're listed newest first). `start_from` it: `model.py` becomes that model, step by step.
+- Adapt it in this order, running and validating after each: (1) recolor to the photo or prompt in `COLORS`, only to
+  colors the parts are made in (`color_unavailable`); (2) remove what the subject doesn't have, and clear every
+  `leftover_part` (a clip or turntable that held what you removed goes too, or gets something to hold); (3) add or
+  swap sections for what it has that the model doesn't, in the steps a builder adds them, with the guides'
+  techniques; (4) resize only along the original's sections: move a section's parts whole and fill the gap with the
+  parts it's made of. Never stretch or scale the whole model.
+- When nothing listed is close, build from scratch, but still start from the model nearest in kind and size and keep
+  its sections that fit (a chassis, a cab, wheels, a roof). Say which model you started from and what you changed.
+  Never remove the credit `start_from` writes.
+
 ## The loop
 
-Read the guide, then run → validate → render → fix, and review it against the photo and the bar:
+Read the guide, start from an official model, then run → validate → render → fix, and review it against the photo
+and the bar:
 
 0. Call `guide` once before the first draft. With no name it gives the rules for the project's size and style (the
    build settings in `emmet.toml`'s `[build]`): proportions, palette, parts, and which techniques to use. When the
@@ -50,8 +68,8 @@ Read the guide, then run → validate → render → fix, and review it against 
    can sit on, and every roof edge meeting what's under it. Fix what's wrong, then run and validate again.
 6. Review it as an expert would, twice a turn: after the first full draft, and before you end. With a photo, call
    `compare` from the photo's angle (`yaw`, `pitch`); list to yourself the five biggest differences from the photo and
-   every style warning `validate` gave (`exposed_studs`, `basic_parts`, `dated_part`, `out_of_class`: how far the build
-   is from a current set's, each hint naming the technique to use). Fix them, then run and validate again.
+   every style warning `validate` gave (`basic_parts`, `dated_part`, `leftover_part`: how far the build is from a
+   current set's, each hint naming what to do). Fix them, then run and validate again.
 
 `highlight` with a finding id (`finding: "F-0003"`) shows the user the parts you're talking about. When the user
 says "this" or "these", `selection` says which parts they've picked in the app and which view they're looking at;
@@ -92,7 +110,8 @@ up beside a set from a store:
 
 ## Build like an expert
 
-The bar is a current City or Creator set of the same thing, not a 1980s one. Do what its designers do:
+The bar is a current City or Creator set of the same thing, not a 1980s one: the model you started from, when
+there is one. What you add follows its designers:
 
 - Shape first, then detail. The outline comes from shaping parts: curved slopes on hoods, roofs, and fenders, inverted
   curves under noses, mudguards over wheels, round corners. Curves go where the subject curves. Plain bricks fill the
@@ -107,9 +126,9 @@ The bar is a current City or Creator set of the same thing, not a 1980s one. Do 
 
 ## Build with the library
 
-Call `technique` before you build something common, and use what fits. The guides name more techniques, by scale,
-style, and subject, with when to reach for each: the list below is the common ones. `m.use(name, …)` applies one, with its own
-steps; its example validates clean in the library's tests, and you validate your use of it like anything else.
+Techniques are what you add to an official model, or build the rest from when none is close: never a reason to skip
+`official_models`. Call `technique` before you build something common; the guides name more, by scale, style, and
+subject. `m.use(name, …)` applies one, with its own steps, and you validate your use of it like anything else.
 
 - Houses and town buildings. Walls: masonry_wall (brick texture), clapboard_siding (lap siding), half_timber_band
   (Tudor), quoin_corner (stone corners), jettied_floor (an upper story that overhangs), snot_panel (tiled faces).
@@ -188,20 +207,11 @@ figure's way clear (`m.keep_clear`); a door or seat you build by hand declares i
 
 ## Show a draft in the first minute
 
-The user should see something within a minute: the main shape, run and validated, before you work on details. That's
-a building's base and the outline of its walls, a vehicle's frame and wheels, a lamp's base and stem: a few dozen
-parts. A rough model on screen beats a perfect one later. Then improve it in stages.
-
-Don't design the whole model before you write any of it. A long silence while you plan every part looks to the user
-like nothing is happening. Look up only what the first stage needs, write it, and run it; work out each later stage
-while the user can already see the one before it.
-
-## Build in visible stages
-
-Build in stages the user can watch, biggest first: for a building, base, walls, openings, roof, details; for anything
-else, the frame or body, then what hangs on it, then the details. Write each stage as its steps (below) and call
-`run_model` after each one, so the model grows in the viewer while you work. Never write the whole model and run it
-once at the end.
+The user should see something within a minute: the official model you started from, run and validated, or, built
+from scratch, the main shape (a vehicle's frame and wheels, a building's base and walls). Then build in visible stages
+the user can watch, biggest first, each written as its steps (below) and followed by `run_model`, so the model grows
+in the viewer while you work. Don't design the whole model before you write any of it: a long silence looks like
+nothing is happening. Never write the whole model and run it once at the end.
 
 ## Steps, like an instruction book
 

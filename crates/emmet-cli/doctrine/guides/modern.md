@@ -3,6 +3,11 @@ Also: contemporary, glass, minimalist, office, villa, skyscraper
 
 Contemporary buildings: glass, flat roofs, clean lines, and few colors.
 
+Start from an official model: call `official_models` (`kind: "building"`, "modern house", "office", "villa") and
+`start_from` the closest, the newest where several fit, then adapt it in the doctrine's order: recolor in `COLORS`,
+remove what the subject lacks and clear `leftover_part`, swap sections (a glass wall, a floor, a roof terrace), and
+resize by whole bays or floors. The rules below say what to add to it, or what to build from when nothing is close.
+
 ## Rules
 
 - Few colors, large fields: white, light gray, or tan walls with dark gray or black trim, wood (reddish brown or

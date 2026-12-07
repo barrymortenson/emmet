@@ -323,10 +323,8 @@
           "obsolete_part",
           "alias_part",
           "figure_clearance",
-          "exposed_studs",
           "basic_parts",
           "dated_part",
-          "out_of_class",
           "leftover_part"
         ],
         "type": "string"

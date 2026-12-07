@@ -47,10 +47,8 @@ const RULE_WORDS: Record<string, [string, string]> = {
   obsolete_part: ["obsolete part", "obsolete parts"],
   alias_part: ["renamed part", "renamed parts"],
   figure_clearance: ["part in a figure's way", "parts in a figure's way"],
-  exposed_studs: ["studs showing", "studs showing"],
-  basic_parts: ["few shaping parts", "few shaping parts"],
+  basic_parts: ["many plain parts", "many plain parts"],
   dated_part: ["older part", "older parts"],
-  out_of_class: ["out of proportion", "out of proportion"],
 };
 
 /** The problems by kind: "1 floating part · 2 overlaps". */

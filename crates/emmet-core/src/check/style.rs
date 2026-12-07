@@ -16,12 +16,13 @@
 //! - The footprint: the model's width and length in studs (width the shorter) and its height in plates, over the
 //!   parts the index knows.
 //!
-//! Session E5 (D-60) turns four into warnings, with hints that name the technique to use. Three are for vehicles (a
-//! System-built model of [`MIN_PARTS`] or more with a wheel or a tire and no baseplate): `exposed_studs` (more than
-//! [`EXPOSED_BAR`] per 100 parts), `basic_parts` (a shaping share under [`SHAPING_BAR`]), and `out_of_class` (a length
-//! outside its width class's range, the vehicles guide's table). One is for any model: `dated_part`, a part no set has
-//! used after 2010 when current sets use an alternate of it. The bar is a vehicle's, measured against current sets; a
-//! building's studs and plain walls are another matter, and a technique's example is too small to measure.
+//! Two are warnings (session E5, D-60, retuned on official sets in E8, D-64). `basic_parts` is for vehicles (a
+//! System-built model of [`MIN_PARTS`] or more with a wheel or a tire and no baseplate): a share of plain bricks and
+//! plates above [`BASIC_BAR`], the most any current figure-scale City, Town, Friends, Creator, or Speed Champions
+//! vehicle has as designed. `dated_part` is for any model: a part no set has used after 2010 when current sets use an
+//! alternate of it. The exposed studs, the shaping share, and the footprint stay measures, not warnings: those sets
+//! show 0 to 420 studs per 100 parts, are 14 to 78 % shaping parts, and run 8 to 32 studs long at 6 wide, so no bar
+//! on them passes the sets and catches anything (`style-sweep`, docs/spec/sessions/E8.md).
 
 use std::collections::HashSet;
 
@@ -84,19 +85,10 @@ pub struct Footprint {
 
 /// The fewest parts a model has before the style warnings measure it: a whole vehicle, not a technique's example.
 pub const MIN_PARTS: usize = 60;
-/// The most exposed studs per 100 parts a vehicle shows before `exposed_studs` warns: a current City vehicle shows
-/// studs on its bed or deck (marked `m.studded`) and few elsewhere; E1's baseline builds showed 53 to 66.
-pub const EXPOSED_BAR: f64 = 25.0;
-/// The shaping share under which `basic_parts` warns on a vehicle: a current set's is about half or more; E1's
-/// baseline builds were 36 to 45 %.
-pub const SHAPING_BAR: f64 = 0.5;
-/// The vehicles guide's width classes at figure scale: (widest footprint for the class, its name, its length range).
-/// A footprint is a little wider than the body (mirrors, wheels), so each class takes up to 1.5 studs more.
-const CLASSES: [(f64, &str, f64, f64); 3] = [
-    (5.5, "a 4-wide", 10.0, 18.0),
-    (7.5, "a 6-wide", 14.0, 22.0),
-    (9.5, "an 8-wide", 18.0, 22.0),
-];
+/// The basic share above which `basic_parts` warns on a vehicle: the most any of the 72 current figure-scale
+/// vehicles (2010 on; City, Town, Friends, Creator, Speed Champions) has as designed, 31009 Small Cottage's. Most are
+/// 17 to 37 % (D-64).
+pub const BASIC_BAR: f64 = 0.46;
 
 /// Whether a part with these first and last set years is newer, and whether it's dated.
 pub fn years_class([first, last]: [u16; 2]) -> (bool, bool) {
@@ -258,13 +250,11 @@ fn is_vehicle(m: &Model, style: &Style) -> bool {
     style.parts >= MIN_PARTS && (has("Wheel") || has("Tyre")) && !has("Baseplate") && technic * 3 < style.parts
 }
 
-/// The style warnings (session E5, D-60): see the module doc.
+/// The style warnings (session E5, D-60; E8, D-64): see the module doc.
 pub(super) fn findings(
     m: &Model,
     index: &Index,
     pack: Option<&PartsData>,
-    options: &Options,
-    ground: &[bool],
     style: &Style,
     on: &dyn Fn(Rule) -> bool,
 ) -> Result<Vec<Raw>> {
@@ -279,66 +269,26 @@ pub(super) fn findings(
         b.map_or([0.0; 3], |(lo, hi)| ((lo + hi) / 2.0).to_array())
     };
     let pct = |x: f64| format!("{:.0} %", x * 100.0);
-    if is_vehicle(m, style) {
-        if on(Rule::ExposedStuds) && style.exposed_per_100 > EXPOSED_BAR {
-            let mut by: Vec<(usize, usize)> = exposed_by_part(m, options, ground).into_iter().collect();
-            by.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
-            let parts: Vec<usize> = by.iter().take(8).map(|&(i, _)| i).collect();
-            out.push(Raw::new(
-                Rule::ExposedStuds,
-                parts.clone(),
-                center(&parts),
-                format!(
-                    "{} studs show on the vehicle ({} per 100 parts); a current set's shows {} or fewer per 100, on \
-                     its bed or deck. These parts show the most.",
-                    style.exposed_studs, style.exposed_per_100, EXPOSED_BAR
-                ),
-                "Cover them: tiles on tops (curved_slope_hood for the hood, rounded_cab_roof), smooth_side_stripe or \
-                 tiles on side studs for the sides. Mark a bed or deck that shows studs on purpose with m.studded."
-                    .into(),
-            ));
-        }
-        if on(Rule::BasicParts) && style.shaping < SHAPING_BAR {
-            let plain: Vec<usize> = (0..m.placed.len())
-                .filter(|&i| m.kind(i).is_some_and(|k| basic(&k.name)))
-                .take(8)
-                .collect();
-            out.push(Raw::new(
-                Rule::BasicParts,
-                plain.clone(),
-                center(&plain),
-                format!(
-                    "Shaping parts are {} of the vehicle and plain bricks and plates {}; a current set's vehicle is \
-                     about half shaping parts. Some of the plain ones are listed.",
-                    pct(style.shaping),
-                    pct(style.basic)
-                ),
-                "Shape it: curved_slope_hood, inverted_curve_chin, mudguard_wheel_arch, rounded_cab_roof, \
-                 rounded_tail, sill_cheese_rocker (guide vehicles has the rest)."
-                    .into(),
-            ));
-        }
-        if on(Rule::OutOfClass) {
-            let f = style.footprint;
-            if let Some(&(_, class, lo, hi)) = CLASSES.iter().find(|c| f.width <= c.0)
-                && (f.length < lo || f.length > hi)
-            {
-                out.push(Raw::new(
-                    Rule::OutOfClass,
-                    Vec::new(),
-                    [0.0; 3],
-                    format!(
-                        "The vehicle is {} studs long at {} wide; {class} vehicle is {lo} to {hi} studs long.",
-                        f.length, f.width
-                    ),
-                    if f.length > hi {
-                        "Compress its length as sets do: a shorter hood, cab, and bed (guide vehicles).".into()
-                    } else {
-                        "Give it its class's length, or build it narrower (guide vehicles).".into()
-                    },
-                ));
-            }
-        }
+    if is_vehicle(m, style) && on(Rule::BasicParts) && style.basic > BASIC_BAR {
+        let plain: Vec<usize> = (0..m.placed.len())
+            .filter(|&i| m.kind(i).is_some_and(|k| basic(&k.name)))
+            .take(8)
+            .collect();
+        out.push(Raw::new(
+            Rule::BasicParts,
+            plain.clone(),
+            center(&plain),
+            format!(
+                "Plain bricks and plates are {} of the vehicle; no current City, Creator, or Friends vehicle has more \
+                 than {}, and most have 17 to 37 %. Some of the plain ones are listed.",
+                pct(style.basic),
+                pct(BASIC_BAR)
+            ),
+            "Start from the closest official model (official_models) and adapt it; or shape it: curved_slope_hood, \
+             inverted_curve_chin, mudguard_wheel_arch, rounded_cab_roof, rounded_tail, sill_cheese_rocker (guide \
+             vehicles has the rest)."
+                .into(),
+        ));
     }
     if on(Rule::DatedPart)
         && let Some(pack) = pack
