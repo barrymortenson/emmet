@@ -631,6 +631,9 @@ pub fn book(src: &Sources, paper: Paper) -> Result<Book> {
     flush(&mut rows, &mut pending);
     pages.extend(paginate(rows, &callouts, content_w, content_h));
     pages.extend(parts_pages(src, &mut ctx, content_w, content_h));
+    if let Some(credit) = src.credit {
+        credit_block(&mut pages, credit, content_w, ph);
+    }
     for (i, page) in pages.iter_mut().enumerate().skip(1) {
         let n = i as u32 + 1;
         page.number = Some(n);
@@ -918,6 +921,64 @@ fn cover(src: &Sources, ctx: &mut Ctx, pw: f64, ph: f64) -> Page {
 }
 
 /// The parts list: every part and color with its count, part id, and color name, by color.
+/// The credit's size and line height.
+const CREDIT_SIZE: f64 = 8.0;
+const CREDIT_LINE: f64 = 11.0;
+
+/// Words in lines no wider than `max` at `size`.
+fn wrap(s: &str, size: f64, max: f64) -> Vec<String> {
+    let mut lines: Vec<String> = Vec::new();
+    let mut line = String::new();
+    for w in s.split_whitespace() {
+        let next = if line.is_empty() {
+            w.to_string()
+        } else {
+            format!("{line} {w}")
+        };
+        if !line.is_empty() && font::width(&next, size, false) > max {
+            lines.push(std::mem::replace(&mut line, w.to_string()));
+        } else {
+            line = next;
+        }
+    }
+    if !line.is_empty() {
+        lines.push(line);
+    }
+    lines
+}
+
+/// The official model's credit at the foot of the last page, or of a page of its own when the last is full.
+fn credit_block(pages: &mut Vec<Page>, credit: &str, content_w: f64, ph: f64) {
+    let lines = wrap(credit, CREDIT_SIZE, content_w);
+    let bottom = ph - MARGIN - 14.0;
+    let top = bottom - lines.len() as f64 * CREDIT_LINE;
+    let lowest = |items: &[Item]| {
+        items.iter().fold(0.0_f64, |low, it| match it {
+            Item::Rect { y, h, .. } | Item::Image { y, h, .. } => low.max(y + h),
+            Item::Path { points, .. } => points.iter().fold(low, |l, p| l.max(p[1])),
+            Item::Text { y, .. } => low.max(*y),
+        })
+    };
+    if pages.len() < 2 || pages.last().is_some_and(|p| lowest(&p.items) > top - 6.0) {
+        pages.push(Page {
+            number: None,
+            items: Vec::new(),
+        });
+    }
+    let page = pages.last_mut().expect("a page");
+    for (i, l) in lines.iter().enumerate() {
+        page.items.push(text(
+            MARGIN,
+            top + (i + 1) as f64 * CREDIT_LINE,
+            CREDIT_SIZE,
+            false,
+            MUTED,
+            Align::Start,
+            l,
+        ));
+    }
+}
+
 fn parts_pages(src: &Sources, ctx: &mut Ctx, content_w: f64, content_h: f64) -> Vec<Page> {
     let names = names(src.bom);
     let mut lines: Vec<_> = src.bom.lines.iter().collect();
@@ -1099,5 +1160,58 @@ mod tests {
                 block.h
             );
         }
+    }
+
+    /// E7: the official model's credit goes at the foot of the last page, wrapped to the page, or on a page of its
+    /// own when the last one is full to its foot.
+    #[test]
+    fn the_credit_goes_on_the_last_page() {
+        let credit = "Based on LEGO set 4436-1 Patrol Car (\"4436 - Car.ldr\"), an LDraw model from the Official Model \
+                      Repository by Marc Giraudet [Mad_Marc], CC BY 2.0. Source: https://library.ldraw.org/media/omr_models/1261/4436-1.mpd. \
+                      LEGO is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this model.";
+        let (pw, ph) = (612.0, 792.0);
+        let content_w = pw - 2.0 * MARGIN;
+        let texts = |p: &Page| -> Vec<String> {
+            p.items
+                .iter()
+                .filter_map(|i| match i {
+                    Item::Text { text, .. } => Some(text.clone()),
+                    _ => None,
+                })
+                .collect()
+        };
+        let short = Page {
+            number: None,
+            items: vec![text(MARGIN, MARGIN + 16.0, 16.0, true, INK, Align::Start, "Parts")],
+        };
+        let mut pages = vec![short.clone(), short.clone()];
+        credit_block(&mut pages, credit, content_w, ph);
+        assert_eq!(pages.len(), 2, "room on the last page");
+        let lines = texts(&pages[1]);
+        assert!(lines.len() > 2, "{lines:?}");
+        assert_eq!(lines[1..].join(" "), credit);
+        assert!(
+            lines[1..]
+                .iter()
+                .all(|l| font::width(l, CREDIT_SIZE, false) <= content_w)
+        );
+
+        let full = Page {
+            number: None,
+            items: vec![Item::Rect {
+                x: MARGIN,
+                y: MARGIN,
+                w: content_w,
+                h: ph - 2.0 * MARGIN,
+                radius: 0.0,
+                fill: None,
+                stroke: None,
+                width: 0.0,
+            }],
+        };
+        let mut pages = vec![short, full];
+        credit_block(&mut pages, credit, content_w, ph);
+        assert_eq!(pages.len(), 3, "a page of its own");
+        assert_eq!(texts(&pages[2]).join(" "), credit);
     }
 }

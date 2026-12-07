@@ -79,9 +79,14 @@ pub struct Entry {
     /// Lowercase words from the set's name, its theme, and the submodel's name, for search.
     pub words: Vec<String>,
     pub parts: usize,
-    /// Parts the LDraw library doesn't have (most often a newer part the file carries inside itself). A model with any
-    /// can't be started from as is: the library has to gain them, or E7 has to support the file's own parts. Its
-    /// measures leave them out.
+    /// Whether the model holds the main model's own parts (those it places directly, not through a submodel): alone
+    /// when `submodels` is empty, or joined with the submodels they stand on.
+    pub main_parts: bool,
+    /// Parts the file carries inside itself (`0 FILE x.dat`) that the library doesn't have: E7 installs them as the
+    /// model's own parts (D-63). The measures leave them out.
+    pub own_parts: usize,
+    /// Parts neither the library nor the file has. A model with any can't be started from as is; the measures leave
+    /// them out.
     pub missing_parts: usize,
     pub footprint: [f64; 3],
     pub exposed_per_100: f64,
@@ -93,9 +98,11 @@ pub struct Entry {
     pub license: String,
 }
 
-/// A model of a file: its submodels (none for the main model's own parts) and its placements.
+/// A model of a file: its submodels (none for the main model's own parts), whether it holds the main model's own
+/// parts, and its placements.
 pub struct Model {
     pub submodels: Vec<String>,
+    pub main_parts: bool,
     pub placements: Vec<Placement>,
 }
 
@@ -108,6 +115,7 @@ pub fn split(placements: Vec<Placement>) -> Vec<Model> {
     }
     by.into_iter()
         .map(|(submodel, placements)| Model {
+            main_parts: submodel.is_none(),
             submodels: submodel.into_iter().collect(),
             placements,
         })
@@ -144,6 +152,7 @@ pub fn stack(index: &Index, models: Vec<Model>) -> Result<Vec<Model>, String> {
         match out.get_mut(&root(&group, i)) {
             Some(into) => {
                 into.submodels.extend(m.submodels);
+                into.main_parts |= m.main_parts;
                 into.placements.extend(m.placements);
             }
             None => {
@@ -291,6 +300,7 @@ pub fn entries(
         .ok_or_else(|| "no sha256: the fetch didn't finish it".to_string())?;
     for m in stack(index, split(ldraw::placements::placements(&doc)))? {
         let style = measure(index, lib, pack, &m.placements)?;
+        let (own, missing) = unknown(index, &embedded, &m.placements)?;
         let sub = m.submodels.join(" ");
         out.push(Entry {
             set: set.set_num.clone(),
@@ -304,7 +314,9 @@ pub fn entries(
             kind: classify(index, &m.placements)?,
             words: words(&[&set.name, &set.theme, &sub]),
             parts: style.parts,
-            missing_parts: embedded.count(&m.submodels)? + unknown(index, &m.placements)?,
+            main_parts: m.main_parts,
+            own_parts: embedded.count(&m.submodels, m.main_parts)? + own,
+            missing_parts: missing,
             footprint: [style.footprint.width, style.footprint.length, style.footprint.height],
             exposed_per_100: style.exposed_per_100,
             shaping: style.shaping,
@@ -317,11 +329,12 @@ pub fn entries(
     Ok(out)
 }
 
-/// The placements of parts the library doesn't have: an embedded part the file marks as one (`0 !LDRAW_ORG
-/// Unofficial_Part`, which the parser places as a part), or a part id the library lacks. Primitives inside an
-/// unmarked embedded file are left to Embedded, which counts that file once.
-fn unknown(index: &Index, placements: &[Placement]) -> Result<usize, String> {
-    let mut n = 0;
+/// The placements of parts the library doesn't have, as (the file's own, neither's): an embedded part the file
+/// marks as one (`0 !LDRAW_ORG Unofficial_Part`, which the parser places as a part) is the file's own; a part id
+/// neither has is missing. Primitives inside an unmarked embedded file are left to Embedded, which counts that file
+/// once.
+fn unknown(index: &Index, embedded: &Embedded, placements: &[Placement]) -> Result<(usize, usize), String> {
+    let (mut own, mut missing) = (0, 0);
     for p in placements {
         if p.submodel.iter().any(|s| norm(s).ends_with(".dat")) {
             continue;
@@ -331,10 +344,14 @@ fn unknown(index: &Index, placements: &[Placement]) -> Result<usize, String> {
             .map_err(|e| format!("the parts index, looking up {}: {e}", p.part))?
             .is_none()
         {
-            n += 1;
+            if embedded.files.contains_key(&format!("{}.dat", norm(&p.part))) {
+                own += 1;
+            } else {
+                missing += 1;
+            }
         }
     }
-    Ok(n)
+    Ok((own, missing))
 }
 
 /// A file name as references and `0 FILE` lines are compared: lowercase, with forward slashes.
@@ -402,15 +419,16 @@ impl Embedded {
         r.ends_with(".dat") && self.files.contains_key(r) && !self.marked.contains(r)
     }
 
-    /// How many embedded parts a model places: through its submodels, or the main model's own lines when it has none.
-    fn count(&self, submodels: &[String]) -> Result<usize, String> {
-        if submodels.is_empty() {
-            return Ok(self
+    /// How many embedded parts a model places: through its submodels, and the main model's own lines when it holds
+    /// them.
+    fn count(&self, submodels: &[String], main_parts: bool) -> Result<usize, String> {
+        let mut n = 0;
+        if main_parts {
+            n += self
                 .files
                 .get(&self.main)
-                .map_or(0, |refs| refs.iter().filter(|r| self.counts(r)).count()));
+                .map_or(0, |refs| refs.iter().filter(|r| self.counts(r)).count());
         }
-        let mut n = 0;
         for s in submodels {
             n += self.within(&norm(s), &mut Vec::new())?;
         }

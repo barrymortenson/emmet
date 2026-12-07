@@ -311,3 +311,9 @@
 # ldraw-mini lacked: its car base, wheel holders, bracket, windscreen, curves, wheels, and its gate's and figures' parts
 52036 6157 52038 57783 88930 98281 6014 87697 44301 92690
 61482 62462 32014 32530 3829c01 30259 41334 60470a 92589 973p7s
+
+# Starting from an official model (E7): the parts City 60054 Light Repair Truck (tests/fixtures/official/) uses that
+# ldraw-mini lacked, for start_from and leftover_part; and the Boutique Hotel fixture's barista's head, torso, and hair
+11458 30244 30552 32013 3626b 3660 3815c01 3833 4006 4522
+45677 4595 50746 51858 59900 60897 61485 93273 93792 98549
+3626cp7e 973pug 98385

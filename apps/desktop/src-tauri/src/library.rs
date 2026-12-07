@@ -2,8 +2,10 @@
 //! The `emmet-lib://` protocol (plan section 13): LDraw library files for the viewer, served from app data with an
 //! in-memory cache. `/pack?parts=3001,3004` returns every file those parts use in one reply (ADR 0005 found one
 //! request per file is what makes WebView2 slow). Names resolve only through an index of the files inside the
-//! library (a link is indexed only when it leads to a file inside it), so no request can reach outside it. The index
-//! and cache are rebuilt when `library.json` changes, so installing or updating the library needs no restart.
+//! library (a link is indexed only when it leads to a file inside it), so no request can reach outside it. The data
+//! folder's own parts (D-63) are served after the library, for names it doesn't have. The index and cache are rebuilt
+//! when `library.json` or the own parts' `own.json` changes, so installing the library or a model's own parts needs
+//! no restart.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::path::{Path, PathBuf};
@@ -37,21 +39,33 @@ pub struct Pack {
     pub missing: BTreeMap<String, Vec<String>>,
 }
 
-/// Lowercase `/`-separated path inside the library → the file.
+/// Lowercase `/`-separated path inside the library or the own parts folder → the file (the library's, for a name
+/// both have).
 type Files = HashMap<String, PathBuf>;
+
+/// When `library.json` and the own parts' `own.json` last changed.
+type Stamp = (Option<SystemTime>, Option<SystemTime>);
 
 pub struct Library {
     root: PathBuf,
-    /// The index, and the `library.json` time it was built for.
-    index: Mutex<Option<(Option<SystemTime>, Arc<Files>)>>,
+    /// The own parts folder (`<data>/own-parts`), read after the library.
+    own: Option<PathBuf>,
+    /// The index, and the stamp it was built for.
+    index: Mutex<Option<(Stamp, Arc<Files>)>>,
     cache: Mutex<HashMap<String, Arc<String>>>,
 }
 
 impl Library {
     /// The library folder (`<data>/ldraw`). It may not exist yet; every request then answers 404.
     pub fn new(root: impl Into<PathBuf>) -> Self {
+        Self::with_own(root, None::<PathBuf>)
+    }
+
+    /// The library, then the own parts folder (which may not exist either).
+    pub fn with_own(root: impl Into<PathBuf>, own: Option<impl Into<PathBuf>>) -> Self {
         Self {
             root: root.into(),
+            own: own.map(Into::into),
             index: Mutex::new(None),
             cache: Mutex::new(HashMap::new()),
         }
@@ -153,14 +167,17 @@ impl Library {
         Some(text)
     }
 
-    /// The index for the installed library, rebuilt (with the cache cleared) when `library.json` changes. An empty
-    /// index (no library yet) isn't kept.
+    /// The index for the installed library and own parts, rebuilt (with the cache cleared) when either changes. An
+    /// empty index (no library yet) isn't kept.
     fn index(&self) -> Arc<Files> {
-        let stamp = self
-            .root
-            .parent()
-            .and_then(|d| std::fs::metadata(d.join("library.json")).ok())
-            .and_then(|m| m.modified().ok());
+        let modified = |p: Option<PathBuf>| {
+            p.and_then(|p| std::fs::metadata(p).ok())
+                .and_then(|m| m.modified().ok())
+        };
+        let stamp = (
+            modified(self.root.parent().map(|d| d.join("library.json"))),
+            modified(self.own.as_ref().map(|o| o.join("own.json"))),
+        );
         let mut index = self.index.lock().expect("library index");
         if let Some((built, map)) = index.as_ref()
             && *built == stamp
@@ -168,8 +185,11 @@ impl Library {
             return map.clone();
         }
         let mut map = HashMap::new();
-        if let Ok(root) = emmet_core::fsx::canonical(&self.root) {
-            walk(&root, &root, &mut map);
+        // The own parts first, so the library's file wins a name both have.
+        for dir in self.own.iter().chain([&self.root]) {
+            if let Ok(root) = emmet_core::fsx::canonical(dir) {
+                walk(&root, &root, &mut map);
+            }
         }
         let map = Arc::new(map);
         self.cache.lock().expect("library cache").clear();

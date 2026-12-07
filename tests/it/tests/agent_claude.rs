@@ -989,3 +989,45 @@ fn compare_after_a_first_draft_replays() {
         "{result:?}"
     );
 }
+
+/// E7's Done when 1: the agent finds the closest official models, starts from one, and runs it, through Emmet's real
+/// MCP server: every call comes back ok, and the project has the model and its credit.
+#[test]
+fn official_start_replays() {
+    let rig = Rig::new("claude-official", "claude", "derived-official");
+    rig.from_empty_template();
+    emmet_it::seed_patrol_car(&rig.data);
+    let (mut s, mut ev) = rig.start(CLAUDE);
+    s.send(UserTurn {
+        text: "Build a police car.".into(),
+        images: vec![],
+    })
+    .unwrap();
+    let mut events = ev.turn();
+    while !events.iter().any(|e| matches!(e, AgentEvent::TurnDone { .. })) {
+        events.extend(ev.turn());
+    }
+    s.close();
+    for tool in ["official_models", "start_from", "run_model"] {
+        let id = events
+            .iter()
+            .find_map(|e| match e {
+                AgentEvent::ToolCall { id, name, .. } if name.ends_with(tool) => Some(id.clone()),
+                _ => None,
+            })
+            .unwrap_or_else(|| panic!("no {tool} call: {events:?}"));
+        let (ok, summary) = events
+            .iter()
+            .find_map(|e| match e {
+                AgentEvent::ToolResult { id: r, ok, summary } if *r == id => Some((*ok, summary.clone())),
+                _ => None,
+            })
+            .unwrap_or_else(|| panic!("no {tool} result: {events:?}"));
+        assert!(ok, "{tool}: {summary}");
+    }
+    let py = std::fs::read_to_string(rig.project.join("model.py")).unwrap();
+    assert!(py.contains("Based on LEGO set 4436-1 Patrol Car"), "{py}");
+    assert_eq!(py.matches("m.add_raw(").count(), 61, "every part of the car");
+    let toml = std::fs::read_to_string(rig.project.join("emmet.toml")).unwrap();
+    assert!(toml.contains("[[credit]]"), "{toml}");
+}

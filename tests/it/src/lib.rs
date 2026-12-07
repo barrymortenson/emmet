@@ -155,7 +155,7 @@ pub fn shared_library() -> &'static Path {
 }
 
 /// Installs ldraw-mini into `data` and builds the parts index, unless it's already there.
-fn install_library(data: &Path) {
+pub fn install_library(data: &Path) {
     let zip = library_zip(&[]);
     let installed = std::fs::read_to_string(data.join("library.json")).unwrap_or_default();
     if installed.contains(&sha256(&zip)) && data.join("parts.sqlite").exists() {
@@ -236,6 +236,69 @@ fn data_beside(suffix: &str) -> PathBuf {
     install_library(&data);
     setup_python(&data);
     data
+}
+
+/// A data dir like [`shared_data`] for the official model tests (session E7), whose own parts and index rows they add.
+pub fn official_data() -> &'static Path {
+    static DATA: OnceLock<PathBuf> = OnceLock::new();
+    DATA.get_or_init(|| data_beside("official"))
+}
+
+/// A 1 x 1 PNG: an official model's render, for tests that mustn't fetch the OMR's.
+pub const TINY_PNG: &[u8] = &[
+    0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D, 0x49, 0x48, 0x44, 0x52, 0x00, 0x00, 0x00,
+    0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1F, 0x15, 0xC4, 0x89, 0x00, 0x00, 0x00, 0x0D, 0x49,
+    0x44, 0x41, 0x54, 0x78, 0x9C, 0x63, 0x00, 0x01, 0x00, 0x00, 0x05, 0x00, 0x01, 0x0D, 0x0A, 0x2D, 0xB4, 0x00, 0x00,
+    0x00, 0x00, 0x49, 0x45, 0x4E, 0x44, 0xAE, 0x42, 0x60, 0x82,
+];
+
+/// Puts an official model's file (`tests/fixtures/official/<file>`) into `data`'s official models, where start_from
+/// looks before downloading, and a render for each of `renders` (OMR model ids), so a test never reaches the OMR.
+pub fn seed_official(data: &Path, file: &str, renders: &[u64]) {
+    let bytes = std::fs::read(fixture("official").join(file)).expect("official fixture");
+    let models = data.join("official/models");
+    std::fs::create_dir_all(&models).expect("create official/models");
+    // Tests seed while others read: a file that's there is left alone, and a new one appears whole (by rename).
+    let put = |path: PathBuf, bytes: &[u8]| {
+        if std::fs::read(&path).is_ok_and(|b| b == bytes) {
+            return;
+        }
+        // Unique per call: tests in this process seed the same file from several threads at once.
+        static SEEDS: AtomicU32 = AtomicU32::new(0);
+        let tmp = path.with_extension(format!(
+            "{}-{}.tmp",
+            std::process::id(),
+            SEEDS.fetch_add(1, Ordering::SeqCst)
+        ));
+        std::fs::write(&tmp, bytes).expect("seed");
+        std::fs::rename(&tmp, &path).expect("seed");
+    };
+    put(models.join(format!("{}.mpd", sha256(&bytes))), &bytes);
+    let dir = data.join("official/renders");
+    std::fs::create_dir_all(&dir).expect("create official/renders");
+    for id in renders {
+        put(dir.join(format!("{id}.png")), TINY_PNG);
+    }
+}
+
+/// Seeds `data` for the official replays (session E7): 4436-1's file, and a render for each model a search for
+/// "patrol car" vehicles returns, three of them, so the agent's official_models and start_from never reach the OMR.
+pub fn seed_patrol_car(data: &Path) {
+    let q = emmet_core::official::Query {
+        words: "patrol car".into(),
+        kind: Some("vehicle".into()),
+        width: None,
+        length: None,
+        limit: 3,
+        runnable: true,
+    };
+    let cat = emmet_core::official::catalog().expect("the catalog");
+    let ids: Vec<u64> = emmet_core::official::search(&q)
+        .expect("search")
+        .iter()
+        .map(|f| cat.get(&f.id).expect("listed").1.model_id)
+        .collect();
+    seed_official(data, "4436-1.mpd", &ids);
 }
 
 /// A data dir like [`shared_data`] whose bus nothing holds. The agent tests' hub (agents.rs) keeps a bus on the shared

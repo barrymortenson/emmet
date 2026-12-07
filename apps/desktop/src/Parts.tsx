@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // The Parts tab (plan section 14, docs/design/frozen): the parts list, each part's picture in its color, its name with
 // the color and part number under it, and the count, most first. A part never made in its color says so; unknown stays
-// unknown (bom v1, the parts data pack). Clicking a row highlights its parts. Rebrickable's credit under it (section 12).
+// unknown (bom v1, the parts data pack). Clicking a row highlights its parts. Rebrickable's credit under it (section 12),
+// and the official model's the project started from (session E7).
 import { useEffect, useState } from "react";
 import type { Bom, BomLine } from "./bindings";
 import { partPicture } from "./pictures";
@@ -86,6 +87,11 @@ export function Parts({ bom, selected, onPick }: { bom: Bom | null | undefined; 
         </p>
       ) : (
         <p className="table-foot">Availability arrives with the parts data pack.</p>
+      )}
+      {bom.credit && (
+        <p className="table-foot" id="parts-official-credit">
+          {bom.credit}
+        </p>
       )}
     </>
   );

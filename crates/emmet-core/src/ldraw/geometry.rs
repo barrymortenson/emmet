@@ -9,10 +9,13 @@ use glam::{DMat3, DVec3};
 
 /// Every file in an LDraw library, by normalized reference name. `parts/3001.dat` is `3001.dat`,
 /// `parts/s/3001s01.dat` is `s/3001s01.dat`, `p/48/1-4cyli.dat` is `48/1-4cyli.dat`. When a name is in both,
-/// `parts/` wins over `p/`, as in LDraw's search order.
+/// `parts/` wins over `p/`, as in LDraw's search order. A second folder of the same layout, the data folder's own
+/// parts (D-63), is read after the library: a name the library has is the library's.
 #[derive(Debug, Default)]
 pub struct LibFiles {
     pub root: PathBuf,
+    /// The own parts folder, searched after `root`.
+    pub own: Option<PathBuf>,
     files: HashMap<String, PathBuf>,
     /// Look files up on disk as they're asked for instead of from a scan (see [`LibFiles::probe`]).
     probe: bool,
@@ -20,15 +23,23 @@ pub struct LibFiles {
 
 impl LibFiles {
     pub fn scan(root: &Path) -> std::io::Result<Self> {
+        Self::scan_with(root, None)
+    }
+
+    /// The library at `root`, then the own parts at `own` for names the library doesn't have.
+    pub fn scan_with(root: &Path, own: Option<&Path>) -> std::io::Result<Self> {
         let mut files = HashMap::new();
-        for dir in ["p", "parts"] {
-            let base = root.join(dir);
-            if base.is_dir() {
-                walk(&base, &base, &mut files)?;
+        for base in own.into_iter().chain([root]) {
+            for dir in ["p", "parts"] {
+                let base = base.join(dir);
+                if base.is_dir() {
+                    walk(&base, &base, &mut files)?;
+                }
             }
         }
         Ok(Self {
             root: root.to_path_buf(),
+            own: own.map(Path::to_path_buf),
             files,
             probe: false,
         })
@@ -38,11 +49,22 @@ impl LibFiles {
     /// parts (the validator) rather than all of them (the index). The library's files are lowercase, as LDraw
     /// publishes them.
     pub fn probe(root: &Path) -> Self {
+        Self::probe_with(root, None)
+    }
+
+    /// [`LibFiles::probe`] over the library and then the own parts.
+    pub fn probe_with(root: &Path, own: Option<&Path>) -> Self {
         Self {
             root: root.to_path_buf(),
+            own: own.map(Path::to_path_buf),
             files: HashMap::new(),
             probe: true,
         }
+    }
+
+    /// The data folder's library and own parts, found as they're asked for: what runs and checks read.
+    pub fn probe_data(data: &crate::data::DataDir) -> Self {
+        Self::probe_with(&data.ldraw(), Some(&data.own_parts()))
     }
 
     pub fn path(&self, reference: &str) -> Option<PathBuf> {
@@ -54,19 +76,28 @@ impl LibFiles {
         if key.split('/').any(|c| c.is_empty() || c == "." || c == "..") || key.contains(':') {
             return None;
         }
-        ["parts", "p"]
-            .iter()
-            .map(|dir| self.root.join(dir).join(&key))
+        std::iter::once(&self.root)
+            .chain(self.own.as_ref())
+            .flat_map(|root| ["parts", "p"].map(|dir| root.join(dir).join(&key)))
             .find(|p| p.is_file())
+    }
+
+    /// Whether a file is one of the own parts rather than the library's.
+    pub fn is_own(&self, path: &Path) -> bool {
+        self.own.as_ref().is_some_and(|own| path.starts_with(own))
     }
 
     /// The parts in `parts/` (not subparts), as (reference name, path), sorted by name.
     pub fn parts(&self) -> Vec<(&str, &Path)> {
         let parts_dir = self.root.join("parts");
+        let own_dir = self.own.as_ref().map(|o| o.join("parts"));
         let mut out: Vec<_> = self
             .files
             .iter()
-            .filter(|(name, path)| !name.contains('/') && path.parent() == Some(parts_dir.as_path()))
+            .filter(|(name, path)| {
+                !name.contains('/')
+                    && (path.parent() == Some(parts_dir.as_path()) || path.parent() == own_dir.as_deref())
+            })
             .map(|(n, p)| (n.as_str(), p.as_path()))
             .collect();
         out.sort();

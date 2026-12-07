@@ -226,6 +226,8 @@ pub struct Sources<'a> {
     pub bom: &'a Bom,
     pub jobs: &'a Jobs,
     pub drawn: &'a Drawn,
+    /// The official model the project started from, credited on the last page (session E7).
+    pub credit: Option<&'a str>,
 }
 
 /// What an export wrote.
@@ -273,6 +275,7 @@ pub fn write(
     }
     check(jobs, drawn)?;
     let bom = crate::ops::bom_build(data, project, crate::bom::ColorNames::preferred(data))?;
+    let credit = project.config.credit().map(|c| c.card_line());
     let book = book(
         &Sources {
             title: &project.config.name,
@@ -281,6 +284,7 @@ pub fn write(
             bom: &bom,
             jobs,
             drawn,
+            credit: credit.as_deref(),
         },
         paper,
     )?;

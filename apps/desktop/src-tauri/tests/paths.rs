@@ -176,3 +176,35 @@ fn the_library_protocol_sees_a_library_installed_or_updated_while_the_app_runs()
     let body = String::from_utf8(lib.respond("/LDConfig.ldr", None).body).unwrap();
     assert!(body.contains("Red"), "{body}");
 }
+
+/// D-63: the own parts folder is served after the library: a part only it has packs with its subpart and the library's
+/// primitive, a name both have is the library's, and an own part installed while the app runs (own.json changes) is
+/// seen without a restart.
+#[test]
+fn the_library_protocol_serves_own_parts_after_the_library() {
+    let (dir, _) = library();
+    let own = dir.join("own-parts");
+    let lib = Library::with_own(dir.join("ldraw"), Some(&own));
+    assert_eq!(lib.pack(&["12345"]).missing["12345"], ["12345.dat"]);
+    for (rel, text) in [
+        (
+            "parts/12345.dat",
+            "0 A newer part\n0 !LDRAW_ORG Unofficial_Part\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 s\\12345s01.dat\n",
+        ),
+        (
+            "parts/s/12345s01.dat",
+            "0 ~Its subpart\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 stud.dat\n",
+        ),
+        ("parts/3001.dat", "0 Not the library's 3001\n"),
+    ] {
+        let path = own.join(rel);
+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+        std::fs::write(path, text).unwrap();
+    }
+    std::thread::sleep(std::time::Duration::from_millis(20));
+    std::fs::write(own.join("own.json"), "{}").unwrap();
+    let pack = lib.pack(&["12345", "3001"]);
+    assert!(pack.missing.is_empty(), "{:?}", pack.missing);
+    assert_eq!(pack.parts["12345"], ["12345.dat", "parts/s/12345s01.dat", "stud.dat"]);
+    assert!(pack.files["3001.dat"].starts_with("0 Brick"), "the library's 3001 wins");
+}

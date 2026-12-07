@@ -47,6 +47,16 @@ style = "Town"                      # a suggestion ("Town", "Medieval", …) or 
 rule = "floating"
 parts = ["flag/1"]
 reason = "held by hand in photos"
+
+[[credit]]                          # the official model the project started from (start_from, session E7); optional
+set = "4436-1"
+name = "Patrol Car"
+model = "4436-1/4436 - Car.ldr"     # its id in the official catalog
+file = "4436-1.mpd"                 # the OMR file it's in
+author = "Marc Giraudet [Mad_Marc]"
+license = "Redistributable under CCAL version 2.0 : see CAreadme.txt"
+source = "https://library.ldraw.org/media/omr_models/1261/4436-1.mpd"
+sha256 = "db901fbecf98a6ae669259e255e555c3b4f01047718f09b72ea247c9d4c3cd68"
 ```
 
 No setting names a part count: Size is how big the model is, Detail how far its finish goes, and the count is what
@@ -63,6 +73,11 @@ stands on the table, at z = 0), 16 × 16, 32 × 32, or 48 × 48 is that green ba
 as `emmet new` makes. Each `[[check.allow]]`
 moves each finding of that rule whose parts are all in `parts` from the findings to `allowed`, as `m.allow` does from
 the model (`docs/spec/validator.md`).
+
+`start_from` writes `[[credit]]` when the project starts from an official model (D-61): the OMR's CC BY license needs
+the model's author credited. It goes into CARD.md's `## Credit` section, model.py's docstring, the header of every
+LDraw export, the instructions' last page, and the app's Parts tab, and `leftover_part` compares the model with the
+file it names. Starting from another model replaces it.
 
 `schema` is the format version. emmet refuses a project with a newer schema rather than guess. `created_by` is
 `m:` plus 16 hex digits of a hash of a random secret kept in the app data folder. It isn't personal data, and it
@@ -129,6 +144,9 @@ Each run that reaches the model, successful or not, adds one to `.emmet/generati
 | `python/` | uv's Python 3.13, uv's cache, and the venv models run in, with emmet_dsl installed |
 | `machine-id` | the install's random secret (trust and `created_by`) |
 | `downloads/` | a library download in progress (`.part`), which `emmet library install` resumes |
+| `official/models/` | official models' files from the OMR, fetched on first use, named by their sha256 (session E7) |
+| `official/renders/` | the OMR's render of each official model `official_models` has shown, by OMR model id |
+| `own-parts/` | a model's own parts (D-63): the newer parts an official model's file carries, as an LDraw folder (`parts/`, `parts/s/`, `p/`) read after the library, and `own.json`, each file's sha256 and the model it came from |
 
 ## Exit codes
 

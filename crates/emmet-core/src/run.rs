@@ -157,7 +157,7 @@ fn run_inner(
 
     let geometry_path = build.join("part-geometry.json");
     let (mut geometry, mut helpers) = read_geometry(&geometry_path);
-    let lib = crate::ldraw::geometry::LibFiles::probe(&data.ldraw());
+    let lib = crate::ldraw::geometry::LibFiles::probe_data(data);
     let mut scanner = Scanner::new(Measurer::new(&lib));
     refresh_geometry(&index, &mut scanner, &mut geometry, &mut helpers)?;
     let manifest = json!({

@@ -1,0 +1,403 @@
+{
+  "name": "official_models",
+  "description": "The official LEGO models closest to the subject, from LDraw's Official Model Repository: each one's id for\nstart_from, set, year, part count, size, and credit, and an image of each model whose render could be fetched,\nin the same order (a missing one is in the notes). Newest first among close matches. Look before you build: starting from an official model and adapting it beats inventing one.",
+  "input": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "kind": {
+        "default": null,
+        "description": "vehicle, building, or other.",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "length": {
+        "default": null,
+        "description": "The length to aim for, in studs.",
+        "format": "double",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "limit": {
+        "default": null,
+        "description": "How many models, 1 to 10 (default 5).",
+        "format": "uint",
+        "minimum": 0,
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "runnable": {
+        "default": null,
+        "description": "Only models whose every part the library or the model's own file has (default true).",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "width": {
+        "default": null,
+        "description": "The width to aim for, in studs (a City car is 6 to 8).",
+        "format": "double",
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "words": {
+        "description": "What the subject is, in a few words: \"police car\", \"fire station\", \"pickup truck\".",
+        "type": "string"
+      }
+    },
+    "required": [
+      "words"
+    ],
+    "type": "object"
+  },
+  "output": {
+    "$defs": {
+      "Details": {
+        "description": "Where an error happened and what else helps fix it. Every field is optional.",
+        "properties": {
+          "excerpt": {
+            "description": "The source line, as written.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "file": {
+            "description": "The file: relative to the project root for model errors, otherwise the full path.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "line": {
+            "description": "1-based line in `file`.",
+            "format": "uint32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "suggestions": {
+            "description": "Close matches; part ids for `UNKNOWN_PART` (color and parameter suggestions are in the hint).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Error": {
+        "description": "A failure: what happened, where, and what to try.",
+        "properties": {
+          "code": {
+            "$ref": "#/$defs/ErrorCode"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Details"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "hint": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "hint"
+        ],
+        "type": "object"
+      },
+      "ErrorCode": {
+        "description": "The error codes in plan section 09.",
+        "enum": [
+          "PROJECT_NOT_FOUND",
+          "PROJECT_UNTRUSTED",
+          "MODEL_EXEC_FAILED",
+          "MODEL_TIMEOUT",
+          "MODEL_TOO_LARGE",
+          "UNKNOWN_PART",
+          "UNKNOWN_COLOR",
+          "PARAM_INVALID",
+          "LIBRARY_MISSING",
+          "LIBRARY_CORRUPT",
+          "PYTHON_MISSING",
+          "RENDER_UNAVAILABLE",
+          "IO_ERROR",
+          "INTERNAL"
+        ],
+        "type": "string"
+      },
+      "Found": {
+        "description": "One model `official_models` found.",
+        "properties": {
+          "credit": {
+            "type": "string"
+          },
+          "height": {
+            "format": "double",
+            "type": "number"
+          },
+          "id": {
+            "description": "What `start_from` takes.",
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "length": {
+            "format": "double",
+            "type": "number"
+          },
+          "missing_parts": {
+            "description": "Parts neither the library nor the file has (0 unless `runnable` was false).",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "model": {
+            "description": "The model's name in the set (\"Car\").",
+            "type": "string"
+          },
+          "name": {
+            "description": "The set's name.",
+            "type": "string"
+          },
+          "own_parts": {
+            "description": "Newer parts the file carries inside itself, installed as the data folder's own parts on start.",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "parts": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "render": {
+            "description": "The OMR's render of the model's file, in the data folder, once fetched.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "score": {
+            "description": "How well it matches, 0 to 1: the words, and the size when one was asked for.",
+            "format": "double",
+            "type": "number"
+          },
+          "set": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string"
+          },
+          "width": {
+            "description": "Studs across, studs long, and plates high.",
+            "format": "double",
+            "type": "number"
+          },
+          "year": {
+            "format": "uint16",
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "set",
+          "name",
+          "model",
+          "theme",
+          "year",
+          "kind",
+          "parts",
+          "width",
+          "length",
+          "height",
+          "own_parts",
+          "missing_parts",
+          "credit",
+          "score"
+        ],
+        "type": "object"
+      },
+      "Meta": {
+        "description": "Facts about the run that produced a result.",
+        "properties": {
+          "emmet": {
+            "description": "The Emmet version.",
+            "type": "string"
+          },
+          "generation": {
+            "description": "The project's run counter, after a run.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "inputs_hash": {
+            "description": "sha256 of the model's inputs (plan section 07), after a run.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ms": {
+            "description": "Wall time of the command in milliseconds.",
+            "format": "uint64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "project": {
+            "description": "The project root, when the command ran in one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "emmet",
+          "ms"
+        ],
+        "type": "object"
+      },
+      "Officials": {
+        "description": "What `official_models` returns.",
+        "properties": {
+          "catalog": {
+            "description": "How many models the catalog has.",
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "models": {
+            "items": {
+              "$ref": "#/$defs/Found"
+            },
+            "type": "array"
+          },
+          "notes": {
+            "description": "What to know: nothing close, a render that couldn't be fetched.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "models",
+          "catalog"
+        ],
+        "type": "object"
+      },
+      "UserNote": {
+        "description": "A message the user typed while the agent worked, attached to an MCP tool result (D-33, plan section 09). Only\n`emmet mcp --session` (the app's chat) ever sets these.",
+        "properties": {
+          "at": {
+            "description": "When the user sent it, as RFC 3339.",
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "text",
+          "at"
+        ],
+        "type": "object"
+      },
+      "Warning": {
+        "description": "A non-fatal note attached to a success.",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object"
+      }
+    },
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "properties": {
+      "data": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Officials"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "error": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/Error"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "meta": {
+        "$ref": "#/$defs/Meta"
+      },
+      "ok": {
+        "type": "boolean"
+      },
+      "user_notes": {
+        "description": "What the user just said, newest last. It overrides the current plan (the doctrine says how to handle it).",
+        "items": {
+          "$ref": "#/$defs/UserNote"
+        },
+        "type": "array"
+      },
+      "warnings": {
+        "items": {
+          "$ref": "#/$defs/Warning"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "ok",
+      "warnings",
+      "meta"
+    ],
+    "type": "object"
+  }
+}

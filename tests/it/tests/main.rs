@@ -27,6 +27,7 @@ mod ladder;
 mod ldraw;
 mod library;
 mod mcp;
+mod official;
 mod parts_data;
 mod paths;
 mod python;

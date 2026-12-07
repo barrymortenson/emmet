@@ -1284,3 +1284,12 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
 - **Q-20 is open:** whether a product may start users' builds from LEGO's set designs. E6 to E9 build and test the
   approach meanwhile; it has to be settled before 6B's beta and 7B's launch.
 - **H-33:** Barry approves this rethink and merges its plan PR before E6 starts.
+
+## 2026-12-06, E7's shapes
+
+- **E7's two tools as shown** (Barry, on the shape page): `official_models(words, kind?, width?, length?, limit?,
+  runnable?)` and `start_from(model)`, the credit in CARD.md and every export, and the `leftover_part` warning.
+- **D-63, a model's own parts, built in E7** (Barry, same page; over a session of its own after E7, and over waiting
+  for LDraw to publish the parts). The newer parts an official file carries inside itself install into the data
+  folder's `own-parts/` beside the library and are read as library parts; a library part of the same name wins. E7
+  becomes size L.

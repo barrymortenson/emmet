@@ -86,6 +86,13 @@
             },
             "type": "array"
           },
+          "notes": {
+            "description": "Rules that couldn't run, and why: a rule skipped isn't one passed.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "only": {
             "description": "The rules checked, when the call named some; empty when every rule ran.",
             "items": {
@@ -319,7 +326,8 @@
           "exposed_studs",
           "basic_parts",
           "dated_part",
-          "out_of_class"
+          "out_of_class",
+          "leftover_part"
         ],
         "type": "string"
       },

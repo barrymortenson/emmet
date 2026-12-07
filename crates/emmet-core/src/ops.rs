@@ -123,7 +123,7 @@ pub fn part_info(data: &DataDir, id: &str) -> Result<PartInfo> {
 /// A part's Technic points as `part_info` gives them; none for a part without a body box to measure from.
 pub fn part_holes(data: &DataDir, part: &Part) -> Vec<crate::technic::Hole> {
     let Some(body) = part.body_box else { return Vec::new() };
-    let lib = crate::ldraw::geometry::LibFiles::probe(&data.ldraw());
+    let lib = crate::ldraw::geometry::LibFiles::probe_data(data);
     let mut scanner = crate::check::connectors::Scanner::new(crate::ldraw::geometry::Measurer::new(&lib));
     let points = crate::technic::points(&scanner.connectors(&format!("{}.dat", part.id)));
     crate::technic::holes(&points, body)
@@ -509,6 +509,7 @@ pub fn check_options(project: &Project) -> Result<crate::check::Options> {
         step_target: project.config.build.step_target(),
         keep_clear: extras.keep_clear,
         no_figures: project.config.build.no_figures(),
+        original: Vec::new(),
     })
 }
 
@@ -547,7 +548,18 @@ pub fn check_build(
     } else {
         rules.to_vec()
     };
-    let validation = validate_placements(data, &placements, &rules, &check_options(project)?, hash)?;
+    let mut options = check_options(project)?;
+    let mut notes = Vec::new();
+    if rules.contains(&crate::check::Rule::LeftoverPart) {
+        // The original can't be read (offline, with its file not fetched yet): the other rules still run, and the
+        // validation says leftover_part didn't, so a skipped rule doesn't pass for a clean one.
+        match crate::official::original(data, project) {
+            Ok(original) => options.original = original.unwrap_or_default(),
+            Err(e) => notes.push(format!("leftover_part didn't run: {} {}", e.message, e.hint)),
+        }
+    }
+    let mut validation = validate_placements(data, &placements, &rules, &options, hash)?;
+    validation.notes = notes;
     if all {
         let text = serde_json::to_string_pretty(&validation).expect("validation serializes") + "\n";
         crate::fsx::write_atomic(&project.root.join("build/validation.json"), text.as_bytes())?;
@@ -564,7 +576,7 @@ pub fn validate_placements(
     inputs_hash: Option<String>,
 ) -> Result<crate::check::Validation> {
     let index = Index::ensure(data)?;
-    let lib = crate::ldraw::geometry::LibFiles::probe(&data.ldraw());
+    let lib = crate::ldraw::geometry::LibFiles::probe_data(data);
     let pack = PartsData::open(data)?;
     crate::check::validate(&index, &lib, pack.as_ref(), placements, rules, options, inputs_hash)
 }

@@ -11,6 +11,7 @@ mod collision;
 pub mod connectors;
 pub mod graph;
 mod holds;
+mod leftover;
 mod pins;
 pub mod proxy;
 mod steps;
@@ -62,10 +63,11 @@ pub enum Rule {
     BasicParts,
     DatedPart,
     OutOfClass,
+    LeftoverPart,
 }
 
 impl Rule {
-    pub const ALL: [Rule; 17] = [
+    pub const ALL: [Rule; 18] = [
         Rule::UnknownPart,
         Rule::Collision,
         Rule::Floating,
@@ -83,6 +85,7 @@ impl Rule {
         Rule::BasicParts,
         Rule::DatedPart,
         Rule::OutOfClass,
+        Rule::LeftoverPart,
     ];
 
     pub fn name(self) -> &'static str {
@@ -104,6 +107,7 @@ impl Rule {
             Rule::BasicParts => "basic_parts",
             Rule::DatedPart => "dated_part",
             Rule::OutOfClass => "out_of_class",
+            Rule::LeftoverPart => "leftover_part",
         }
     }
 
@@ -132,7 +136,8 @@ impl Rule {
             | Rule::ExposedStuds
             | Rule::BasicParts
             | Rule::DatedPart
-            | Rule::OutOfClass => Severity::Warning,
+            | Rule::OutOfClass
+            | Rule::LeftoverPart => Severity::Warning,
             Rule::AliasPart => Severity::Info,
         }
     }
@@ -182,6 +187,10 @@ pub struct Validation {
     pub counts: BTreeMap<String, usize>,
     pub findings: Vec<Finding>,
     pub allowed: Vec<Allowed>,
+    /// Rules that couldn't run, and why (leftover_part without its official model's file): a rule skipped isn't one
+    /// passed.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub notes: Vec<String>,
     /// The style measures (session E1, `docs/spec/expert-style.md`): numbers, not findings.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub style: Option<style::Style>,
@@ -214,6 +223,9 @@ pub struct Options {
     pub keep_clear: Vec<KeepClear>,
     /// The Size build setting is one no figure fits (micro, micropolis, midi, 1:8): figure_clearance is off.
     pub no_figures: bool,
+    /// Every part of the official model's file the project started from, as designed (session E7): the whole file,
+    /// not only the model started from. leftover_part compares with it. Empty for a project that didn't start from one.
+    pub original: Vec<Placement>,
 }
 
 /// A space a figure needs, from `m.keep_clear` (build/placements.json's `keep_clear`): its boxes in LDraw's frame
@@ -439,6 +451,10 @@ pub fn validate(
     }
     if on(Rule::FigureClearance) && !options.no_figures {
         raw.extend(clearance::figure_clearance(&model, &options.keep_clear));
+    }
+    if on(Rule::LeftoverPart) && !options.original.is_empty() {
+        let original = prepare(index, lib, &options.original)?;
+        raw.extend(leftover::findings(&model, &original));
     }
     let style = style::measure(&model, index, pack, options, &ground);
     raw.extend(style::findings(&model, index, pack, options, &ground, &style, &on)?);
@@ -719,6 +735,7 @@ fn finish(placed: &[Placed], raw: Vec<Raw>, allow: &[Allow], inputs_hash: Option
         counts,
         findings,
         allowed,
+        notes: Vec::new(),
         style: None,
     }
 }
