@@ -307,7 +307,7 @@ window.EMMET_STATUS = {
       ],
       note: "With own parts counted apart, 98 of 3,396 catalog models still have parts nowhere (were 783); all 12 Speed Champions and 35 of 36 Modular Buildings can be started from. official_models returns one image per model, not one combined image (no PNG decoder without a new dependency)."
     },
-    "E8": { status: "in-progress", branch: "bmortenson/se8-adapt-official", started: "2026-12-07" },
+    "E8": { status: "review", pr: 82, branch: "bmortenson/se8-adapt-official", started: "2026-12-07" },
     "E9": { status: "todo" },
     "E10": { status: "todo", note: "Was 6C, then E6; moved after E9 by D-61 (2026-12-06), its content, steps (H-28, H-29), and sources (D-54) unchanged." },
     "6A": { status: "todo" },
