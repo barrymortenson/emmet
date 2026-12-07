@@ -50,6 +50,8 @@ which parts it reaches for (the newer and basic shares) and how much of it shows
 
 ## Measured on official sets (E8, D-64)
 
+Traits 1, 4, and 5 above are what to aim for, read through Barry's scores; their measures aren't warnings (below).
+
 E8 measured every model in the OMR as designed (`style-sweep`, `docs/spec/sessions/E8.md`). The 72 current
 figure-scale vehicles (2010 on; City, Town, Friends, Creator, Speed Champions) span:
 

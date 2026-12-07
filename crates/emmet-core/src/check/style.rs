@@ -90,6 +90,11 @@ pub const MIN_PARTS: usize = 60;
 /// 17 to 37 % (D-64).
 pub const BASIC_BAR: f64 = 0.46;
 
+/// Whether a vehicle's basic share is over [`BASIC_BAR`]: at the bar is what a current set has, so it passes.
+fn over_basic_bar(basic: f64) -> bool {
+    basic > BASIC_BAR
+}
+
 /// Whether a part with these first and last set years is newer, and whether it's dated.
 pub fn years_class([first, last]: [u16; 2]) -> (bool, bool) {
     (first >= NEWER_FROM, last < DATED_BEFORE)
@@ -269,7 +274,7 @@ pub(super) fn findings(
         b.map_or([0.0; 3], |(lo, hi)| ((lo + hi) / 2.0).to_array())
     };
     let pct = |x: f64| format!("{:.0} %", x * 100.0);
-    if is_vehicle(m, style) && on(Rule::BasicParts) && style.basic > BASIC_BAR {
+    if is_vehicle(m, style) && on(Rule::BasicParts) && over_basic_bar(style.basic) {
         let plain: Vec<usize> = (0..m.placed.len())
             .filter(|&i| m.kind(i).is_some_and(|k| basic(&k.name)))
             .take(8)
@@ -279,8 +284,8 @@ pub(super) fn findings(
             plain.clone(),
             center(&plain),
             format!(
-                "Plain bricks and plates are {} of the vehicle; no current City, Creator, or Friends vehicle has more \
-                 than {}, and most have 17 to 37 %. Some of the plain ones are listed.",
+                "Plain bricks and plates are {} of the vehicle; no current figure-scale set's vehicle has more than \
+                 {}, and most have 17 to 37 %. Some of the plain ones are listed.",
                 pct(style.basic),
                 pct(BASIC_BAR)
             ),
@@ -388,6 +393,13 @@ mod tests {
         assert!(!basic("Plate 1 x 2 with Handle"));
         assert!(!basic("Brick 2 x 2 Round"));
         assert!(!basic("Tile 1 x 2"));
+    }
+
+    #[test]
+    fn basic_parts_passes_a_share_at_the_bar() {
+        assert!(!over_basic_bar(0.46), "31009's 46 % is a current set's");
+        assert!(over_basic_bar(0.47), "the E5 pickup's 47 % isn't");
+        assert!(!over_basic_bar(0.21), "the Light Repair Truck's");
     }
 
     #[test]

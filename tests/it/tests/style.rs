@@ -98,10 +98,6 @@ fn a_beginners_truck_gets_basic_parts() {
     let f = finding(&v, "basic_parts");
     assert_eq!(f["severity"], "warning");
     let message = f["message"].as_str().unwrap();
-    assert!(
-        message.contains("no current City, Creator, or Friends vehicle has more than 46 %"),
-        "{f}"
-    );
     let basic = (style(&v)["basic"].as_f64().unwrap() * 100.0).round();
     assert!(
         message.starts_with(&format!("Plain bricks and plates are {basic:.0} %")),

@@ -30,8 +30,8 @@ LEGO's designers have built most subjects already, and their models are the bar:
   swap sections for what it has that the model doesn't, in the steps a builder adds them, with the guides'
   techniques; (4) resize only along the original's sections: move a section's parts whole and fill the gap with the
   parts it's made of. Never stretch or scale the whole model.
-- When nothing listed is close, build from scratch, but still start from the model nearest in kind and size and keep
-  its sections that fit (a chassis, a cab, wheels, a roof). Say which model you started from and what you changed.
+- When nothing listed is close, don't invent from nothing: start from the model nearest in kind and size, keep its
+  sections that fit (a chassis, a cab, wheels, a roof), and build the rest. Say which model you started from and what you changed.
   Never remove the credit `start_from` writes.
 
 ## The loop
