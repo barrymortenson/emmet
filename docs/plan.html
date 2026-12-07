@@ -494,6 +494,7 @@ Sections 02–18 are the specification: what to build and why. Sections 19–22 
 <tr><td class="id">D-59</td><td>Placement by connection</td><td>The DSL gains <code>handle.connectors()</code>, <code>m.attach</code>, <code>m.mount</code>, and <code>m.hinge</code>, which place a part or a submodel by mating connectors from the validator's connector data. <code>m.add</code> and <code>at=</code> are unchanged. E3 shows the signatures before building them.</td><td><span class="pill decided">Barry 2026-12-05</span></td></tr>
 <tr><td class="id">D-61</td><td>Builds start from official models</td><td>After rung E's miss and two hand tests, a build starts from the closest official model in LDraw's OMR (CC BY, credited by set, model, and author in the project and every export), and the agent adapts it: recolors it, removes what the subject doesn't have, and adds or swaps sections. It builds from scratch only when nothing is close. Model files stay in the user's data folder, downloaded on first use; the repo holds only the catalog's facts. Rejected: expert platforms built by a person, and pausing Phase E to rethink what Emmet promises.</td><td><span class="pill decided">Barry 2026-12-06</span></td></tr>
 <tr><td class="id">D-62</td><td>The newest official model first</td><td>Where several official models fit, the agent starts from the newest. The OMR's newest City vehicles are from 2014 to 2016, so City subjects score about 1 on expert style until newer ones reach the OMR; Speed Champions and Creator Expert from 2019 to 2021 are used where they fit. Rejected for now: building official models from Barry's instruction books.</td><td><span class="pill decided">Barry 2026-12-06</span></td></tr>
+<tr><td class="id">D-63</td><td>A model's own parts</td><td>The newer parts an official model's file carries inside itself install into the data folder's <code>own-parts/</code>, an LDraw folder beside the library, when a project starts from that model. The parts index, the checks, the viewer, renders, and exports read them as library parts; a library part of the same name wins, so a part LDraw later publishes replaces its copy. The .mpd export carries the own parts a model uses inside it. Built in E7 (over a session of its own, and over waiting for LDraw to publish the parts).</td><td><span class="pill decided">Barry 2026-12-06</span></td></tr>
 <tr><td class="id">D-60</td><td>The compare tool and style findings</td><td>A <code>compare</code> MCP tool returns the reference photo and the render from its angle side by side, and the build loop uses it twice a turn (after the first full draft, and before ending). Four style warnings (<code>exposed_studs</code>, <code>basic_parts</code>, <code>dated_part</code>, <code>out_of_class</code>) join the checks. E5 shows the tool's shape before building it.</td><td><span class="pill decided">Barry 2026-12-05</span></td></tr>
 </table></div>
 </section>
@@ -908,6 +909,8 @@ def cottage(
 <tr><td><code>validate</code></td><td><code>rules?</code></td><td><code>{counts_by_rule, findings[≤50], total, clean}</code></td><td>Counts plus the top 10 findings with ids, positions, and source lines; "full list in build/validation.json"</td></tr>
 <tr><td><code>render</code></td><td><code>view?</code>, <code>step?</code> (with steps, 4E), <code>highlight?</code>, <code>size?=768</code></td><td>MCP image content (PNG) plus <code>{view, size, via, camera, highlighted}</code>; <code>via</code> is <code>app</code> (the open window, over the bus) or <code>render-mode</code></td><td>The view name and what's highlighted</td></tr>
 <tr><td><code>compare</code></td><td><code>photo?</code> (<code>refs/&lt;name&gt;.jpg</code>; the newest by default), <code>view?</code> or <code>yaw?</code> and <code>pitch?</code> (degrees: yaw 0 from the front, 90 from the right; pitch 0 level, 90 from above), <code>size?=512</code>, <code>highlight?</code></td><td>One PNG, the photo on the left and the render on the right at the same height, plus <code>render</code>'s fields and <code>photo</code>. A path outside the project, a view with an angle, and no photo in <code>refs/</code> are <code>PARAM_INVALID</code> (E5, D-60). The viewer composes it.</td><td>The photo and the angle</td></tr>
+<tr><td><code>official_models</code></td><td><code>words</code>, <code>kind?</code> (vehicle, building, other), <code>width?</code> and <code>length?</code> (studs), <code>limit?=5</code> (1 to 10), <code>runnable?=true</code></td><td>The closest models in the official catalog, newest first among close matches: each one's id for <code>start_from</code>, set, name, theme, year, kind, part count, size, and credit, and its OMR render as an image (fetched once into the data folder). Nothing close says so and suggests building from scratch. A bad kind, size, or limit is <code>PARAM_INVALID</code> (E7, D-61).</td><td>What the subject is and its size</td></tr>
+<tr><td><code>start_from</code></td><td><code>model</code> (an id <code>official_models</code> gave)</td><td>Downloads the model into the data folder (checked against the catalog's sha256), installs its own parts (D-63), saves the old model.py as a version, and writes model.py: every part an <code>m.add_raw</code> line in the original's steps, a COLORS map, and a credit header. The credit goes into emmet.toml and CARD.md. Returns the parts, steps, colors, own parts, and anything it couldn't place. An id the catalog doesn't have is <code>PARAM_INVALID</code> (E7).</td><td>Which model</td></tr>
 <tr><td><code>bom</code></td><td><code>color_names?</code> (ldraw, rebrickable, or bricklink; the user's setting by default)</td><td><code>{lines:[{part, color, qty, rebrickable_id, availability}], totals}</code>; the export files are <code>emmet bom --format</code>'s and the app's</td><td>Totals plus any unavailable lines</td></tr>
 <tr><td><code>steps</code></td><td>none</td><td><code>{steps: [{n, title, group, part_ids, parts, submodels}], submodels: [{name, file, count, parts, steps}]}</code>, <code>parts</code> being the step's parts box (part, color, count)</td><td>The step count and titles</td></tr>
 <tr><td><code>save_version</code></td><td><code>name</code>, <code>note?</code></td><td><code>{n, name, parts}</code></td><td>"Saved version 7: Before the roof rewrite". The agent may save a version before a risky change; only the user restores one.</td></tr>
@@ -1133,6 +1136,7 @@ pub struct Connection { a: (PlacedId, usize), b: (PlacedId, usize), kind: ConnKi
 <tr><td><code>off_grid</code></td><td>warning</td><td>A position not on the stud or plate grid with no connector seated there (often a typo).</td><td>v1</td></tr>
 <tr><td><code>figure_clearance</code></td><td>warning</td><td>A part more than 1 LDU inside a space the model keeps clear for a figure (<code>m.keep_clear</code>: a door's way through, a seat's room, a porch's way in), at figure scale and large (D-53, <code>docs/spec/building-rules.md</code>). Listed first among the warnings; the hint is the smallest move that clears it.</td><td>v1 (3E)</td></tr>
 <tr><td><code>exposed_studs</code> · <code>basic_parts</code> · <code>out_of_class</code></td><td>warning</td><td>A vehicle built in System bricks (60 parts or more, a wheel or a tire, no baseplate, Technic parts under a third) that shows more than 25 studs per 100 parts outside <code>m.studded</code> parts, has a shaping share under half, or is outside its width class's length (the vehicles guide's table). Each says how far it is from a current set's and names the techniques that fix it (E5, D-60, <code>docs/spec/expert-style.md</code>).</td><td>E5</td></tr>
+<tr><td><code>leftover_part</code></td><td>warning</td><td>In a project started from an official model: a part the original used for a feature the model no longer has, such as a clip, bar holder, or turntable with nothing in or on it. It names the part and what it held (E7).</td><td>E7</td></tr>
 <tr><td><code>dated_part</code></td><td>warning</td><td>A part no set has used after 2010 whose alternate or mold variant current sets use (the parts data pack); the hint names that part. Without a pack, nothing.</td><td>E5</td></tr>
 <tr><td><code>unknown_part</code> · <code>obsolete_part</code> · <code>alias_part</code></td><td>error · warning · info</td><td>Not in the library, a "~Moved to"/obsolete part, or an alias with a canonical id.</td><td>v0</td></tr>
 <tr><td><code>part_unavailable</code> · <code>color_unavailable</code></td><td>warning</td><td>No Rebrickable element exists for the part, or for the part in that color (section 12).</td><td>v1 (3B data)</td></tr>
@@ -2624,7 +2628,7 @@ pass in about an hour, then wait for my results and fix what I find before openi
 <tr data-session="E4"><td><a href="#session-e4">E4</a></td><td>The shaping library and expert guides</td><td>E2, E3</td><td>5A, 5B</td><td>L</td></tr>
 <tr data-session="E5"><td><a href="#session-e5">E5</a></td><td>The expert review in the build loop, and rung E after</td><td>E4</td><td>&nbsp;</td><td>M</td></tr>
 <tr data-session="E6"><td><a href="#session-e6">E6</a></td><td>The official model catalog</td><td>E5</td><td>6A, 6B</td><td>M</td></tr>
-<tr data-session="E7"><td><a href="#session-e7">E7</a></td><td>Start from an official model</td><td>E6</td><td>6A, 6B</td><td>M</td></tr>
+<tr data-session="E7"><td><a href="#session-e7">E7</a></td><td>Start from an official model</td><td>E6</td><td>6A, 6B</td><td>L</td></tr>
 <tr data-session="E8"><td><a href="#session-e8">E8</a></td><td>Adapt, don't invent</td><td>E7</td><td>6A, 6B</td><td>S</td></tr>
 <tr data-session="E9"><td><a href="#session-e9">E9</a></td><td>Rung E from official models</td><td>E8</td><td>6A, 6B</td><td>S</td></tr>
 <tr data-session="E10"><td><a href="#session-e10">E10</a></td><td>Technique library v2: builds that don't look alike (was 6C, then E6)</td><td>E9</td><td>6A, 6B</td><td>L</td></tr>
@@ -2796,13 +2800,13 @@ and cost (D-38). If rung E doesn't clear its bar, stop and show me the report be
 files or renders. Show me the five closest models for each rung E subject before the session ends.</code></pre></details>
 </div>
 <div class="session" id="session-e7" data-session="E7" data-phase="E" data-title="Start from an official model" data-after="E6" data-waits="" data-waits-merge="" data-read="08, 09, 10, 11, 12, 16">
-<h4><span class="s-id">E7</span> Start from an official model<span class="s-meta">after E6 · size M</span></h4>
+<h4><span class="s-id">E7</span> Start from an official model<span class="s-meta">after E6 · size L</span></h4>
 <p class="goal"><b>Goal:</b> The agent finds the official models closest to a request, sees them, and starts a project from one, in an editable model.py that it can adapt part by part, with the credit carried into the project and every export.</p>
 <div class="s-dh">What gets built</div>
 <ul class="build">
 <li>Two MCP tools (section 09; shapes shown to Barry before building):
 <ul>
-<li><code>official_models(subject?, words?, width?, length?, limit?)</code>: the closest catalog models, with their renders, sizes, years, and credits.</li>
+<li><code>official_models(words, kind?, width?, length?, limit?=5, runnable?=true)</code>: the closest catalog models, newest first among close matches, with their sizes, years, credits, and each one's OMR render (fetched once into the data folder).</li>
 <li><code>start_from(model)</code>: downloads the model if needed and writes model.py.</li>
 </ul>
 The CLI has the same, as <code>emmet official</code>.</li>
@@ -2812,7 +2816,8 @@ The CLI has the same, as <code>emmet official</code>.</li>
 <li>a color map;</li>
 <li>a header naming the set, the model, its author, and its license.</li>
 </ul>
-Primitives and parts the library lacks are reported, not dropped silently.</li>
+Parts neither the library nor the model's file has are reported, never dropped silently. The old model.py is saved as a version first.</li>
+<li>A model's own parts (D-63, Barry 2026-12-06): the newer parts an official file carries inside itself install into the data folder's <code>own-parts/</code>, beside the library, and the parts index, the checks, the viewer, renders, and exports read them as they read library parts. A library part of the same name wins. The newest sets (8 of 12 Speed Champions, 16 of 36 Modular Buildings) need this.</li>
 <li>The credit goes into the project's CARD.md, every export (.mpd, .ldr, instructions), and the Parts tab.</li>
 <li>A <code>leftover_part</code> warning: a part the original set used for a feature the adapted model no longer has. Examples are a clip with nothing in it, a turntable with nothing on it, and a beacon base without its beacon. Barry flagged these as "random pieces".</li>
 </ul>
@@ -2821,6 +2826,7 @@ Primitives and parts the library lacks are reported, not dropped silently.</li>
 <li>Both tools work through MCP on both agents (replay fixtures), and <code>start_from</code> on each fixture builds a model.py whose placements match the original's (test).</li>
 <li>The credit is in CARD.md and in each export format (tests).</li>
 <li><code>leftover_part</code> has tests on the 60054 pickup adaptation (its crane's clips) and gives none on every official fixture as designed.</li>
+<li>A model with its own parts (the Boutique Hotel, 10297-1) starts, runs, checks, renders, and exports with them, and the .mpd export carries them inside it (tests).</li>
 <li><code>just ci</code> passes.</li>
 </ul>
 <div class="s-dh">What good looks like</div>
