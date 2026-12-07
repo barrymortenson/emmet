@@ -1161,4 +1161,57 @@ mod tests {
             );
         }
     }
+
+    /// E7: the official model's credit goes at the foot of the last page, wrapped to the page, or on a page of its
+    /// own when the last one is full to its foot.
+    #[test]
+    fn the_credit_goes_on_the_last_page() {
+        let credit = "Based on LEGO set 4436-1 Patrol Car (\"4436 - Car.ldr\"), an LDraw model from the Official Model \
+                      Repository by Marc Giraudet [Mad_Marc], CC BY 2.0. Source: https://library.ldraw.org/media/omr_models/1261/4436-1.mpd. \
+                      LEGO is a trademark of the LEGO Group, which does not sponsor, authorize, or endorse this model.";
+        let (pw, ph) = (612.0, 792.0);
+        let content_w = pw - 2.0 * MARGIN;
+        let texts = |p: &Page| -> Vec<String> {
+            p.items
+                .iter()
+                .filter_map(|i| match i {
+                    Item::Text { text, .. } => Some(text.clone()),
+                    _ => None,
+                })
+                .collect()
+        };
+        let short = Page {
+            number: None,
+            items: vec![text(MARGIN, MARGIN + 16.0, 16.0, true, INK, Align::Start, "Parts")],
+        };
+        let mut pages = vec![short.clone(), short.clone()];
+        credit_block(&mut pages, credit, content_w, ph);
+        assert_eq!(pages.len(), 2, "room on the last page");
+        let lines = texts(&pages[1]);
+        assert!(lines.len() > 2, "{lines:?}");
+        assert_eq!(lines[1..].join(" "), credit);
+        assert!(
+            lines[1..]
+                .iter()
+                .all(|l| font::width(l, CREDIT_SIZE, false) <= content_w)
+        );
+
+        let full = Page {
+            number: None,
+            items: vec![Item::Rect {
+                x: MARGIN,
+                y: MARGIN,
+                w: content_w,
+                h: ph - 2.0 * MARGIN,
+                radius: 0.0,
+                fill: None,
+                stroke: None,
+                width: 0.0,
+            }],
+        };
+        let mut pages = vec![short, full];
+        credit_block(&mut pages, credit, content_w, ph);
+        assert_eq!(pages.len(), 3, "a page of its own");
+        assert_eq!(texts(&pages[2]).join(" "), credit);
+    }
 }

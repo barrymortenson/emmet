@@ -253,12 +253,28 @@ fn own_parts_run_check_and_export() {
     assert_eq!(back.iter().filter(|p| p.part == "73878").count(), 3);
 }
 
+/// Done when 4 (D-63): the app's render mode draws a model with own parts. A render refuses when any part fails to
+/// load (ADR 0005), so a PNG means the viewer got every own part from the app's library protocol.
+#[test]
+fn own_parts_render() {
+    seed();
+    let (dir, _) = started("official-render", HOTEL, true);
+    let (v, code) = official(&["render", "--size", "128"], Some(&dir), false, None);
+    assert_eq!(code, 0, "{v}");
+    emmet_it::check_png(&std::fs::read(v["data"]["path"].as_str().unwrap()).unwrap(), 128);
+}
+
 /// D-63: rebuilding the parts index keeps the own parts' rows.
 #[test]
 fn a_rebuilt_index_keeps_the_own_parts() {
     seed();
     started("official-reindex", HOTEL, true);
-    let data = emmet_core::data::DataDir::at(official_data());
+    // A data dir of its own: rebuilding the shared one's index would pull it from under the other tests.
+    let dir = temp_dir("official-reindex").join("data");
+    std::fs::create_dir_all(&dir).unwrap();
+    emmet_it::install_library(&dir);
+    emmet_it::copy_tree(&official_data().join("own-parts"), &dir.join("own-parts"));
+    let data = emmet_core::data::DataDir::at(&dir);
     emmet_core::index::build(&data).unwrap();
     let index = emmet_core::index::Index::open(&data).unwrap();
     let part = index.part("3816bp8a").unwrap().expect("3816bp8a in the rebuilt index");

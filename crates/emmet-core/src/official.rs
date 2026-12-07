@@ -526,7 +526,7 @@ fn own_files(text: &str, set: &str, lib: &LibFiles) -> (HashMap<String, String>,
     }
     let rename: HashMap<String, String> = sections
         .iter()
-        .filter(|(n, _)| n.ends_with(".dat"))
+        .filter(|(n, _)| n.ends_with(".dat") && plain_ref(n))
         .map(|(n, _)| {
             let (dir, file) = n.rsplit_once('/').map_or(("", n.as_str()), |(d, f)| (d, f));
             let file = prefixes
@@ -577,6 +577,15 @@ fn own_files(text: &str, set: &str, lib: &LibFiles) -> (HashMap<String, String>,
     (rename, files)
 }
 
+/// A reference that stays inside a library folder: relative, with no empty, `.`, or `..` part and no drive (what
+/// `LibFiles::path` accepts). A file's own part named otherwise isn't installed; its placements are reported.
+fn plain_ref(r: &str) -> bool {
+    !r.is_empty()
+        && !r.starts_with('/')
+        && !r.contains(':')
+        && !r.split('/').any(|c| c.is_empty() || c == "." || c == "..")
+}
+
 /// What own.json records about each installed own part, by its path in the own parts folder.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct OwnRecord {
@@ -609,6 +618,9 @@ fn install_own(data: &DataDir, e: &Entry, files: &[OwnFile]) -> Result<Vec<Strin
     let mut kept = Vec::new();
     for f in files {
         let rel = format!("{}/{}", f.dir, f.target);
+        if !plain_ref(&f.target) {
+            return Err(Error::internal(format!("{rel} would leave the own parts folder")));
+        }
         let path = own.join(&rel);
         let sha = fsx::sha256_hex(f.text.as_bytes());
         if path.is_file() {
@@ -666,7 +678,9 @@ impl Walk<'_> {
                 .chain(self.lib.own.as_ref())
                 .any(|root| root.join(d).join(&target).is_file())
         };
-        let why = if in_dir("parts") {
+        let why = if !plain_ref(&target) {
+            Some("its name leaves the library's folders")
+        } else if in_dir("parts") {
             None
         } else if in_dir("p") {
             Some("a primitive (geometry parts are made of), not a part")
@@ -1081,6 +1095,25 @@ mod tests {
         );
         assert!(files[0].text.contains("0 Name: 12345.dat\n"), "{}", files[0].text);
         assert!(files[0].text.contains(" s\\12345s01.dat\n") && files[0].text.contains(" 8\\ring.dat\n"));
+    }
+
+    /// A file's own part whose name would leave the own parts folder isn't one.
+    #[test]
+    fn an_own_part_named_out_of_the_folder_is_refused() {
+        let lib = LibFiles::probe(Path::new("/nonexistent-library"));
+        for name in [
+            "../../evil.dat",
+            "/etc/evil.dat",
+            "c:/evil.dat",
+            "s//evil.dat",
+            "./evil.dat",
+        ] {
+            let text = format!(
+                "0 FILE main.ldr\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 {name}\n0 FILE {name}\n3 16 0 0 0 1 0 0 0 0 1\n"
+            );
+            let (rename, files) = own_files(&text, "1-1", &lib);
+            assert!(rename.is_empty() && files.is_empty(), "{name}");
+        }
     }
 
     #[test]

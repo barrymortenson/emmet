@@ -77,6 +77,11 @@ const pick = (lines, pred, nth = 0) => {
 // then angle b as the next turn, run, and validate. The photos are placeholders, as transcripts keep them.
 const askAngle = "A first draft is up: 93 parts, 0 errors, with the depth a guess. Can you send a photo from the side?";
 const fromBoth = "Built it from both photos: 93 parts, 0 errors. Sliders: width, depth, wall rows, wall color, roof color, chimney.";
+// Starting from an official model (E7, D-61): find the closest, start from one, run it.
+const askPolice = "Build a police car.";
+const officialArgs = { words: "patrol car", kind: "vehicle", limit: 3 };
+const startArgs = { model: "4436-1/4436 - Car.ldr" };
+const startedText = "Started from LEGO 4436-1 Patrol Car's car: 61 parts, 0 errors. Recoloring it next.";
 // The review (E5, D-60): after the first full draft, compare the photo with the model from its angle.
 const compareArgs = { yaw: 30, pitch: 15, size: 128 };
 const reviewed = "Compared it with your photo: the roof is steeper than the photo's, and the door sits further left. Fixing both next.";
@@ -220,6 +225,24 @@ const exit = (code, crash = false) => ({ t: 0, dir: "note", msg: { exit: { code,
     result("toolu_compare", placeholder),
     text("msg_0006", reviewed),
     done(reviewed),
+    exit(0),
+  ]);
+
+  save("claude", "official", "tool-call.jsonl", "official models: find the closest, start from one, run it", [
+    meta,
+    user(askPolice),
+    init,
+    ...search("msg_0001", "toolu_search1", "mcp__emmet__official_models"),
+    use("msg_0002", "toolu_official", "mcp__emmet__official_models", officialArgs),
+    result("toolu_official", placeholder),
+    ...search("msg_0003", "toolu_search2", "mcp__emmet__start_from"),
+    use("msg_0004", "toolu_start", "mcp__emmet__start_from", startArgs),
+    result("toolu_start", placeholder),
+    ...search("msg_0005", "toolu_search3", "mcp__emmet__run_model"),
+    use("msg_0006", "toolu_run", "mcp__emmet__run_model", {}),
+    result("toolu_run", placeholder),
+    text("msg_0007", startedText),
+    done(startedText),
     exit(0),
   ]);
 
@@ -452,6 +475,13 @@ const exit = (code, crash = false) => ({ t: 0, dir: "note", msg: { exit: { code,
     ...tool("emmet", "run_model", {}, 2),
     ...tool("emmet", "validate", {}, 3),
     ...finish(fromBoth),
+  ]);
+  save("codex", "official", "tool-call.jsonl, permissions-untrusted.jsonl", "official models: find the closest, start from one, run it", [
+    ...turnText(head, askPolice),
+    ...tool("emmet", "official_models", officialArgs, 1),
+    ...tool("emmet", "start_from", startArgs, 2),
+    ...tool("emmet", "run_model", {}, 3),
+    ...finish(startedText),
   ]);
   save("codex", "compare", "tool-call.jsonl, permissions-untrusted.jsonl", "the review: a photo, model.py written, run, compare from the photo's angle", [
     ...photoTurn(head, "Build this.", "a"),

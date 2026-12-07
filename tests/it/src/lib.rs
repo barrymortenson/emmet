@@ -266,6 +266,26 @@ pub fn seed_official(data: &Path, file: &str, renders: &[u64]) {
     }
 }
 
+/// Seeds `data` for the official replays (session E7): 4436-1's file, and a render for each model a search for
+/// "patrol car" vehicles returns, three of them, so the agent's official_models and start_from never reach the OMR.
+pub fn seed_patrol_car(data: &Path) {
+    let q = emmet_core::official::Query {
+        words: "patrol car".into(),
+        kind: Some("vehicle".into()),
+        width: None,
+        length: None,
+        limit: 3,
+        runnable: true,
+    };
+    let cat = emmet_core::official::catalog().expect("the catalog");
+    let ids: Vec<u64> = emmet_core::official::search(&q)
+        .expect("search")
+        .iter()
+        .map(|f| cat.get(&f.id).expect("listed").1.model_id)
+        .collect();
+    seed_official(data, "4436-1.mpd", &ids);
+}
+
 /// A data dir like [`shared_data`] whose bus nothing holds. The agent tests' hub (agents.rs) keeps a bus on the shared
 /// data dir for the whole test binary, and `emmet eval` refuses a data dir with a bus, since it answers on its own.
 pub fn eval_data() -> &'static Path {

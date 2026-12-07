@@ -132,6 +132,7 @@ async fn lists_exactly_the_tools_built_so_far() {
             "guide",
             "highlight",
             "list_colors",
+            "official_models",
             "part_info",
             "render",
             "rules",
@@ -140,6 +141,7 @@ async fn lists_exactly_the_tools_built_so_far() {
             "search_parts",
             "selection",
             "set_params",
+            "start_from",
             "steps",
             "technique",
             "validate"
@@ -437,6 +439,78 @@ async fn compare() {
             c.envelope
         );
     }
+}
+
+/// official_models and start_from (session E7): the closest models with a render each, in order; then the project
+/// starts from one, its credit in the summary; a bad kind and an unknown id are PARAM_INVALID.
+#[tokio::test]
+async fn official_tools() {
+    // The renders are seeded so nothing reaches the OMR: one for each model the search will return.
+    let q = emmet_core::official::Query {
+        words: "patrol car".into(),
+        kind: Some("vehicle".into()),
+        width: None,
+        length: None,
+        limit: 3,
+        runnable: true,
+    };
+    let cat = emmet_core::official::catalog().unwrap();
+    let ids: Vec<u64> = emmet_core::official::search(&q)
+        .unwrap()
+        .iter()
+        .map(|f| cat.get(&f.id).unwrap().1.model_id)
+        .collect();
+    emmet_it::seed_official(shared_data(), "4436-1.mpd", &ids);
+    let dir = project("scene-colors");
+    let client = connect(Some(&dir)).await;
+    assert_matches_committed(&client, "official_models");
+    assert_matches_committed(&client, "start_from");
+
+    let c = client
+        .call(
+            "official_models",
+            json!({ "words": "patrol car", "kind": "vehicle", "limit": 3 }),
+        )
+        .await;
+    assert!(!c.is_error, "{}", c.envelope);
+    let models = c.envelope["data"]["models"].as_array().unwrap();
+    assert_eq!(models.len(), 3);
+    assert_eq!(c.images.len(), 3, "a render for each model");
+    assert!(c.text.starts_with("The 3 closest official models (of "), "{}", c.text);
+    assert!(c.text.contains("id: \"4436-1/4436 - Car.ldr\""), "{}", c.text);
+    assert!(c.text.contains("3 renders follow, in the same order."), "{}", c.text);
+
+    let c = client
+        .call("official_models", json!({ "words": "car", "kind": "boat" }))
+        .await;
+    assert!(c.is_error);
+    assert_eq!(c.envelope["error"]["code"], "PARAM_INVALID");
+
+    let c = client
+        .call("start_from", json!({ "model": "4436-1/4436 - Car.ldr" }))
+        .await;
+    assert!(!c.is_error, "{}", c.envelope);
+    assert_eq!(c.envelope["data"]["parts"], 61);
+    assert!(
+        c.text
+            .starts_with("model.py now builds 4436-1 Patrol Car's Car: 61 parts in "),
+        "{}",
+        c.text
+    );
+    assert!(
+        c.text.contains("Credit: Based on LEGO set 4436-1 Patrol Car"),
+        "{}",
+        c.text
+    );
+    let c = client.call("run_model", json!({})).await;
+    assert!(!c.is_error, "{}", c.envelope);
+    assert_eq!(c.envelope["data"]["parts"], 61);
+
+    let c = client
+        .call("start_from", json!({ "model": "4436-1/nothing.ldr" }))
+        .await;
+    assert!(c.is_error);
+    assert_eq!(c.envelope["error"]["code"], "PARAM_INVALID");
 }
 
 /// A PNG's width and height, from its IHDR.
