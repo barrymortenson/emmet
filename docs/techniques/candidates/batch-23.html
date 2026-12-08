@@ -1,0 +1,451 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technique candidates: batch-23</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d1d1f; --muted: #5f5f66; --line: #e4e4ea; --soft: #f6f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17181c; --fg: #ececf1; --muted: #a2a4ad; --line: #30323a; --soft: #202228; } }
+  body { margin: 0 auto; max-width: 1040px; padding: 24px; font: 15px/1.5 -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  header p { color: var(--muted); max-width: 760px; }
+  .card { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .shot { background: var(--soft); border-radius: 8px; min-height: 320px; display: grid; place-items: center; }
+  h2, h3 { font-size: 17px; margin: 0 0 6px; } .n { color: var(--muted); font-weight: 400; }
+  h2.job { font-size: 20px; margin: 28px 0 0; text-transform: capitalize; }
+  .why { color: var(--muted); } .note { border-left: 3px solid var(--line); padding-left: 10px; } dl { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; margin: 10px 0; }
+  dt { color: var(--muted); } dd { margin: 0; } .pick { display: flex; gap: 16px; align-items: center; }
+  .pick input[type=text] { flex: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 0; display: flex; gap: 12px; align-items: center; }
+  button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Technique candidates: batch-23</h1>
+  <p>19 candidates for Emmet's technique library (session E10, H-29), grouped by job so the
+  approaches to a job sit side by side. Each is a way builders explain online or LEGO's instructions show, read for
+  the method only (D-54): the sources are cited by page or set, and nothing is copied from them. Each picture is a
+  render of my sketch in Emmet's DSL, which validates with no findings on the full library; the set counts are sets
+  since 2015 that use the key part, from the parts data pack. Every candidate starts as Accept: switch the ones you
+  don't want, add a note if it helps (what to change, what looks wrong), then copy your answers and paste them to
+  Claude. Accepted ones become techniques with tests; rejected ones are dropped.</p>
+</header>
+<h2 class="job">track</h2>
+<section class="card" data-n="1">
+  <div class="shot"><img src="batch-23/ballast_shoulder.png" alt="A sketch of ballast_shoulder" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">1</span> <code>ballast_shoulder</code></h3>
+    <p>Straight track raised on a plate ballast bed, the gaps between its sleepers filled flush and the edge stepped down in a shoulder.</p>
+    <p class="why">Gives track a raised, flat ballast bed with a two-step shoulder, where the library's track pieces only lie bare on the table.</p>
+    <p class="note"><b>Note:</b> Straights along +x only (heading 0); curves would need rotated ballast held by one stud, which is left out.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>count</code>, <code>color</code>, <code>shoulder</code>, <code>track</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>53401</code> Train Track 6 Studs Wide Straight: 17 sets since 2015<br><code>3034</code> Plate 2 x 8: 2211 sets since 2015<br><code>3020</code> Plate 2 x 4: 4491 sets since 2015<br><code>3023b</code> Plate 1 x 2: 5303 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/ballasting-track-the-x-factor-for-your-train-layout-6-11-21">Ballasting Track: The &quot;X&quot; Factor for Your Train Layout</a> (s042)<br><a href="https://l-gauge.org/downloads/Ref001BallastStraightPennLUGRevA.pdf">L-Gauge Reference Instructions Sheet 001: Ballasted Straight Track (PennLUG variation)</a> (s043)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/ballast_shoulder.py"><code>batch-23/ballast_shoulder.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for ballast_shoulder">
+      <label><input type="radio" name="d1" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d1" value="reject"> Reject</label>
+      <input type="text" name="note1" placeholder="Note (optional)" aria-label="Note for ballast_shoulder">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="2">
+  <div class="shot"><img src="batch-23/tile_sleeper_retie.png" alt="A sketch of tile_sleeper_retie" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">2</span> <code>tile_sleeper_retie</code></h3>
+    <p>Straight track buried in plate ballast with new tile sleepers every other stud, colored for the sleeper material.</p>
+    <p class="why">Replaces the chunky stock sleepers with crisp tile sleepers in a chosen material color (timber, concrete, steel, and others), which no track piece offers.</p>
+    <p class="note"><b>Note:</b> Straights along +x only. The new sleepers alternate between lying on the stock sleepers and on the fill between them.</p>
+    <dl>
+      <dt>Family</dt><dd>tiles · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>count</code>, <code>material</code>, <code>pattern</code>, <code>ballast</code>, <code>track</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>53401</code> Train Track 6 Studs Wide Straight: 17 sets since 2015<br><code>2431</code> Tile 1 x 4 with Groove: 2920 sets since 2015<br><code>3070b</code> Tile 1 x 1 with Groove: 2711 sets since 2015<br><code>3020</code> Plate 2 x 4: 4491 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/ballasting-track-the-x-factor-for-your-train-layout-6-11-21">Ballasting Track: The &quot;X&quot; Factor for Your Train Layout</a> (s042)<br><a href="https://brickmodelrailroader.com/index.php/2020/05/29/track-detailing-usa-part-2/">Track Detailing – USA: Part 2</a> (s044)<br><a href="https://l-gauge.org/downloads/Ref410ViaTrackBallastedTrackRevA.pdf">L-Gauge Reference Instructions Sheet 410: ViaTrack Ballasted Concrete Tie Track Section</a> (s045)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/tile_sleeper_retie.py"><code>batch-23/tile_sleeper_retie.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for tile_sleeper_retie">
+      <label><input type="radio" name="d2" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d2" value="reject"> Reject</label>
+      <input type="text" name="note2" placeholder="Note (optional)" aria-label="Note for tile_sleeper_retie">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="3">
+  <div class="shot"><img src="batch-23/ragged_ballast_spill.png" alt="A sketch of ragged_ballast_spill" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">3</span> <code>ragged_ballast_spill</code></h3>
+    <p>A ballast bed whose edge breaks up, with ballast spilled onto a dark tan border and gray speckles among the sleepers.</p>
+    <p class="why">Adds a soft, irregular ballast edge with speckled texture, unlike a clean-edged plate bed.</p>
+    <p class="note"><b>Note:</b> The method's small wedge plates are 2 x 2 plates with a corner cut off (26601): the 2 x 2 wings (24299, 24307) are a part of a stud narrower and sit off the grid.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>count</code>, <code>seed</code>, <code>ballast</code>, <code>speckle</code>, <code>border</code>, <code>spill</code>, <code>speckles</code>, <code>track</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>53401</code> Train Track 6 Studs Wide Straight: 17 sets since 2015<br><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015<br><code>26601</code> Plate 2 x 2 without Corner: 1230 sets since 2015<br><code>3024</code> Plate 1 x 1: 3503 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/ballasting-track-the-x-factor-for-your-train-layout-6-11-21">Ballasting Track: The &quot;X&quot; Factor for Your Train Layout</a> (s042)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/ragged_ballast_spill.py"><code>batch-23/ragged_ballast_spill.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for ragged_ballast_spill">
+      <label><input type="radio" name="d3" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d3" value="reject"> Reject</label>
+      <input type="text" name="note3" placeholder="Note (optional)" aria-label="Note for ragged_ballast_spill">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="4">
+  <div class="shot"><img src="batch-23/overgrown_siding.png" alt="A sketch of overgrown_siding" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">4</span> <code>overgrown_siding</code></h3>
+    <p>An abandoned siding: green patches spreading across the ballast toward the dead end, sleepers rotting from black to reddish brown, and grass tufts.</p>
+    <p class="why">Shows neglected, weedy track, where every library track piece is tidy.</p>
+    <p class="note"><b>Note:</b> The method's lifted-rail variant (rails left off, empty chairs on clip plates) can't be built: plastic straights are one piece with their rails. Weeds between the rails are 1 x 1 round plates; leafy plant plates collided with the tile sleepers.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>count</code>, <code>seed</code>, <code>weeds</code>, <code>toward</code>, <code>tufts</code>, <code>ballast</code>, <code>grass</code>, <code>track</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>53401</code> Train Track 6 Studs Wide Straight: 17 sets since 2015<br><code>3023b</code> Plate 1 x 2: 5303 sets since 2015<br><code>2431</code> Tile 1 x 4 with Groove: 2920 sets since 2015<br><code>15279</code> Plant Grass Stem: 170 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/ballasting-track-the-x-factor-for-your-train-layout-6-11-21">Ballasting Track: The &quot;X&quot; Factor for Your Train Layout</a> (s042)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/overgrown_siding.py"><code>batch-23/overgrown_siding.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for overgrown_siding">
+      <label><input type="radio" name="d4" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d4" value="reject"> Reject</label>
+      <input type="text" name="note4" placeholder="Note (optional)" aria-label="Note for overgrown_siding">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="5">
+  <div class="shot"><img src="batch-23/tile_ramp_level_crossing.png" alt="A sketch of tile_ramp_level_crossing" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">5</span> <code>tile_ramp_level_crossing</code></h3>
+    <p>A level crossing: long tiles between the rails level with the railheads, road panels that ramp down in curved slopes, and hinged barrier arms.</p>
+    <p class="why">Adds a road crossing over the track with flangeways, ramps, and working hinged barriers, a crossing type no track piece covers.</p>
+    <p class="note"><b>Note:</b> The St Andrew's cross sign is left out: the only cross-sign parts are obsolete printed road signs. Each barrier post carries a red light on a headlight brick instead. The crossing's deck keeps clear a figure's space; the barriers stand just outside it.</p>
+    <dl>
+      <dt>Family</dt><dd>tiles · figure scale · town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>arms</code>, <code>road</code>, <code>infill</code>, <code>stripes</code>, <code>footing</code>, <code>track</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>53401</code> Train Track 6 Studs Wide Straight: 17 sets since 2015<br><code>4162</code> Tile 1 x 8: 1487 sets since 2015<br><code>93606</code> Slope Brick Curved 4 x 2: 592 sets since 2015<br><code>44301b</code> Hinge Plate 1 x 2 Locking without Groove with Single Finger on End Vertical: 381 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.lego.com/en-us/service/building-instructions/7936">set 7936-1: Level Crossing</a> (s046)<br><a href="https://brickset.com/reviews/set-7936-1">set 7936-1: Level Crossing reviews</a> (s047)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/tile_ramp_level_crossing.py"><code>batch-23/tile_ramp_level_crossing.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for tile_ramp_level_crossing">
+      <label><input type="radio" name="d5" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d5" value="reject"> Reject</label>
+      <input type="text" name="note5" placeholder="Note (optional)" aria-label="Note for tile_ramp_level_crossing">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="6">
+  <div class="shot"><img src="batch-23/curved_slope_crown_crossing.png" alt="A sketch of curved_slope_crown_crossing" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">6</span> <code>curved_slope_crown_crossing</code></h3>
+    <p>A road crossing one or two ballasted tracks, its approaches rows of curved slopes, so the road rises in a rounded crown over the rails.</p>
+    <p class="why">Gives a humped crossing on a ballast bed with plain ballast either side and a two-track option, where tile_ramp_level_crossing has flat panels, ramps, and barriers.</p>
+    <p class="note"><b>Note:</b> Shares the 4 x 2 curved slope with tile_ramp_level_crossing; this one has no flat panels or barriers, sits on ballast, and crosses one or two tracks. deck picks the infill (concrete, timber, rubber).</p>
+    <dl>
+      <dt>Family</dt><dd>curved slopes · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>tracks</code>, <code>deck</code>, <code>road</code>, <code>ballast</code>, <code>track</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>53401</code> Train Track 6 Studs Wide Straight: 17 sets since 2015<br><code>93606</code> Slope Brick Curved 4 x 2: 592 sets since 2015<br><code>4162</code> Tile 1 x 8: 1487 sets since 2015<br><code>3034</code> Plate 2 x 8: 2211 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://l-gauge.org/downloads/Ref203MILSLevelCrossingSingleRevA.pdf">L-Gauge Reference Instructions Sheet 203: MILS Level Crossing Single Track</a> (s048)<br><a href="https://l-gauge.org/wiki/index.php/Reference_Instructions">L-Gauge Reference Instructions</a> (s049)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/curved_slope_crown_crossing.py"><code>batch-23/curved_slope_crown_crossing.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for curved_slope_crown_crossing">
+      <label><input type="radio" name="d6" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d6" value="reject"> Reject</label>
+      <input type="text" name="note6" placeholder="Note (optional)" aria-label="Note for curved_slope_crown_crossing">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="7">
+  <div class="shot"><img src="batch-23/jumper_rail_buffer_stop.png" alt="A sketch of jumper_rail_buffer_stop" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">7</span> <code>jumper_rail_buffer_stop</code></h3>
+    <p>A low, blocky buffer stop past the end of the track, on plate rails, faced with grille-tile pads and capped with overhanging jumpers.</p>
+    <p class="why">Ends a line with a buffer stop, where every library track piece runs on.</p>
+    <p class="note"><b>Note:</b> The stop starts a stud past the last straight, clear of its end tab, so its plate rails stand beyond the real rails rather than between the last sleepers.</p>
+    <dl>
+      <dt>Family</dt><dd>half-stud offsets · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>at</code>, <code>color</code>, <code>pads</code>, <code>bed</code>, <code>cap</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>99780</code> Bracket 1 x 2 - 1 x 2 Up: 2303 sets since 2015<br><code>2412b</code> Tile 1 x 2 Grille with Groove: 2477 sets since 2015<br><code>3794b</code> Plate 1 x 2 with Groove with 1 Centre Stud: 89 sets since 2015<br><code>3008</code> Brick 1 x 8: 985 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickmodelrailroader.com/index.php/2020/08/07/track-detailing-for-light-rail/">Track Detailing for Light Rail</a> (s051)<br><a href="https://brickset.com/article/37150/review-60198-cargo-train">set 60198-1: Review: 60198 Cargo Train</a> (s052)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/jumper_rail_buffer_stop.py"><code>batch-23/jumper_rail_buffer_stop.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for jumper_rail_buffer_stop">
+      <label><input type="radio" name="d7" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d7" value="reject"> Reject</label>
+      <input type="text" name="note7" placeholder="Note (optional)" aria-label="Note for jumper_rail_buffer_stop">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="8">
+  <div class="shot"><img src="batch-23/block_signal_mast.png" alt="A sketch of block_signal_mast" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">8</span> <code>block_signal_mast</code></h3>
+    <p>A trackside color-light signal: a box head of headlight bricks with round lights on a round mast in a gray brick base, with a number plate and an optional junction head.</p>
+    <p class="why">Adds an upright colored-light signal at the track side, which no library technique has.</p>
+    
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>facing</code>, <code>heads</code>, <code>aspects</code>, <code>mast</code>, <code>color</code>, <code>pole</code>, <code>base</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>4070</code> Brick 1 x 1 with Headlight: 1569 sets since 2015<br><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015<br><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets since 2015<br><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickmodelrailroader.com/index.php/2020/08/07/track-detailing-for-light-rail/">Track Detailing for Light Rail</a> (s051)<br><a href="https://brickmodelrailroader.com/?p=148505">Track Detailing – UK Outline: Part One</a> (s053)<br><a href="https://railfanguides.us/lego/signals/index.htm">Lego Style Signals and Bridges</a> (s054)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/block_signal_mast.py"><code>batch-23/block_signal_mast.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for block_signal_mast">
+      <label><input type="radio" name="d8" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d8" value="reject"> Reject</label>
+      <input type="text" name="note8" placeholder="Note (optional)" aria-label="Note for block_signal_mast">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="9">
+  <div class="shot"><img src="batch-23/lineside_cable_trough.png" alt="A sketch of lineside_cable_trough" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">9</span> <code>lineside_cable_trough</code></h3>
+    <p>Lineside clutter: a concrete cable trough that sinks under the ground in places, equipment cabinets, a track magnet with a guard slope, and a pair of loops.</p>
+    <p class="why">Dresses plain track with fine railway detail beside and between the rails, a dressing no library technique adds.</p>
+    <p class="note"><b>Note:</b> The magnet and loops sit on a fill plate laid in the gaps before the track goes down.</p>
+    <dl>
+      <dt>Family</dt><dd>tiles · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>count</code>, <code>seed</code>, <code>side</code>, <code>buried</code>, <code>cabinets</code>, <code>magnet</code>, <code>loops</code>, <code>trough</code>, <code>cover</code>, <code>cabinet</code>, <code>track</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>2431</code> Tile 1 x 4 with Groove: 2920 sets since 2015<br><code>2877</code> Brick 1 x 2 with Grille: 770 sets since 2015<br><code>85984</code> Slope Brick 31 1 x 2 x 0.667: 3083 sets since 2015<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickmodelrailroader.com/?p=148505">Track Detailing – UK Outline: Part One</a> (s053)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/lineside_cable_trough.py"><code>batch-23/lineside_cable_trough.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for lineside_cable_trough">
+      <label><input type="radio" name="d9" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d9" value="reject"> Reject</label>
+      <input type="text" name="note9" placeholder="Note (optional)" aria-label="Note for lineside_cable_trough">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="10">
+  <div class="shot"><img src="batch-23/concrete_slab_track.png" alt="A sketch of concrete_slab_track" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">10</span> <code>concrete_slab_track</code></h3>
+    <p>Modern slab track: the rails standing in a smooth gray tiled slab between low side walls with a raised edge, on a plate base.</p>
+    <p class="why">Gives a smooth concrete bed with no sleepers or ballast showing, a modern look none of the library's track has.</p>
+    <p class="note"><b>Note:</b> Uses stock straights with their sleepers buried under the tiles (no loose rails exist as parts); the slab stops a plate below the railheads, which leaves the flanges room.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>count</code>, <code>sides</code>, <code>slab</code>, <code>edge</code>, <code>base</code>, <code>track</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>53401</code> Train Track 6 Studs Wide Straight: 17 sets since 2015<br><code>4162</code> Tile 1 x 8: 1487 sets since 2015<br><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets since 2015<br><code>2431</code> Tile 1 x 4 with Groove: 2920 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://l-gauge.org/downloads/Ref411ViaTrackFlatSlabTrackRevA.pdf">L-Gauge Reference Instructions Sheet 411: ViaTrack Concrete Flat Slab Track Section</a> (s050)<br><a href="https://bricknerd.com/home/ballasting-track-the-x-factor-for-your-train-layout-6-11-21">Ballasting Track: The &quot;X&quot; Factor for Your Train Layout</a> (s042)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/concrete_slab_track.py"><code>batch-23/concrete_slab_track.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for concrete_slab_track">
+      <label><input type="radio" name="d10" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d10" value="reject"> Reject</label>
+      <input type="text" name="note10" placeholder="Note (optional)" aria-label="Note for concrete_slab_track">
+    </div>
+  </div>
+</section>
+<h2 class="job">road</h2>
+<section class="card" data-n="11">
+  <div class="shot"><img src="batch-23/round_tile_cobble_road.png" alt="A sketch of round_tile_cobble_road" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">11</span> <code>round_tile_cobble_road</code></h3>
+    <p>A cobbled street of 1 x 1 round tiles, one on every stud, between raised tiled pavements.</p>
+    <p class="why">Gives a dense, studded cobble texture across the whole carriageway, unlike the library's flat tiled roads.</p>
+    
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>width</code>, <code>pavement</code>, <code>curb</code>, <code>seed</code>, <code>pattern</code>, <code>cobbles</code>, <code>base</code>, <code>walk</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>98138</code> Tile 1 x 1 Round with Groove: 3145 sets since 2015<br><code>3068b</code> Tile 2 x 2 with Groove: 2688 sets since 2015<br><code>3034</code> Plate 2 x 8: 2211 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://l-gauge.org/downloads/Ref308MultiRoadCobbleStone32RevA.pdf">L-Gauge Reference Instructions Sheet 308: MILS MultiRoad Cobblestone Road 32</a> (s065)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/round_tile_cobble_road.py"><code>batch-23/round_tile_cobble_road.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for round_tile_cobble_road">
+      <label><input type="radio" name="d11" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d11" value="reject"> Reject</label>
+      <input type="text" name="note11" placeholder="Note (optional)" aria-label="Note for round_tile_cobble_road">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="12">
+  <div class="shot"><img src="batch-23/sideways_arch_setts.png" alt="A sketch of sideways_arch_setts" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">12</span> <code>sideways_arch_setts</code></h3>
+    <p>A studless cobbled street of 1 x 2 inverted arches laid on their sides in stacks across the road, each stack turned the other way from the next.</p>
+    <p class="why">Gives rows of rounded setts with no studs showing, finer and more regular than round-tile cobbles.</p>
+    <p class="note"><b>Note:</b> Each stack hangs from two side-stud bricks in one curb and lies a quarter plate over a tiled bed (tiles stand in for the source's hollow studs). The arches' curved ends show as half-moon notches between the setts; judge from the render whether that reads as cobbles. Straight only (the source's recessed corners are left out).</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>courses</code>, <code>seed</code>, <code>pattern</code>, <code>setts</code>, <code>curb</code>, <code>bed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>78666</code> Arch 1 x 2 x 1 Inverted: 396 sets since 2015<br><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets since 2015<br><code>4162</code> Tile 1 x 8: 1487 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2025/02/review-10362-french-cafe-from-lego.html">set 10362-1: Review: 10362 French Cafe from LEGO Icons</a> (s066)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/sideways_arch_setts.py"><code>batch-23/sideways_arch_setts.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for sideways_arch_setts">
+      <label><input type="radio" name="d12" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d12" value="reject"> Reject</label>
+      <input type="text" name="note12" placeholder="Note (optional)" aria-label="Note for sideways_arch_setts">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="13">
+  <div class="shot"><img src="batch-23/sideways_brick_road_zebra.png" alt="A sketch of sideways_brick_road_zebra" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">13</span> <code>sideways_brick_road_zebra</code></h3>
+    <p>A studless road of bricks and plates laid on their sides, with the center line and a zebra crossing built into the same courses.</p>
+    <p class="why">Gives a smooth, finely seamed road with markings built in, unlike baseplate_road's tiles or road plates.</p>
+    <p class="note"><b>Note:</b> The whole surface is one sub-assembly hung from a row of side-stud bricks in the near curb. Straight only; the source's curves from slopes and inverted slopes are left out.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>lanes</code>, <code>zebra</code>, <code>line_style</code>, <code>road</code>, <code>line</code>, <code>curb</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3008</code> Brick 1 x 8: 985 sets since 2015<br><code>3460</code> Plate 1 x 8: 1993 sets since 2015<br><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets since 2015<br><code>4162</code> Tile 1 x 8: 1487 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://l-gauge.org/downloads/Ref314MultiRoadLeftCombo32.pdf">L-Gauge Reference Instructions Sheet 314: MILS MultiRoad Left Crosswalk 32</a> (s063)<br><a href="https://thebrickblogger.com/2018/04/build-curved-roads-with-lego-bricks/">Building curved roads with LEGO bricks</a> (s064)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/sideways_brick_road_zebra.py"><code>batch-23/sideways_brick_road_zebra.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for sideways_brick_road_zebra">
+      <label><input type="radio" name="d13" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d13" value="reject"> Reject</label>
+      <input type="text" name="note13" placeholder="Note (optional)" aria-label="Note for sideways_brick_road_zebra">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="14">
+  <div class="shot"><img src="batch-23/road_plate_lane_dressing.png" alt="A sketch of road_plate_lane_dressing" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">14</span> <code>road_plate_lane_dressing</code></h3>
+    <p>Road plates with each cutout filled for a job: center dashes or a planted median, speed bumps, curb drains, and curved ramps at the ends.</p>
+    <p class="why">Turns plain road plates into a busy street with traffic calming and greenery, beyond baseplate_road.</p>
+    <p class="note"><b>Note:</b> The 8 x 16 crosswalk plate (71772) is left out: its crosswalk is a print, and the plain part adds nothing a road plate doesn't. Center dashes are plain 2 x 4 tiles, not the printed lane tiles.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>plates</code>, <code>center</code>, <code>bumps</code>, <code>drains</code>, <code>ramps</code>, <code>road</code>, <code>line</code>, <code>bump</code>, <code>planting</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>69958</code> Plate 16 x 16 x 0.667 with Cutouts and Recessed Studs: 22 sets since 2015<br><code>3299</code> Slope Brick 33 2 x 4 Double: 47 sets since 2015<br><code>2412b</code> Tile 1 x 2 Grille with Groove: 2477 sets since 2015<br><code>71771</code> Slope Brick Curved 5 x 8 x 0.667 without Studs: 30 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2020/12/lego-city-review-mocs-60304-road-plates.html">set 60304-1: LEGO City review and MOCs: 60304 Road Plates</a> (s067)<br><a href="https://www.lego.com/adults-welcome/article/making-curbs">How to Make Curbs for Your Modular City</a> (s068)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/road_plate_lane_dressing.py"><code>batch-23/road_plate_lane_dressing.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for road_plate_lane_dressing">
+      <label><input type="radio" name="d14" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d14" value="reject"> Reject</label>
+      <input type="text" name="note14" placeholder="Note (optional)" aria-label="Note for road_plate_lane_dressing">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="15">
+  <div class="shot"><img src="batch-23/gutter_drain_inlet.png" alt="A sketch of gutter_drain_inlet" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">15</span> <code>gutter_drain_inlet</code></h3>
+    <p>The curb edge of a brick-built road, a one-stud gutter in a slightly different gray with grille-tile drain inlets, flush or sunk a plate.</p>
+    <p class="why">Adds a defined gutter line with drains, a detail the library's curbs and sidewalks don't have.</p>
+    <p class="note"><b>Note:</b> The gutter defaults to Dark Gray (the old dark gray) beside the Dark Bluish Gray road. The sideways-built drain variant is left out.</p>
+    <dl>
+      <dt>Family</dt><dd>tiles · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>width</code>, <code>pavement</code>, <code>spacing</code>, <code>inlet</code>, <code>both</code>, <code>road</code>, <code>gutter</code>, <code>grille</code>, <code>curb</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>2412b</code> Tile 1 x 2 Grille with Groove: 2477 sets since 2015<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets since 2015<br><code>4162</code> Tile 1 x 8: 1487 sets since 2015<br><code>3460</code> Plate 1 x 8: 1993 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://thebrickblogger.com/2018/04/build-curved-roads-with-lego-bricks/">Building curved roads with LEGO bricks</a> (s064)<br><a href="https://www.newelementary.com/2020/12/lego-city-review-mocs-60304-road-plates.html">set 60304-1: LEGO City review and MOCs: 60304 Road Plates</a> (s067)<br><a href="https://vlc.ca/2021/05/mils-part-3-brickcan-presentation">MILS Part 3: Brickcan Presentation</a> (s069)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/gutter_drain_inlet.py"><code>batch-23/gutter_drain_inlet.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for gutter_drain_inlet">
+      <label><input type="radio" name="d15" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d15" value="reject"> Reject</label>
+      <input type="text" name="note15" placeholder="Note (optional)" aria-label="Note for gutter_drain_inlet">
+    </div>
+  </div>
+</section>
+<h2 class="job">path</h2>
+<section class="card" data-n="16">
+  <div class="shot"><img src="batch-23/mixed_shape_tile_cobble_walk.png" alt="A sketch of mixed_shape_tile_cobble_walk" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">16</span> <code>mixed_shape_tile_cobble_walk</code></h3>
+    <p>A cobbled walk of 1 x 1 tiles in four shapes and two grays, no stone matching its neighbors, with a raised cobbled edge at a doorstep.</p>
+    <p class="why">Gives a fine, busy cobbled texture of small stones, unlike the larger slabs of flagstone_paving or stepping_stones.</p>
+    
+    <dl>
+      <dt>Family</dt><dd>tiles · figure scale · medieval, town, fantasy</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>width</code>, <code>seed</code>, <code>colors</code>, <code>threshold</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3070b</code> Tile 1 x 1 with Groove: 2711 sets since 2015<br><code>98138</code> Tile 1 x 1 Round with Groove: 3145 sets since 2015<br><code>25269</code> Tile 1 x 1 Corner Round: 2010 sets since 2015<br><code>24246</code> Tile 1 x 1 with Rounded End: 1132 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickarchitect.com/2024/review-10332-medieval-town-square-lego-icons/">set 10332-1: Review: #10332 Medieval Town Square (LEGO Icons)</a> (s060)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/mixed_shape_tile_cobble_walk.py"><code>batch-23/mixed_shape_tile_cobble_walk.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for mixed_shape_tile_cobble_walk">
+      <label><input type="radio" name="d16" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d16" value="reject"> Reject</label>
+      <input type="text" name="note16" placeholder="Note (optional)" aria-label="Note for mixed_shape_tile_cobble_walk">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="17">
+  <div class="shot"><img src="batch-23/pinwheel_tile_paving.png" alt="A sketch of pinwheel_tile_paving" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">17</span> <code>pinwheel_tile_paving</code></h3>
+    <p>A formal pinwheel paving of 2 x 2 tiles each with a 1 x 1 tile at one corner, the small tiles stepping round the large ones.</p>
+    <p class="why">Lays a regular, formal paving pattern for plazas and conservatories, unlike the irregular flagstone_paving or dirt_path.</p>
+    
+    <dl>
+      <dt>Family</dt><dd>tiles · figure scale · town, modern, classic</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>hand</code>, <code>colors</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3068b</code> Tile 2 x 2 with Groove: 2688 sets since 2015<br><code>3070b</code> Tile 1 x 1 with Groove: 2711 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickarchitect.com/2024/review-21353-the-botanical-garden-lego-ideas/">set 21353-1: Review: #21353 The Botanical Garden (LEGO Ideas)</a> (s061)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/pinwheel_tile_paving.py"><code>batch-23/pinwheel_tile_paving.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for pinwheel_tile_paving">
+      <label><input type="radio" name="d17" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d17" value="reject"> Reject</label>
+      <input type="text" name="note17" placeholder="Note (optional)" aria-label="Note for pinwheel_tile_paving">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="18">
+  <div class="shot"><img src="batch-23/brick_cobble_hump.png" alt="A sketch of brick_cobble_hump" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">18</span> <code>brick_cobble_hump</code></h3>
+    <p>A worn, lumpy cobbled path: staggered 1 x 2 tiles in two colors between edge plates, some stones lifted or swapped for curved slopes and round tiles.</p>
+    <p class="why">Gives a slightly uneven cobbled surface that rises and falls, rougher than the flat flagstone_paving.</p>
+    <p class="note"><b>Note:</b> The path's keep-clear space starts above its highest lumps.</p>
+    <dl>
+      <dt>Family</dt><dd>curved slopes · figure scale · medieval, fantasy, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>width</code>, <code>seed</code>, <code>lumps</code>, <code>colors</code>, <code>mix</code>, <code>edge</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets since 2015<br><code>11477</code> Slope Brick Curved 2 x 1: 3217 sets since 2015<br><code>98138</code> Tile 1 x 1 Round with Groove: 3145 sets since 2015<br><code>3460</code> Plate 1 x 8: 1993 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.diy.org/challenges/make-some-cobblestone-with-lego%C2%AE">Make some cobblestone with LEGO</a> (s062)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/brick_cobble_hump.py"><code>batch-23/brick_cobble_hump.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for brick_cobble_hump">
+      <label><input type="radio" name="d18" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d18" value="reject"> Reject</label>
+      <input type="text" name="note18" placeholder="Note (optional)" aria-label="Note for brick_cobble_hump">
+    </div>
+  </div>
+</section>
+<h2 class="job">lamp</h2>
+<section class="card" data-n="19">
+  <div class="shot"><img src="batch-23/ornate_lamp_post.png" alt="A sketch of ornate_lamp_post" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">19</span> <code>ornate_lamp_post</code></h3>
+    <p>A Victorian street lamp: the fluted one-piece lamp post with a lantern under a dish shade and green street-name signs, or a short garden lamp.</p>
+    <p class="why">Adds a tall ornate post with a fluted base, lantern, and street signs, which the library's plain lamp posts don't cover.</p>
+    <p class="note"><b>Note:</b> The brick with studs on four sides (4733) has no bottom connector in the parts data, so it's placed by footprint on the post's top stud. The garden lamp's stem is round bricks on a 2 x 2 round plate with a center stud, not a bar. The lance-and-robot-arm variant is left out.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · town, classic</dd>
+      <dt>Parameters</dt><dd><code>at</code>, <code>rot</code>, <code>kind</code>, <code>flutes</code>, <code>signs</code>, <code>color</code>, <code>light</code>, <code>sign</code>, <code>id</code></dd>
+      <dt>Key parts</dt><dd><code>2039</code> Support 2 x 2 x 7 Lamppost with 6 Base Flutes: 0 sets since 2015<br><code>4733</code> Brick 1 x 1 with Studs on Four Sides: 749 sets since 2015<br><code>43898</code> Dish 3 x 3 Inverted: 532 sets since 2015<br><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.lego.com/en-us/service/building-instructions/40312">set 40312-1: Streetlamps</a> (s086)<br><a href="https://thebrickblogger.com/2015/01/lego-designer-tips-how-to-build-street-lamps/">LEGO designer tips: how to build street-lamps</a> (s087)</dd>
+      <dt>Sketch</dt><dd><a href="batch-23/ornate_lamp_post.py"><code>batch-23/ornate_lamp_post.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for ornate_lamp_post">
+      <label><input type="radio" name="d19" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d19" value="reject"> Reject</label>
+      <input type="text" name="note19" placeholder="Note (optional)" aria-label="Note for ornate_lamp_post">
+    </div>
+  </div>
+</section>
+<footer><button type="button" id="copy">Copy my answers</button><span id="done" aria-live="polite"></span></footer>
+<script>
+  document.getElementById("copy").addEventListener("click", async () => {
+    const lines = [...document.querySelectorAll(".card")].map((c) => {
+      const n = c.dataset.n, name = c.querySelector("code").textContent;
+      const d = c.querySelector("input[type=radio]:checked").value, note = c.querySelector("input[type=text]").value.trim();
+      return n + " " + name + ": " + d + (note ? " (" + note + ")" : "");
+    });
+    await navigator.clipboard.writeText("batch-23" + "\n" + lines.join("\n"));
+    document.getElementById("done").textContent = "Copied. Paste it to Claude.";
+  });
+</script>
+</body>
+</html>
