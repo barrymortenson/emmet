@@ -7,7 +7,7 @@
 use std::path::PathBuf;
 
 use emmet_it::agents::fake_bin;
-use emmet_it::{emmet, envelope, eval_data, temp_dir};
+use emmet_it::{emmet, emmet_in, envelope, eval_data, shared_data, temp_dir, text};
 
 /// Each run holds the eval data dir's bus, so the tests that run one take turns.
 static BUS: std::sync::Mutex<()> = std::sync::Mutex::new(());
@@ -817,4 +817,96 @@ fn scoring_a_hand_session_reads_its_chat_and_checks_the_photos() {
         v["error"]["message"].as_str().unwrap().contains("its hash differs"),
         "{v}"
     );
+}
+
+/// The variety eval (E10): builds that share more than half of all their choices (techniques, the word arguments given
+/// them, and main colors) count as alike, and a prompt passes only when no two builds are. Two identical builds and a
+/// different one fail; the different pair alone passes, and its section replaces the first in the report.
+#[test]
+fn variety_counts_two_builds_alike_past_half_their_choices() {
+    let dir = temp_dir("eval-variety");
+    let out = dir.join("out");
+    let build = |name: &str, techniques: &[&str]| {
+        let root = dir.join(name);
+        let made = emmet()
+            .arg("--data-dir")
+            .arg(shared_data())
+            .args(["new", "--template", "empty"])
+            .arg(&root)
+            .output()
+            .unwrap();
+        assert!(made.status.success(), "{}", text(&made));
+        let calls: String = techniques
+            .iter()
+            .map(|t| format!("    from emmet_dsl.techniques import {t}\n    {t}.example(m)\n"))
+            .collect();
+        std::fs::write(
+            root.join("model.py"),
+            format!(
+                "from emmet_dsl import Model, model\n\n\n@model\ndef house():\n    \"\"\"A test build.\"\"\"\n    \
+                 m = Model()\n{calls}    return m\n"
+            ),
+        )
+        .unwrap();
+        let (v, code) = emmet_in(&root, &["trust"]);
+        assert_eq!(code, 0, "{v}");
+        root
+    };
+    let a = build("v1-claude-1", &["gable_roof", "masonry_wall"]);
+    let b = build("v1-claude-2", &["gable_roof", "masonry_wall"]);
+    let c = build("v1-codex-1", &["hip_roof", "clapboard_siding"]);
+    let compare = |projects: &[&std::path::Path]| {
+        let mut cmd = emmet();
+        cmd.arg("--json")
+            .arg("--data-dir")
+            .arg(shared_data())
+            .args(["eval", "--rung", "V1", "--out"])
+            .arg(&out)
+            .env("EMMET_APP", "/nonexistent/emmet-app");
+        for p in projects {
+            cmd.arg("--compare").arg(p);
+        }
+        envelope(&cmd.output().unwrap())
+    };
+    let (v, code) = compare(&[&a, &b, &c]);
+    assert_eq!(code, 1, "two builds alike fail the prompt: {v:#}");
+    let pairs = v["data"]["pairs"].as_array().unwrap();
+    let alike: Vec<(bool, &str, &str)> = pairs
+        .iter()
+        .map(|p| (p["alike"] == true, p["a"].as_str().unwrap(), p["b"].as_str().unwrap()))
+        .collect();
+    assert_eq!(
+        alike,
+        [
+            (true, "v1-claude-1", "v1-claude-2"),
+            (false, "v1-claude-1", "v1-codex-1"),
+            (false, "v1-claude-2", "v1-codex-1")
+        ],
+        "{v:#}"
+    );
+    assert_eq!(
+        pairs[0]["shared"], pairs[0]["all"],
+        "identical builds share every choice"
+    );
+    let choices = v["data"]["builds"][0]["choices"].as_array().unwrap();
+    assert!(
+        choices.contains(&serde_json::json!("technique:gable_roof")),
+        "{choices:?}"
+    );
+    assert!(
+        choices.iter().any(|c| c.as_str().unwrap().starts_with("color:")),
+        "{choices:?}"
+    );
+
+    let (v, code) = compare(&[&a, &c]);
+    assert_eq!(code, 0, "{v:#}");
+    assert_eq!(v["data"]["pass"], true);
+    let report = std::fs::read_dir(&out)
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .find(|p| p.to_string_lossy().ends_with("-variety.md"))
+        .unwrap();
+    let text = std::fs::read_to_string(report).unwrap();
+    assert_eq!(text.matches("<!-- eval:V1-compare -->").count(), 1, "{text}");
+    assert!(text.contains("no two alike") && !text.contains("some alike"), "{text}");
 }

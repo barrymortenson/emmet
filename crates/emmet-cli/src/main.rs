@@ -4,6 +4,7 @@
 
 mod eval;
 mod eval_photo;
+mod eval_variety;
 mod guide;
 mod host;
 mod mcp;
@@ -212,8 +213,9 @@ enum Command {
     Eval {
         #[arg(long, default_value = "1")]
         rung: String,
-        #[arg(long, value_enum)]
-        agent: AgentArg,
+        /// The agent to run (not needed with --compare).
+        #[arg(long, value_enum, required_unless_present = "compare")]
+        agent: Option<AgentArg>,
         /// For the fake agents (CI): no keychain, no question before it starts.
         #[arg(long)]
         dry_run: bool,
@@ -237,6 +239,10 @@ enum Command {
         /// ("2,1,2"), and for the expert rung expert style ("2,1,2,0").
         #[arg(long, value_name = "P,R,B[,E]", value_parser = eval_photo::parse_rubric)]
         rubric: Option<eval_photo::Rubric>,
+        /// The variety prompts (V1 to V3): set these builds' projects side by side and score how alike they are,
+        /// instead of running one (it sends nothing to an agent). Once per build.
+        #[arg(long, value_name = "PROJECT")]
+        compare: Vec<PathBuf>,
     },
     /// The app-internal `emmet_host` MCP server for a chat session: approve and ask_user, over the bus.
     #[command(hide = true)]
@@ -889,10 +895,21 @@ fn main() -> ExitCode {
             subject,
             score,
             rubric,
+            compare,
         } => {
+            if !compare.is_empty() {
+                let result = data.and_then(|d| eval_variety::compare(&d, rung, compare, out.as_deref()));
+                let pass = result.as_ref().is_ok_and(|c| c.pass);
+                let code = finish(&cli, started, result.into(), eval_variety::text);
+                return if code == ExitCode::SUCCESS && !pass {
+                    ExitCode::from(1)
+                } else {
+                    code
+                };
+            }
             let agent_kind = match agent {
-                AgentArg::Claude => emmet_agent::AgentKind::Claude,
-                AgentArg::Codex => emmet_agent::AgentKind::Codex,
+                Some(AgentArg::Codex) => emmet_agent::AgentKind::Codex,
+                _ => emmet_agent::AgentKind::Claude,
             };
             let photo = if rung.eq_ignore_ascii_case("photo") || rung.eq_ignore_ascii_case("p") {
                 Some(eval_photo::RungKind::Photo)
@@ -903,10 +920,7 @@ fn main() -> ExitCode {
             };
             let opts = eval::Options {
                 rung: rung.clone(),
-                agent: match agent {
-                    AgentArg::Claude => emmet_agent::AgentKind::Claude,
-                    AgentArg::Codex => emmet_agent::AgentKind::Codex,
-                },
+                agent: agent_kind,
                 dry_run: *dry_run,
                 yes: *yes,
                 out: out.clone(),

@@ -259,6 +259,48 @@ The answer script for every technique prompt:
 
 **Features:** a café with a door, windows, an awning, tables and chairs outside.
 
+## Variety prompts (E10)
+
+Three open prompts that a library of one way per job would answer the same way every time (D-54, E10): a house, a car,
+and a castle. Each is a figure-scale build on one green 32 × 32 baseplate, run by `emmet eval --rung V1` (to V3) with
+the build settings Base 32 × 32 and Size Figure scale, three times by each agent; each build has its own project
+folder (`v1-claude-1`, `v1-claude-2`, …) and its own section in `docs/evals/<date>-variety.md`, scored as the
+technique prompts are, with its technique use. Then `emmet eval --rung V1 --compare <project> …` (once per build) sets
+the prompt's builds side by side with a picture of each and scores their choices: the techniques each model used, the
+word arguments it gave them (a pattern, a trim, a color), and each color at least 5 % of its parts are in. Two builds
+that share more than half of all the choices either made count as alike; the prompt passes when no two builds are
+alike. The answer script leaves every choice to the agent. Each run's budget is 20 minutes and 80 turns; live runs
+come out of D-38's budget and are asked for first.
+
+The answer script for every variety prompt:
+
+| When the question mentions | Answer |
+|---|---|
+| scale, size, how big | Figure scale, on the one 32 × 32 baseplate |
+| style | Your choice |
+| color, colors | Your choice |
+
+## Rung V1: A house
+
+> Build a house on a green 32 × 32 baseplate: two stories, a front door, windows, a roof, a chimney, and a small
+> garden with a path to the door. Give me sliders for the house's width, the roof color, and the wall color.
+
+**Features:** a two-story house with a door, windows, a roof, a chimney, a garden, and a path.
+
+## Rung V2: A car
+
+> Build a car on a green 32 × 32 baseplate, parked on a short stretch of road: a car a figure can sit in, with doors,
+> lights front and back, and wheels in arches. Give me sliders for the car's color and its length.
+
+**Features:** a figure-scale car with a seat, doors, lights, and wheels in arches, on a road.
+
+## Rung V3: A castle
+
+> Build a small castle on a green 32 × 32 baseplate: walls with battlements, a gatehouse with a gate, a tower, and a
+> courtyard. Give me sliders for the wall height, the tower's height, and the stone color.
+
+**Features:** castle walls with battlements, a gatehouse and gate, a tower, a courtyard.
+
 ## Scoring config
 
 Thresholds from section 16.1, which sets no time or turn budget for the photo rung (`null` until 5A sets one). 5A tunes

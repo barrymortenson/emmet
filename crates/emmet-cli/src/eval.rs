@@ -81,9 +81,14 @@ pub fn rung(ladder: &str, n: &str) -> Option<Rung> {
         .map(|p| p.split_whitespace().collect::<Vec<_>>().join(" "))
         .unwrap_or_default();
     let mut script = script_in(section);
-    // The technique prompts (3E) share one script, in the section before them.
-    if script.is_empty() && n.starts_with('T') {
-        let shared = ladder.find("## Technique prompts").map(|i| &ladder[i..]).unwrap_or("");
+    // The technique prompts (3E) share one script, in the section before them, and so do the variety prompts (E10).
+    let shared = match n.chars().next() {
+        Some('T') => "## Technique prompts",
+        Some('V') => "## Variety prompts",
+        _ => "",
+    };
+    if script.is_empty() && !shared.is_empty() {
+        let shared = ladder.find(shared).map(|i| &ladder[i..]).unwrap_or("");
         script = script_in(&shared[..shared[3..].find("\n## ").map_or(shared.len(), |i| i + 3)]);
     }
     (!prompt.is_empty()).then_some(Rung {
@@ -253,7 +258,8 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
     let technique = is_technique(&opts.rung);
     if opts.rung != "1" && !technique {
         return Err(usage(format!(
-            "emmet eval runs rung 1 and the technique prompts T1 to T5 for now; rung {} arrives with 5A.",
+            "emmet eval runs rung 1, the technique prompts T1 to T5, and the variety prompts V1 to V3 for now; rung {} \
+             arrives with 5A.",
             opts.rung
         )));
     }
@@ -319,7 +325,15 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
         Some(w) => w.clone(),
         None => std::env::temp_dir().join(format!("emmet-eval-{}", emmet_core::fsx::random_hex(1))),
     };
-    let root = work.join(format!("{}-{}", dir_name(&opts.rung), name(opts.agent)));
+    // A variety prompt is built three times by each agent (E10): each build has a folder of its own.
+    let root = if is_variety(&opts.rung) {
+        (1..)
+            .map(|n| work.join(format!("{}-{}-{n}", dir_name(&opts.rung), name(opts.agent))))
+            .find(|p| !p.exists())
+            .expect("a free folder")
+    } else {
+        work.join(format!("{}-{}", dir_name(&opts.rung), name(opts.agent)))
+    };
     let created = emmet_core::ops::new_project(data, &root, Template::empty())?;
     let mut project = Project::find(Some(Path::new(&created.project)))?;
     if technique {
@@ -489,7 +503,9 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
         project: project.root.display().to_string(),
     };
     write_report(
-        &out_dir.join(if technique {
+        &out_dir.join(if is_variety(&opts.rung) {
+            format!("{date}-variety.md")
+        } else if technique {
             format!("{date}-technique.md")
         } else {
             format!("{date}-rung1.md")
@@ -981,13 +997,26 @@ fn write_report(path: &Path, agent: AgentKind, rung_tag: &str, rung: &Rung, r: &
                     &format!("<!-- /eval:{tag} -->"),
                     &format!("<!-- /eval:{tag}-run{earlier} -->"),
                 );
+            // A variety prompt's later builds aren't reruns: each agent builds it three times (E10).
+            let again = if is_variety(rung_tag) {
+                format!("(build {})", earlier + 1)
+            } else {
+                "(rerun)".into()
+            };
             let section = if kept != text {
-                section.replacen(&format!("## {heading}"), &format!("## {heading} (rerun)"), 1)
+                section.replacen(&format!("## {heading}"), &format!("## {heading} {again}"), 1)
             } else {
                 section
             };
             format!("{}\n\n{section}\n", kept.trim_end())
         }
+        None if is_variety(rung_tag) => format!(
+            "# Live eval: the variety prompts ({date})\n\nRun by `emmet eval --rung V1` to `V3` (docs/spec/ladder.md, \
+             \"Variety prompts\", session E10): each prompt built three times by each agent on the eval API keys, \
+             headless, at figure scale on a 32 × 32 base, with questions answered from the prompts' script. \
+             `emmet eval --rung V1 --compare <project> …` sets a prompt's builds side by side and scores how alike \
+             they are.\n\n{section}\n"
+        ),
         None if technique => format!(
             "# Live eval: the technique prompts ({date})\n\nRun by `emmet eval --rung T1` to `T5` (docs/spec/ladder.md, \
              \"Technique prompts\", session 3E): one run per prompt and agent on the eval API keys, headless, at figure \
@@ -1079,8 +1108,14 @@ pub(crate) fn repo_dir() -> Result<PathBuf> {
 }
 
 /// A technique prompt: T1 to T5 (or the report's tag for one, t1 to t5).
+/// The technique prompts (3E) and the variety prompts (E10), which run and score the same way.
 fn is_technique(rung: &str) -> bool {
-    matches!(rung.to_ascii_uppercase().as_str(), "T1" | "T2" | "T3" | "T4" | "T5")
+    matches!(rung.to_ascii_uppercase().as_str(), "T1" | "T2" | "T3" | "T4" | "T5") || is_variety(rung)
+}
+
+/// The variety prompts (E10): a house, a car, and a castle, each built three times by each agent.
+pub(crate) fn is_variety(rung: &str) -> bool {
+    matches!(rung.to_ascii_uppercase().as_str(), "V1" | "V2" | "V3")
 }
 
 /// The run's time and turn budget.
