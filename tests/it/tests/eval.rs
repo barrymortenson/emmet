@@ -397,6 +397,7 @@ fn a_dry_run_scores_rung_e_with_each_fake_agent() {
                 "Runs and validates with 0 errors",
                 "Part count",
                 "Style measures",
+                "Started from",
                 "Built from the photo",
                 "First draft within a minute",
                 "Barry's rubric"
@@ -407,12 +408,13 @@ fn a_dry_run_scores_rung_e_with_each_fake_agent() {
             scores[2].1.contains(" exposed studs (") && scores[2].1.contains("shaping "),
             "{scores:?}"
         );
+        assert_eq!(scores[3].1, "no official model: built from scratch");
         assert_eq!(
-            scores[3].1,
+            scores[4].1,
             "the session's first message carried its photos: truck (subject), set (style)"
         );
         assert_eq!(
-            scores[5].1,
+            scores[6].1,
             "proportions 2, recognizability 2, buildability 1, expert style 1: 6 of 8 (≥ 6)"
         );
         // One turn, with the subject's prompt and both photos.

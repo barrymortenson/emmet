@@ -124,6 +124,8 @@ with the photo beside the render (H-30). Expert style: 0 a beginner's build (sta
 everywhere), 1 shaped in places, 2 it could stand beside a current set. A subject passes at 6 of 8 with 0 validator
 errors. The report puts the build's style measures beside the scores (exposed studs, the shaping, basic, newer, and
 dated shares, the footprint); they're read with Barry's scores, not gated. The part count is a reference, as in rung P.
+From E9 on, the report names the official model each run started from and its credit (the project's
+`[[credit]]`), or says it was built from scratch.
 
 **Answer script:**
 
