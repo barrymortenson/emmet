@@ -1315,3 +1315,17 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   doors don't work (an expert would use LEGO's doors), the Bradbury Building's corner should be angled as in the
   photo, and its street light's placement. `leftover_part` warned falsely on two builds whose wheel rims were
   swapped for newer ones; recorded, not fixed in E9.
+
+## 2026-12-07, session E10
+
+- **H-28: no list beyond LEGO's instructions.** Barry learned to build from LEGO's official building instructions, not
+  from videos, forums, or blogs. LEGO's online building instructions come first among E10's sources (D-54); the agent
+  finds the forums, blogs, and videos where builders explain their methods itself.
+- **LEGO's online building instructions are read despite the "No AI" clause** (Barry, 2026-12-07). LEGO's website
+  Terms of Use (https://www.lego.com/en-us/legal/terms-of-use, last modified 2026-02-27) say users are "prohibited from
+  using any of the contents of the Site for Artificial Intelligence Purposes" (developing, training, or operating AI or
+  machine learning systems, including through automated access). The building-instructions page has no terms of its
+  own, and robots.txt doesn't disallow it. Asked whether to drop the source, have him read the instructions himself,
+  or ask LEGO first, Barry chose to read them anyway: Emmet is not for profit and doesn't compete with LEGO. They're
+  read for methods only, as D-48 and D-54 require: no text, picture, or PDF goes into the repo, and a technique cites
+  the set number.

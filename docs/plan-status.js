@@ -326,7 +326,7 @@ window.EMMET_STATUS = {
       ],
       note: "Every run called official_models then start_from: 60017-1, 60054-1, 4436-1, 10251-1 (sidewalk only kept). Found, not fixed: leftover_part false positives when wheel rims are swapped; the cars' doors don't open; the Bradbury corner should be angled."
     },
-    "E10": { status: "todo", note: "Was 6C, then E6; moved after E9 by D-61 (2026-12-06), its content, steps (H-28, H-29), and sources (D-54) unchanged." },
+    "E10": { status: "in-progress", branch: "bmortenson/se10-technique-variety", started: "2026-12-07", note: "Was 6C, then E6; moved after E9 by D-61 (2026-12-06), its content, steps (H-28, H-29), and sources (D-54) unchanged." },
     "6A": { status: "todo" },
     "6B": { status: "todo" },
     "7A": { status: "todo" },
@@ -366,7 +366,7 @@ window.EMMET_STATUS = {
     "H-27": { status: "done", date: "2026-10-31", note: "the building rules approved as written; the technique prompts' before and after renders judged better and approved (docs/evals/2026-10-31-technique.md); both through AskUserQuestion" },
     "H-24": { status: "not-needed", note: "no note to Rebrickable; Q-14 settled by reading the Terms (Barry 2026-10-24)" },
     "H-25": { status: "not-needed", note: "Antigravity is out of the MVP (Barry 2026-10-26, D-43)" },
-    "H-28": { status: "todo" },
+    "H-28": { status: "done", date: "2026-12-07", note: "Barry has no list of videos, forums, or blogs: he learned by building from LEGO's official instructions. LEGO's online building instructions come first among E10's sources; the agent finds the forums, blogs, and videos itself (docs/decisions.md)." },
     "H-29": { status: "todo" },
     "H-30": { status: "done", date: "2026-12-07", note: "E1 baseline scored by Barry 2026-12-05 (docs/evals/2026-12-05-expert.md): work truck 4 of 8, pickup 1, police car 1, Bradbury 7. E5's after runs scored 2026-12-06 (docs/evals/2026-12-06-expert-after.md): 4, 3, 2, 5; rung E's bar not cleared. E9's runs from official models scored 2026-12-07 (docs/evals/2026-12-08-expert-official.md): 8, 7, 7, 7; the bar cleared." },
     "H-31": { status: "done", date: "2026-12-05", note: "Barry accepted all 40 candidates (expert-1 vehicles, expert-2 buildings and street)." },
