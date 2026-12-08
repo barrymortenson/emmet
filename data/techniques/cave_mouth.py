@@ -18,6 +18,11 @@ springs; rule 2), so a rock or a barrel in it is a figure_clearance finding. Ret
 
 from emmet_dsl.core import APPROACH, HEADROOM, fit, in_steps
 
+JOB = "rock"
+FAMILY = "arches"
+SCALE = ("figure",)
+STYLE = ("fantasy",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

@@ -20,6 +20,11 @@ bottom).
 from emmet_dsl import Plate, Tile
 from emmet_dsl.core import APPROACH, fit
 
+JOB = "column"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11387, set 43217. Not derived
 from any model file."""
 

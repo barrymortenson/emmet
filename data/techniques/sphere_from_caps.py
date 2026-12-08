@@ -15,6 +15,11 @@ Each cap is a submodel. It brings its own steps and returns the z of the top.
 
 from emmet_dsl import Rot
 
+JOB = "shape"
+FAMILY = "curved slopes"
+SCALE = ("any",)
+STYLE = ("sculpture",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43008 (the caps on a hub
 there are on a Technic core; this one is all bricks). Not derived from any model file."""
 

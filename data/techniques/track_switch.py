@@ -15,6 +15,11 @@ import math
 
 from emmet_dsl.techniques.track_straight_run import ahead, pose, put
 
+JOB = "track"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3B), written from general building knowledge; not derived from any model
 file."""
 

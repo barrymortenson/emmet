@@ -12,6 +12,11 @@ z of the brackets' top, where the hood goes.
 
 from emmet_dsl import Rot
 
+JOB = "vehicle front"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction book of set 77264. Not derived from any
 model file."""
 

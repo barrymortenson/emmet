@@ -9,6 +9,11 @@ from the body with its face to the back, as a mirror does. `color` is the clip p
 into the pillar), `mirror` the round plates' (`color` when None). Returns the z of the clip plates' top, where the windscreen or roof can still sit on them.
 """
 
+JOB = "vehicle detail"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: current City cars clip their side
 mirrors to the pillars beside the windscreen (sets 60487 and 60440 show the look). Not derived from any model file."""
 

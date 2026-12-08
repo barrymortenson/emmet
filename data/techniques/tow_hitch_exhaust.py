@@ -10,6 +10,11 @@ round bricks at the front left corner (x), out past the side, a truck's exhaust 
 needs a width of 6 or more. Returns the z of the towball plate's top, where the tail goes.
 """
 
+JOB = "vehicle detail"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: the towball plate under the tail and
 the clipped bar exhausts of current City pickups and trucks (sets 60439 and 60284 show the look). Not derived from any
 model file."""

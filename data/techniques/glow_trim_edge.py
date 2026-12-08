@@ -11,6 +11,11 @@ Returns the z of the top, where figures and consoles stand.
 
 from emmet_dsl import Plate, Tile
 
+JOB = "greeble"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 75419. Not derived from any
 model file."""
 

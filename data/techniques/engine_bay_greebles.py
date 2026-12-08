@@ -13,6 +13,11 @@ tallest unit's top.
 
 import random
 
+JOB = "greeble"
+FAMILY = "Technic"
+SCALE = ("large",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10300. Not derived from any
 model file."""
 

@@ -9,6 +9,11 @@ plate in `plate` in the middle. `width` is 4 or 6. Returns the z of the bracket 
 course goes.
 """
 
+JOB = "vehicle front"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: current City cars build the bumper as a
 small separate unit and stand it on brackets at the chassis's end, so its face is smooth tiles (sets 60312 and 60439
 show the look). Not derived from any model file."""

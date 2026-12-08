@@ -23,6 +23,11 @@ sprocket's middle, or None without one).
 
 import math
 
+JOB = "bike"
+FAMILY = "Technic"
+SCALE = ("large",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 4G), written from general building knowledge of Technic motorbikes and Barry's notes
 on his e-bike hand sessions: the shock has to be the spring, every axle needs something to retain it, and nothing goes
 on an axle after both its ends are closed (the disc and the sprocket from the retired disc_brake and chain_drive's

@@ -14,6 +14,11 @@ brings its own steps and returns the (x, y, z) of the output axle's back end, wh
 
 from emmet_dsl import frame
 
+JOB = "mechanism"
+FAMILY = "Technic"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

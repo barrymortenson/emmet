@@ -8,6 +8,11 @@ the other's (up to 8 long: past that, a plate's end in one layer can meet a seam
 opening (w, d) studs at its back-right corner for the stairs. Place it on the walls with m.place.
 """
 
+JOB = "floor"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 10350, set 60440. Not derived
 from any model file."""
 

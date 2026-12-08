@@ -12,6 +12,11 @@ Handle.
 
 from emmet_dsl.core import seat_space
 
+JOB = "furniture"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3B), written from general building knowledge; not derived from any model
 file."""
 

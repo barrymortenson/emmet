@@ -11,6 +11,11 @@ standing up the face 20 plates. `every` is 3 or more. Returns the z of the wall'
 
 from emmet_dsl import Plate, Tile
 
+JOB = "facade trim"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: pilasters built as tiled strips
 and set studs-out on brackets so they stand proud of the wall, giving a flat shopfront depth and rhythm, as current
 modular buildings and City shops show it. Not derived from any model file."""

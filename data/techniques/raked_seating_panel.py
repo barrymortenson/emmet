@@ -15,6 +15,11 @@ unless clip_color is given). Returns the placed panel's Handle; its .max is the 
 
 from emmet_dsl import Brick, Plate, Rot, frame
 
+JOB = "micro building"
+FAMILY = "micro parts"
+SCALE = ("micro",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10272. Not derived from any
 model file."""
 

@@ -6,6 +6,11 @@ facing front (-y), a sill plate 2 x panes long, then `panes` windows 1 x 2 x 3 w
 and a window 1 x 2 x 2 with glass over each as its transom. Returns the z of its top.
 """
 
+JOB = "window"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 10350. Not derived
 from any model file."""
 

@@ -6,6 +6,11 @@ m.use("exhaust_stack", x, y, z, rows=3, color="Light Bluish Gray", title="Exhaus
 cab's back corner. Returns the z of the top.
 """
 
+JOB = "vehicle detail"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

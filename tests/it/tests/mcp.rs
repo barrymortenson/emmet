@@ -703,11 +703,41 @@ async fn steps_tool() {
 async fn technique_tool() {
     let client = connect(None).await;
     assert_matches_committed(&client, "technique");
+    // No arguments: every job with its approaches, every technique once.
     let c = client.call("technique", json!({})).await;
     assert!(!c.is_error, "{}", c.envelope);
-    assert_eq!(
-        c.envelope["data"]["techniques"].as_array().unwrap().len(),
-        emmet_core::python::TECHNIQUES.len()
+    let jobs = c.envelope["data"]["jobs"].as_array().unwrap();
+    let listed: usize = jobs.iter().map(|j| j["techniques"].as_array().unwrap().len()).sum();
+    assert_eq!(listed, emmet_core::python::TECHNIQUES.len());
+    assert!(c.text.contains("\nroof ("), "{}", c.text);
+    // A job: all its approaches together, each with its family, scale, and style.
+    let c = client
+        .call("technique", json!({ "job": "roofs", "style": "medieval" }))
+        .await;
+    assert!(!c.is_error, "{}", c.envelope);
+    let jobs = c.envelope["data"]["jobs"].as_array().unwrap();
+    assert_eq!(jobs.len(), 1, "{}", c.envelope);
+    let roofs: Vec<&str> = jobs[0]["techniques"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|t| t["name"].as_str().unwrap())
+        .collect();
+    assert!(
+        roofs.contains(&"plate_shingle_roof") && roofs.contains(&"gable_roof"),
+        "{roofs:?}"
+    );
+    assert!(
+        !roofs.contains(&"stepped_plank_roof"),
+        "a video game roof isn't medieval: {roofs:?}"
+    );
+    assert!(c.text.contains("plate_shingle_roof: "), "{}", c.text);
+    let c = client.call("technique", json!({ "job": "rooof" })).await;
+    assert!(c.is_error);
+    assert!(
+        c.envelope["error"]["hint"].as_str().unwrap().contains("'roof'"),
+        "{}",
+        c.envelope
     );
     let c = client.call("technique", json!({ "name": "track_curve" })).await;
     assert!(!c.is_error, "{}", c.envelope);

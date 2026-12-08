@@ -11,6 +11,11 @@ Even widths from 4. Returns the z of the course's top.
 
 from emmet_dsl import Rot
 
+JOB = "vehicle front"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction book of set 60509. Not derived from any
 model file."""
 

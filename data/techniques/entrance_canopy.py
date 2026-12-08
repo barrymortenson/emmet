@@ -13,6 +13,11 @@ way. Returns the z of the wall's top, with .door_top and .door from door_frame.
 
 from emmet_dsl import Plate, Tile
 
+JOB = "awning"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a cantilevered entrance canopy, a
 slab tied into the wall over the door with a smooth fascia, as current City shops and offices show it. Not derived from
 any model file."""

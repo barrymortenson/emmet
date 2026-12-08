@@ -8,6 +8,11 @@ over a plate; a width of 4 or 6 and a length of 2 or 4. Returns the z of the hoo
 
 from emmet_dsl import Plate
 
+JOB = "vehicle front"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["15068", "3022", "3020", "3021", "3795", "3031"]

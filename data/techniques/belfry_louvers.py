@@ -12,6 +12,11 @@ the column's top.
 
 from emmet_dsl import Rot
 
+JOB = "tower"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("medieval", "town")
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21061. Not derived from any
 model file."""
 

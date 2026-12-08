@@ -10,6 +10,11 @@ plate (85861) in `light` under its far end and a curved 2 x 1 slope over it. The
 Returns the z of the lamp's top.
 """
 
+JOB = "lamp"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a slim street lamp of round parts with
 the light hung under a short arm, as current City street scenes stand them along a sidewalk (the 2024 City square
 sets show the look). Not derived from any model file."""

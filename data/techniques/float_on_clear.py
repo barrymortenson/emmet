@@ -9,6 +9,11 @@ height is rounded up to even: a stiffer stand with a 2 x 2 top, for a block or a
 the middle of what it carries and behind it from the main view. Returns the z of the stand's top.
 """
 
+JOB = "game object"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 72036. Not derived from any
 model file."""
 

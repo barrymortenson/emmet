@@ -10,6 +10,11 @@ it), then 2 x 2 curved slopes over the top falling to the back. `width` is 4 or 
 where the curves start (the roof or a rear window goes on the front column, x).
 """
 
+JOB = "vehicle rear"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: the rounded rear of current City
 cars, tail lights and plate set into a smooth back face under a curved top (sets 60312 and 60487 show the look). Not
 derived from any model file."""

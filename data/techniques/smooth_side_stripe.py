@@ -8,6 +8,11 @@ faces -y, "right" faces +y) and covers their side studs with 1 x 4 and 1 x 2 til
 more. Returns the z of the course's top.
 """
 
+JOB = "vehicle side"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: studs-out side panels covered in tiles
 for a smooth side and a livery stripe, as current City cars and service vehicles carry them (sets 60487 and 60440 show
 the look). Not derived from any model file."""

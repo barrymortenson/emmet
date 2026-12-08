@@ -14,6 +14,11 @@ cones 1 x 1 as pots. A chimney stands on its own footing, so the roof can lift o
 a course at a time, and returns the z of the pots' top.
 """
 
+JOB = "chimney"
+FAMILY = "brick texture"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11387, set 21335. Not derived
 from any model file."""
 

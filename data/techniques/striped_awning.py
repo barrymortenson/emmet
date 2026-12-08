@@ -13,6 +13,11 @@ hinge plates' top.
 
 from emmet_dsl import Plate
 
+JOB = "awning"
+FAMILY = "hinges"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: an awning angled down from a shop's
 wall on click hinges, striped by curved slopes in alternating colors, as current City cafes and market stalls show it.
 Not derived from any model file."""

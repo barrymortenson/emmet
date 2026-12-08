@@ -11,6 +11,11 @@ and a course of bricks, in `trim`) across the top. Returns the z of the band's t
 
 from emmet_dsl import Brick, Plate, Tile
 
+JOB = "window"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a shopfront of tall display glass
 between slim pilasters, on a low bulkhead with a sill and under a lintel band, as current City shops and the modular
 buildings' ground floors show it. Not derived from any model file."""

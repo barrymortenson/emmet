@@ -16,6 +16,11 @@ import random
 from emmet_dsl import Plate
 from emmet_dsl.core import in_steps, row_actions
 
+JOB = "water"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 21335 (surf line on a baseplate). Not derived from any model file."""
 

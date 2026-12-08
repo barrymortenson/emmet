@@ -12,6 +12,11 @@ back, where the windscreen or the cowl starts.
 
 from emmet_dsl import Plate, Tile
 
+JOB = "vehicle front"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: current City cars and pickups tile the
 hood and roll its front edge down on curved slopes, often with a stripe in a second color (sets 60487 and 60440 show
 the look). Not derived from any model file."""

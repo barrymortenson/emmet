@@ -14,6 +14,11 @@ band sits on a plate course (in the timber color, as a sill rail) and takes plat
 
 from emmet_dsl import Rot
 
+JOB = "wall"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10350. Not derived from any
 model file."""
 

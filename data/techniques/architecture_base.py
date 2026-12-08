@@ -15,6 +15,11 @@ site's studs.
 from emmet_dsl import Plate, Tile
 from emmet_dsl.core import in_steps
 
+JOB = "base"
+FAMILY = "tiles"
+SCALE = ("micro",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21061, set 21066, and set
 21067. Not derived from any model file."""
 

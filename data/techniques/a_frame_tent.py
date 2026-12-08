@@ -12,6 +12,11 @@ open to see in. length is even, 4 to 10. Returns the z of the ridge's top.
 
 from emmet_dsl import Brick, Plate
 
+JOB = "street prop"
+FAMILY = "hinges"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 72040. Not derived from any
 model file."""
 

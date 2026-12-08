@@ -14,6 +14,11 @@ that feeds it; at the foot, white cheese slopes and round tiles are the splash. 
 from emmet_dsl import Rot
 from emmet_dsl.core import in_steps
 
+JOB = "water"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["3005", "11211", "3004", "3010", "3069b", "54200", "98138"]

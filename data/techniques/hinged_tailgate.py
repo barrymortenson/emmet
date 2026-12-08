@@ -7,6 +7,11 @@ each, and a 2 x width plate across the tops with two 1 x width tiles on it as th
 down on the hinges. Returns the z of its top.
 """
 
+JOB = "vehicle rear"
+FAMILY = "hinges"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["3937", "6134", "3020", "3795", "2431", "6636"]

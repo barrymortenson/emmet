@@ -15,6 +15,11 @@ top (z + 2).
 
 from emmet_dsl import Plate
 
+JOB = "spacecraft"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

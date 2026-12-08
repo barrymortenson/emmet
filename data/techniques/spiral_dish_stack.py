@@ -11,6 +11,11 @@ studs past the stud each way, so keep that clear. (The 3 x 3 and 6 x 6 dishes, 4
 stud in the parts data, so they aren't used.) Returns the z of the skylight's top.
 """
 
+JOB = "micro building"
+FAMILY = "round parts"
+SCALE = ("micro",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21066. Not derived from any
 model file."""
 

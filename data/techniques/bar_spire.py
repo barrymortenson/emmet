@@ -10,6 +10,11 @@ to 3) are threaded on the bar, each a brick above the one below, starting a bric
 steps. Returns the z of the bar's tip.
 """
 
+JOB = "tower"
+FAMILY = "bars and clips"
+SCALE = ("micro",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21066 and set 21061. Not
 derived from any model file."""
 

@@ -15,6 +15,11 @@ for an upper jaw).
 
 from emmet_dsl import Plate, Rot
 
+JOB = "creature"
+FAMILY = "plates"
+SCALE = ("any",)
+STYLE = ("sculpture",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 21350, 75936, and 31109. Not
 derived from any model file."""
 

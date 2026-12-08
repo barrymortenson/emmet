@@ -15,6 +15,11 @@ the top of a ground block. Returns the z of the panel's top.
 from emmet_dsl import Plate, Rot
 from emmet_dsl.core import in_steps
 
+JOB = "wall"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 71374. Not derived from any
 model file."""
 

@@ -14,6 +14,11 @@ the body's sides. The arches are 4 x 2.5 x 1 mudguards (98282) at 4 and 6 wide a
 
 from emmet_dsl import Plate
 
+JOB = "wheel"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 60509, set 60440, set 77264.
 Not derived from any model file."""
 

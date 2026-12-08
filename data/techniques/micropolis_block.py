@@ -13,6 +13,11 @@ the sidewalks; "z", the height of those studs; and "street_z", the top of the ro
 
 from emmet_dsl import Tile
 
+JOB = "base"
+FAMILY = "micro parts"
+SCALE = ("micro",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from the community micro city module standard as the research notes give it
 (16 x 16 modules, a 2-stud road on each street side) and the micro city methods in the instruction books of set
 21066. Not derived from any model file."""

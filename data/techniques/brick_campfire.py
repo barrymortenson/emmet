@@ -13,6 +13,11 @@ top.
 
 from emmet_dsl import Rot
 
+JOB = "street prop"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 72040. Not derived from any
 model file."""
 

@@ -11,6 +11,11 @@ on the first and last of their studs and 1 x 2 grille tiles on the rest. Returns
 
 from emmet_dsl import Plate, Tile
 
+JOB = "vehicle front"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: current City cars build their front
 studs-forward, headlights and a grille on side-stud bricks over a bumper (sets 60487 and 60440 show the look). Not
 derived from any model file."""

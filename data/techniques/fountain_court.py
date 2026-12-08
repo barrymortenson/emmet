@@ -14,6 +14,11 @@ the z of the lawn's top.
 
 from emmet_dsl import Plate, frame
 
+JOB = "water"
+FAMILY = "round parts"
+SCALE = ("micro",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11377. Not derived from any
 model file."""
 

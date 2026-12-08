@@ -122,8 +122,10 @@ and the step that places its copies shows it as one sub-assembly "× n".
 `m.use(name, **kw)` applies a technique from `data/techniques/` (installed with emmet_dsl as
 `emmet_dsl.techniques`). Each is a module with a doc, its `PARTS`, a `PROVENANCE` note (where its method came from:
 Emmet's own, and the instruction books it was read in, by set number; never an OMR model's file, D-48), `build(m, …)`,
-and `example(m)`, which builds it on its own; `emmet technique` lists them, and `emmet technique <name>` gives the doc,
-the example, the parts, and the provenance.
+`JOB`, `FAMILY`, `SCALE`, and `STYLE` (E10: what it builds, how, at which scales, and in which styles; `"any"` fits
+every scale or style), and `example(m)`, which builds it on its own. `emmet technique` lists every job and its
+approaches; `--words`, `--job`, `--family`, `--scale`, and `--style` search, the matches grouped by job; and
+`emmet technique <name>` gives the doc, the example, the parts, and the provenance.
 Each has a render (`data/techniques/<name>.png`, from `scripts/render-techniques`) and a test that its example
 validates with no findings (`tests/it/tests/techniques.rs`). Most techniques bring their own small steps, titled
 after their `title` argument; bench, lamp_post, and tree are sub-assemblies, placed in the step you call them in. The library (v0): gable_roof, hip_roof, hinge_roof, snot_panel, jumper_offset, window_frame,

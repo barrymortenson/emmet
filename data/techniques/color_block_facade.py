@@ -12,6 +12,11 @@ sections is a list of (color, width, frame color), widths 2 to 6. Returns the z 
 
 from emmet_dsl import Plate
 
+JOB = "wall"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43217. Not derived from any
 model file."""
 

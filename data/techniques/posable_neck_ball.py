@@ -14,6 +14,11 @@ body, turned `turn` degrees (positive to its left, up to 45) and nodded `nod` de
 
 from emmet_dsl import Brick, Plate, Rot, Tile, frame
 
+JOB = "creature"
+FAMILY = "ball joints"
+SCALE = ("any",)
+STYLE = ("sculpture",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 21368 and 43279 (the heads
 there turn on an axle and a turntable; a ball joint does both). Not derived from any model file."""
 

@@ -174,8 +174,26 @@ enum Command {
         #[command(subcommand)]
         action: OfficialAction,
     },
-    /// The technique library: the list, or one technique's doc, example, and parts.
-    Technique { name: Option<String> },
+    /// The technique library (the same as the MCP `technique` tool): every job and its approaches; the matches for
+    /// words, a job, a family, a scale, or a style, grouped by job; or one technique's doc, example, and parts.
+    Technique {
+        name: Option<String>,
+        /// Words to find in a technique's name, job, family, style, or doc.
+        #[arg(long)]
+        words: Option<String>,
+        /// Every approach to one job: roof, wall, road, track, …
+        #[arg(long)]
+        job: Option<String>,
+        /// One family of methods: tiles, studs out, curved slopes, hinges, …
+        #[arg(long)]
+        family: Option<String>,
+        /// figure, micro, midi, or large.
+        #[arg(long)]
+        scale: Option<String>,
+        /// town, modern, medieval, fantasy, pirate, space, video game, sculpture, or classic.
+        #[arg(long)]
+        style: Option<String>,
+    },
     /// The build guide for a scale, style, or subject (the same text as the MCP `guide` tool); with no name, the
     /// guides for the project's build settings.
     Guide { name: Option<String> },
@@ -831,12 +849,30 @@ fn main() -> ExitCode {
                 finish(&cli, started, out, mcp::started_text)
             }
         },
-        Command::Technique { name } => finish(
-            &cli,
-            started,
-            Output::from(emmet_core::technique::techniques(name.as_deref())),
-            mcp::technique_text,
-        ),
+        Command::Technique {
+            name,
+            words,
+            job,
+            family,
+            scale,
+            style,
+        } => {
+            let query = emmet_core::technique::Query {
+                name: name.clone(),
+                words: words.clone(),
+                job: job.clone(),
+                family: family.clone(),
+                scale: scale.clone(),
+                style: style.clone(),
+            };
+            let root = Project::find(cli.project.as_deref()).ok().map(|p| p.root);
+            finish(
+                &cli,
+                started,
+                Output::from(emmet_core::technique::techniques(&query, root.as_deref())),
+                mcp::technique_text,
+            )
+        }
         Command::Guide { name } => finish(
             &cli,
             started,

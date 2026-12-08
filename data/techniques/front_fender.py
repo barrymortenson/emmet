@@ -18,6 +18,11 @@ import math
 
 from emmet_dsl import Rot
 
+JOB = "bike"
+FAMILY = "curved slopes"
+SCALE = ("large",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 4G), written from general building knowledge of dirt bikes and the high front
 fender on the e-bike Barry builds. Not derived from any model file."""
 

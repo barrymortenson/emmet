@@ -14,6 +14,11 @@ slab band and ties the walls; the top one is filled across and tiled in the roof
 from emmet_dsl import Brick, Plate, Tile
 from emmet_dsl.core import in_steps
 
+JOB = "wall"
+FAMILY = "frames and glass"
+SCALE = ("micro",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10272. Not derived from any
 model file."""
 

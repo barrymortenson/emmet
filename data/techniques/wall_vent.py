@@ -9,6 +9,11 @@ cells open in that course. Returns nothing.
 
 from emmet_dsl import Brick, Rot
 
+JOB = "facade trim"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 43217. Not derived from
 any model file."""
 

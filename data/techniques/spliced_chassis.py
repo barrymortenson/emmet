@@ -7,6 +7,11 @@ m.use("spliced_chassis", x, y, z, length=24, width=6, color="Dark Bluish Gray", 
 plates sit on it at the seam).
 """
 
+JOB = "chassis"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 60440. Not derived from any model file."""
 

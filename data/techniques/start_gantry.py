@@ -14,6 +14,11 @@ plain 2 x 2 tiles between, with plain bricks behind. span is even, 2 to 12. Retu
 
 from emmet_dsl import Brick, Rot
 
+JOB = "sign"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("video game", "modern")
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 72036. Not derived from any
 model file."""
 

@@ -17,6 +17,11 @@ import random
 
 from emmet_dsl import Plate, Rot
 
+JOB = "greeble"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("video game", "space")
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 75419. Not derived from any
 model file."""
 

@@ -9,6 +9,11 @@ a cone 1 x 1, and, with spike, a slim wand in `finial` in the cone's hollow stud
 all. Put them on every buttress top and along a parapet, last, in quantity. Returns the z of the cones' top.
 """
 
+JOB = "tower"
+FAMILY = "round parts"
+SCALE = ("midi",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21061. Not derived from any
 model file."""
 

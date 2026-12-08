@@ -13,6 +13,11 @@ wall's top (z + 9), where the hull behind the cockpit carries on.
 
 from emmet_dsl import Rot, frame
 
+JOB = "cab"
+FAMILY = "hinges"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

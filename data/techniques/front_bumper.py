@@ -7,6 +7,11 @@ m.use("front_bumper", x, y, z, width=4, color="Light Bluish Gray", light="Trans-
 a tile along that row, and a round 1 x 1 plate at each of its ends as indicators. Returns the z of the plate's top.
 """
 
+JOB = "vehicle front"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

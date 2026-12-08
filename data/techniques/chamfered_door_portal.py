@@ -18,6 +18,11 @@ of the lintel, with .door_top (the z of the opening's top, which a roof or a can
 from emmet_dsl import Rot
 from emmet_dsl.core import APPROACH, HEADROOM, fit
 
+JOB = "door"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 75419. Not derived from any
 model file."""
 

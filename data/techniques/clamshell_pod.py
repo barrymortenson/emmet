@@ -15,6 +15,11 @@ with .underside (the z of the cap's bottom) and .seat (the seat's (x, y) and the
 
 from emmet_dsl.core import fit, seat_space
 
+JOB = "spacecraft"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 75419. Not derived from any
 model file."""
 

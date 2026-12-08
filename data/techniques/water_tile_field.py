@@ -15,6 +15,11 @@ import random
 
 from emmet_dsl import Plate, Tile
 
+JOB = "water"
+FAMILY = "micro parts"
+SCALE = ("micro",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21067 and set 21066. Not
 derived from any model file."""
 

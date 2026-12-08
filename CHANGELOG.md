@@ -337,6 +337,9 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
 - A run records which techniques the model's own code used and the parts each placed (`build/manifest.json`'s
   `techniques`), and every `emmet eval` score shows it as "Technique use", with the parts built by hand
   (session E10). The baseline before any new technique: `docs/evals/2026-12-07-technique-use.md`.
+- Every technique says its job, family, scale, and style, and `technique` (and `emmet technique`) searches them:
+  no arguments list every job with its approaches, and words, a job, a family, a scale, or a style give the matches
+  grouped by job (session E10).
 
 - Copy diagnostics adds what draws the window (the graphics card or software renderer, the quality picked) and how
   fast it has been: start-up, the last build's run and draw times, and the last motion's frame time (5B).

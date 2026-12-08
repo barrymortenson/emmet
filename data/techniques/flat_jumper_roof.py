@@ -14,6 +14,11 @@ returns the placed copy's Handle, whose .max[2] is the roof's top.
 
 from emmet_dsl import Plate
 
+JOB = "roof"
+FAMILY = "half-stud offsets"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21128. Not derived from any
 model file."""
 

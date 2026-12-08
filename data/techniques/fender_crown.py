@@ -13,6 +13,11 @@ the z of the fenders' top (z + 5).
 
 from emmet_dsl import Brick, Plate, Tile
 
+JOB = "vehicle front"
+FAMILY = "curved slopes"
+SCALE = ("large",)
+STYLE = ("classic",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11381. Not derived from any
 model file."""
 

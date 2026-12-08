@@ -6,6 +6,11 @@ and (x, y + 3, z) as the pallet's legs (leaving a 2-stud slot between them for t
 and a brick 2 x 2 and two 1 x 2 bricks on it as crates. Returns the z of the pallet's top.
 """
 
+JOB = "street prop"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 60440. Not derived from any model file."""
 

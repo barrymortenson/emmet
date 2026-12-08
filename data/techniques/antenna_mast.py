@@ -12,6 +12,11 @@ from the mast. arms is 0 to 3. It brings its own steps and returns the z of the 
 
 from emmet_dsl import Rot, frame
 
+JOB = "greeble"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("space", "modern")
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

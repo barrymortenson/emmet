@@ -13,6 +13,11 @@ Returns the z of the sidewalk's top.
 
 from emmet_dsl import Plate, Tile
 
+JOB = "road"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a tiled sidewalk raised over the road
 with a sloped curb lip, and jumper plates left for street furniture, as current City road plates and modular
 buildings show their streets (the 2024 City square and modular sets show the look). Not derived from any model file."""

@@ -15,6 +15,11 @@ import math
 
 from emmet_dsl import Rot, frame
 
+JOB = "mechanism"
+FAMILY = "Technic"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

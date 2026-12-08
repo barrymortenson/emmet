@@ -17,6 +17,11 @@ import random
 from emmet_dsl import Rot
 from emmet_dsl.core import in_steps
 
+JOB = "street prop"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["11211", "87087", "98138"]

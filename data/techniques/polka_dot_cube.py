@@ -12,6 +12,11 @@ top.
 
 from emmet_dsl import Rot
 
+JOB = "game object"
+FAMILY = "studs out"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 72040 and set 72036. Not
 derived from any model file."""
 

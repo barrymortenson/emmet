@@ -17,6 +17,11 @@ z) as floor art, its top row at the back. Returns the z of the panel's top.
 from emmet_dsl import Plate, Rot
 from emmet_dsl.core import in_steps
 
+JOB = "shape"
+FAMILY = "tiles"
+SCALE = ("any",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 71374. Not derived from any
 model file."""
 

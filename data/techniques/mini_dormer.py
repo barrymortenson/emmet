@@ -10,6 +10,11 @@ nothing cut from the roof: put it on any studs-up roof (plate_shingle_roof's shi
 panel's own function to tilt with it. Returns the z of the gable's top.
 """
 
+JOB = "roof detail"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43217. Not derived from any
 model file."""
 

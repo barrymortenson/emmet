@@ -21,6 +21,11 @@ springs from, the top of the way through) and .door ((x0, y0), (x1, y1), the gat
 from emmet_dsl import Brick, Plate
 from emmet_dsl.core import APPROACH, HEADROOM, fit, in_steps
 
+JOB = "door"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

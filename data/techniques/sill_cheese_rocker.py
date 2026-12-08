@@ -10,6 +10,11 @@ rocker strip in a second color (style "tile"). The bracket plates take the side 
 `length` is even. Returns the z of the bracket plates' top.
 """
 
+JOB = "vehicle side"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: sideways cheese slopes along the sill
 of current City and Speed Champions cars, which shape the lower body for one plate of width (sets 60312 and 76914 show
 the look). Not derived from any model file."""

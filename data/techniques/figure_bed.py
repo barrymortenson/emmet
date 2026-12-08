@@ -15,6 +15,11 @@ the quilt and 5 plates over the pillow (as rule 3 keeps a seat's room, docs/spec
 `id` (by default the submodel's own), so that room moves with every copy; it returns the placed copy's Handle.
 """
 
+JOB = "furniture"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21335, set 43268, set 11377.
 Not derived from any model file."""
 

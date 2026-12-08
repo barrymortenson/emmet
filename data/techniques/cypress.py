@@ -15,6 +15,11 @@ Handle, whose .max[2] is the top.
 
 from emmet_dsl import frame
 
+JOB = "tree"
+FAMILY = "plant parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 10315 and 31218. Not derived
 from any model file."""
 

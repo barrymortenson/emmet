@@ -12,6 +12,11 @@ held by the two studs only, so it lifts off. width: 6 or 8. Returns the z of the
 
 from emmet_dsl import Plate
 
+JOB = "vehicle roof"
+FAMILY = "hinges"
+SCALE = ("large",)
+STYLE = ("classic",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11381. Not derived from any
 model file."""
 

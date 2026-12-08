@@ -14,6 +14,11 @@ middle by tiling less.
 
 from emmet_dsl import Plate, Tile
 
+JOB = "shape"
+FAMILY = "curved slopes"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 21350, 21368, 43290, and
 43008. Not derived from any model file."""
 

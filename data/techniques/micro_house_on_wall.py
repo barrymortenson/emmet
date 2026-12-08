@@ -16,6 +16,11 @@ import random
 
 from emmet_dsl import Plate
 
+JOB = "micro building"
+FAMILY = "micro parts"
+SCALE = ("micro",)
+STYLE = ("town", "medieval")
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11377. Not derived from any
 model file."""
 

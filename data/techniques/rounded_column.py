@@ -17,6 +17,11 @@ Returns the placed copy's Handle; its .max is the far end.
 
 from emmet_dsl import Rot
 
+JOB = "column"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 21368 and 43279. Not derived
 from any model file."""
 

@@ -13,6 +13,11 @@ Black, Dark Orange, and one other color; the small pot comes in almost any. Retu
 
 from emmet_dsl import frame
 
+JOB = "plant"
+FAMILY = "plant parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 43217 and 43268. Not derived
 from any model file."""
 

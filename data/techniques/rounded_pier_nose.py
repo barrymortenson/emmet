@@ -13,6 +13,11 @@ and tiles along the sides and middle. Returns the z of the cap's top.
 
 from emmet_dsl import Brick, Tile
 
+JOB = "bridge"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21067. Not derived from any
 model file."""
 

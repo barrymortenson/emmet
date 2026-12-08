@@ -13,6 +13,11 @@ Returns the z of the top.
 from emmet_dsl import frame
 from emmet_dsl.core import in_steps
 
+JOB = "plant"
+FAMILY = "plant parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["4032a", "30176", "6255"]

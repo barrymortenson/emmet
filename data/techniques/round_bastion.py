@@ -13,6 +13,11 @@ course at a time. rows: 2 to 10; wall: 0 or 2 to 12. Returns the z of the pier's
 
 from emmet_dsl import Brick
 
+JOB = "tower"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11377. Not derived from any
 model file."""
 

@@ -10,6 +10,11 @@ diamond-lattice pane (38320) in the lattice color; and a plate in the trim color
 x + 2 * panes - 1 from z to z + 19. Returns the z of its top.
 """
 
+JOB = "window"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10350. Not derived from any
 model file."""
 

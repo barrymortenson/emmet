@@ -11,6 +11,11 @@ like any block, or a 1 x 2 plate on the narrow one. Swap the colors for a sand (
 seam. Returns the z of the links' top.
 """
 
+JOB = "base"
+FAMILY = "game blocks"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21128. Not derived from any
 model file."""
 

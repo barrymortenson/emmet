@@ -9,6 +9,11 @@ whose one stud is the pillar's middle and on it a round plate 4 x 4 (60474), cen
 y - 1) to (x + 2.5, y + 3). Returns the z of the platform's top.
 """
 
+JOB = "column"
+FAMILY = "game blocks"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 72040. Not derived from any
 model file."""
 

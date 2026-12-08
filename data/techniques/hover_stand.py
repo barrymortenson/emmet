@@ -10,6 +10,11 @@ base color whose four studs take the figure's underside (a plate 2 x 2, or a rou
 Returns (cx, cy, top): the column's front-left corner and the z of its top, where the figure goes.
 """
 
+JOB = "base"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("space", "video game")
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43279. Not derived from any
 model file."""
 

@@ -17,6 +17,11 @@ import random
 from emmet_dsl import Plate, Tile
 from emmet_dsl.core import in_steps, row_actions
 
+JOB = "base"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 21335 (a tiled landing zone for a drop-in module). Not derived from any model file."""
 

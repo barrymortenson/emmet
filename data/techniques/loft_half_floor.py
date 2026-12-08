@@ -17,6 +17,11 @@ layer", and "<title>, rail", and returns the z of the loft's top, z + 2, with .u
 from emmet_dsl import Plate
 from emmet_dsl.core import fit
 
+JOB = "floor"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11387, set 43268. Not derived
 from any model file."""
 

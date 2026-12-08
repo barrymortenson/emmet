@@ -11,6 +11,11 @@ plate, their rounded noses out, two studs deep. It stands on the ground in front
 wall's cells. Returns the z of the landing's top (z).
 """
 
+JOB = "door"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11387, set 21335, set 43268.
 Not derived from any model file."""
 

@@ -12,6 +12,11 @@ closed, 90 flat). `length` is even, 4 or more; `width` is 6 or 8 (the tailgate c
 side walls' top.
 """
 
+JOB = "vehicle rear"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: the tiled bed, low rounded side
 walls, and hinged tailgate of current City pickups and the stake rails of their work trucks (sets 60439 and 60284
 show the look). Not derived from any model file."""

@@ -12,6 +12,11 @@ except the wings, whose studs are left for what goes on the nose. The outline na
 
 from emmet_dsl import Plate, Tile
 
+JOB = "chassis"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10300, and the instruction
 book 6670152. Not derived from any model file."""
 

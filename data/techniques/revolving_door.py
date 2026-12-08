@@ -14,6 +14,11 @@ z of the wall's top, with .door_top (the z of the drum's cap) and .door ((x0, y0
 from emmet_dsl import Plate, Tile
 from emmet_dsl.core import APPROACH, fit
 
+JOB = "door"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a revolving door as a glass drum
 standing half out of the facade, four glass wings around a post under a canopy, as grand hotel, bank, and department
 store entrances show it; a figure-scale answer to "a turnstile glass door or a grand entrance".

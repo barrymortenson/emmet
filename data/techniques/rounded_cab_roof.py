@@ -12,6 +12,11 @@ the roof's top.
 
 from emmet_dsl import Plate, Tile
 
+JOB = "vehicle roof"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: current City cars and vans round their
 roofs with curved slopes on a plate that lifts off for play (sets 60487 and 60440 show the look). Not derived from any
 model file."""

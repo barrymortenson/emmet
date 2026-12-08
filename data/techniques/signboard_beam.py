@@ -14,6 +14,11 @@ cells x to x + length - 1 from z to z + 6, two bricks' height. Returns the z of 
 
 from emmet_dsl import Plate, Rot, Tile
 
+JOB = "sign"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43302. Not derived from any
 model file."""
 

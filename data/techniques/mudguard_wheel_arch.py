@@ -12,6 +12,11 @@ for each axle. Returns the z of the spine's top, the deck the body's floor goes 
 
 from emmet_dsl import Plate
 
+JOB = "wheel"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: current City cars and vans set a
 mudguard over each wheel and run the body's lower edge down from it in curves (sets 60487 and 60440 show the look).
 The axle is built as car_wheels builds its 6-wide one. Not derived from any model file."""

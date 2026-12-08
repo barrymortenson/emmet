@@ -17,6 +17,11 @@ table", placed in a step titled "<title>", so that room moves with every copy; i
 from emmet_dsl import Rot
 from emmet_dsl.core import SEAT_HEADROOM
 
+JOB = "furniture"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10352. Not derived from any
 model file."""
 

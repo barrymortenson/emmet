@@ -13,6 +13,11 @@ both even. Returns the z of the field's top.
 
 from emmet_dsl import Tile
 
+JOB = "ground"
+FAMILY = "micro parts"
+SCALE = ("micro",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10272. Not derived from any
 model file."""
 

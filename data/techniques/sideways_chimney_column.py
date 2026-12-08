@@ -14,6 +14,11 @@ on one side (22885) in every 5-plate band of the wall does it (example). Returns
 
 from emmet_dsl import Brick, Plate, Rot, Tile
 
+JOB = "chimney"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43217. Not derived from any
 model file."""
 

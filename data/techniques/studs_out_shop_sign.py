@@ -12,6 +12,11 @@ side studs, and a plate's thickness out from the wall. Returns the z of the cour
 
 from emmet_dsl import Tile
 
+JOB = "sign"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a shop's name board built flat as a
 tiled panel and set studs-out on bricks with studs on the side across the fascia, as current City shops and modular
 buildings carry it. Not derived from any model file."""

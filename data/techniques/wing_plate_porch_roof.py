@@ -16,6 +16,11 @@ corbel and the posts, and z is at or above its top: 5 bricks over the ground at 
 
 from emmet_dsl.core import HEADROOM, fit, in_steps
 
+JOB = "awning"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10350. Not derived from any
 model file."""
 

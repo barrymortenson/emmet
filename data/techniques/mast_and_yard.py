@@ -11,6 +11,11 @@ The mast is topped with a cone. Returns the z of the mast's top (under the cone)
 
 from emmet_dsl import Rot
 
+JOB = "ship fitting"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("pirate",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["3941", "4081b", "3023b", "63965a", "2335", "3942c"]

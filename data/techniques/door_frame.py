@@ -17,6 +17,11 @@ or an awning beside it starts at or above) and .door ((x0, y0), (x1, y1), the do
 from emmet_dsl.core import DOOR_TOP, door_space, fit
 from emmet_dsl.techniques.window_frame import FACING, wall_with
 
+JOB = "door"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3B), written from general building knowledge; not derived from any model
 file."""
 

@@ -16,6 +16,11 @@ jars, "<title>, sweets" and "<title>, jars"), placed in a step titled "<title>";
 
 import random
 
+JOB = "furniture"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21335, set 11387, set 43302.
 Not derived from any model file."""
 

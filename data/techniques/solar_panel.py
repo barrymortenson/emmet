@@ -16,6 +16,11 @@ raises the front one's), the clips holding them there. width is 2, 4, or 6. It b
 
 from emmet_dsl import Rot, frame
 
+JOB = "spacecraft"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

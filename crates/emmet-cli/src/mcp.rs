@@ -58,13 +58,6 @@ pub struct RunArgs {
 pub struct NoArgs {}
 
 #[derive(Debug, Deserialize, JsonSchema)]
-pub struct TechniqueArgs {
-    /// A technique's name, like "gable_roof"; leave it out for the list.
-    #[serde(default)]
-    pub name: Option<String>,
-}
-
-#[derive(Debug, Deserialize, JsonSchema)]
 pub struct OfficialArgs {
     /// What the subject is, in a few words: "police car", "fire station", "pickup truck".
     pub words: String,
@@ -807,12 +800,15 @@ impl EmmetMcp {
         result(started, out, RunMeta::default(), root, started_text)
     }
 
-    /// The technique library: proven building blocks (gable roof, SNOT panel, window frame, track curve, …) that
-    /// `m.use(name, …)` applies. With no name, the list; with a name, its doc, an example to copy, and its parts.
+    /// The technique library: building blocks that `m.use(name, …)` applies, several approaches for each job (walls,
+    /// roofs, windows, roads, trees, hulls, …). With no arguments, every job and its approaches; with a job, words, a
+    /// family, a scale, or a style, the matches grouped by job; with a name, its doc, an example to copy, and its
+    /// parts. The project's own techniques (techniques/) come first.
     #[tool(output_schema = schema_for_output::<Envelope<emmet_core::technique::Techniques>>())]
-    async fn technique(&self, Parameters(args): Parameters<TechniqueArgs>) -> CallToolResult {
+    async fn technique(&self, Parameters(args): Parameters<emmet_core::technique::Query>) -> CallToolResult {
         let started = Instant::now();
-        let out = emmet_core::technique::techniques(args.name.as_deref());
+        let root = Project::find(self.project.as_deref()).ok().map(|p| p.root);
+        let out = emmet_core::technique::techniques(&args, root.as_deref());
         result(started, out, RunMeta::default(), None, technique_text)
     }
 
@@ -846,22 +842,61 @@ impl EmmetMcp {
     }
 }
 
-/// The list, one technique a line; or one technique's doc and example.
+/// Every job with its approaches by name; the matches by job, one a line; or one technique's doc and example.
 pub fn technique_text(t: &emmet_core::technique::Techniques) -> String {
-    match &t.technique {
-        Some(one) => format!(
-            "{}\n\nExample:\n{}\n\nParts: {}",
+    if let Some(one) = &t.technique {
+        let s = &one.summary;
+        let from = if s.source == "project" {
+            " · the project's own (techniques/)"
+        } else {
+            ""
+        };
+        return format!(
+            "{}\n\nJob: {} · family: {} · scale: {} · style: {}{from}\n\nExample:\n{}\n\nParts: {}",
             one.doc,
+            s.job,
+            s.family,
+            s.scale.join(", "),
+            s.style.join(", "),
             one.snippet,
             one.parts.join(", ")
-        ),
-        None => t
-            .techniques
-            .iter()
-            .map(|s| format!("{}: {}", s.name, s.title))
-            .collect::<Vec<_>>()
-            .join("\n"),
+        );
     }
+    if t.jobs.is_empty() {
+        return "No technique matches. Try fewer words, or technique with no arguments for every job.".into();
+    }
+    if t.all {
+        let n: usize = t.jobs.iter().map(|j| j.techniques.len()).sum();
+        let mut out = format!(
+            "{n} techniques for {} jobs. Ask with a job for its approaches side by side, or with words to search.\n",
+            t.jobs.len()
+        );
+        for j in &t.jobs {
+            let names: Vec<&str> = j.techniques.iter().map(|s| s.name.as_str()).collect();
+            out.push_str(&format!("\n{} ({}): {}", j.job, names.len(), names.join(", ")));
+        }
+        return out;
+    }
+    let mut out = Vec::new();
+    for j in &t.jobs {
+        out.push(format!("{} ({}):", j.job, j.techniques.len()));
+        for s in &j.techniques {
+            let from = if s.source == "project" {
+                ", the project's own"
+            } else {
+                ""
+            };
+            out.push(format!(
+                "  {}: {} [{}; {}; {}{from}]",
+                s.name,
+                s.title,
+                s.family,
+                s.scale.join(", "),
+                s.style.join(", ")
+            ));
+        }
+    }
+    out.join("\n")
 }
 
 /// The totals, the most used lines, and every line never made in its color (or never made at all).

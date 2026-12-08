@@ -10,6 +10,11 @@ open_cells: (column, row) cells, counted in 2-stud cells from (x, y), left bare 
 of the tiles' top.
 """
 
+JOB = "floor"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21061. Not derived from any
 model file."""
 

@@ -7,6 +7,11 @@ wall, its front row stands a stud out, and a tile covers that row. The window go
 z the window stands at.
 """
 
+JOB = "facade trim"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 43217, set 21335. Not derived from
 any model file."""
 

@@ -17,6 +17,11 @@ once in its own steps, a row at a time, "<title>, row 1" and so on and "<title>,
 
 from emmet_dsl.core import HEADROOM, door_space
 
+JOB = "door"
+FAMILY = "arches"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21335. Not derived from any
 model file."""
 

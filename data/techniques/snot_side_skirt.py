@@ -12,6 +12,11 @@ Lengths are even, from 4. Returns the z of the course's top.
 
 from emmet_dsl import Rot
 
+JOB = "vehicle side"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction book of set 77256. Not derived from any
 model file."""
 

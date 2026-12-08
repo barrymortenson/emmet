@@ -14,6 +14,11 @@ of your own. Returns the z of the floor's top (z + 4), or of the bricks' top wit
 
 from emmet_dsl import frame
 
+JOB = "chassis"
+FAMILY = "Technic"
+SCALE = ("large",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11381. Not derived from any
 model file."""
 

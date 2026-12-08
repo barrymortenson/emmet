@@ -12,6 +12,11 @@ front" and so on, and returns the z of the ridge's top.
 from emmet_dsl import Brick, Plate, Slope
 from emmet_dsl.core import in_steps
 
+JOB = "roof"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3B), written from general building knowledge; not derived from any model
 file."""
 

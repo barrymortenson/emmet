@@ -10,6 +10,11 @@ real car's does. A 1 x 2 plate ties each door's top stud to its pillar, where th
 both doors a quarter turn out; "left" or "right" opens that one only. Returns the z of the plates' top.
 """
 
+JOB = "vehicle side"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: current City cars hang the 1 x 3 x 1
 doors from their front edge with a pillar ahead of them (sets 60487 and 60440 show the look). Not derived from any
 model file."""

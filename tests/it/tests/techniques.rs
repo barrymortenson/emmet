@@ -1114,3 +1114,52 @@ fn a_run_records_each_technique_and_the_parts_it_placed() {
         "one brick by hand"
     );
 }
+
+/// Every technique is found by its job, among that job's approaches, and by the words of its title (E10): search over
+/// the whole library, so a technique with no job or a doc search can't reach fails here.
+#[test]
+fn search_finds_every_technique_by_job_and_by_its_doc() {
+    use emmet_core::technique::{Query, techniques};
+    let found = |q: Query| -> Vec<String> {
+        techniques(&q, None)
+            .unwrap()
+            .jobs
+            .into_iter()
+            .flat_map(|j| j.techniques.into_iter().map(|t| t.name))
+            .collect()
+    };
+    let mut missed = Vec::new();
+    for (name, _) in TECHNIQUES {
+        let one = techniques(
+            &Query {
+                name: Some(name.to_string()),
+                ..Default::default()
+            },
+            None,
+        )
+        .unwrap();
+        let t = one.technique.unwrap();
+        let s = &t.summary;
+        assert!(s.job != "other" && s.family != "other", "{name} has no JOB or FAMILY");
+        if !found(Query {
+            job: Some(s.job.clone()),
+            ..Default::default()
+        })
+        .contains(&name.to_string())
+        {
+            missed.push(format!("{name} by its job '{}'", s.job));
+        }
+        // The title's words after its name: what it is, said in its own doc ("a leafy shrub with no trunk").
+        let title = s.title.split_once(':').map_or(s.title.as_str(), |(_, rest)| rest);
+        let words: String = title.split_whitespace().take(6).collect::<Vec<_>>().join(" ");
+        if !found(Query {
+            words: Some(words.clone()),
+            ..Default::default()
+        })
+        .contains(&name.to_string())
+        {
+            missed.push(format!("{name} by \"{words}\""));
+        }
+    }
+    assert!(missed.is_empty(), "technique search misses:\n  {}", missed.join("\n  "));
+}

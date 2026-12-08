@@ -13,6 +13,11 @@ between. A course of 2-wide plates on top ties the two leaves. The courses are a
 
 from emmet_dsl import Plate
 
+JOB = "window"
+FAMILY = "bonded bricks"
+SCALE = ("figure",)
+STYLE = ("medieval", "fantasy")
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

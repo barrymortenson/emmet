@@ -10,6 +10,11 @@ over the leg's studs), a 45 degree slope on the arch rising toward the wall, and
 over the pier. Returns the z of the arch's top, the course where the wall carries on.
 """
 
+JOB = "wall"
+FAMILY = "arches"
+SCALE = ("midi",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21061. Not derived from any
 model file. The book leans a bar in clips at about 45 degrees; this grid version springs an arch instead."""
 

@@ -782,7 +782,7 @@ pub(crate) fn technique_use(project: &Project) -> String {
         return format!("no techniques: all {total} parts built by hand");
     }
     let placed: u64 = by.iter().map(|(.., p)| p).sum();
-    let percent = if total == 0 { 0 } else { placed * 100 / total };
+    let percent = (placed * 100).checked_div(total).unwrap_or(0);
     let each: Vec<String> = by
         .iter()
         .map(|(n, c, p)| {

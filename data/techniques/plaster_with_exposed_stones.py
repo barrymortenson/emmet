@@ -13,6 +13,11 @@ import random
 
 from emmet_dsl import Brick, Plate, Rot
 
+JOB = "wall"
+FAMILY = "brick texture"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21335. Not derived from any
 model file."""
 

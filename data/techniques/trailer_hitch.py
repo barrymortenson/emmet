@@ -7,6 +7,11 @@ plate is at (x, y, z), under a vehicle's back, its ball out behind (+x), and a p
 studs. Returns the (x, y, z) of the socket plate's 2 x 2 footprint.
 """
 
+JOB = "vehicle detail"
+FAMILY = "ball joints"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

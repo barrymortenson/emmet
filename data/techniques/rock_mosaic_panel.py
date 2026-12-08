@@ -17,6 +17,11 @@ import random
 
 from emmet_dsl import Plate, Rot
 
+JOB = "rock"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11377. Not derived from any
 model file."""
 

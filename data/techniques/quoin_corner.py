@@ -11,6 +11,11 @@ the top.
 
 from emmet_dsl import Brick, Rot
 
+JOB = "facade trim"
+FAMILY = "brick texture"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 21335 (corner trim on studs-out
 corner columns) and set 10350 (stone corner strips); the miner found the key parts joined in few official sets. Not
 derived from any model file."""

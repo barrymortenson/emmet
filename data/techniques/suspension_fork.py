@@ -33,6 +33,11 @@ import math
 
 from emmet_dsl import Rot
 
+JOB = "bike"
+FAMILY = "Technic"
+SCALE = ("large",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 4G), written from general building knowledge of Technic motorbikes and Barry's notes
 on his e-bike hand sessions: the bars turn on a triple tree and a pivot, the wheel must slide on the fork tubes rather
 than hang on the shocks, the axles need something to retain them, and nothing goes on an axle or a tube after both its

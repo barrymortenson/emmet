@@ -14,6 +14,11 @@ way through the door. Returns the z of the wall's top, with .door_top and .door.
 from emmet_dsl import Plate
 from emmet_dsl.core import APPROACH, DOOR_TOP, fit
 
+JOB = "door"
+FAMILY = "arches"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a door set back in a masonry arch
 with stone jambs, a fanlight, and a keystone, as townhouses and the older modular buildings carry it. Not derived from
 any model file."""

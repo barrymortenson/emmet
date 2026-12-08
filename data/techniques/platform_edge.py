@@ -11,6 +11,11 @@ plastic track stands 4 plates above the track's bottom or more (the rails are 3 
 from emmet_dsl import Brick, Tile
 from emmet_dsl.core import in_steps, row_actions
 
+JOB = "track"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3B), written from general building knowledge; not derived from any model
 file."""
 

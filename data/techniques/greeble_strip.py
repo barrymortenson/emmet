@@ -17,6 +17,11 @@ import random
 
 from emmet_dsl import Rot
 
+JOB = "greeble"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

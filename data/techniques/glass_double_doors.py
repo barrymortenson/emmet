@@ -13,6 +13,11 @@ with .door_top (the z of the doors' top) and .door ((x0, y0), (x1, y1), the door
 
 from emmet_dsl.core import APPROACH, DOOR_TOP, fit
 
+JOB = "door"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: doors set back half a stud on
 jumper plates so the doorway has depth, a glass transom over a pair of shop doors, as current modular buildings and
 City shops show them. Not derived from any model file."""

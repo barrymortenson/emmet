@@ -14,6 +14,11 @@ Returns the z of the block's top (with the lid, the lid's top).
 
 from emmet_dsl import Rot
 
+JOB = "creature"
+FAMILY = "studs out"
+SCALE = ("any",)
+STYLE = ("sculpture",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 43290 and 43279. Not derived
 from any model file."""
 

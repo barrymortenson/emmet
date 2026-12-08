@@ -16,6 +16,11 @@ own steps and returns the z of the wall's top.
 
 from emmet_dsl import Plate, Rot
 
+JOB = "creature"
+FAMILY = "curved slopes"
+SCALE = ("any",)
+STYLE = ("sculpture",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43290. Not derived from any
 model file."""
 

@@ -12,6 +12,11 @@ x + 1.5, …, at y + 0.5 and y + 6.5; each layer is 2.5 plates thick. Returns th
 
 from emmet_dsl import frame
 
+JOB = "chassis"
+FAMILY = "Technic"
+SCALE = ("large",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 42213, set 42212, set 42202.
 Not derived from any model file."""
 

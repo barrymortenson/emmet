@@ -11,6 +11,11 @@ the middle of the top course but one carries a 1 x 2 grille tile (2412b). Return
 
 from emmet_dsl import Brick, Plate, Rot
 
+JOB = "wall"
+FAMILY = "bonded bricks"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10352. Not derived from any
 model file."""
 

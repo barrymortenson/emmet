@@ -17,6 +17,11 @@ strip right of the screen with two round 2 x 2 knobs (14769) and two round 1 x 1
 from emmet_dsl import Brick, Plate, Rot
 from emmet_dsl.core import in_steps
 
+JOB = "furniture"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 71374. Not derived from any
 model file."""
 

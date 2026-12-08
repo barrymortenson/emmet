@@ -14,6 +14,11 @@ import random
 
 from emmet_dsl.core import in_steps
 
+JOB = "path"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["3068b", "3069b", "25269", "3070b", "98138"]

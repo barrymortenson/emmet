@@ -12,6 +12,11 @@ tops.
 
 from emmet_dsl import Plate, Rot
 
+JOB = "greeble"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 71374. Not derived from any
 model file."""
 

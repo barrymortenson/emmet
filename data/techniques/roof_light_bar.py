@@ -9,6 +9,11 @@ an amber service beacon, colors=("Trans-Orange",)) and a 1 x 2 tile between them
 on a 6-long one. `length` is 4 or 6. Returns the z of the bar's top.
 """
 
+JOB = "vehicle roof"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: the raised light bar of current City
 police and service vehicles (sets 60312 and 60415 show the look). Not derived from any model file."""
 

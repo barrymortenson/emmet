@@ -13,6 +13,11 @@ into parts of up to 8), and returns the z of the rug's top, z + 1.
 from emmet_dsl import Tile
 from emmet_dsl.core import in_steps, row_actions
 
+JOB = "floor"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11387, set 43268. Not derived
 from any model file."""
 

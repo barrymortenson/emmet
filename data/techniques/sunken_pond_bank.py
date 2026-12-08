@@ -15,6 +15,11 @@ top, so the grass meets the bank's curve. length and depth: 2 to 16. Returns the
 from emmet_dsl import Plate, Tile
 from emmet_dsl.core import in_steps
 
+JOB = "water"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10315. Not derived from any
 model file."""
 

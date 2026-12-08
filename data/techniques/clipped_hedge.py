@@ -13,6 +13,11 @@ than its neighbors, and a 1 x 2 plate caps each, its studs a leafy top. The bush
 
 from emmet_dsl import Plate, Rot
 
+JOB = "plant"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10352. Not derived from any
 model file."""
 

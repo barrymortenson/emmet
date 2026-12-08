@@ -14,6 +14,11 @@ depth: 6 to 16; both even. Returns the z of the deck's top.
 
 from emmet_dsl import Plate
 
+JOB = "floor"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 75419. Not derived from any
 model file."""
 

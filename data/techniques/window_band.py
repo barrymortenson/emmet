@@ -16,6 +16,11 @@ each door bay).
 from emmet_dsl import Brick, Plate
 from emmet_dsl.core import fit
 
+JOB = "window"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction book of set 60337. Not derived from any
 model file."""
 

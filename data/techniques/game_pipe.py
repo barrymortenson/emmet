@@ -10,6 +10,11 @@ opening; for size="large", round bricks 4 x 4 (87081) as the column, then three 
 ring of studs left bare around it. Returns the z of the top.
 """
 
+JOB = "game object"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from the video-game style rules drawn from the instruction books of set
 71374 and set 72036 (a pipe appears there only in pixel art). Not derived from any model file."""
 

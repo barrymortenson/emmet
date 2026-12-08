@@ -17,6 +17,11 @@ facing out, which carries the roof's line down past its first slopes (1 deep); "
 from emmet_dsl import Plate, Tile
 from emmet_dsl.core import in_steps, row_actions
 
+JOB = "roof detail"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43217, set 11387, set 21335.
 Not derived from any model file."""
 

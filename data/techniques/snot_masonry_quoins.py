@@ -11,6 +11,11 @@ long on one course and 1 on the next, the ends swapping. The tiles stand a plate
 between courses reads as mortar. Returns the z of the wall's top.
 """
 
+JOB = "facade trim"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: stone cladding and corner quoins of
 tiles hung studs-out on bricks with studs on the side, standing proud of the wall, in two shades, as current modular
 buildings texture their ground floors and corners. Not derived from any model file."""

@@ -13,6 +13,11 @@ picks the shapes, turns, and wander. Returns the z of the stones' top.
 
 import random
 
+JOB = "path"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10315. Not derived from any
 model file."""
 

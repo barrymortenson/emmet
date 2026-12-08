@@ -13,6 +13,11 @@ course, a stud in front of the wall. Returns the z of the course's top.
 
 from emmet_dsl import Plate
 
+JOB = "lamp"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10350, set 43302. Not derived
 from any model file."""
 

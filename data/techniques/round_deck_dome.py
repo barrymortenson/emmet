@@ -10,6 +10,11 @@ the 6 x 6's open studs; a round plate 2 x 2 in `trim`; with tower, a round brick
 dome (Dish 2 x 2 Inverted, 4740) on top. Put it where its square's studs are free. Returns the z of the dome's top.
 """
 
+JOB = "spacecraft"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10356. Not derived from any
 model file."""
 

@@ -14,6 +14,11 @@ import random
 
 from emmet_dsl import Rot
 
+JOB = "wall"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 75936. Not derived from any
 model file."""
 

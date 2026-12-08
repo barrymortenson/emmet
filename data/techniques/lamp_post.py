@@ -8,6 +8,11 @@ built once and placed "× n", so place them inside your own step (m.repeat space
 copy's Handle.
 """
 
+JOB = "lamp"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3B), written from general building knowledge; not derived from any model
 file."""
 

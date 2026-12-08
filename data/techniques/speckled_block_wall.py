@@ -12,6 +12,11 @@ the first color, or about `accent` of the time one of the others: one in three d
 
 import random
 
+JOB = "wall"
+FAMILY = "game blocks"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21128. Not derived from any
 model file."""
 

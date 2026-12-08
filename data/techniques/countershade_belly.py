@@ -14,6 +14,11 @@ wide) keeps its studs for a dorsal fin. It brings its own steps, a layer at a ti
 
 from emmet_dsl import Plate
 
+JOB = "creature"
+FAMILY = "slopes and wedges"
+SCALE = ("any",)
+STYLE = ("sculpture",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 21350 and 75936. Not derived
 from any model file."""
 

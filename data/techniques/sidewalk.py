@@ -10,6 +10,11 @@ pairs, which are left bare. Returns the z of its top.
 
 from emmet_dsl import Tile
 
+JOB = "road"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 10350. Not derived from any
 model file."""
 

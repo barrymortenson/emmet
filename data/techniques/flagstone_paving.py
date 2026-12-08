@@ -14,6 +14,11 @@ import random
 
 from emmet_dsl.core import in_steps
 
+JOB = "path"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 21335 (crazy paving of tiles and jumpers). Not derived from any model file."""
 

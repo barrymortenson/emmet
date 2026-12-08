@@ -14,6 +14,11 @@ import random
 
 from emmet_dsl import Brick, Rot
 
+JOB = "rock"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 21335 (sideways slope on a side stud). Not derived from any model file."""
 

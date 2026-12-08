@@ -10,6 +10,11 @@ m.use("hatch_on_hinge", ..., angle=angle); then a plate and tile frame around th
 brings its own steps and returns the z of the frame's top.
 """
 
+JOB = "roof detail"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10350. Not derived from any
 model file."""
 

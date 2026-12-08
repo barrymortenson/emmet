@@ -10,6 +10,11 @@ only, in two layers whose corners belong to different sides, so the frame is one
 
 from emmet_dsl import Plate, Tile
 
+JOB = "roof"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 21335, set 60440. Not derived
 from any model file."""
 

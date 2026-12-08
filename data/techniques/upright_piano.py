@@ -14,6 +14,11 @@ stool from table_and_chairs goes in front of it. It's a submodel, built once in 
 
 from emmet_dsl import Rot
 
+JOB = "furniture"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43302. Not derived from any
 model file."""
 

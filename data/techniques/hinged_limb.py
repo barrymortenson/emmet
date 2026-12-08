@@ -15,6 +15,11 @@ brings its own steps and returns the lowest z the limb reaches.
 
 from emmet_dsl import Plate, Rot, Tile, frame
 
+JOB = "creature"
+FAMILY = "hinges"
+SCALE = ("any",)
+STYLE = ("sculpture",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 43279 and 43290 (the arms and
 wings there hang on clips and pins; click hinges hold them the same way). Not derived from any model file."""
 

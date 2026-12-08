@@ -13,6 +13,11 @@ and tiles over the piers ties them. The wall is 3 x bays + 1 studs long. Returns
 
 from emmet_dsl import Brick, Plate, Tile
 
+JOB = "window"
+FAMILY = "arches"
+SCALE = ("midi",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21061. Not derived from any
 model file."""
 

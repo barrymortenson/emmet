@@ -11,6 +11,11 @@ table, a shelf, or a piano. Both are round, so they have no facing. It's a submo
 "<title>" ("Floor lamp" or "Candle" by default), placed in a step of the same name; it returns the placed copy's Handle.
 """
 
+JOB = "lamp"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43217, set 21335. Not derived
 from any model file."""
 

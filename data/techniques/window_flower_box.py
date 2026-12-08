@@ -11,6 +11,11 @@ round flower plates (33291) in turn in `flowers`, with a round 1 x 1 tile in `le
 wall above. Returns the z of the course's top.
 """
 
+JOB = "plant"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a flower box hung under a window on
 brackets turned out from studs on the side, as current modular buildings dress their windows. Not derived from any
 model file."""

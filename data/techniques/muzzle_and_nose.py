@@ -13,6 +13,11 @@ it).
 
 from emmet_dsl import Brick, Plate
 
+JOB = "creature"
+FAMILY = "studs out"
+SCALE = ("any",)
+STYLE = ("sculpture",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 43290 and 21368. Not derived
 from any model file."""
 

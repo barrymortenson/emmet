@@ -15,6 +15,11 @@ the frame's top (z + 3).
 
 from emmet_dsl import frame
 
+JOB = "mechanism"
+FAMILY = "Technic"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

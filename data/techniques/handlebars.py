@@ -18,6 +18,11 @@ import math
 
 from emmet_dsl import Rot
 
+JOB = "bike"
+FAMILY = "Technic"
+SCALE = ("large",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 4G), written from general building knowledge of motorbikes. Not derived from any
 model file."""
 

@@ -12,6 +12,11 @@ Returns the z of the floor's top.
 
 from emmet_dsl import Brick, Plate
 
+JOB = "base"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43268 and set 11387. Not
 derived from any model file."""
 

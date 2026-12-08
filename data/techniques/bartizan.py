@@ -14,6 +14,11 @@ roof's top.
 
 from emmet_dsl import Brick
 
+JOB = "tower"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("medieval", "fantasy")
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["60474", "3676", "85080", "3942c", "4589"]

@@ -9,6 +9,11 @@ one already has a center stud). It brings its own step, titled "<title>", and re
 part at so it stands on the centered stud: m.add("3062b", "White", at=m.use("jumper_offset", ...)).
 """
 
+JOB = "shape"
+FAMILY = "half-stud offsets"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3B), written from general building knowledge; not derived from any model
 file."""
 

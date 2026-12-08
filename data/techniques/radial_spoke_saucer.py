@@ -14,6 +14,11 @@ later lock the spokes together. reach: 4 to 10; the diagonals reach about as far
 
 from emmet_dsl import Plate, Rot
 
+JOB = "spacecraft"
+FAMILY = "Technic"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10356. Not derived from any
 model file."""
 

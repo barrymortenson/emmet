@@ -10,6 +10,11 @@ past the brick toward `facing` (quarter turns from +x: 0 fires to +x, 3 to the f
 the placed copy's Handle.
 """
 
+JOB = "game object"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 72036. Not derived from any
 model file."""
 

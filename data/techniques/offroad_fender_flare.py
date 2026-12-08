@@ -9,6 +9,11 @@ studs an arch 1 x 4 (3659) with a 1 x 4 tile on top, so the arch stands half a s
 the wheel's top. Put it over the wheel's center (x + 2 over the axle). Returns the z of the tiles' top.
 """
 
+JOB = "wheel"
+FAMILY = "slopes and wedges"
+SCALE = ("large",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction book of set 77264. Not derived from any
 model file."""
 

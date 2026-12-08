@@ -12,6 +12,11 @@ z of the roof's top (the tiles).
 
 from emmet_dsl import Tile
 
+JOB = "street prop"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction book of set 60509. Not derived from any
 model file."""
 

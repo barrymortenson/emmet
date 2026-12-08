@@ -13,6 +13,11 @@ Returns the z of the windscreen's top, where the roof goes (from x + 7 back).
 
 from emmet_dsl import Rot
 
+JOB = "vehicle front"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction book of set 60337. Not derived from any
 model file."""
 

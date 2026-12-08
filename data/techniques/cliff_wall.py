@@ -16,6 +16,11 @@ import random
 from emmet_dsl import Brick
 from emmet_dsl.core import in_steps, row_actions
 
+JOB = "rock"
+FAMILY = "bonded bricks"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 21335 (cliff wall with offset courses). Not derived from any model file."""
 

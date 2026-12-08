@@ -9,6 +9,11 @@ end to a handle plate on the front bar and lying back along the roof, or None. `
 the board and Light Gray for the ladder (a color each is made in). `width` is 4 or 6. Returns the z of the bars' top.
 """
 
+JOB = "vehicle roof"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: the roof racks of current City vans
 and campers, a pair of crossbars on short legs with a board or a ladder on them (sets 60283 and 60454 show the look).
 Not derived from any model file."""

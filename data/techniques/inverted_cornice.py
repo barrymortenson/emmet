@@ -12,6 +12,11 @@ the wall, tiled. Returns the z of the cornice's top.
 
 from emmet_dsl import Brick, Plate, Tile
 
+JOB = "facade trim"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a cornice of studs-out dentils under
 inverted slopes carrying a projecting tiled cap, as current modular buildings finish their rooflines. Not derived from
 any model file."""

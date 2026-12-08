@@ -11,6 +11,11 @@ Returns the z of the clip plates' top.
 
 from emmet_dsl import Brick, Rot
 
+JOB = "facade trim"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("medieval", "fantasy")
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["4081b", "30374", "2335"]

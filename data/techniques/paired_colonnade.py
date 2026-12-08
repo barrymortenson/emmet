@@ -12,6 +12,11 @@ facing out makes the pediment's shoulders, and tiles cover the middle. Returns t
 
 from emmet_dsl import Brick, Plate, Rot, Tile
 
+JOB = "column"
+FAMILY = "micro parts"
+SCALE = ("micro",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21066. Not derived from any
 model file."""
 

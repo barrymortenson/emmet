@@ -14,6 +14,11 @@ and the z of the studs it stands on.
 
 from emmet_dsl import Brick, Plate
 
+JOB = "tower"
+FAMILY = "micro parts"
+SCALE = ("micro",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21066. Not derived from any
 model file."""
 
