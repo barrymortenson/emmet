@@ -1,0 +1,1839 @@
+{
+ "about": "E10's technique sources (D-54, ADR 0003): each by URL and page title, or by LEGO set number, with the methods read in it in Emmet's own words. Never a page's text, a picture, a model file, or a person's name. Barry learned from LEGO's official instructions (H-28); the miner's ranking (motifs.json, D-48) was 3C's, read as ideas only and never committed.",
+ "sources": [
+  {
+   "id": "s001",
+   "url": "https://brickset.com/article/54886/review-10278-police-station",
+   "set": "10278-1",
+   "title": "Review: 10278 Police Station",
+   "methods": [
+    "Stairs from 5x5 and 3x3 facet bricks attached to wall studs, no handrail",
+    "Facet bricks stacked, laid on their side and attached to the wall, side finished with triangle tiles",
+    "Billboard on the side of the building printed on two 6x6 tiles",
+    "Venetian blinds from 1x2 ladder plates behind the windows",
+    "Front cornice repeated inset motif from unprinted animal heads",
+    "Parapet from ten 1x3 inverted curves and four heads upside down"
+   ]
+  },
+  {
+   "id": "s002",
+   "url": "https://www.brothers-brick.com/2020/12/10/lego-modular-buildings-collection-10278-police-station-review/",
+   "set": "10278-1",
+   "title": "LEGO Modular Buildings Collection 10278 Police Station [Review]",
+   "methods": [
+    "Stairs from 5x5 and 3x3 facet bricks attached to wall studs, no handrail",
+    "Facet bricks stacked, laid on their side and attached to the wall, side finished with triangle tiles",
+    "Round plates with bar connect to brackets on wedge plates to hold the awning angle",
+    "Each corner a column on a modified 1x2 plate with an inverted 2x2 surface on its side",
+    "1x2 brackets fill a brick-like pattern across walls in two directions",
+    "Front cornice repeated inset motif from unprinted animal heads",
+    "Parapet from ten 1x3 inverted curves and four heads upside down",
+    "Ivy climbing the recess between buildings; shrubs from splat pieces",
+    "Trellis with a climbing plant at the entrance; hanging baskets",
+    "Water tank made from stacked radar dishes on the roof"
+   ]
+  },
+  {
+   "id": "s003",
+   "url": "https://www.newelementary.com/2019/12/lego-creator-expert-review-10270-bookshop.html",
+   "set": "10270-1",
+   "title": "LEGO Creator Expert review: 10270 Bookshop - The techniques",
+   "methods": [
+    "Stacked 1x5 Technic plates held by 1x1 round plates, connected to the wall",
+    "Quarter-turn landing on a hinge plate with gaps closed by a shield and a 45-degree cut tile",
+    "Halfway 45-degree turn held by a hinge plate, gaps closed with a shield and 2x2 45-degree cut tile",
+    "White candlesticks as pillars on first and second floors",
+    "Candles as bay window pillars, tops clipped into a robot arm",
+    "Arch over the door from 1x2 rounded plates bent inside a 1x8 arch",
+    "Rounded plates bent into a small arch with a bow brick on top",
+    "Floor of 2x2 tiles in light yellow mixed with gold and light orange"
+   ]
+  },
+  {
+   "id": "s004",
+   "url": "https://brickset.com/article/47549/review-10270-bookshop",
+   "set": "10270-1",
+   "title": "Review: 10270 Bookshop",
+   "methods": [
+    "Stacked 1x5 Technic plates held by 1x1 round plates, connected to the wall",
+    "Quarter-turn landing on a hinge plate with gaps closed by a shield and a 45-degree cut tile",
+    "Basement steps made from an arrangement of tiles with decorative handrails",
+    "1x1 half-circle pieces as pillars and sills framing the shop door",
+    "Arch over the door from 1x2 rounded plates bent inside a 1x8 arch",
+    "Rounded plates bent into a small arch with a bow brick on top"
+   ]
+  },
+  {
+   "id": "s005",
+   "url": "https://ramblingbrick.com/2024/12/12/10350-tudor-corner-rambling-review/",
+   "set": "10350-1",
+   "title": "10350: Tudor Corner [Rambling Review]",
+   "methods": [
+    "Exterior stairs from reddish-brown brackets turned 90 degrees, wrapped by wall",
+    "Steps attached sideways to brackets, overhanging the risers",
+    "Chimneys built up from the walls, stepped near the top, each with three pots, one set tight and one spread",
+    "Upper window from a wheel arch and candles as a divided arch",
+    "Slopes on SNOT bricks with 2x2 plates in the gap held by a grille tile",
+    "Angled black framing between 18-degree slopes, loose fit",
+    "Haberdashery floor inlay of 2x2 quarter-circle cutout tiles alternating black and nougat",
+    "Checkered sand blue and dark brown floor round the bar",
+    "Wedge plates for off-grid floor",
+    "Bar area in a checkered pattern of sand blue and dark brown",
+    "Roof ironwork made from snake pieces",
+    "Roof fence made from golden droid legs and arms",
+    "Central roof strut holds a hanging light over the dining room",
+    "Brass light fittings hang over the bar"
+   ]
+  },
+  {
+   "id": "s006",
+   "url": "https://www.brothers-brick.com/2024/12/04/lego-icons-10350-tudor-corner-modular-building-a-return-to-the-classic-castle-guarded-inn-review-exclusive-designer-insights/",
+   "set": "10350-1",
+   "title": "LEGO Icons 10350 Tudor Corner modular building [Review]",
+   "methods": [
+    "Exterior stairs from reddish-brown brackets turned 90 degrees, wrapped by wall",
+    "Steps attached sideways to brackets, overhanging the risers",
+    "Pub name printed in gold on a black 2x4 tile in an exterior wall sub-assembly",
+    "Shop name printed in gold on black 2x4 tiles; house number sign over the door"
+   ]
+  },
+  {
+   "id": "s007",
+   "url": "https://brickarchitect.com/2024/review-10350-lego-icons-modular-tudor-corner/",
+   "set": "10350-1",
+   "title": "Review: #10350 Tudor Corner",
+   "methods": [
+    "Steep SNOT stair with half-plate indent per step; removable section held by a 1x4 arch; railing from 1x1 plates with bar",
+    "Sign above the pub door flanked by goats",
+    "A sign hangs outside identifying the inn",
+    "Side bay window at 45 degrees held by one stud at top and bottom",
+    "Slopes on SNOT bricks with 2x2 plates in the gap held by a grille tile",
+    "Angled black framing between 18-degree slopes, loose fit"
+   ]
+  },
+  {
+   "id": "s008",
+   "url": "https://brickarchitect.com/2025/getting-started-moc-lego-modular-building-standard/",
+   "title": "Getting Started: MOC'ing the LEGO Modular Building Standard",
+   "methods": [
+    "Open stairs 30134 take 24 studs of floor; spiral stairs at the back connect at only two points per step",
+    "Five 30134 staircases in the set; one covers a Technic axle that pushes out an oven tray",
+    "Sliding glass door on the 2x8 door rail; 1x4x6 frame for door openings",
+    "Rotating the 1x4x6 frame on its side gives horizontal windows",
+    "Greenhouse from four 1x4x6 windows on their sides, top two hinged"
+   ]
+  },
+  {
+   "id": "s009",
+   "url": "https://brickarchitect.com/2019/review-10255-lego-assembly-square/",
+   "set": "10255-1",
+   "title": "Review: #10255 Assembly Square",
+   "methods": [
+    "Open stairs 30134 take 24 studs of floor; spiral stairs at the back connect at only two points per step",
+    "Five 30134 staircases in the set; one covers a Technic axle that pushes out an oven tray",
+    "Transparent 1x4x3 window glass decorated with dentist signage",
+    "Main office window printed with the business name",
+    "Striped cafe awning of 16 pieces, eight of each color",
+    "Striped awnings in flag colors over ground-floor windows",
+    "Cafe door angled 45 degrees using 2x2 hinge plates",
+    "Entrance with ticket booth and door at 45 degrees",
+    "Bakery windows from garage door panels set vertically",
+    "Tiled baseplate with single studs scattered for figures",
+    "Woodshop floor of tiles with studs for furniture",
+    "Window lights from welding torch accessories on 1x2 plates with handles",
+    "Lighting rail with three spotlights clips onto the wall"
+   ]
+  },
+  {
+   "id": "s010",
+   "url": "https://brickset.com/article/33372/review-10260-downtown-diner(1)",
+   "set": "10260-1",
+   "title": "Review: 10260 Downtown Diner",
+   "methods": [
+    "Rear spiral stair with lattice 1x4 panel treads on one Technic axle core",
+    "Each letter fitted to side-stud bricks, rigid with no visible supports",
+    "Curved roof from two sideways brick layers with plates and tiles between",
+    "Parapet built upside down on 1x2 click hinges"
+   ]
+  },
+  {
+   "id": "s011",
+   "url": "https://brickset.com/article/128562/review-11371-shopping-street",
+   "set": "11371-1",
+   "title": "Review: 11371 Shopping Street",
+   "methods": [
+    "Spiral staircase of sideways studs with a stripe, clipped to a vertical bar",
+    "Pillars beside windows and door built from Technic axle connectors",
+    "Door flanked by pillars made of Technic axle connectors",
+    "Semicircular upper corner topped with a sand green dome",
+    "Gold cupola on the left building",
+    "Small rooftop garden and pigeon loft"
+   ]
+  },
+  {
+   "id": "s012",
+   "url": "https://www.toypro.com/ca/news/1200/build-a-lego-spiral-staircase",
+   "title": "Build a LEGO spiral staircase",
+   "methods": [
+    "Central round axis; each step an antenna with a shield; steps stacked at a small angle into a spiral"
+   ]
+  },
+  {
+   "id": "s013",
+   "url": "https://brickset.com/article/66305/review-10297-boutique-hotel",
+   "set": "10297-1",
+   "title": "Review: 10297 Boutique Hotel",
+   "methods": [
+    "Reception stairs: first steps studs-out, top steps studs-up, fountain under the stair",
+    "White candlesticks as pillars on first and second floors",
+    "Candles as bay window pillars, tops clipped into a robot arm",
+    "Semicircular upper corner topped with a sand green dome",
+    "Gold cupola on the left building",
+    "Roof ironwork made from snake pieces",
+    "Roof fence made from golden droid legs and arms",
+    "Brick walls punctuated with 1x2 plates with rounded ends",
+    "Bedside lamps use cupcakes as shades",
+    "A lamp uses a pearl gold minifig head",
+    "Flat roof includes a curved skylight"
+   ]
+  },
+  {
+   "id": "s014",
+   "url": "https://www.brothers-brick.com/2022/12/21/lego-icons-10312-modular-buildings-collection-jazz-club-a-great-night-out-on-the-town-modular-review",
+   "set": "10312-1",
+   "title": "LEGO Icons 10312 Jazz Club [Review]",
+   "methods": [
+    "Most steps carry 1x3 jumper plates to hold minifigures; stairwell over the bathroom",
+    "Brick chimney rises from the pizza oven to the top of the building; oven uses a 2-wide wheel arch",
+    "Oven built freestanding on the baseplate with a chimney top on the roof",
+    "Large neon sign held by robot arms and 1x2 modified plates clipped to the vestibule top; marquee with slot-in word signs",
+    "Stained glass from stacked 1x1 transparent plates and bricks with curved jumper surround",
+    "Turntable base with colored clear plates for stained glass",
+    "Wands as window bars",
+    "Backlit transparent rods",
+    "Open hole as a window",
+    "Parapets from vehicle mudguards and curved slopes",
+    "Inverted fender section matched with hinged bricks and grille bricks",
+    "Central front section built studs-down to mount a wheel arch upside down",
+    "Inverted studs with clips sandwiched between plate and tile, locked with round plates with bar"
+   ]
+  },
+  {
+   "id": "s015",
+   "url": "https://www.brothers-brick.com/2025/04/11/how-to-step-up-your-stair-game-in-microscale-building-techniques/",
+   "title": "How to step up your stair game in microscale [Building Techniques]",
+   "methods": [
+    "Nested panels boxed in, friction held, five risers in just over a stud"
+   ]
+  },
+  {
+   "id": "s016",
+   "url": "https://www.brothers-brick.com/2022/07/13/lego-harry-potter-40577-hogwarts-grand-staircase-review",
+   "set": "40577-1",
+   "title": "LEGO Harry Potter 40577: Hogwarts Grand Staircase [Review]",
+   "methods": [
+    "Stair on an octagon plate that spins on its base; 1x4 tiles with railing as treads; handrails clipped at the bottom"
+   ]
+  },
+  {
+   "id": "s017",
+   "url": "https://brickset.com/article/100244/review-10325-alpine-lodge",
+   "set": "10325-1",
+   "title": "Review: 10325 Alpine Lodge",
+   "methods": [
+    "Dark gray chimney breast against light gray facade; bulge houses light brick behind fireplace; button on top lights it",
+    "Ground floor masonry bricks mixed gray with scattered 1x1 round plates",
+    "Sign above the pub door flanked by goats",
+    "A sign hangs outside identifying the inn",
+    "Upper exterior of dark orange 1x1, 1x2 and 1x4 bows overlapping at corners and wrapping windows"
+   ]
+  },
+  {
+   "id": "s018",
+   "url": "https://www.brothers-brick.com/2021/09/10/lego-winter-village-collection-10293-santas-visit-some-seriously-fun-holiday-cheer-review",
+   "set": "10293-1",
+   "title": "LEGO Winter Village Collection 10293: Santa's Visit [Review]",
+   "methods": [
+    "Dark gray chimney with scattered 1x1 round plates, a hollow center, and a removable snowy capstone",
+    "Lantern uses an opalescent 1x1 round brick for a frosted glass look; hanging light over dining room",
+    "Central roof strut holds a hanging light over the dining room",
+    "Brass light fittings hang over the bar",
+    "Peak gap covered with 1x1 round bricks capped by 2x2 round tiles",
+    "1x1 dome bricks along the peak hide seams",
+    "Small snow-topped vent on the roof strut"
+   ]
+  },
+  {
+   "id": "s019",
+   "url": "https://brickset.com/article/86696/review-10312-jazz-club",
+   "set": "10312-1",
+   "title": "Review: 10312 Jazz Club",
+   "methods": [
+    "Brick chimney rises from the pizza oven to the top of the building; oven uses a 2-wide wheel arch",
+    "Oven built freestanding on the baseplate with a chimney top on the roof",
+    "Striped cafe awning of 16 pieces, eight of each color",
+    "Striped awnings in flag colors over ground-floor windows",
+    "Cafe door angled 45 degrees using 2x2 hinge plates",
+    "Entrance with ticket booth and door at 45 degrees",
+    "Rotating the 1x4x6 frame on its side gives horizontal windows",
+    "Greenhouse from four 1x4x6 windows on their sides, top two hinged",
+    "Central front section built studs-down to mount a wheel arch upside down",
+    "Inverted studs with clips sandwiched between plate and tile, locked with round plates with bar",
+    "Ivy climbing the recess between buildings; shrubs from splat pieces",
+    "Trellis with a climbing plant at the entrance; hanging baskets",
+    "Window lights from welding torch accessories on 1x2 plates with handles",
+    "Lighting rail with three spotlights clips onto the wall",
+    "Roof greenhouse of four 1x4x6 windows on their sides, top two hinged"
+   ]
+  },
+  {
+   "id": "s020",
+   "url": "https://brickset.com/article/57388/review-21325-medieval-blacksmith",
+   "set": "21325-1",
+   "title": "Review: 21325 Medieval Blacksmith",
+   "methods": [
+    "Front roof held by dormer and chimney stack",
+    "Roof fits almost seamlessly around dormer and chimney"
+   ]
+  },
+  {
+   "id": "s021",
+   "url": "https://www.newelementary.com/2021/01/lego-blacksmith-set-review-21325.html",
+   "set": "21325-1",
+   "title": "LEGO Blacksmith set review 21325",
+   "methods": [
+    "Front roof held by dormer and chimney stack",
+    "Roof fits almost seamlessly around dormer and chimney"
+   ]
+  },
+  {
+   "id": "s022",
+   "url": "https://brickset.com/reviews/58366",
+   "set": "10270-1",
+   "title": "Brickset member review of 10270 Bookshop",
+   "methods": [
+    "Two-stack chimney with a small lattice fence at the front",
+    "Pub name printed in gold on a black 2x4 tile in an exterior wall sub-assembly",
+    "Shop name printed in gold on black 2x4 tiles; house number sign over the door",
+    "Bedside lamps use cupcakes as shades",
+    "A lamp uses a pearl gold minifig head"
+   ]
+  },
+  {
+   "id": "s023",
+   "url": "https://bricknerd.com/home/its-a-smokeshow-lego-smoke-techniques-10-10-23",
+   "title": "It's a Smokeshow! Ten LEGO Smoke Techniques",
+   "methods": [
+    "Thin smoke from tails and connectors or a single snake; dense smoke from domes on round plates",
+    "Chimney smoke from linked ice-cream pieces",
+    "Fabric effect from boat tiles, netting and pips in sections",
+    "Round plates and ring clips on fabric nets"
+   ]
+  },
+  {
+   "id": "s024",
+   "url": "https://bricknerd.com/home/how-to-build-a-lego-cottage-in-the-most-illegal-way-possible-8-1-21",
+   "title": "How to Build a LEGO Cottage in the Most Illegal Way Possible",
+   "methods": [
+    "Thin smoke from tails and connectors or a single snake; dense smoke from domes on round plates",
+    "Chimney smoke from linked ice-cream pieces",
+    "Door is a flat piece with a handle held in a frame built around it",
+    "Lower walls: clip plates grip plate tubes, ingots and tiles in front",
+    "Upper walls: offset 1x2 tiles and sideways bricks",
+    "Clips holding tiles for cottage walls",
+    "Peak gap covered with 1x1 round bricks capped by 2x2 round tiles",
+    "1x1 dome bricks along the peak hide seams"
+   ]
+  },
+  {
+   "id": "s025",
+   "url": "https://www.brothers-brick.com/2024/07/08/lego-lettering-a-blessing-and-a-cursive",
+   "title": "LEGO lettering: a blessing and a cursive",
+   "methods": [
+    "Logo traced with curved tiles, modified plates and stud offsets in two layers",
+    "Lettering from tiles and quarter-circle tiles"
+   ]
+  },
+  {
+   "id": "s026",
+   "url": "https://bricknerd.com/home/brickographie-hidden-words-in-lego-mocs-4-9-24",
+   "title": "Brickographie: Hidden Words in LEGO MOCs",
+   "methods": [
+    "Logo traced with curved tiles, modified plates and stud offsets in two layers",
+    "Lettering from tiles and quarter-circle tiles"
+   ]
+  },
+  {
+   "id": "s027",
+   "url": "https://www.brothers-brick.com/2022/09/29/lego-icons-winter-village-collection-10308-holiday-main-street-wintertime-retail-therapy-review",
+   "set": "10308-1",
+   "title": "LEGO Icons Winter Village Collection 10308: Holiday Main Street [Review]",
+   "methods": [
+    "Pole-mounted one-sided street sign; pole-mounted clock",
+    "Red clip-flags clipped together form the awning"
+   ]
+  },
+  {
+   "id": "s028",
+   "url": "https://brickarchitect.com/?p=8743",
+   "set": "10264-1",
+   "title": "Review: #10264 Corner Garage",
+   "methods": [
+    "Transparent 1x4x3 window glass decorated with dentist signage",
+    "Main office window printed with the business name",
+    "Connected awning built from several small pieces in steps, matching colors",
+    "Unconventional elements as doorknobs on flat doors",
+    "Vet's door with a paw print on the knob",
+    "Bay windows from two clear pieces and two SNOT windscreens",
+    "Parapets from vehicle mudguards and curved slopes",
+    "Inverted fender section matched with hinged bricks and grille bricks"
+   ]
+  },
+  {
+   "id": "s029",
+   "url": "https://bricknerd.com/home/tag/Technique+Tuesday",
+   "title": "BrickNerd Technique Tuesday archive (Fa-brick)",
+   "methods": [
+    "Fabric effect from boat tiles, netting and pips in sections",
+    "Round plates and ring clips on fabric nets",
+    "2x2 tiles with 1x2x1 wall elements leaving gaps that mimic grout"
+   ]
+  },
+  {
+   "id": "s030",
+   "url": "https://thebrickblogger.com/2014/12/lego-designer-tips-how-to-build-columns",
+   "set": "10224-1",
+   "title": "LEGO designer tips: how to build columns",
+   "methods": [
+    "Basic stacking of bricks or round bricks",
+    "SNOT column with long plates in sections (used for Town Hall front columns)",
+    "SNOT cylinder from 1x1 round plates",
+    "Smaller variant with a 1x1 interior and no jumpers",
+    "SNOT cylinder column using 1x1 round plates"
+   ]
+  },
+  {
+   "id": "s031",
+   "url": "https://www.newelementary.com/2024/05/lego-icons-review-10332-medieval-town.html",
+   "set": "10332-1",
+   "title": "LEGO Icons review: 10332 Medieval Town Square",
+   "methods": [
+    "New 1x4x6 wood-structure door fits the existing door frame and accepts 1x2x2 window inserts",
+    "Tiled baseplate with single studs scattered for figures",
+    "Woodshop floor of tiles with studs for furniture"
+   ]
+  },
+  {
+   "id": "s032",
+   "url": "https://www.lego.com/en-gb/categories/adults-welcome/building-dream-lego-ideas-designers/lego-hacks-master-builders",
+   "title": "LEGO hacks from master builders",
+   "methods": [
+    "Unconventional elements as doorknobs on flat doors",
+    "Vet's door with a paw print on the knob"
+   ]
+  },
+  {
+   "id": "s033",
+   "url": "https://bricknerd.com/home/15-ways-to-build-a-lego-roof-6-7-22",
+   "title": "15 Ways to Build a LEGO Roof",
+   "methods": [
+    "Black Technic pins as shingles",
+    "Tessellated 1x1 cones",
+    "Upside-down chairs with tiles",
+    "Loosely connected tiles",
+    "Quarter tiles",
+    "1x1 round bricks with plates",
+    "Carrots",
+    "Minifig hands for thatch",
+    "Cheese slopes",
+    "Tiles and wedges at varied angles",
+    "1x1 cones tessellated in a pattern",
+    "Cones as a variation of the round-brick roof",
+    "Large plates in an A-frame studs-out or tubes-out; minifig hands in tubes for straw",
+    "Minifig hands as thatch at small scale"
+   ]
+  },
+  {
+   "id": "s034",
+   "url": "https://thebrickblogger.com/2017/01/lego-shingles-roofing-techniques/",
+   "title": "LEGO shingles & roofing techniques",
+   "methods": [
+    "1x1 cones tessellated in a pattern",
+    "Cones as a variation of the round-brick roof",
+    "Round bricks with a rod through hollow studs; flexible tube for a curved Asian roof",
+    "Garage-door panels draped from the peak",
+    "Plates studs-out or tubes-out with minifig hands for straw",
+    "Staggered curved slopes",
+    "Flipper shingles",
+    "Garage-door panels fixed at the peak and draped for rounded shapes",
+    "Large plates in an A-frame studs-out or tubes-out; minifig hands in tubes for straw",
+    "Minifig hands as thatch at small scale",
+    "Curved slopes staggered so the roof isn't too smooth"
+   ],
+   "set": "10232-1"
+  },
+  {
+   "id": "s035",
+   "url": "https://bricknerd.com/home/window-shopping-a-showcase-of-brick-built-lego-windows-7-17-25",
+   "title": "Window Shopping: A Showcase of Brick-Built LEGO Windows",
+   "methods": [
+    "Stained glass from stacked 1x1 transparent plates and bricks with curved jumper surround",
+    "Turntable base with colored clear plates for stained glass",
+    "Wands as window bars",
+    "Backlit transparent rods",
+    "Open hole as a window"
+   ]
+  },
+  {
+   "id": "s036",
+   "url": "https://thebrickblogger.com/2017/08/lego-building-technique-lego-brick-walls/",
+   "title": "LEGO building technique: LEGO brick walls",
+   "methods": [
+    "Cheese slopes in grooves of 1x2 panels on side-stud bricks",
+    "Back-to-back panels on a framework for a bricklaying pattern",
+    "Plates and jumpers same both sides",
+    "Jumpers with door rails",
+    "Stacked tiles held at the back",
+    "1x2 jumpers combined with 1x2 door rails for surface texture"
+   ]
+  },
+  {
+   "id": "s037",
+   "url": "https://bricknerd.com/home/15-ways-to-build-lego-walls-with-texture-4-16-24",
+   "title": "15 Ways To Build LEGO Walls With Texture",
+   "methods": [
+    "Cheese slopes in grooves of 1x2 panels on side-stud bricks",
+    "Back-to-back panels on a framework for a bricklaying pattern",
+    "Plates and jumpers same both sides",
+    "Jumpers with door rails",
+    "Stacked tiles held at the back",
+    "Lower walls: clip plates grip plate tubes, ingots and tiles in front",
+    "Upper walls: offset 1x2 tiles and sideways bricks",
+    "Clips holding tiles for cottage walls"
+   ]
+  },
+  {
+   "id": "s038",
+   "url": "https://bricknerd.com/home/tag/tile",
+   "title": "Technique Tuesday - Sloped Tile Flooring",
+   "methods": [
+    "Sloped floor on 1x2 hinged bricks; variant with headlight bricks and cheese slopes"
+   ]
+  },
+  {
+   "id": "s039",
+   "url": "https://bricknerd.com/home/squaring-the-circle-building-round-shapes-using-lego-9-29-21",
+   "title": "Squaring the Circle: Building Round Shapes Using LEGO",
+   "methods": [
+    "Curved slopes with SNOT for small cylinders",
+    "Bent straight walls of about 72 1x2 bricks per layer",
+    "1x2/1x3 bricks alternated with round 1x1 bricks, faced with headlight bricks and 1x4 tiles",
+    "Fourteen 1x4 hinge plates make a 28-sided ring",
+    "Stacked plate spheres",
+    "Six-panel sphere on a SNOT core",
+    "Straight walls bent into a circle; longer walls flex more",
+    "Headlight bricks studs-out with 1x4 tiles hide the round bricks",
+    "Alternate 1x2 bricks and 1x1 round bricks for curved tower walls",
+    "Curved slopes and SNOT make cylinders in two-stud increments, used for minarets"
+   ]
+  },
+  {
+   "id": "s040",
+   "url": "https://thebrickblogger.com/2015/01/lego-designer-tips-how-to-build-street-lamps",
+   "title": "LEGO designer tips: how to build street lamps",
+   "methods": [
+    "One-piece lamp post (2039 older, 11062 newer)",
+    "Brick-built designer lamps",
+    "Lance post with a robot arm holding the light"
+   ]
+  },
+  {
+   "id": "s041",
+   "url": "https://bricknerd.com/home/lego-snot-hinge-techniques-and-element-design-11-28-22",
+   "title": "LEGO SNOT: Hinge Techniques and Element Design",
+   "methods": [
+    "1x1 plate with light attachment holds transparent 1x1 plates as lamps"
+   ]
+  },
+  {
+   "id": "s042",
+   "url": "https://bricknerd.com/home/ballasting-track-the-x-factor-for-your-train-layout-6-11-21",
+   "title": "Ballasting Track: The \"X\" Factor for Your Train Layout",
+   "methods": [
+    "Level 1: one layer of plates in a contrasting color inside and a stud or two beyond the sleeper ends",
+    "Level 2: two plate layers with the outer layer tapered for a sloping shoulder",
+    "Level 3: tiles over the existing sleepers to change their look",
+    "Level 4: infill the sleepers with plates, then add new tile sleepers on top",
+    "Floating ballast held only at the track ends so ballasted sections are reusable",
+    "Ballasting a straight needs about 44 extra parts; curves need rotated pieces held by one stud",
+    "Tie colors by material: reddish brown wood, black or brown weathered, dark tan hardwood, medium nougat synthetic, light bluish gray concrete, dark brown steel",
+    "Blue culvert ties and yellow instrumented ties as one-off accents",
+    "Concrete-tie track: light bluish gray 1x4 and 1x1 tiles on dark bluish gray ballast",
+    "Lubricators, whistle posts and mileposts from small tiles",
+    "Random 1x1 square or round plates along the edge break up the line",
+    "Wedge plates at random intervals suggest uneven spill",
+    "1x1 dark bluish gray round plates scattered among the sleepers and on the shoulder",
+    "Dark tan border framing the track",
+    "Small irregular green patches for overgrown track",
+    "Black sleepers grading into reddish brown on abandoned track",
+    "1x1 plates with clips standing in for chairs where rails are lifted",
+    "Flat-slab and open-slab concrete track sections that mount on a frame",
+    "Concrete and ballasted track borders and centre panels",
+    "Modern track as prefabricated concrete slabs"
+   ]
+  },
+  {
+   "id": "s043",
+   "url": "https://l-gauge.org/downloads/Ref001BallastStraightPennLUGRevA.pdf",
+   "title": "L-Gauge Reference Instructions Sheet 001: Ballasted Straight Track (PennLUG variation)",
+   "methods": [
+    "Level 1: one layer of plates in a contrasting color inside and a stud or two beyond the sleeper ends",
+    "Level 2: two plate layers with the outer layer tapered for a sloping shoulder",
+    "Level 3: tiles over the existing sleepers to change their look",
+    "Level 4: infill the sleepers with plates, then add new tile sleepers on top",
+    "Floating ballast held only at the track ends so ballasted sections are reusable",
+    "Ballasting a straight needs about 44 extra parts; curves need rotated pieces held by one stud"
+   ]
+  },
+  {
+   "id": "s044",
+   "url": "https://brickmodelrailroader.com/index.php/2020/05/29/track-detailing-usa-part-2/",
+   "title": "Track Detailing – USA: Part 2",
+   "methods": [
+    "Tie colors by material: reddish brown wood, black or brown weathered, dark tan hardwood, medium nougat synthetic, light bluish gray concrete, dark brown steel",
+    "Blue culvert ties and yellow instrumented ties as one-off accents",
+    "Concrete-tie track: light bluish gray 1x4 and 1x1 tiles on dark bluish gray ballast",
+    "Lubricators, whistle posts and mileposts from small tiles",
+    "Whistle posts and mileposts from 1x1 letter and number tiles",
+    "Pole lines with string wires and colored plate insulators",
+    "Tell tales over the track",
+    "Switch stands with red and green targets",
+    "Piled new and old ties"
+   ]
+  },
+  {
+   "id": "s045",
+   "url": "https://l-gauge.org/downloads/Ref410ViaTrackBallastedTrackRevA.pdf",
+   "title": "L-Gauge Reference Instructions Sheet 410: ViaTrack Ballasted Concrete Tie Track Section",
+   "methods": [
+    "Tie colors by material: reddish brown wood, black or brown weathered, dark tan hardwood, medium nougat synthetic, light bluish gray concrete, dark brown steel",
+    "Blue culvert ties and yellow instrumented ties as one-off accents",
+    "Concrete-tie track: light bluish gray 1x4 and 1x1 tiles on dark bluish gray ballast",
+    "Lubricators, whistle posts and mileposts from small tiles"
+   ]
+  },
+  {
+   "id": "s046",
+   "url": "https://www.lego.com/en-us/service/building-instructions/7936",
+   "set": "7936-1",
+   "title": "Level Crossing",
+   "methods": [
+    "Long tiles between the rails and ramped panels on both sides form the road",
+    "Barrier arms on hinged posts built on small plates beside the track",
+    "Crossing sign post with St Andrew's cross and lights",
+    "Reviewers note the ramps and barrier arms come loose without a tie plate underneath"
+   ]
+  },
+  {
+   "id": "s047",
+   "url": "https://brickset.com/reviews/set-7936-1",
+   "set": "7936-1",
+   "title": "Level Crossing reviews",
+   "methods": [
+    "Long tiles between the rails and ramped panels on both sides form the road",
+    "Barrier arms on hinged posts built on small plates beside the track",
+    "Crossing sign post with St Andrew's cross and lights",
+    "Reviewers note the ramps and barrier arms come loose without a tie plate underneath"
+   ]
+  },
+  {
+   "id": "s048",
+   "url": "https://l-gauge.org/downloads/Ref203MILSLevelCrossingSingleRevA.pdf",
+   "title": "L-Gauge Reference Instructions Sheet 203: MILS Level Crossing Single Track",
+   "methods": [
+    "Single and double track crossings built into a raised modular base",
+    "Curved slopes give the road approach on each side; tiles between the rails",
+    "Ballasted straights, curves and switches in a shared style"
+   ]
+  },
+  {
+   "id": "s049",
+   "url": "https://l-gauge.org/wiki/index.php/Reference_Instructions",
+   "title": "L-Gauge Reference Instructions",
+   "methods": [
+    "Single and double track crossings built into a raised modular base",
+    "Curved slopes give the road approach on each side; tiles between the rails",
+    "Ballasted straights, curves and switches in a shared style",
+    "Walkway base 16x32 with two openings for inserts, and 16x16 with one",
+    "Flower bed, fountain, tree bed, plain and statue insert modules",
+    "Asphalt and blockwork road types with gutter and edge-line options",
+    "Solid, dashed and double yellow line modules that mount left, center or right",
+    "Parking lot and laneway entrance modules",
+    "Girder sides are long side-stud brick beams faced with panels and rib plates, clipped to a track frame, with a hazard-stripe tile",
+    "Open girder wall sections clip to the same frame",
+    "Poured-concrete pier from panels and curved panels with a sloped flared cap and plinth, carrying a separate track frame",
+    "Precast open-frame viaduct variant with removable side tiles for trackside accessories"
+   ]
+  },
+  {
+   "id": "s050",
+   "url": "https://l-gauge.org/downloads/Ref411ViaTrackFlatSlabTrackRevA.pdf",
+   "title": "L-Gauge Reference Instructions Sheet 411: ViaTrack Concrete Flat Slab Track Section",
+   "methods": [
+    "Flat-slab and open-slab concrete track sections that mount on a frame",
+    "Concrete and ballasted track borders and centre panels",
+    "Modern track as prefabricated concrete slabs"
+   ]
+  },
+  {
+   "id": "s051",
+   "url": "https://brickmodelrailroader.com/index.php/2020/08/07/track-detailing-for-light-rail/",
+   "title": "Track Detailing for Light Rail",
+   "methods": [
+    "End-of-track bumper: plates as rails between the ties, jumpers over the rails, grille pieces as rubber pads",
+    "Concrete ties in five fastener variants",
+    "Line-side signal on a light bluish gray brick base, with a second head below",
+    "Inner guard rail on tight curves, compatible with ballasting",
+    "Cargo train set includes a buffer stop for a dead-end siding and a lever-operated signal",
+    "Box-like signal on a brick base, with an optional second head",
+    "Flat-panel signal with three aspects and an identification tile",
+    "Most brick signals are static two-color searchlight, dwarf or cantilever heads",
+    "Inner third rail on tight curves, compatible with ballasting, for stability rather than power"
+   ]
+  },
+  {
+   "id": "s052",
+   "url": "https://brickset.com/article/37150/review-60198-cargo-train",
+   "set": "60198-1",
+   "title": "Review: 60198 Cargo Train",
+   "methods": [
+    "End-of-track bumper: plates as rails between the ties, jumpers over the rails, grille pieces as rubber pads",
+    "Concrete ties in five fastener variants",
+    "Line-side signal on a light bluish gray brick base, with a second head below",
+    "Inner guard rail on tight curves, compatible with ballasting",
+    "Cargo train set includes a buffer stop for a dead-end siding and a lever-operated signal"
+   ]
+  },
+  {
+   "id": "s053",
+   "url": "https://brickmodelrailroader.com/?p=148505",
+   "title": "Track Detailing – UK Outline: Part One",
+   "methods": [
+    "Concrete cable troughs along the lineside, sometimes buried",
+    "Lineside equipment cabinets",
+    "Track magnet ramps with a slope in front, usually with a small cabinet",
+    "Axle counter heads with a lineside box, kept half a plate above the rail",
+    "Train-protection loops in pairs at signals",
+    "Cable crossings as pipes between sleepers",
+    "Flat-panel signals with a small black tile as the identification plate",
+    "Box-like signal on a brick base, with an optional second head",
+    "Flat-panel signal with three aspects and an identification tile",
+    "Most brick signals are static two-color searchlight, dwarf or cantilever heads"
+   ]
+  },
+  {
+   "id": "s054",
+   "url": "https://railfanguides.us/lego/signals/index.htm",
+   "title": "Lego Style Signals and Bridges",
+   "methods": [
+    "Box-like signal on a brick base, with an optional second head",
+    "Flat-panel signal with three aspects and an identification tile",
+    "Most brick signals are static two-color searchlight, dwarf or cantilever heads"
+   ]
+  },
+  {
+   "id": "s055",
+   "url": "https://brickmodelrailroader.com/index.php/2020/05/21/track-detailing-usa-part-1/",
+   "title": "Track Detailing – USA: Part 1",
+   "methods": [
+    "Dragging-equipment and hot-box detectors from small slopes, with guard slopes",
+    "Hinged derailer on top of the rail",
+    "Switch machine on widened ballast, with a tile junction box",
+    "Switch heater hose on a 1x1 bracket",
+    "Old and new style relay cabinets with headlight-brick relays",
+    "Piles of new sleepers and of old sleepers with studs showing",
+    "Whistle posts and mileposts from 1x1 letter and number tiles",
+    "Pole lines with string wires and colored plate insulators",
+    "Tell tales over the track",
+    "Switch stands with red and green targets",
+    "Piled new and old ties"
+   ]
+  },
+  {
+   "id": "s056",
+   "url": "https://thebricksbox.blogspot.com/2025/12/beyond-fences-original-ideas-for.html",
+   "title": "Beyond the Fences: Original Ideas for Building Custom LEGO Barriers",
+   "methods": [
+    "Ladder piece used as a railing that follows angles",
+    "Long bone pieces as a spooky fence",
+    "1x2 round plates with open studs for a fence that curves",
+    "Hose bow railing held by side-stud bricks and clamps, like antique wrought iron",
+    "Garden bed border of taps, bushes and T-pieces",
+    "Rail fence of bars and bar-holder clips",
+    "Fence of 1x1 tiles with clip for an Oriental look",
+    "Ball-topped posts against a rear bar",
+    "Bar, round 1x1 plate and round clip plate fence",
+    "1x2 round plates with open studs build easily and allow smooth curves",
+    "A curved version of the same fence",
+    "Tile 1x1 with clip, mark facing out, for a sturdy Oriental fence",
+    "Horizontal bar behind a front row of tow-ball pieces that touch it at one point"
+   ]
+  },
+  {
+   "id": "s057",
+   "url": "https://www.newelementary.com/2016/10/the-new-black-jonas-kramm-fences.html",
+   "title": "The New Black: Fences",
+   "methods": [
+    "Skeleton legs with a bar make fence uprights on a stone wall",
+    "Helmet ornaments joined in pairs for scrolled bars",
+    "Lattice 3x6 as a plain modern fence",
+    "Gate from bar holders with clips and handles as hinges, with paint rollers for shape",
+    "Iron-style manor fence from common parts",
+    "Lattice 3x6 as the central element of a simple, understated fence"
+   ]
+  },
+  {
+   "id": "s058",
+   "url": "https://bricknerd.com/home/tag/fence",
+   "title": "Fence Designs",
+   "methods": [
+    "Skeleton legs with a bar make fence uprights on a stone wall",
+    "Helmet ornaments joined in pairs for scrolled bars",
+    "Lattice 3x6 as a plain modern fence",
+    "Gate from bar holders with clips and handles as hinges, with paint rollers for shape",
+    "Iron-style manor fence from common parts"
+   ]
+  },
+  {
+   "id": "s059",
+   "url": "https://www.newelementary.com/2018/01/32932-ninjago-fence-ideas.html",
+   "title": "Fence 1X4X2 Ideas: Furniture, Gates, Walls and Roofs",
+   "methods": [
+    "Ornamental furniture from the fence piece",
+    "Sideways fence as a simple gate with ingots for texture",
+    "Larger gate with a printed 2x2 plate as a lock",
+    "Fence pieces as walls and roofs",
+    "Fence mostly covered so only some squares show"
+   ]
+  },
+  {
+   "id": "s060",
+   "url": "https://brickarchitect.com/2024/review-10332-medieval-town-square-lego-icons/",
+   "set": "10332-1",
+   "title": "Review: #10332 Medieval Town Square (LEGO Icons)",
+   "methods": [
+    "Walkway of various 1x1 tiles in two grays for a stony pattern",
+    "Layered round tiles at a doorway for a cobbled effect",
+    "Simple rustic fencing with scattered rocks and foliage",
+    "Winding tapered tree trunk with a full crown",
+    "Winding, tapering trunk with dragon tail pieces as curved branches",
+    "Cherry tree from horn pieces, leaves and hanging cherries"
+   ]
+  },
+  {
+   "id": "s061",
+   "url": "https://brickarchitect.com/2024/review-21353-the-botanical-garden-lego-ideas/",
+   "set": "21353-1",
+   "title": "Review: #21353 The Botanical Garden (LEGO Ideas)",
+   "methods": [
+    "Hopscotch or pinwheel pattern of 2x2 and 1x1 tiles over raised round platforms",
+    "Exterior paths in light and dark gray tiles with round features",
+    "Tan and medium nougat tiles in a semi-random pattern",
+    "Ferns from curved blades with clips; flower beds with tulip and peony parts",
+    "Tan and medium nougat tiles in a semi-random pattern on room floors and paths",
+    "Ferns on the back wall from curved blades with clips",
+    "Flower from a six-point crown with bar and dangling blooms",
+    "Upside-down banana pieces as tapered leaves",
+    "Vine on a trellis"
+   ]
+  },
+  {
+   "id": "s062",
+   "url": "https://www.diy.org/challenges/make-some-cobblestone-with-lego%C2%AE",
+   "title": "Make some cobblestone with LEGO",
+   "methods": [
+    "Plates mark the edges and form a foundation; tiles and bricks laid in a staggered pattern; slopes and rounded pieces add bumps"
+   ]
+  },
+  {
+   "id": "s063",
+   "url": "https://l-gauge.org/downloads/Ref314MultiRoadLeftCombo32.pdf",
+   "title": "L-Gauge Reference Instructions Sheet 314: MILS MultiRoad Left Crosswalk 32",
+   "methods": [
+    "Lane module with a crosswalk built into the brick surface",
+    "Sideways-built straight roads with one-stud plates for lines",
+    "Curves from bricks, plates and slopes, rebuilt with inverted slopes for the other hand",
+    "Sewer drain built into a straight section"
+   ]
+  },
+  {
+   "id": "s064",
+   "url": "https://thebrickblogger.com/2018/04/build-curved-roads-with-lego-bricks/",
+   "title": "Building curved roads with LEGO bricks",
+   "methods": [
+    "Lane module with a crosswalk built into the brick surface",
+    "Sideways-built straight roads with one-stud plates for lines",
+    "Curves from bricks, plates and slopes, rebuilt with inverted slopes for the other hand",
+    "Sewer drain built into a straight section",
+    "Sewer drain with detailed brickwork in a straight section",
+    "Grille tile drain in a road plate side cutout",
+    "Asphalt and blockwork brick-built roads, each with gutter and edge-line variants"
+   ]
+  },
+  {
+   "id": "s065",
+   "url": "https://l-gauge.org/downloads/Ref308MultiRoadCobbleStone32RevA.pdf",
+   "title": "L-Gauge Reference Instructions Sheet 308: MILS MultiRoad Cobblestone Road 32",
+   "methods": [
+    "Cobblestone road on a 32x32 base from about 720 round 1x1 tiles, with tiled pavements"
+   ]
+  },
+  {
+   "id": "s066",
+   "url": "https://www.newelementary.com/2025/02/review-10362-french-cafe-from-lego.html",
+   "set": "10362-1",
+   "title": "Review: 10362 French Cafe from LEGO Icons",
+   "methods": [
+    "Cobblestone street from stacks of 1x2 arches laid sideways on plates and tiles, stud direction reversed per stack",
+    "Hollow studs support the sideways stacks; base recessed at corners"
+   ]
+  },
+  {
+   "id": "s067",
+   "url": "https://www.newelementary.com/2020/12/lego-city-review-mocs-60304-road-plates.html",
+   "set": "60304-1",
+   "title": "LEGO City review and MOCs: 60304 Road Plates",
+   "methods": [
+    "Cutouts take plates or tiles; printed lane tiles keep markings consistent",
+    "Yellow double slopes as speed bumps",
+    "Grille tile in a side cutout as a road drain",
+    "Median of gray plates topped with green plates for flowers",
+    "Extra plate each side of the divide for a wider boulevard",
+    "Curbs from 1x8 plates and slopes on a raised base, in sections for crossings",
+    "Six-stud bike lane in front of the curb",
+    "Sewer drain with detailed brickwork in a straight section",
+    "Grille tile drain in a road plate side cutout",
+    "Asphalt and blockwork brick-built roads, each with gutter and edge-line variants"
+   ]
+  },
+  {
+   "id": "s068",
+   "url": "https://www.lego.com/adults-welcome/article/making-curbs",
+   "title": "How to Make Curbs for Your Modular City",
+   "methods": [
+    "Cutouts take plates or tiles; printed lane tiles keep markings consistent",
+    "Yellow double slopes as speed bumps",
+    "Grille tile in a side cutout as a road drain",
+    "Median of gray plates topped with green plates for flowers",
+    "Extra plate each side of the divide for a wider boulevard",
+    "Curbs from 1x8 plates and slopes on a raised base, in sections for crossings",
+    "Six-stud bike lane in front of the curb"
+   ]
+  },
+  {
+   "id": "s069",
+   "url": "https://vlc.ca/2021/05/mils-part-3-brickcan-presentation",
+   "title": "MILS Part 3: Brickcan Presentation",
+   "methods": [
+    "Sewer drain with detailed brickwork in a straight section",
+    "Grille tile drain in a road plate side cutout",
+    "Asphalt and blockwork brick-built roads, each with gutter and edge-line variants",
+    "Asphalt and blockwork road types with gutter and edge-line options",
+    "Solid, dashed and double yellow line modules that mount left, center or right",
+    "Parking lot and laneway entrance modules"
+   ]
+  },
+  {
+   "id": "s070",
+   "url": "https://thebrickblogger.com/2011/11/lego-building-technique-lego-water",
+   "title": "LEGO Building Technique: LEGO Water",
+   "methods": [
+    "Sideways (SNOT) water with lighter colors near the shore",
+    "Translucent 1x1 studs spread over the surface to suggest a gently moving river",
+    "Trans-blue tiles over darker bricks for depth, with some pieces seated only partway for waves",
+    "Trans cheese slopes over tiles to show a current, with white or clear for froth",
+    "Trans-clear plates over a layer of blue bricks",
+    "Translucent cheese slopes over a tile layer form a current; white or clear ones look frothy",
+    "Pieces seated only partway into the tile layer give a wavy surface",
+    "A layer of trans-clear plates over a layer of blue bricks is called the most realistic option",
+    "Darker bricks under deeper areas and lighter pieces toward the shore",
+    "Bricks turned sideways for studless water, getting lighter closer to shore"
+   ]
+  },
+  {
+   "id": "s071",
+   "url": "https://bricknerd.com/home/lego-waterfall-techniques-dont-go-chasing-them-weve-done-that-for-you-8-9-22",
+   "title": "LEGO Waterfall Techniques: Don't Go Chasing Them, We've Done That for You",
+   "methods": [
+    "Curved slopes as a smooth falling sheet",
+    "Offset curved slopes with white and trans-clear round plates for foam, and wedge plates into the pool",
+    "Microscale falls from small special parts or rubber bands",
+    "Trans-clear plates facing outward, with trans cheese slopes and jewels as splashes; the curved-top panel 2572 as a shortcut",
+    "Stacked 1x2 trans-clear plates for churning, foamy water",
+    "Motorized conveyor-belt waterfalls"
+   ]
+  },
+  {
+   "id": "s072",
+   "url": "https://bricknerd.com/home/lego-rockwork-techniques-lets-get-rocking-1-26-23",
+   "title": "LEGO Rockwork Techniques: Let's Get Rocking!",
+   "methods": [
+    "Slopes of mixed size and direction, with no repeated pattern",
+    "Stacked plates for jagged rock without many slopes",
+    "Slopes blended with curved wedges for eroded rock",
+    "Sideways slopes and curved slopes in layers for striations",
+    "Rounded pieces with foliage over them",
+    "Color layering and color blocking",
+    "Loose, unconnected bricks as boulders",
+    "Mixed slopes, curved wedges, and inverted pieces for steep organic cliffs",
+    "A few large, odd-shaped pieces",
+    "Surfaces filled with everything from small tiles to large wedges",
+    "Boat studs, round tiles, and rod edges held by clips or a lattice",
+    "Slopes blended with curved wedges give smooth transitions; exposed studs add roughness",
+    "Plates stacked straight on each other for jagged rock",
+    "Stepped plate texturing for sloping dunes",
+    "SNOT rockwork for a cave mouth",
+    "Building in levels with common colors and color gradients",
+    "Boat studs, round tiles, and rod edges held by clips or a lattice for textured mountaintop rock",
+    "Loose, unconnected bricks as individual rocks or mounds, with layered color"
+   ]
+  },
+  {
+   "id": "s073",
+   "url": "https://www.lego.com/categories/adults-welcome/article/star-wars-terrain-building",
+   "title": "Terrain Building for LEGO Star Wars Dioramas",
+   "methods": [
+    "Plates stacked straight on each other for jagged rock",
+    "Stepped plate texturing for sloping dunes",
+    "SNOT rockwork for a cave mouth",
+    "Building in levels with common colors and color gradients"
+   ]
+  },
+  {
+   "id": "s074",
+   "url": "https://brickset.com/article/53949/micro-scale-landscaping",
+   "title": "Micro-Scale Landscaping",
+   "methods": [
+    "Mixed slopes with SNOT for varied angles",
+    "Plates with rock-claw details mounted sideways for a steep rocky slope",
+    "1x1 round plates dotted on slopes for texture",
+    "Wedge plates alternated in size and color for a jagged incline",
+    "Color pairs to suggest ice or desert",
+    "Foliage parts used as trees and bushes at microscale",
+    "1x1 round plates in dark bluish gray on dark tan slopes for rocky texture",
+    "Claw plates mounted sideways to mimic steep rocky ground",
+    "Grass from green plates and bricks at mixed heights, with regular patterns avoided",
+    "Texture comes from varying heights, angles and shapes, with no symmetry",
+    "1x1 round plates set among slopes break up the monotony and read as rock texture",
+    "Alternating wedge plate sizes gives tiered hills with a gradient that slopes can't match",
+    "Stacking wedges in a sharper arrangement gives jagged terrain",
+    "Color pairings for icy ground (blues and grays) and desert ground (reddish brown and dark tan)",
+    "An irregular base of asymmetric wedge plates suits dunes and rocky ground"
+   ]
+  },
+  {
+   "id": "s075",
+   "url": "https://fullplatebuilds.com/2019/01/19/slope-tree-tutorial-part-i-trunk/",
+   "title": "Slope Tree Tutorial, Part I: Trunk",
+   "methods": [
+    "Hose core through four-side-stud bricks rotated 45 degrees for eight stud directions",
+    "Plate padding plus tile and slope bark",
+    "Uneven protrusions and sideways pieces for an organic outline, with slopes forming roots",
+    "Dark brown with black inside for depth"
+   ]
+  },
+  {
+   "id": "s076",
+   "url": "https://thebrickblogger.com/2016/09/how-to-build-lego-trees-more-techniques",
+   "title": "How to Build LEGO Trees: More Techniques",
+   "methods": [
+    "Six-stem flower holder in the trunk carrying a plate-built round canopy",
+    "Trunk of many droid arms and axes with leaf elements, for focal trees",
+    "Upside-down stacked flower stalks used as pines"
+   ]
+  },
+  {
+   "id": "s077",
+   "url": "https://blog.firestartoys.com/lego-tips-bricks-part-2-tree-handbook-review/",
+   "title": "LEGO Tips & Bricks, Part 2: Tree Techniques Handbook Review",
+   "methods": [
+    "Classic trees with slope trunks and leaf parts",
+    "Birch trunks from white stud shooters",
+    "Pines from slopes, clips, or woven leaves; white for snow",
+    "Palms in the classic style, with dinosaur tails as fronds",
+    "Trunks from slopes, Technic, or flex tube",
+    "Leaf elements woven into branches and held by friction, sturdy enough to hold upside down",
+    "White in place of green for snow-covered trees"
+   ]
+  },
+  {
+   "id": "s078",
+   "url": "https://bricknerd.com/home/technique-tuesday-weaved-branches-12-2018",
+   "title": "Technique Tuesday - Weaved Branches",
+   "methods": [
+    "Leaf elements woven into branches and held by friction, sturdy enough to hold upside down",
+    "White in place of green for snow-covered trees"
+   ]
+  },
+  {
+   "id": "s079",
+   "url": "https://bricknerd.com/home/the-lego-tree-battle-pack-8-20-25",
+   "set": "10373",
+   "title": "The LEGO Tree Battle Pack",
+   "methods": [
+    "Mini bonsai trees rebased on round plates, quarter-circle plates, or angled plates for minifigure scale",
+    "Wisteria rebuilt upright on a macaroni piece, with pine foliage",
+    "Ginkgo in fall colors with a telescope extension and a two-stud base",
+    "Hibiscus support, triple connectors, and macaroni as trunk and branch parts"
+   ]
+  },
+  {
+   "id": "s080",
+   "url": "https://www.toypro.com/us/news/811/build-a-lego-tree",
+   "title": "Build a LEGO Tree",
+   "methods": [
+    "Trunk on a round base plate",
+    "Hinged branches angled after building",
+    "Sparse winter pines from toothed plates",
+    "Leaf color sets the season"
+   ]
+  },
+  {
+   "id": "s081",
+   "url": "https://bricknerd.com/home/lush-landscaping-a-builders-guide-to-lego-foliage-3-20-25",
+   "title": "Lush Landscaping: A Builder's Part Guide to LEGO Foliage",
+   "methods": [
+    "Leafy branches (2423, 2417) angled as ground cover, shrubs, and vines",
+    "Stacked, offset 1x1 large-leaf plants (6255)",
+    "Fern plates (2682, 5151) for ground cover, and upside down for evergreens",
+    "Sea grass (30093) as a bendy mount for dense clusters",
+    "Wolverine claws, swords, and prickly bushes as grass",
+    "Fur collars and afro hair as shrubs",
+    "Upside-down mops for curvy ground foliage",
+    "Large leafy branch used along railings so plants cascade down a model",
+    "Claw pieces in clip plates or rod holes for fine grass",
+    "Swords for spiky grass shoots",
+    "Palm leaves massed on sea grass",
+    "Fur collars stacked on round plates with orientation varied, topped with bubble hair",
+    "Leaf pieces angled on the ground, with their bar holes filled with other plants",
+    "1x1 round plates with 3 leaves used everywhere on the ground and among rocks",
+    "Ferns spread as ground foliage; an upturned mop part reads as curly ground growth",
+    "Dark brown minifigure hands read as dried leaves",
+    "A set covers its whole forest-floor base with a layer of bright green plant pieces over dark green, with a stump and fern fronds"
+   ]
+  },
+  {
+   "id": "s082",
+   "url": "https://www.brothers-brick.com/2020/10/25/small-autumn-garden-or-maybe-not-so-small-at-all/",
+   "title": "Small autumn garden, or maybe not so small at all",
+   "methods": [
+    "Lavender 3-leaf studs as red cabbage or red lettuce",
+    "Green leaf studs with a white swirl as cauliflower",
+    "White egg element as white eggplant",
+    "Minifigure hair pieces as lettuce or cabbage"
+   ]
+  },
+  {
+   "id": "s083",
+   "url": "https://thebrickblogger.com/2013/08/building-with-lego-beautiful-landscaping/",
+   "title": "Building with LEGO: beautiful landscaping",
+   "methods": [
+    "Grass from green plates and bricks at mixed heights, with regular patterns avoided",
+    "Texture comes from varying heights, angles and shapes, with no symmetry",
+    "1x1 round plates set among slopes break up the monotony and read as rock texture",
+    "Snow on flat ground is best made from white bricks laid sideways, which also lets footprints be built in",
+    "Beaches suit sideways (SNOT) building and deserts suit plates; mix heights and blend tan with dark tan",
+    "A SNOT base can be rectangular bricks, or slopes and inverted slopes for smoother angles",
+    "Match the baseplate color to the scene, or overhang plates 1-2 studs to hide a mismatched edge",
+    "Sand from plates in several heights, blending tan and dark tan, with leaves, sticks or hands for detail",
+    "A tan area on a green baseplate shows a green edge, so pick a matching or neutral base"
+   ]
+  },
+  {
+   "id": "s084",
+   "url": "https://thebrickblogger.com/2013/07/building-with-lego-bases-borders/",
+   "title": "Building with LEGO: Bases & Borders",
+   "methods": [
+    "Snow on flat ground is best made from white bricks laid sideways, which also lets footprints be built in",
+    "Beaches suit sideways (SNOT) building and deserts suit plates; mix heights and blend tan with dark tan",
+    "A SNOT base can be rectangular bricks, or slopes and inverted slopes for smoother angles",
+    "Match the baseplate color to the scene, or overhang plates 1-2 studs to hide a mismatched edge",
+    "Sand from plates in several heights, blending tan and dark tan, with leaves, sticks or hands for detail",
+    "A tan area on a green baseplate shows a green edge, so pick a matching or neutral base",
+    "Alternating wedge plate sizes gives tiered hills with a gradient that slopes can't match",
+    "Stacking wedges in a sharper arrangement gives jagged terrain",
+    "Color pairings for icy ground (blues and grays) and desert ground (reddish brown and dark tan)",
+    "An irregular base of asymmetric wedge plates suits dunes and rocky ground"
+   ]
+  },
+  {
+   "id": "s085",
+   "url": "https://www.newelementary.com/2026/06/review-11505-woodland-mushrooms-from.html",
+   "set": "11505-1",
+   "title": "Review: 11505 Woodland Mushrooms from LEGO Botanicals",
+   "methods": [
+    "Leaf pieces angled on the ground, with their bar holes filled with other plants",
+    "1x1 round plates with 3 leaves used everywhere on the ground and among rocks",
+    "Ferns spread as ground foliage; an upturned mop part reads as curly ground growth",
+    "Dark brown minifigure hands read as dried leaves",
+    "A set covers its whole forest-floor base with a layer of bright green plant pieces over dark green, with a stump and fern fronds"
+   ]
+  },
+  {
+   "id": "s086",
+   "url": "https://www.lego.com/en-us/service/building-instructions/40312",
+   "set": "40312-1",
+   "title": "Streetlamps",
+   "methods": [
+    "One-piece 2x2x7 lamp post topped with a 4-side-stud 1x1 brick, lantern and dish shade, with street signs on the side studs",
+    "Short lamps: bar, trans-yellow round brick and dish on a small base",
+    "The lamp post part exists with 6-groove (older) and 4-groove (newer) bases",
+    "A lance plus a robot arm makes an alternative post that holds the light",
+    "Thin wires and LEDs can light a lamp",
+    "Mailbox: red box on a round plate base with a curved roof and a hinged front door",
+    "Newspaper stand: blue and white plates with a hinged printed front, mounted on a gray base",
+    "Bench: tan plate across two reddish brown supports"
+   ]
+  },
+  {
+   "id": "s087",
+   "url": "https://thebrickblogger.com/2015/01/lego-designer-tips-how-to-build-street-lamps/",
+   "title": "LEGO designer tips: how to build street-lamps",
+   "methods": [
+    "One-piece 2x2x7 lamp post topped with a 4-side-stud 1x1 brick, lantern and dish shade, with street signs on the side studs",
+    "Short lamps: bar, trans-yellow round brick and dish on a small base",
+    "The lamp post part exists with 6-groove (older) and 4-groove (newer) bases",
+    "A lance plus a robot arm makes an alternative post that holds the light",
+    "Thin wires and LEDs can light a lamp"
+   ]
+  },
+  {
+   "id": "s088",
+   "url": "https://www.lego.com/en-au/service/building-instructions/40311",
+   "set": "40311-1",
+   "title": "Traffic Lights",
+   "methods": [
+    "Signal head is three stacked 1x1 side-stud bricks with red, yellow and green round plates, on a gray pole on a small base, with a clipped-on button",
+    "The same set builds a lidded bin and a wheelbarrow"
+   ]
+  },
+  {
+   "id": "s089",
+   "url": "https://www.lego.com/en-us/service/building-instructions/60154",
+   "set": "60154-1",
+   "title": "Bus Station",
+   "methods": [
+    "Shelter walls are tall red bricks paired with trans-clear tall bricks with poster stickers, capped by 1x4 bricks",
+    "Low yellow plate bench, small bin with a tile lid, bike rack, and a route-map tile",
+    "Newsstand built as a minimal kiosk on a 4x12 plate"
+   ]
+  },
+  {
+   "id": "s090",
+   "url": "https://brickset.com/article/28074/review-60154-bus-station",
+   "set": "60154-1",
+   "title": "LEGO City 60154 Bus Station review",
+   "methods": [
+    "Shelter walls are tall red bricks paired with trans-clear tall bricks with poster stickers, capped by 1x4 bricks",
+    "Low yellow plate bench, small bin with a tile lid, bike rack, and a route-map tile",
+    "Newsstand built as a minimal kiosk on a 4x12 plate"
+   ]
+  },
+  {
+   "id": "s091",
+   "url": "https://www.lego.com/en-gb/adults-welcome/article/street-furniture",
+   "title": "Street furniture (LEGO adults welcome)",
+   "methods": [
+    "Bollards sit on 2x2 jumper plates: short ones from studs and candle pieces, sturdy ones from Technic tubes, tall cordon ones from red and white candles",
+    "Raised flower beds with a sidewalk-style border, and railings that run straight or turn 90 degrees"
+   ]
+  },
+  {
+   "id": "s092",
+   "url": "https://bricknerd.com/home/a-brick-built-lego-bridge-bonanza-9-16-21",
+   "title": "A Brick-Built LEGO Bridge Bonanza",
+   "methods": [
+    "Stacked plates bent into a curve, with fence railings joined by round 1x1 plates",
+    "1x2 plates left partly overhanging form a rounded shape under or over the deck between pillars",
+    "Alternating 1x2 bricks and round 1x1 bricks give a curved wall deck",
+    "The hollow underside of large arches takes plates or side-stud bricks for a simple span",
+    "1x4 hinge plates or flex tube give a bend in a small space",
+    "1x2 clip plates attached to two strings and tied together with 1x4 tiles",
+    "String railing with the walkway hung beneath it",
+    "Two strings held together by plates, tiles and bars",
+    "Technic log bridge threaded on string"
+   ]
+  },
+  {
+   "id": "s093",
+   "url": "https://brickset.com/article/29573/review-70608-master-falls",
+   "set": "70608-1",
+   "title": "LEGO The LEGO Ninjago Movie 70608 Master Falls review",
+   "methods": [
+    "Deck of eleven track links clipped to rocks at each end so it hangs",
+    "String handrails to end columns, decorative clips spaced along the span, Technic pins for minifigure footing"
+   ]
+  },
+  {
+   "id": "s094",
+   "url": "https://brickset.com/article/21253/review-76057-spider-man-web-warriors-ultimate-bridge-battle",
+   "set": "76057-1",
+   "title": "LEGO Marvel Super Heroes 76057 Ultimate Bridge Battle review",
+   "methods": [
+    "Pillars from large wall panels, a brick tower, jointed suspension cables, a roadway of mixed tiles, and sign posts on click hinges"
+   ]
+  },
+  {
+   "id": "s095",
+   "url": "https://brickset.com/article/134171/review-910059-privateer-frigate-fortuna",
+   "set": "910059-1",
+   "title": "LEGO BrickLink 910059 Privateer Frigate Fortuna review",
+   "methods": [
+    "Hull is clad sideways and its deck line rises half a plate every six studs fore and aft of a low waist, by switching between SNOT bricks and 2x6x2/3 side-stud plates",
+    "Lower hull is a rigid chassis of two rows of Technic bricks separated by plates",
+    "Gunports are filled by wall elements held in by the cannons",
+    "Stern with camber, gallery windows and scrollwork held by skeleton arms; hawse pipes at the bow",
+    "Technic bricks with plates sagged 46 mm; locked with 3L liftarms 28 mm; brackets plus full-length plates 19 mm",
+    "Hull foundation of two rows of Technic brick beams separated by plates"
+   ]
+  },
+  {
+   "id": "s096",
+   "url": "https://brickset.com/article/30039/review-70618-destiny-s-bounty",
+   "set": "70618-1",
+   "title": "LEGO The LEGO Ninjago Movie 70618 Destiny's Bounty review",
+   "methods": [
+    "Hull base built from Technic bricks connected with pins rather than large hull parts",
+    "Exposed studs read as rivets along the hull",
+    "Bulwarks attach by ball joints at the ends with hinged panels in the middle so they follow the deck curve",
+    "Cylindrical fenders hang from the sides with gold rings",
+    "Bulwarks attached by ball joints at each end, hinged center panels"
+   ]
+  },
+  {
+   "id": "s097",
+   "url": "https://www.newelementary.com/2020/03/lego-ideas-review-21322-pirates-barracuda.html",
+   "set": "21322-1",
+   "title": "LEGO Ideas set review: 21322 Pirates of Barracuda Bay",
+   "methods": [
+    "Rear hull walls are angled on each side and attached upside down so inverted bow bricks form the curve",
+    "Front section uses Mixel joints so it angles in two directions",
+    "Mast is many 2x2 round bricks threaded on a 32L axle",
+    "3D angles from two angles plus a building-direction change, ball joints for rotation; half-stud offsets of Mixel and hinge plates",
+    "Bow section on Mixel joints angles in two directions",
+    "Mast from many 2x2 round bricks threaded on a 32L axle"
+   ]
+  },
+  {
+   "id": "s098",
+   "url": "https://brickset.com/article/33986/review-21313-ship-in-a-bottle",
+   "set": "21313-1",
+   "title": "LEGO Ideas 21313 Ship in a Bottle review",
+   "methods": [
+    "Hull core of bricks with side studs plus internal plates",
+    "Curved slopes form the hull flanks, topped by 1x3 panels",
+    "Center built studs-up with rows of brackets holding the corners sideways",
+    "Taffrail from reddish brown and gold 1x1 curved plates with shafts"
+   ]
+  },
+  {
+   "id": "s099",
+   "url": "https://www.newelementary.com/2025/08/10365-captain-jack-sparrows-pirate-ship.html",
+   "set": "10365-1",
+   "title": "Review: 10365 Captain Jack Sparrow's Pirate Ship from LEGO Icons",
+   "methods": [
+    "Bow angled with two reflected triangles in two planes so there is no visible seam",
+    "Upward-tilted hull section from reflected triangles; 4x4 sloped corner bridges wedges and molded hull",
+    "Removable lower hull via stud reversal at the waterline",
+    "Bow shaped from ball joints plus hinged plates, with curved slopes on outside brackets for a smooth transition",
+    "Sliding platform carries cannons in and out with a gear",
+    "Rudder linked to ship's wheel through gears"
+   ]
+  },
+  {
+   "id": "s100",
+   "url": "https://www.newelementary.com/2024/11/review-21350-jaws-from-lego-ideas.html",
+   "set": "21350-1",
+   "title": "Review: 21350 Jaws from LEGO Ideas",
+   "methods": [
+    "Bow angled with two reflected triangles in two planes so there is no visible seam",
+    "Upward-tilted hull section from reflected triangles; 4x4 sloped corner bridges wedges and molded hull",
+    "Removable lower hull via stud reversal at the waterline",
+    "Bow shaped from ball joints plus hinged plates, with curved slopes on outside brackets for a smooth transition"
+   ]
+  },
+  {
+   "id": "s101",
+   "url": "https://www.newelementary.com/2024/11/set-review-10335-endurance-from-lego.html",
+   "set": "10335-1",
+   "title": "Set review: 10335 The Endurance from LEGO Icons",
+   "methods": [
+    "Construction starts from a one-wide keel with panels on each side",
+    "Sections joined by Technic axles through 2x3 plates with hole, bridged by 1x8 tiles and 1x12 plates",
+    "Masonry profile bricks used backward as deck planking",
+    "Axles inserted vertically through 2x3 plates with hole lock sections; 1x12 plates bridge seams",
+    "Stern attached with four Technic axles"
+   ]
+  },
+  {
+   "id": "s102",
+   "url": "https://www.newelementary.com/2025/10/review-21363-goonies-from-lego-ideas.html",
+   "set": "21363-1",
+   "title": "Review: 21363 The Goonies from LEGO Ideas",
+   "methods": [
+    "Hull sections attached via bars and clips to give the upper section its slope",
+    "Stern uses bars with ring into side-stud and headlight bricks",
+    "Angled hull side sections clipped onto the main assembly",
+    "Dragon at the prow, carving at the stern, shields on the sides",
+    "Figurehead from a long wavy hair piece"
+   ]
+  },
+  {
+   "id": "s103",
+   "url": "https://brickset.com/article/65065/constructing-the-titanic",
+   "set": "10294-1",
+   "title": "Constructing the Titanic",
+   "methods": [
+    "Hull sections attached via bars and clips to give the upper section its slope",
+    "Stern uses bars with ring into side-stud and headlight bricks",
+    "Angled hull side sections clipped onto the main assembly"
+   ]
+  },
+  {
+   "id": "s104",
+   "url": "https://brickset.com/article/74832/review-31132-viking-ship-and-the-midgard-serpent",
+   "set": "31132-1",
+   "title": "LEGO Creator 31132 Viking Ship and the Midgard Serpent review",
+   "methods": [
+    "Bow and stern of the keel built with SNOT so no studs show",
+    "Hull tapers through layering of tiles and plates",
+    "Shields attach to the hull sides and can be removed",
+    "Dragon at the prow, carving at the stern, shields on the sides",
+    "Figurehead from a long wavy hair piece"
+   ]
+  },
+  {
+   "id": "s105",
+   "url": "https://brickset.com/article/129977/review-40955-maersk-dual-fuel-container-vessel",
+   "set": "40955-1",
+   "title": "LEGO Miscellaneous 40955 Maersk Dual-Fuel Container Vessel review",
+   "methods": [
+    "Underside in dark red for antifouling paint, topsides in company blue",
+    "Curved bow section held by two clips; stern section studs-down and fixed by four Technic axles",
+    "Round 2x2 boat studs under the hull",
+    "River steamboat lower hull formed from inverted curved slopes 42023/13547 and inverted wedges 41764/41765",
+    "Ladder slides out of hull and hinges down on a ball joint",
+    "Axles inserted vertically through 2x3 plates with hole lock sections; 1x12 plates bridge seams",
+    "Stern attached with four Technic axles"
+   ]
+  },
+  {
+   "id": "s106",
+   "url": "https://www.newelementary.com/2025/04/review-21356-river-steamboat-from-lego.html",
+   "set": "21356-1",
+   "title": "Review: 21356 River Steamboat from LEGO Ideas",
+   "methods": [
+    "Underside in dark red for antifouling paint, topsides in company blue",
+    "Curved bow section held by two clips; stern section studs-down and fixed by four Technic axles",
+    "Round 2x2 boat studs under the hull",
+    "River steamboat lower hull formed from inverted curved slopes 42023/13547 and inverted wedges 41764/41765",
+    "Large red paddle wheel connected to a wheel underneath so rolling turns it",
+    "Boarding ramps raised by winch with rope and turntables",
+    "Rudder steered through axles from the wheelhouse",
+    "Ramps lowered and raised together by a winch with rope and guide wheels",
+    "Motor housing side weathered with white, tan and light gray tiles"
+   ]
+  },
+  {
+   "id": "s107",
+   "url": "https://brickset.com/article/42218/review-10265-ford-mustang",
+   "set": "10265-1",
+   "title": "LEGO Creator Expert 10265 Ford Mustang review",
+   "methods": [
+    "Flared arches built from 2x4x2 side bows, sideways at the rear",
+    "Spoked hubs let steering knuckles sit inside the wheels",
+    "Worm gear and 8-tooth gear raise or lower the rear axle to set the rake",
+    "Bumper in three sections held by wedge plates",
+    "Wedge slopes frame the headlights",
+    "Bonnet hinges at the windscreen base; removable scoop on two studs",
+    "Doors built around brackets with 2x8 curved slopes; half bows let them close flush",
+    "Racing stripes printed on curved slopes",
+    "Vertical tail lights alternating light gray and trans-red 1x2 plates",
+    "Exhausts pinned on and swappable",
+    "Roof held by clips at each corner, removable; rear window lines up with wedge slopes for a fastback",
+    "Removable hardtop replicated",
+    "Frame mostly Technic bricks; steering via gear and linkages; rear rake adjusted by worm gear",
+    "Technic bricks run through the chassis tied into floor and body"
+   ]
+  },
+  {
+   "id": "s108",
+   "url": "https://www.newelementary.com/2022/07/lego-icons-review-10290-pickup-truck.html",
+   "set": "10290-1",
+   "title": "LEGO Icons review: 10290 Pickup Truck",
+   "methods": [
+    "Rounded fenders mostly built from curved bricks and corner curved bricks",
+    "Rear mudguards attached to four inverted-slope brackets under the load area",
+    "Grille from claw elements, headlights from silver shields",
+    "Pickup grille from animal claws, headlights from flat silver shields",
+    "Luxury car grille from stacked grappler hook accessories; chrome headlight pieces"
+   ]
+  },
+  {
+   "id": "s109",
+   "url": "https://www.newelementary.com/2025/11/review77237-dodge-challenger-srt.html",
+   "set": "77237-1",
+   "title": "Review: 77237 Dodge Challenger SRT Hellcat Sports Car from LEGO Speed Champions",
+   "methods": [
+    "Mirrored sub-assembly of opposed 1x1 panels covers the wheel arch studs and positions the C-pillar slopes",
+    "Headlights from transparent horizontal clips",
+    "Headlights from a 1x3 rounded plate with trans-clear half-circle tiles",
+    "McLaren headlights from axe head with bar",
+    "Tail lights made by partly covering trans-red grille tiles with 1x2 panels",
+    "Seats and rear window clip onto bars embedded in the body; dashboard and column fixed the same way"
+   ]
+  },
+  {
+   "id": "s110",
+   "url": "https://www.newelementary.com/2023/02/lego-speed-champions-review-76916.html",
+   "set": "76916-1",
+   "title": "LEGO Speed Champions review: 76916 Porsche 963",
+   "methods": [
+    "Redesigned 2x4x2 wheel arch lets builders tile above the wheel well",
+    "5- and 9-spoke wheel covers used as hub caps",
+    "City mudguard 98282 is compact but leaves corner gaps; Speed Champions mudguard 35789 has rounded corners and low profile",
+    "Headlights from transparent horizontal clips",
+    "Headlights from a 1x3 rounded plate with trans-clear half-circle tiles",
+    "McLaren headlights from axe head with bar",
+    "Black fin from a buried tail shuttle part; rear bumpers from two grilles attached upside down at angles",
+    "Large fin from a stepped-fin tail piece; spoiler with half-plate step",
+    "Heavily reclined seat from thin sideways panels; windscreen and bonnet flip open",
+    "Narrow cabin with teardrop windscreen"
+   ]
+  },
+  {
+   "id": "s111",
+   "url": "https://www.newelementary.com/2025/08/review-77241-2-fast-2-furious-honda.html",
+   "set": "77241-1",
+   "title": "Review: 77241 2 Fast 2 Furious Honda S2000 from LEGO Speed Champions",
+   "methods": [
+    "Redesigned 2x4x2 wheel arch lets builders tile above the wheel well",
+    "5- and 9-spoke wheel covers used as hub caps",
+    "City mudguard 98282 is compact but leaves corner gaps; Speed Champions mudguard 35789 has rounded corners and low profile",
+    "Nose angle set with round plate with bar, robot arms, and round plates with underside bars angling curved slopes",
+    "Headlights held at angles by robot arms on bars deep in the build",
+    "Rear jumps from 8 to 7 wide via plate with bars and rounded plates",
+    "Roll cage fitted over the cabin",
+    "Roll bar assembly supported by modified plates and clips; windscreen curve matched by curved slopes",
+    "Microphone as gear stick, game controllers as seats, pen as fire extinguisher, monitor tile"
+   ]
+  },
+  {
+   "id": "s112",
+   "url": "https://bricknerd.com/home/six-wide-how-to-fit-a-minifig-in-a-custom-car-10-24-24",
+   "title": "Six-Wide: How to Fit a Minifig in a Custom Car",
+   "methods": [
+    "Redesigned 2x4x2 wheel arch lets builders tile above the wheel well",
+    "5- and 9-spoke wheel covers used as hub caps",
+    "City mudguard 98282 is compact but leaves corner gaps; Speed Champions mudguard 35789 has rounded corners and low profile",
+    "Rocker of cheese slopes over a line of rail plates for a metal trim look",
+    "Default rocker of sideways cheese slopes on brackets",
+    "Clips and rods with low-attachment bar-handle plates let sloped trim sit flush and add a secondary color stripe",
+    "Recessed-center vehicle base seats the driver low and adds strength",
+    "Panel chassis from brackets, a 1x2x3 panel and a 2L liftarm",
+    "Shorter base from two 1x2x1 panels, weaker"
+   ]
+  },
+  {
+   "id": "s113",
+   "url": "https://www.newelementary.com/2022/02/lego-speed-champions-2022-interview.html",
+   "title": "LEGO Speed Champions 2022: designer interview (New Elementary)",
+   "methods": [
+    "Rear wheel arch built upside down around an inverted 1x2 arch and plugged into the side",
+    "Black fin from a buried tail shuttle part; rear bumpers from two grilles attached upside down at angles",
+    "Large fin from a stepped-fin tail piece; spoiler with half-plate step",
+    "Wheel bearing rotated 90 degrees used instead of the special chassis"
+   ]
+  },
+  {
+   "id": "s114",
+   "url": "https://www.newelementary.com/2019/01/review-all-lego-speed-champions-sets-2019.html",
+   "title": "2019 LEGO Speed Champions Part 1: the sets",
+   "methods": [
+    "Mini Cooper S Rally body five studs wide built from SNOT brackets and headlight bricks; black cleavers form front mudguards; tires held on roof rack with rubber bands",
+    "Headlights from transparent horizontal clips",
+    "Headlights from a 1x3 rounded plate with trans-clear half-circle tiles",
+    "McLaren headlights from axe head with bar",
+    "Camaro nose from bow elements on SNOT bricks, macaroni tiles blend the front into the body",
+    "Grille perimeter formed by brackets on the Charger",
+    "Hood vent from an embedded spoiler with handle",
+    "Rear panel and slopes sit on a hinge brick resting on a tile with handle so the rear window fits",
+    "Roll cage fitted over the cabin",
+    "Roll bar assembly supported by modified plates and clips; windscreen curve matched by curved slopes",
+    "Windscreen 4x4x1 inserted upside down to form cockpit door glass"
+   ]
+  },
+  {
+   "id": "s115",
+   "url": "https://www.newelementary.com/2024/08/review-76923-lamborghini-lambo-v12.html",
+   "set": "76923-1",
+   "title": "Review: 76923 Lamborghini Lambo V12 Vision GT Super Car from LEGO Speed Champions",
+   "methods": [
+    "Mudguards carry a stripe print suggesting thin fenders; pearl gold rims",
+    "Thin 1x4 panels on their sides with brackets form a low slim chassis and seat",
+    "Heavily reclined seat from thin sideways panels; windscreen and bonnet flip open",
+    "Narrow cabin with teardrop windscreen"
+   ]
+  },
+  {
+   "id": "s116",
+   "url": "https://www.newelementary.com/2026/09/review-77263-bmw-m3-e30-from-lego-speed.html",
+   "set": "77263-1",
+   "title": "Review: 77263 BMW M3 (E30) from LEGO Speed Champions",
+   "methods": [
+    "Kidney grille formed by a pair of forks framed by a sideways 1x2 panel",
+    "Bonnet taper from brackets angled slightly",
+    "Build starts from a 6x8 trap door frame plate with basic bricks on top"
+   ]
+  },
+  {
+   "id": "s117",
+   "url": "https://bricknerd.com/home/hitting-the-white-curved-slopes-how-to-create-a-luxury-car-2-4-2021",
+   "title": "Hitting the White Curved Slopes: How to Create a Luxury LEGO Car",
+   "methods": [
+    "Pickup grille from animal claws, headlights from flat silver shields",
+    "Luxury car grille from stacked grappler hook accessories; chrome headlight pieces"
+   ]
+  },
+  {
+   "id": "s118",
+   "url": "https://www.newelementary.com/2014/07/LEGO-10242-Mini-Cooper.html",
+   "set": "10242-1",
+   "title": "The Earth Green machine (review of 10242 Mini Cooper)",
+   "methods": [
+    "Bumpers built from silver 1x3 beams with pin connectors and baby bows",
+    "Windscreen tilted back with hinge bricks",
+    "Hinge tops under the roof; recessed studs let the front row of plates be offset for finer curvature",
+    "Seats tilt forward, attached with jumper offset for a central handbrake",
+    "Gearstick ball connector between clips of a 2x3 tile with two clips"
+   ]
+  },
+  {
+   "id": "s119",
+   "url": "https://brickset.com/article/98024/review-10321-corvette",
+   "set": "10321-1",
+   "title": "LEGO Icons 10321 Corvette review",
+   "methods": [
+    "Sausage pieces around front openings, banana pieces for bumpers, saucer element headlights",
+    "White panel inset half a stud with corner tiles as an air deflector",
+    "Boot lid flush with bodywork, opened by pushing a Technic half-beam up from underneath",
+    "Roof held by clips at each corner, removable; rear window lines up with wedge slopes for a fastback",
+    "Removable hardtop replicated"
+   ]
+  },
+  {
+   "id": "s120",
+   "url": "https://brickset.com/article/60257/review-10279-volkswagen-t2-camper-van",
+   "set": "10279-1",
+   "title": "LEGO Icons 10279 Volkswagen T2 Camper Van review",
+   "methods": [
+    "Passenger-side sliding door guided by grooves inside, pushed out by a button",
+    "Front doors secured by Technic 3L beams inside the body, no exposed hinges",
+    "Body in white and medium azure with tiles, slopes and curved slopes covering bodywork; blockier color bands",
+    "Two linked Technic sections form the extendable roof; fabric revealed when raised; recessed roof panel",
+    "Kitchen and seats built sideways from bricks with side studs",
+    "Curtains held by round tiles with shafts and inverted tiles",
+    "Frame mostly Technic bricks; steering via gear and linkages; rear rake adjusted by worm gear",
+    "Technic bricks run through the chassis tied into floor and body"
+   ]
+  },
+  {
+   "id": "s121",
+   "url": "https://www.newelementary.com/2025/03/review-sets-42652-42662-42663-from-lego.html",
+   "set": "42663-1",
+   "title": "Review: sets 42652, 42662 & 42663 from LEGO Friends",
+   "methods": [
+    "Whole camper roof opens like a lid; beds mounted upside down on the ceiling"
+   ]
+  },
+  {
+   "id": "s122",
+   "url": "https://www.newelementary.com/2021/11/paulville-mocs-general-foods-cheerios-cars.html",
+   "title": "Forbidden Elementary: Car Sandwiches",
+   "methods": [
+    "Cars built from three sandwiched layers: wheelbase, middle body, upper body; layers interchange"
+   ]
+  },
+  {
+   "id": "s123",
+   "url": "https://www.newelementary.com/2025/05/lego-pythagorean-triangles-escaping-grid.html",
+   "title": "LEGO Pythagorean triangles: Escaping the grid",
+   "methods": [
+    "Hinge plates join a 1x5 diagonal to 1x3 and 1x4 legs of a 3-4-5 triangle; stud-to-stud joins need one extra module",
+    "Boutique Hotel walls use six 3-4-5 triangles with long plates bracing the hypotenuses",
+    "Rectangle trick: jumper and 1x3 rectangle under the diagonal let a stud meet an antistud so hinge plates are no longer needed",
+    "Extending diagonals by copying the rectangle trick at the ends",
+    "Sugar grid of 1x1 round studs at corner positions supports a 2x6 plate",
+    "Round plates under the 6th and 11th studs of a 16-long plate for a 9-12-15 triangle",
+    "Slope 53 with studded face; SNOT bricks and a rotated plate lock it to the wall"
+   ]
+  },
+  {
+   "id": "s124",
+   "url": "https://bricknerd.com/home/hidden-math-the-numbers-that-make-lego-work-6-10-22",
+   "title": "Hidden Math: The Numbers That Make LEGO Work",
+   "methods": [
+    "Hinge plates join a 1x5 diagonal to 1x3 and 1x4 legs of a 3-4-5 triangle; stud-to-stud joins need one extra module",
+    "Boutique Hotel walls use six 3-4-5 triangles with long plates bracing the hypotenuses",
+    "Mirror-image triangles with swapped legs joined at the hypotenuse; reinforce with rounded plates",
+    "Two mirrored 6x3 wedge plates give a 36.8 degree floor joined by hinge plates",
+    "Reflected triangles with non-integer hypotenuses joined by hinge plates and Mixel joints",
+    "Footbridge set at an angle on 4x4 turntables forming a 6-8-10 triangle",
+    "Gas station island: one side pivots on a 2x2 tile with hole over a round plate, the other rests on a turntable",
+    "Eiffel Tower elevators at 45 degrees on a turntable wedged by two quarter-round tiles",
+    "Near-triple 12-12-17: 2x16 plate at 45 degrees fixed with 1x2 rounded plates",
+    "Awning on an angled wall carried by finger hinges and Technic axle posts"
+   ]
+  },
+  {
+   "id": "s125",
+   "url": "https://thebrickblogger.com/2021/09/creating-angled-designs-with-lego-bricks",
+   "title": "Creating Angled Designs with LEGO Bricks",
+   "methods": [
+    "Sugar grid of 1x1 round studs at corner positions supports a 2x6 plate",
+    "Round plates under the 6th and 11th studs of a 16-long plate for a 9-12-15 triangle",
+    "Mirror-image triangles with swapped legs joined at the hypotenuse; reinforce with rounded plates",
+    "Two mirrored 6x3 wedge plates give a 36.8 degree floor joined by hinge plates",
+    "Reflected triangles with non-integer hypotenuses joined by hinge plates and Mixel joints"
+   ]
+  },
+  {
+   "id": "s126",
+   "url": "https://bricknerd.com/home/structural-shiptember-perfecting-polygons-for-frame-and-glory-8-28-25",
+   "title": "Structural SHIPtember: Perfecting LEGO Polygons for Frame and Glory",
+   "methods": [
+    "Mirror-image triangles with swapped legs joined at the hypotenuse; reinforce with rounded plates",
+    "Two mirrored 6x3 wedge plates give a 36.8 degree floor joined by hinge plates",
+    "Reflected triangles with non-integer hypotenuses joined by hinge plates and Mixel joints",
+    "18-sided Technic frame with liftarms at 20 degrees",
+    "Hexagons via approximations of root 3; octagons via click hinges or built-in 45 degree parts; pentagons via special center parts",
+    "3D angles from two angles plus a building-direction change, ball joints for rotation; half-stud offsets of Mixel and hinge plates",
+    "Bow section on Mixel joints angles in two directions",
+    "Sideways box frame with wide plates; stiffness grows with height",
+    "Locking loops surround structures with plates on all sides",
+    "Avoid Technic as backbone because pin play accumulates"
+   ]
+  },
+  {
+   "id": "s127",
+   "url": "https://www.newelementary.com/2022/11/lego-icons-review-10307-eiffel-tower.html",
+   "set": "10307-1",
+   "title": "LEGO Icons review: 10307 Eiffel Tower",
+   "methods": [
+    "Footbridge set at an angle on 4x4 turntables forming a 6-8-10 triangle",
+    "Gas station island: one side pivots on a 2x2 tile with hole over a round plate, the other rests on a turntable",
+    "Eiffel Tower elevators at 45 degrees on a turntable wedged by two quarter-round tiles",
+    "Corner beams of stacked plates with 1x1 clip plates holding truss beams",
+    "Rigid hoses push arches for a better connection"
+   ]
+  },
+  {
+   "id": "s128",
+   "url": "https://www.newelementary.com/2025/07/clip-based-lego-pythagorean-triangles.html",
+   "title": "Clip-based LEGO Pythagorean triangles: Escaping the grid",
+   "methods": [
+    "Upright 3-4-5 with clip plates whose half-module offsets cancel",
+    "Plate-scale triangle closed with a 1x1 plate with handles on two ends",
+    "Pick triples with hypotenuse a multiple of 5 half-plates for whole-module diagonals"
+   ]
+  },
+  {
+   "id": "s129",
+   "url": "https://bricknerd.com/home/inside-the-the-ark-adding-movement-and-stability-to-a-lego-spaceship-8-6-21",
+   "title": "Inside the The Ark: Adding Movement and Stability to a LEGO Spaceship",
+   "methods": [
+    "Nose and bottom sections from hinge plates forming 6 and 23 sides",
+    "Reactor's 21 hinge-plate sides stay loose until a ring of 1x3 plates makes them rigid",
+    "18-sided Technic frame with liftarms at 20 degrees",
+    "Hexagons via approximations of root 3; octagons via click hinges or built-in 45 degree parts; pentagons via special center parts",
+    "Technic liftarms sandwiching bricks so connections resist coming apart",
+    "Hidden steel core through a fin"
+   ]
+  },
+  {
+   "id": "s130",
+   "url": "https://bricknerd.com/home/everything-you-want-to-know-about-lego-mosaics-11-12-24",
+   "title": "Everything You Want to Know About LEGO Mosaics",
+   "methods": [
+    "Dithering groups pieces of available colors in patterns to emulate missing colors",
+    "Five strips with increasing black ratio read as progressive grays",
+    "Halftoning by varying density of colored pieces"
+   ]
+  },
+  {
+   "id": "s131",
+   "url": "https://bricknerd.com/home/brick-built-patina-6-18-2024",
+   "title": "Brick-Built Patina: My Experience Distressing LEGO Vehicles",
+   "methods": [
+    "Rust in dark orange plus reddish brown, dark brown and medium brown",
+    "Some panels in brown to stand out as separate metal",
+    "Concentrate rust on door, roof, front, near rear wheels; avoid too random or too blocky",
+    "Olive and sand green with light gray mixed in; olive bridges browns and sand green",
+    "Mix several shades of a base color for depth and wear",
+    "Warm tan mixed with tan for variation"
+   ]
+  },
+  {
+   "id": "s132",
+   "url": "https://www.brothers-brick.com/2026/08/05/turning-a-fist-full-of-bricks-into-an-old-west-layout-guest-feature/",
+   "title": "Turning a fist full of bricks into an Old West layout [Guest Feature]",
+   "methods": [
+    "Olive and sand green with light gray mixed in; olive bridges browns and sand green",
+    "Mix several shades of a base color for depth and wear",
+    "Warm tan mixed with tan for variation",
+    "Strata built with SNOT and curved slopes; headlight bricks give a half-plate offset",
+    "Layered strata color map keeps colors consistent",
+    "Mostly tiled ground with a few studs poking up"
+   ]
+  },
+  {
+   "id": "s133",
+   "url": "https://bricknerd.com/home/the-conversation-piece-9-the-elements-of-lego-style-9-8-25",
+   "title": "The Conversation Piece #9: The Elements of LEGO Style",
+   "methods": [
+    "Offset plates and tiles from the wall for a heavily weathered look",
+    "Rounded tiles and masonry bricks for rough stonework",
+    "Gradients use a wide range of colors in graduated steps; contrasted with color blocking",
+    "Layered earthy tones blended with complementary hues",
+    "Light and dark gray side by side for shading"
+   ]
+  },
+  {
+   "id": "s134",
+   "url": "https://bricknerd.com/home/castles-and-color-using-color-in-fantasy-and-castle-builds-7-23-24",
+   "title": "Castles and Color: Using Color In Fantasy and Castle LEGO Builds",
+   "methods": [
+    "Gradients use a wide range of colors in graduated steps; contrasted with color blocking",
+    "Layered earthy tones blended with complementary hues",
+    "Light and dark gray side by side for shading"
+   ]
+  },
+  {
+   "id": "s135",
+   "url": "https://bricknerd.com/home/prepping-for-shiptember-design-stability-and-parts-7-10-24",
+   "title": "Prepping for SHIPtember: Design, Stability and Parts",
+   "methods": [
+    "Technic bricks with plates sagged 46 mm; locked with 3L liftarms 28 mm; brackets plus full-length plates 19 mm",
+    "Hull foundation of two rows of Technic brick beams separated by plates"
+   ]
+  },
+  {
+   "id": "s136",
+   "url": "https://bricknerd.com/home/beam-me-up-flexing-with-lego-beams-2-19-25",
+   "title": "Beam Me Up! Flexing With LEGO Technic Beams",
+   "methods": [
+    "Five-plate sandwich beam performed well; place material in outer flanges; avoid seams in the load path"
+   ]
+  }
+ ]
+}

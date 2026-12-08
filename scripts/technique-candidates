@@ -16,6 +16,11 @@
 // files (D-54). Pass - for the mine dir; each card shows the set feature the sketch copies the look of (`feature`) and
 // how many sets since 2015 use its key parts (`sets`, from the parts data pack's part_use, written into the batch file).
 //
+// Session E10's batches (batch-20 on, H-29) aren't mined either: pass - for the mine dir. They come from the sources in
+// docs/techniques/sources.json (D-54), and the page groups them by job so the approaches to a job sit side by side, each
+// with its sketch, its job, family, scale, and style, the sources it cites, and how many sets since 2015 use its key
+// parts (the parts data pack's count, as emmet search reports it).
+//
 // The pictures are of Emmet's own sketches, never of official models (D-48, ADR 0003). Needs a debug build and the
 // app for render mode (cargo build -p emmet-cli; just build-app).
 
@@ -33,12 +38,13 @@ if (!batch || !mine || !data || !/^[a-z0-9-]+$/.test(batch)) {
 const DIR = join(ROOT, "docs/techniques/candidates");
 const candidates = JSON.parse(readFileSync(join(DIR, `${batch}.json`), "utf8"));
 const expert = batch.startsWith("expert-");
-if (expert !== (mine === "-")) {
-  console.error("technique-candidates: an expert-N batch takes - for the mine dir, and only it does");
+const e10 = /^batch-\d+$/.test(batch) && Number(batch.slice(6)) >= 20;
+if ((expert || e10) !== (mine === "-")) {
+  console.error("technique-candidates: an expert-N batch or batch-20 on takes - for the mine dir, and only they do");
   process.exit(2);
 }
-const matches = expert ? {} : JSON.parse(readFileSync(join(mine, "matches.json"), "utf8"));
-const { models, sets: setCount } = expert
+const matches = expert || e10 ? {} : JSON.parse(readFileSync(join(mine, "matches.json"), "utf8"));
+const { models, sets: setCount } = expert || e10
   ? { models: [], sets: 0 }
   : JSON.parse(readFileSync(join(mine, "motifs.json"), "utf8"));
 const byFile = new Map(models.map((m) => [m.file, m]));
@@ -94,11 +100,36 @@ try {
   rmSync(work, { recursive: true, force: true });
 }
 
+// E10: each key part's name and how many sets since 2015 use it, and the sources by id.
+const recent = new Map();
+const sources = e10
+  ? new Map(JSON.parse(readFileSync(join(ROOT, "docs/techniques/sources.json"), "utf8")).sources.map((x) => [x.id, x]))
+  : new Map();
+if (e10) {
+  for (const id of new Set(candidates.flatMap((c) => c.signature))) {
+    const found = JSON.parse(run("--json", "search", id).toString()).data;
+    const hit = (found.results ?? found.parts ?? []).find((p) => p.id === id);
+    if (!hit) {
+      console.error(`technique-candidates: key part ${id} isn't in the library`);
+      process.exit(1);
+    }
+    recent.set(id, hit);
+  }
+  for (const c of candidates) {
+    for (const id of c.sources) {
+      if (!sources.has(id)) {
+        console.error(`technique-candidates: ${c.name} cites ${id}, which docs/techniques/sources.json doesn't have`);
+        process.exit(1);
+      }
+    }
+  }
+}
+
 // Batches 1 to 5 were session 3C's (H-22); later ones are 3D's, from all of Barry's instruction books (H-26).
 const later = Number(batch.replace(/\D/g, "")) >= 6;
-const [session, step] = expert ? ["E4", "H-31"] : later ? ["3D", "H-26"] : ["3C", "H-22"];
+const [session, step] = e10 ? ["E10", "H-29"] : expert ? ["E4", "H-31"] : later ? ["3D", "H-26"] : ["3C", "H-22"];
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
-const card = (c, i) => (expert ? expertCard(c, i) : minedCard(c, i));
+const card = (c, i) => (e10 ? e10Card(c, i) : expert ? expertCard(c, i) : minedCard(c, i));
 const pick = (c, i) => `<div class="pick" role="radiogroup" aria-label="Decision for ${esc(c.name)}">
       <label><input type="radio" name="d${i + 1}" value="accept" checked> Accept</label>
       <label><input type="radio" name="d${i + 1}" value="reject"> Reject</label>
@@ -128,6 +159,50 @@ const expertCard = (c, i) => {
     ${pick(c, i)}
   </div>
 </section>`;
+};
+const e10Card = (c, i) => {
+  const parts = c.signature
+    .map((id) => {
+      const p = recent.get(id);
+      return `<code>${esc(id)}</code> ${esc(p.name)}: ${p.recent_sets ?? 0} sets since 2015`;
+    })
+    .join("<br>");
+  const cited = c.sources
+    .map((id) => {
+      const x = sources.get(id);
+      const what = x.set ? `set ${esc(x.set)}: ${esc(x.title)}` : esc(x.title);
+      return x.url ? `<a href="${esc(x.url)}">${what}</a> (${id})` : `${what} (${id})`;
+    })
+    .join("<br>");
+  return `<section class="card" data-n="${i + 1}">
+  <div class="shot">${shotOf(c)}</div>
+  <div class="body">
+    <h3><span class="n">${i + 1}</span> <code>${esc(c.name)}</code></h3>
+    <p>${esc(c.title)}</p>
+    <p class="why">${esc(c.why)}</p>
+    ${c.note ? `<p class="note"><b>Note:</b> ${esc(c.note)}</p>` : ""}
+    <dl>
+      <dt>Family</dt><dd>${esc(c.family)} · ${esc(c.scale.join(", "))} scale · ${esc(c.style.join(", "))}</dd>
+      <dt>Parameters</dt><dd>${c.params.map((p) => `<code>${esc(p)}</code>`).join(", ")}</dd>
+      <dt>Key parts</dt><dd>${parts}</dd>
+      <dt>Sources</dt><dd>${cited}</dd>
+      <dt>Sketch</dt><dd><a href="${batch}/${c.name}.py"><code>${batch}/${c.name}.py</code></a></dd>
+    </dl>
+    ${pick(c, i)}
+  </div>
+</section>`;
+};
+// E10's cards under a heading per job, so a job's approaches sit side by side (the order of the batch file).
+const cards = () => {
+  if (!e10) return candidates.map(card).join("\n");
+  let job = null;
+  return candidates
+    .map((c, i) => {
+      const head = c.job !== job ? `<h2 class="job">${esc(c.job)}</h2>\n` : "";
+      job = c.job;
+      return head + card(c, i);
+    })
+    .join("\n");
 };
 const minedCard = (c, i) => {
   const m = matches[c.name];
@@ -190,7 +265,8 @@ const html = `<!doctype html>
   header p { color: var(--muted); max-width: 760px; }
   .card { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
   .shot { background: var(--soft); border-radius: 8px; min-height: 320px; display: grid; place-items: center; }
-  h2 { font-size: 17px; margin: 0 0 6px; } .n { color: var(--muted); font-weight: 400; }
+  h2, h3 { font-size: 17px; margin: 0 0 6px; } .n { color: var(--muted); font-weight: 400; }
+  h2.job { font-size: 20px; margin: 28px 0 0; text-transform: capitalize; }
   .why { color: var(--muted); } .note { border-left: 3px solid var(--line); padding-left: 10px; } dl { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; margin: 10px 0; }
   dt { color: var(--muted); } dd { margin: 0; } .pick { display: flex; gap: 16px; align-items: center; }
   .pick input[type=text] { flex: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
@@ -201,7 +277,13 @@ const html = `<!doctype html>
 <body>
 <header>
   <h1>Technique candidates: ${esc(batch)}</h1>
-  ${expert ? `<p>${candidates.length} candidates for Emmet's shaping library (session E4, H-31): the features that make a
+  ${e10 ? `<p>${candidates.length} candidates for Emmet's technique library (session E10, H-29), grouped by job so the
+  approaches to a job sit side by side. Each is a way builders explain online or LEGO's instructions show, read for
+  the method only (D-54): the sources are cited by page or set, and nothing is copied from them. Each picture is a
+  render of my sketch in Emmet's DSL, which validates with no findings on the full library; the set counts are sets
+  since 2015 that use the key part, from the parts data pack. Every candidate starts as Accept: switch the ones you
+  don't want, add a note if it helps (what to change, what looks wrong), then copy your answers and paste them to
+  Claude. Accepted ones become techniques with tests; rejected ones are dropped.</p>` : expert ? `<p>${candidates.length} candidates for Emmet's shaping library (session E4, H-31): the features that make a
   current City or Creator set look like one. Each picture is a render of my sketch in Emmet's DSL, which validates with
   no findings on the full library, beside the set feature it copies the look of. The methods are from general building
   knowledge, your set photos, and the web research; nothing is taken from a model's file (D-48, D-54). The set counts
@@ -214,7 +296,7 @@ const html = `<!doctype html>
   the books' pages (D-48). Every candidate starts as Accept: switch the ones you don't want,
   add a note if it helps, then copy your answers and paste them to Claude.</p>`}
 </header>
-${candidates.map(card).join("\n")}
+${cards()}
 <footer><button type="button" id="copy">Copy my answers</button><span id="done" aria-live="polite"></span></footer>
 <script>
   document.getElementById("copy").addEventListener("click", async () => {

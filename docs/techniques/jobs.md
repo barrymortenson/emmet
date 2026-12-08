@@ -1,0 +1,41 @@
+# Jobs and their approaches
+
+The 25 jobs that come up most, each with the techniques that do it (E10). Each technique's `JOB` says which job it
+does; `technique` with a job returns them side by side. A job needs at least 3 approaches that look different;
+`techniques::every_job_has_three_approaches` checks the counts below against the library.
+
+| Job | What it covers | Approaches | Families | Techniques |
+|---|---|---|---|---|
+| wall | a building's walls and their texture | 27 | arches, bonded bricks, brick texture, curved slopes, frames and glass, game blocks, plates, slopes and wedges, studs out, tiles | `buttress`, `clapboard_siding`, `color_block_facade`, `curtain_wall_glazing`, `curved_wall_end`, `exposed_stud_stonework`, `flying_buttress_arch`, `half_timber_band`, `irregular_stone_wall`, `lit_window_panel`, `masonry_wall`, `mossy_stone_block`, `plank_and_stone_wall`, `plaster_with_exposed_stones`, `recessed_glow_panel`, `ribbed_side_panel`, `rounded_building_corner`, `snot_panel`, `speckled_block_wall`, `thick_wall`, `tile_brick_texture`, `timber_frame_panels`, `two_story_color_split`, `two_tone_masonry`, `wainscot_split_wall`, `wall_top_tie`, `white_ashlar_wall` |
+| roof | pitched, flat, and curved roofs | 16 | game blocks, half-stud offsets, hinges, slopes and wedges, tiles | `cross_gable`, `flat_jumper_roof`, `gable_roof`, `half_roof_hinge`, `hinge_roof`, `hip_roof`, `lift_off_roof_seat`, `mansard_module`, `overlap_tile_roof`, `plate_shingle_roof`, `ribbed_hip_roof`, `steep_nave_roof`, `stepped_plank_roof`, `studs_up_snow_roof`, `tile_stripe_shingles`, `tiled_roof_panel` |
+| window | windows and shopfronts | 16 | arches, bonded bricks, curved slopes, frames and glass, hinges, round parts, slopes and wedges, studs out | `arrow_slit`, `bay_window`, `lancet_window`, `lattice_shopfront`, `modern_shop_window`, `rose_window_ring`, `round_corner_bay`, `round_window`, `round_window_frame`, `shop_window`, `shuttered_window`, `slope_hood_small_window`, `twin_arched_window`, `window_band`, `window_frame`, `window_surround_frame` |
+| door | doors, doorways, and gates in walls | 12 | arches, bars and clips, frames and glass, round parts, slopes and wedges, tiles | `arched_entrance`, `brick_built_arch`, `chamfered_door_portal`, `door_frame`, `doorstep_and_mat`, `glass_double_doors`, `grand_portico_entrance`, `interior_arch_doorway`, `panel_garage_door`, `plank_door`, `portcullis`, `revolving_door` |
+| floor | floors and decks | 11 | bonded bricks, hinges, plates, tiles | `floor_rug`, `hangar_chevron_floor`, `hatch_on_hinge`, `jettied_floor`, `lava_inset`, `lift_off_floor`, `loft_half_floor`, `plank_deck`, `plank_floor`, `tiled_floor`, `triangle_tile_floor` |
+| stairs | steps and stairs | 1 | bonded bricks | `stairs` |
+| column | columns, posts, and colonnades | 9 | arches, game blocks, micro parts, round parts, studs out | `block_column`, `bolted_pillar`, `double_arch_colonnade`, `fluted_snot_column`, `paired_colonnade`, `porch_posts`, `rounded_column`, `slender_column_capital`, `turned_post_porch` |
+| tower | towers, turrets, and spires | 16 | bars and clips, brick texture, curved slopes, frames and glass, micro parts, round parts, slopes and wedges, studs out | `banded_round_turret`, `bar_spire`, `bartizan`, `belfry_louvers`, `floor_band_bricks`, `lattice_tower`, `micro_tower`, `pinnacle_stack`, `pyramid_spire_tower`, `round_bastion`, `round_tower`, `stepped_tower_setbacks`, `tapered_tower_cap`, `tower_crown`, `tower_setback_plinth`, `tower_side_fins` |
+| chimney | chimneys | 3 | brick texture, studs out | `banded_chimney`, `chimney_stack`, `sideways_chimney_column` |
+| awning | awnings, canopies, and porch roofs | 7 | bars and clips, curved slopes, hinges, plates, slopes and wedges | `canopy`, `door_hood`, `entrance_canopy`, `lean_to_awning`, `scalloped_awning`, `striped_awning`, `wing_plate_porch_roof` |
+| facade trim | cornices, bands, sills, quoins, and pilasters | 19 | bars and clips, brick texture, curved slopes, plates, round parts, slopes and wedges, studs out, tiles | `balustrade_parapet`, `dentil_band`, `dome_window_hood`, `downpipe`, `eyebrow_arch_hood`, `inverted_cornice`, `panel_pilaster`, `pointed_buttress_strip`, `quoin_corner`, `rough_stone_ledge`, `rusticated_stone_pilaster`, `snot_masonry_quoins`, `storefront_pilasters`, `string_course`, `wall_banner`, `wall_top_cornice`, `wall_vent`, `window_hood`, `window_sill` |
+| sign | signs and lettering | 5 | bars and clips, bonded bricks, studs out | `blade_sign`, `brick_letters`, `signboard_beam`, `start_gantry`, `studs_out_shop_sign` |
+| lamp | street lamps, wall lamps, and torches | 7 | bars and clips, game blocks, round parts | `floor_lamp_and_candle`, `lamp_post`, `modern_street_lamp`, `stick_torch`, `stone_lantern`, `torch_sconce`, `wall_lamp_bracket` |
+| fence | fences, railings, and gates | 3 | frames and glass, game blocks, hinges | `block_fence_post`, `fence`, `garden_gate` |
+| road | roads, curbs, and sidewalks | 6 | curved slopes, micro parts, round parts, tiles | `baseplate_road`, `curb_rumble_strip`, `curved_curb_corner`, `micro_traffic`, `sidewalk`, `tiled_sidewalk_curb` |
+| path | paths and paving | 4 | round parts, tiles | `curved_garden_path`, `dirt_path`, `flagstone_paving`, `stepping_stones` |
+| track | train track and its dressing (ballast, sleepers, crossings, platforms) | 4 | tiles, vehicle parts | `platform_edge`, `track_curve`, `track_straight_run`, `track_switch` |
+| ground | terrain, grass, and hills | 11 | game blocks, micro parts, plant parts, plates, round parts | `bermed_wall_reveal`, `contour_terraces`, `crop_field`, `grass_block`, `grass_edge`, `hillside`, `lawn_with_plant_sockets`, `mowed_pitch`, `organic_ground_outline`, `snow_drift_edge`, `stepped_block_terrain` |
+| tree | trees | 9 | game blocks, half-stud offsets, micro parts, plant parts, round parts, slopes and wedges | `block_tree`, `blossom_tree`, `cypress`, `gnarled_tree`, `layered_conifer`, `micro_tree_cluster`, `palm_tree`, `pine_tree`, `tree` |
+| plant | bushes, flowers, hedges, and crops | 10 | bars and clips, game blocks, plant parts, round parts, studs out | `bamboo_grove`, `bush`, `cactus_column`, `clipped_hedge`, `flower_bed`, `hanging_planter`, `potted_plant`, `reed_stalks`, `window_box`, `window_flower_box` |
+| rock | rocks, cliffs, and caves | 8 | arches, bonded bricks, slopes and wedges | `cave_mouth`, `cliff_wall`, `garden_boulder`, `rock_facet`, `rock_mosaic_panel`, `rock_outcrop`, `rock_spire`, `snow_cap` |
+| water | ponds, rivers, the sea, and falls | 10 | game blocks, micro parts, plant parts, round parts, studs out, tiles | `block_water_and_falls`, `fountain_court`, `lily_and_reeds`, `pond`, `river`, `sunken_pond_bank`, `surf_line`, `tiled_pond_water`, `water_tile_field`, `waterfall` |
+| hull | boat and ship hulls | 5 | Technic, bonded bricks, hinges, plates, round parts | `angled_hull_panel`, `porthole_band`, `portholes`, `ship_hull`, `stepped_curve_hull` |
+| vehicle front | a vehicle's hood, grille, lights, and bumper | 19 | curved slopes, hinges, slopes and wedges, studs out, tiles, vehicle parts | `bumper_subassembly`, `curved_hood`, `curved_slope_hood`, `curved_wedge_nose`, `fender_crown`, `front_bumper`, `front_grille`, `front_hinged_hood`, `grille_light_cluster`, `headlights`, `inverted_curve_chin`, `mudguard_wedge_nose`, `quarter_tile_headlights`, `ring_light_grille`, `rounded_car_end`, `side_stud_lights`, `tapered_hood_wedges`, `tilting_hood`, `vintage_radiator` |
+| wheel | wheels, arches, and fenders | 6 | arches, curved slopes, slopes and wedges, vehicle parts | `brick_built_fender`, `car_wheels`, `inverted_arch_wheel_well`, `large_display_wheel`, `mudguard_wheel_arch`, `offroad_fender_flare` |
+
+## Fewer than three
+
+Jobs with fewer than 3 approaches: stairs (1).
+
+## The other jobs
+
+Jobs outside the 25, with their counts: balcony (1), base (10), bike (9), bridge (5), cab (10), castle top (4), character (2), chassis (10), creature (10), furniture (19), game object (7), greeble (9), mechanism (11), micro building (4), roof detail (9), shape (9), ship fitting (7), spacecraft (10), street prop (8), vehicle detail (4), vehicle rear (6), vehicle roof (6), vehicle side (9), whole vehicle (4).
