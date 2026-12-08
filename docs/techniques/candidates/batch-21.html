@@ -1,0 +1,388 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technique candidates: batch-21</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d1d1f; --muted: #5f5f66; --line: #e4e4ea; --soft: #f6f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17181c; --fg: #ececf1; --muted: #a2a4ad; --line: #30323a; --soft: #202228; } }
+  body { margin: 0 auto; max-width: 1040px; padding: 24px; font: 15px/1.5 -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  header p { color: var(--muted); max-width: 760px; }
+  .card { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .shot { background: var(--soft); border-radius: 8px; min-height: 320px; display: grid; place-items: center; }
+  h2, h3 { font-size: 17px; margin: 0 0 6px; } .n { color: var(--muted); font-weight: 400; }
+  h2.job { font-size: 20px; margin: 28px 0 0; text-transform: capitalize; }
+  .why { color: var(--muted); } .note { border-left: 3px solid var(--line); padding-left: 10px; } dl { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; margin: 10px 0; }
+  dt { color: var(--muted); } dd { margin: 0; } .pick { display: flex; gap: 16px; align-items: center; }
+  .pick input[type=text] { flex: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 0; display: flex; gap: 12px; align-items: center; }
+  button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Technique candidates: batch-21</h1>
+  <p>16 candidates for Emmet's technique library (session E10, H-29), grouped by job so the
+  approaches to a job sit side by side. Each is a way builders explain online or LEGO's instructions show, read for
+  the method only (D-54): the sources are cited by page or set, and nothing is copied from them. Each picture is a
+  render of my sketch in Emmet's DSL, which validates with no findings on the full library; the set counts are sets
+  since 2015 that use the key part, from the parts data pack. Every candidate starts as Accept: switch the ones you
+  don't want, add a note if it helps (what to change, what looks wrong), then copy your answers and paste them to
+  Claude. Accepted ones become techniques with tests; rejected ones are dropped.</p>
+</header>
+<h2 class="job">door</h2>
+<section class="card" data-n="1">
+  <div class="shot"><img src="batch-21/angled_corner_door.png" alt="A sketch of angled_corner_door" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">1</span> <code>angled_corner_door</code></h3>
+    <p>A door set at 45 degrees across a building's cut-off corner, over a tiled landing.</p>
+    <p class="why">The only door in the library set at an angle: it turns on one stud at its foot and is caught by one at its head, so it faces the street corner instead of standing in a straight wall.</p>
+    <p class="note"><b>Note:</b> Corner &quot;left&quot; and &quot;right&quot; both validate clean. The &quot;smooth&quot; door isn't made in the default Dark Red, so it needs another door_color. The keep-clear spaces start 2 plates above the landing, because the turned frame's sill counts as filling its whole box. The 6x6 ceiling plate is what holds the door at the top.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>side</code>, <code>corner</code>, <code>door</code>, <code>landing</code>, <code>color</code>, <code>frame_color</code>, <code>door_color</code>, <code>landing_color</code>, <code>landing_alt</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>60596</code> Door 1 x 4 x 6 Frame: 648 sets since 2015<br><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015<br><code>3710</code> Plate 1 x 4: 4078 sets since 2015<br><code>3958</code> Plate 6 x 6: 1148 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickarchitect.com/2019/review-10255-lego-assembly-square/">set 10255-1: Review: #10255 Assembly Square</a> (s009)<br><a href="https://brickset.com/article/86696/review-10312-jazz-club">set 10312-1: Review: 10312 Jazz Club</a> (s019)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/angled_corner_door.py"><code>batch-21/angled_corner_door.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for angled_corner_door">
+      <label><input type="radio" name="d1" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d1" value="reject"> Reject</label>
+      <input type="text" name="note1" placeholder="Note (optional)" aria-label="Note for angled_corner_door">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="2">
+  <div class="shot"><img src="batch-21/sliding_glass_door.png" alt="A sketch of sliding_glass_door" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">2</span> <code>sliding_glass_door</code></h3>
+    <p>A glass panel in a door rail behind a doorway, sliding sideways behind the wall instead of swinging.</p>
+    <p class="why">Every door in the library swings or lifts; this one slides along a rail and parks behind the wall beside the doorway.</p>
+    <p class="note"><b>Note:</b> The panel carries one m.allow(&quot;floating&quot;): the validator doesn't know a door rail holds a panel, only studs, clips, pins and hinges. I used Glass for Window 1 x 4 x 6 as the panel; the source doesn't name the exact part. The back view shows the rail and the panel best.</p>
+    <dl>
+      <dt>Family</dt><dd>frames and glass · figure scale · modern, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>offset</code>, <code>opened</code>, <code>surround</code>, <code>color</code>, <code>frame_color</code>, <code>glass</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30586</code> Plate 2 x 8 with Door Rail: 127 sets since 2015<br><code>57895</code> Glass for Window 1 x 4 x 6: 229 sets since 2015<br><code>60596</code> Door 1 x 4 x 6 Frame: 648 sets since 2015<br><code>3460</code> Plate 1 x 8: 1993 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickarchitect.com/2025/getting-started-moc-lego-modular-building-standard/">Getting Started: MOC'ing the LEGO Modular Building Standard</a> (s008)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/sliding_glass_door.py"><code>batch-21/sliding_glass_door.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for sliding_glass_door">
+      <label><input type="radio" name="d2" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d2" value="reject"> Reject</label>
+      <input type="text" name="note2" placeholder="Note (optional)" aria-label="Note for sliding_glass_door">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="3">
+  <div class="shot"><img src="batch-21/pillar_flanked_door.png" alt="A sketch of pillar_flanked_door" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">3</span> <code>pillar_flanked_door</code></h3>
+    <p>A door in a plain wall with a slim pilaster of axle joiners on each side, under a lintel.</p>
+    <p class="why">A dressed entrance with columns at its sides but no arch, built from Technic axle joiners on an axle, which no library door uses.</p>
+    <p class="note"><b>Note:</b> The ridged 3L joiner (18948) was only ever made in White, so a ridged pilaster stays White whatever trim is. Each pilaster is a 1x1 round brick, an Axle 7 seated in it, and joiners up to the door's top. Both styles are clean.</p>
+    <dl>
+      <dt>Family</dt><dd>Technic · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>offset</code>, <code>pilaster</code>, <code>color</code>, <code>trim</code>, <code>frame_color</code>, <code>door_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>18948</code> Technic Axle Joiner 3L with Ridges for Driving Ring: 69 sets since 2015<br><code>59443</code> Technic Axle Joiner Inline Smooth: 1179 sets since 2015<br><code>44294</code> Technic Axle 7: 496 sets since 2015<br><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/128562/review-11371-shopping-street">set 11371-1: Review: 11371 Shopping Street</a> (s011)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/pillar_flanked_door.py"><code>batch-21/pillar_flanked_door.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for pillar_flanked_door">
+      <label><input type="radio" name="d3" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d3" value="reject"> Reject</label>
+      <input type="text" name="note3" placeholder="Note (optional)" aria-label="Note for pillar_flanked_door">
+    </div>
+  </div>
+</section>
+<h2 class="job">window</h2>
+<section class="card" data-n="4">
+  <div class="shot"><img src="batch-21/stacked_plate_stained_glass.png" alt="A sketch of stacked_plate_stained_glass" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">4</span> <code>stacked_plate_stained_glass</code></h3>
+    <p>A church window whose glass is a random mosaic of transparent 1x1 plates and bricks, between a stone sill and hood with rounded corners.</p>
+    <p class="why">The library's colored glass is a ring plate or lattice panes; this builds the glass itself as a seeded mosaic of stacked transparent pieces.</p>
+    <p class="note"><b>Note:</b> The surround uses a sill and hood with Tile 1 x 1 Corner Round on their front corners instead of the 1x2 half-round jumper, because the validator reads no underside connector on that jumper (1745), so it would float.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · medieval, fantasy, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>rows</code>, <code>sill</code>, <code>above</code>, <code>palette</code>, <code>pattern</code>, <code>color</code>, <code>stone</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3024</code> Plate 1 x 1: 3503 sets since 2015<br><code>3005</code> Brick 1 x 1: 2889 sets since 2015<br><code>25269</code> Tile 1 x 1 Corner Round: 2010 sets since 2015<br><code>3070b</code> Tile 1 x 1 with Groove: 2711 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.brothers-brick.com/2022/12/21/lego-icons-10312-modular-buildings-collection-jazz-club-a-great-night-out-on-the-town-modular-review">set 10312-1: LEGO Icons 10312 Jazz Club [Review]</a> (s014)<br><a href="https://bricknerd.com/home/window-shopping-a-showcase-of-brick-built-lego-windows-7-17-25">Window Shopping: A Showcase of Brick-Built LEGO Windows</a> (s035)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/stacked_plate_stained_glass.py"><code>batch-21/stacked_plate_stained_glass.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for stacked_plate_stained_glass">
+      <label><input type="radio" name="d4" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d4" value="reject"> Reject</label>
+      <input type="text" name="note4" placeholder="Note (optional)" aria-label="Note for stacked_plate_stained_glass">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="5">
+  <div class="shot"><img src="batch-21/ladder_plate_blinds.png" alt="A sketch of ladder_plate_blinds" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">5</span> <code>ladder_plate_blinds</code></h3>
+    <p>An office wall of windows with ladder plates hung inside the glass, their rungs reading as the slats of venetian blinds.</p>
+    <p class="why">The library's windows are clear or colored glass; this adds a furnished interior detail, blinds seen through the pane.</p>
+    <p class="note"><b>Note:</b> Plate 1 x 2 with Ladder hangs its ladder below the plate, so each blind hangs from a lintel course 2 studs deep (bricks 2 x n) over the windows; the blinds go in before the lintel, as step_order wants.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · modern, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>count</code>, <code>gap</code>, <code>sill</code>, <code>above</code>, <code>pattern</code>, <code>color</code>, <code>frame_color</code>, <code>slats</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>4175</code> Plate 1 x 2 with Ladder: 161 sets since 2015<br><code>60592</code> Window 1 x 2 x 2 without Sill: 551 sets since 2015<br><code>60601</code> Glass for Window 1 x 2 x 2 without Sill: 372 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/54886/review-10278-police-station">set 10278-1: Review: 10278 Police Station</a> (s001)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/ladder_plate_blinds.py"><code>batch-21/ladder_plate_blinds.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for ladder_plate_blinds">
+      <label><input type="radio" name="d5" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d5" value="reject"> Reject</label>
+      <input type="text" name="note5" placeholder="Note (optional)" aria-label="Note for ladder_plate_blinds">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="6">
+  <div class="shot"><img src="batch-21/candle_mullion_arch.png" alt="A sketch of candle_mullion_arch" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">6</span> <code>candle_mullion_arch</code></h3>
+    <p>A round-headed window divided into three lights by two columns of candles standing in front of glass set a stud back.</p>
+    <p class="why">The library's arched windows use frames or a single round column; this divides the opening with thin candle mullions under an arch.</p>
+    <p class="note"><b>Note:</b> Every candle is covered by m.allow(&quot;floating&quot;): its half-length bar sits in the hollow stud of the round plate or the bar hole of the candle below, a real joint the validator doesn't read because the bar isn't a connector in the parts data. The method's wheel arch is stood in for by an Arch 1 x 6 x 2.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · medieval, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>rows</code>, <code>sill</code>, <code>above</code>, <code>arch</code>, <code>color</code>, <code>candle</code>, <code>glass</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>37762</code> Cylinder 1 x 1.333 with 0.5L Bar and Bar Hole: 547 sets since 2015<br><code>15254</code> Arch 1 x 6 x 2 with Thin Top: 420 sets since 2015<br><code>15573</code> Plate 1 x 2 with Groove with 1 Centre Stud, without Understud: 3796 sets since 2015<br><code>3066</code> Brick 1 x 4 without Centre Studs: 46 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://ramblingbrick.com/2024/12/12/10350-tudor-corner-rambling-review/">set 10350-1: 10350: Tudor Corner [Rambling Review]</a> (s005)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/candle_mullion_arch.py"><code>batch-21/candle_mullion_arch.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for candle_mullion_arch">
+      <label><input type="radio" name="d6" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d6" value="reject"> Reject</label>
+      <input type="text" name="note6" placeholder="Note (optional)" aria-label="Note for candle_mullion_arch">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="7">
+  <div class="shot"><img src="batch-21/one_stud_angled_bay.png" alt="A sketch of one_stud_angled_bay" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">7</span> <code>one_stud_angled_bay</code></h3>
+    <p>A small oriel window turned 45 degrees to the wall, hung on a single stud below and a single stud above.</p>
+    <p class="why">bay_window and round_corner_bay sit square on the grid; this one is turned off the grid on two single-stud pivots.</p>
+    <p class="note"><b>Note:</b> The bay is placed with Rot(z=180+angle), its position worked out so the round plates land on the outriggers' end studs; clean at 30, 45, and 60 degrees. The front view shows the turn; the iso view makes it look square.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>offset</code>, <code>sill</code>, <code>above</code>, <code>angle</code>, <code>color</code>, <code>trim</code>, <code>glass</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015<br><code>3031</code> Plate 4 x 4: 2107 sets since 2015<br><code>3710</code> Plate 1 x 4: 4078 sets since 2015<br><code>60592</code> Window 1 x 2 x 2 without Sill: 551 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickarchitect.com/2024/review-10350-lego-icons-modular-tudor-corner/">set 10350-1: Review: #10350 Tudor Corner</a> (s007)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/one_stud_angled_bay.py"><code>batch-21/one_stud_angled_bay.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for one_stud_angled_bay">
+      <label><input type="radio" name="d7" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d7" value="reject"> Reject</label>
+      <input type="text" name="note7" placeholder="Note (optional)" aria-label="Note for one_stud_angled_bay">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="8">
+  <div class="shot"><img src="batch-21/sideways_frame_strip_window.png" alt="A sketch of sideways_frame_strip_window" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">8</span> <code>sideways_frame_strip_window</code></h3>
+    <p>A long, low ribbon window of 1x4x6 frames laid on their sides end to end.</p>
+    <p class="why">Every library window stands upright; this turns the tall frame sideways for a landscape-format strip.</p>
+    <p class="note"><b>Note:</b> The strip is a sub-assembly built upright, then mounted by its first frame's four anti-studs on two brackets 1 x 1 - 2 x 1 up. Two or three frames need above &gt;= 2 (two lintel courses whose joints miss each other).</p>
+    <dl>
+      <dt>Family</dt><dd>frames and glass · figure scale · modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>count</code>, <code>sill</code>, <code>above</code>, <code>color</code>, <code>frame_color</code>, <code>mullion</code>, <code>glass</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>60596</code> Door 1 x 4 x 6 Frame: 648 sets since 2015<br><code>57895</code> Glass for Window 1 x 4 x 6: 229 sets since 2015<br><code>73825</code> Bracket 1 x 1 - 2 x 1 Up: 775 sets since 2015<br><code>3710</code> Plate 1 x 4: 4078 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickarchitect.com/2025/getting-started-moc-lego-modular-building-standard/">Getting Started: MOC'ing the LEGO Modular Building Standard</a> (s008)<br><a href="https://brickset.com/article/86696/review-10312-jazz-club">set 10312-1: Review: 10312 Jazz Club</a> (s019)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/sideways_frame_strip_window.py"><code>batch-21/sideways_frame_strip_window.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for sideways_frame_strip_window">
+      <label><input type="radio" name="d8" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d8" value="reject"> Reject</label>
+      <input type="text" name="note8" placeholder="Note (optional)" aria-label="Note for sideways_frame_strip_window">
+    </div>
+  </div>
+</section>
+<h2 class="job">roof</h2>
+<section class="card" data-n="9">
+  <div class="shot"><img src="batch-21/cone_tessellated_roof.png" alt="A sketch of cone_tessellated_roof" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">9</span> <code>cone_tessellated_roof</code></h3>
+    <p>A roof covered in 1 x 1 cones in staggered rows, so their round bases nest like fish scales.</p>
+    <p class="why">Gives a bumpy scaled texture of cones, where the library's roofs are slopes, tiles, plates, or studs.</p>
+    <p class="note"><b>Note:</b> Built on plate_shingle_roof's hinged-panel frame. Every other row sits half a stud over, on jumpers under a plate. The cones point straight out of the slope, so close up they look more like spikes than flat scales.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · fantasy, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>pattern</code>, <code>color</code>, <code>cone</code>, <code>accent</code>, <code>seed</code>, <code>clip_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>4589</code> Cone 1 x 1: 0 sets since 2015<br><code>15573</code> Plate 1 x 2 with Groove with 1 Centre Stud, without Understud: 3796 sets since 2015<br><code>2540</code> Plate 1 x 2 with Handle: 1307 sets since 2015<br><code>4081b</code> Plate 1 x 1 with Clip Light Type 2: 844 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/15-ways-to-build-a-lego-roof-6-7-22">15 Ways to Build a LEGO Roof</a> (s033)<br><a href="https://thebrickblogger.com/2017/01/lego-shingles-roofing-techniques/">set 10232-1: LEGO shingles &amp; roofing techniques</a> (s034)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/cone_tessellated_roof.py"><code>batch-21/cone_tessellated_roof.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for cone_tessellated_roof">
+      <label><input type="radio" name="d9" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d9" value="reject"> Reject</label>
+      <input type="text" name="note9" placeholder="Note (optional)" aria-label="Note for cone_tessellated_roof">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="10">
+  <div class="shot"><img src="batch-21/round_brick_rod_roof.png" alt="A sketch of round_brick_rod_roof" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">10</span> <code>round_brick_rod_roof</code></h3>
+    <p>A barrel-tile roof of 1 x 1 round bricks lying in runs down the slope, each run on a bar through their hollow studs.</p>
+    <p class="why">Gives round ridged rows of Mediterranean barrel tiles, which no flat-tile or slope roof in the library has.</p>
+    <p class="note"><b>Note:</b> Each run starts on a Bracket 1x1-1x1 Up's side stud and lies on a bed of plates. Needs a depth of 16 or more so the front panel fits runs of 3 bricks. The curved Asian eave on a flexible tube is left out: a curved tube can't be placed cleanly.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · town, fantasy</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>pattern</code>, <code>color</code>, <code>tile</code>, <code>accent</code>, <code>seed</code>, <code>clip_color</code>, <code>rod_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets since 2015<br><code>36840</code> Bracket 1 x 1 - 1 x 1 Up: 1184 sets since 2015<br><code>30374</code> Bar 4L Lightsaber Blade: 1535 sets since 2015<br><code>87994</code> Bar 3L: 1346 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://thebrickblogger.com/2017/01/lego-shingles-roofing-techniques/">set 10232-1: LEGO shingles &amp; roofing techniques</a> (s034)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/round_brick_rod_roof.py"><code>batch-21/round_brick_rod_roof.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for round_brick_rod_roof">
+      <label><input type="radio" name="d10" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d10" value="reject"> Reject</label>
+      <input type="text" name="note10" placeholder="Note (optional)" aria-label="Note for round_brick_rod_roof">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="11">
+  <div class="shot"><img src="batch-21/tubes_out_plate_roof.png" alt="A sketch of tubes_out_plate_roof" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">11</span> <code>tubes_out_plate_roof</code></h3>
+    <p>An A-frame of big plates turned upside down, tubes out, left bare or thatched with minifig hands pushed into the tubes.</p>
+    <p class="why">Shows plate undersides, either a grid of holes or a hand-made straw thatch, instead of studs, tiles, or slopes.</p>
+    <p class="note"><b>Note:</b> Each panel is built upside down: the handle plates are turned over about the slope so their bars stay on the hinge line, and an attic-side layer of plates ties the seams. The validator accepts the hands in the tubes without m.allow. The front panel's top two rows of tubes stay bare where the back panel laps over them.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · medieval, fantasy</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>thatch</code>, <code>color</code>, <code>straw</code>, <code>straw2</code>, <code>seed</code>, <code>clip_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3820</code> Minifig Hand: 6 sets since 2015<br><code>2540</code> Plate 1 x 2 with Handle: 1307 sets since 2015<br><code>3958</code> Plate 6 x 6: 1148 sets since 2015<br><code>4081b</code> Plate 1 x 1 with Clip Light Type 2: 844 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://thebrickblogger.com/2017/01/lego-shingles-roofing-techniques/">set 10232-1: LEGO shingles &amp; roofing techniques</a> (s034)<br><a href="https://bricknerd.com/home/15-ways-to-build-a-lego-roof-6-7-22">15 Ways to Build a LEGO Roof</a> (s033)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/tubes_out_plate_roof.py"><code>batch-21/tubes_out_plate_roof.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for tubes_out_plate_roof">
+      <label><input type="radio" name="d11" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d11" value="reject"> Reject</label>
+      <input type="text" name="note11" placeholder="Note (optional)" aria-label="Note for tubes_out_plate_roof">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="12">
+  <div class="shot"><img src="batch-21/staggered_curved_slope_roof.png" alt="A sketch of staggered_curved_slope_roof" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">12</span> <code>staggered_curved_slope_roof</code></h3>
+    <p>A gently wavy roof of curved slopes in courses, each course set half a piece over from the one below.</p>
+    <p class="why">Gives a soft rippled Parisian zinc or slate surface, unlike the library's straight slopes and flat tile roofs.</p>
+    <p class="note"><b>Note:</b> Curved slopes hold only by their back row of studs, so each course lies on a row of 2-deep plates that ties the panel together.</p>
+    <dl>
+      <dt>Family</dt><dd>curved slopes · figure scale · town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>pattern</code>, <code>color</code>, <code>slope</code>, <code>accent</code>, <code>seed</code>, <code>clip_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>15068</code> Slope Brick Curved 2 x 2 x 0.667: 2916 sets since 2015<br><code>11477</code> Slope Brick Curved 2 x 1: 3217 sets since 2015<br><code>2540</code> Plate 1 x 2 with Handle: 1307 sets since 2015<br><code>4081b</code> Plate 1 x 1 with Clip Light Type 2: 844 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://thebrickblogger.com/2017/01/lego-shingles-roofing-techniques/">set 10232-1: LEGO shingles &amp; roofing techniques</a> (s034)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/staggered_curved_slope_roof.py"><code>batch-21/staggered_curved_slope_roof.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for staggered_curved_slope_roof">
+      <label><input type="radio" name="d12" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d12" value="reject"> Reject</label>
+      <input type="text" name="note12" placeholder="Note (optional)" aria-label="Note for staggered_curved_slope_roof">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="13">
+  <div class="shot"><img src="batch-21/sideways_brick_curved_roof.png" alt="A sketch of sideways_brick_curved_roof" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">13</span> <code>sideways_brick_curved_roof</code></h3>
+    <p>A streamlined roof edge of brick-and-plate sandwiches hung on their sides, rolling over in a smooth banded curve.</p>
+    <p class="why">A studless rounded roof edge with a colored stripe along it, where the library's roofs are all pitched or flat.</p>
+    <p class="note"><b>Note:</b> Each 4-stud section is a 2x4 plate, a 2x4 brick, a 2x4 plate in the band color and a 2x4 curved slope (or a 2x4 tile), mounted on Brick 1x4 with Studs on Side. Only one sideways brick layer, and the round wall panels on clips that end the curve are left out, so the ends are cut flat.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · modern, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>profile</code>, <code>color</code>, <code>band</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets since 2015<br><code>88930</code> Slope Brick Curved 2 x 4 with Underside Studs: 439 sets since 2015<br><code>3001</code> Brick 2 x 4: 2265 sets since 2015<br><code>3020</code> Plate 2 x 4: 4491 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/33372/review-10260-downtown-diner(1)">set 10260-1: Review: 10260 Downtown Diner</a> (s010)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/sideways_brick_curved_roof.py"><code>batch-21/sideways_brick_curved_roof.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for sideways_brick_curved_roof">
+      <label><input type="radio" name="d13" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d13" value="reject"> Reject</label>
+      <input type="text" name="note13" placeholder="Note (optional)" aria-label="Note for sideways_brick_curved_roof">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="14">
+  <div class="shot"><img src="batch-21/technic_pin_shingle_roof.png" alt="A sketch of technic_pin_shingle_roof" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">14</span> <code>technic_pin_shingle_roof</code></h3>
+    <p>A stepped gable roof of Technic bricks with a pin pushed into every hole, the pin ends covering it like dark scales.</p>
+    <p class="why">A dense, dark pin-end texture, unlike the library's slope, tile and plate roofs.</p>
+    <p class="note"><b>Note:</b> The roof climbs a stud per brick course so the holes face out. A pin's collar stops at the hole face, so each pin stands a full stud out and the roof looks bristly. The 3673 plain pin was never made in Black, so accent pins (banded, speckled) are 3673 in the accent color and the rest are black 2780. The check script calls build without the project seed, so seeds 11 and 4242 built the same pins as the default.</p>
+    <dl>
+      <dt>Family</dt><dd>Technic · figure scale · medieval, fantasy, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>pattern</code>, <code>seed</code>, <code>color</code>, <code>pin_color</code>, <code>accent</code>, <code>ridge</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>2780</code> Technic Pin with Friction and Slots: 1032 sets since 2015<br><code>3701</code> Technic Brick 1 x 4 with Holes: 908 sets since 2015<br><code>3894</code> Technic Brick 1 x 6 with Holes: 486 sets since 2015<br><code>3673</code> Technic Pin: 1052 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/15-ways-to-build-a-lego-roof-6-7-22">15 Ways to Build a LEGO Roof</a> (s033)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/technic_pin_shingle_roof.py"><code>batch-21/technic_pin_shingle_roof.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for technic_pin_shingle_roof">
+      <label><input type="radio" name="d14" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d14" value="reject"> Reject</label>
+      <input type="text" name="note14" placeholder="Note (optional)" aria-label="Note for technic_pin_shingle_roof">
+    </div>
+  </div>
+</section>
+<h2 class="job">roof detail</h2>
+<section class="card" data-n="15">
+  <div class="shot"><img src="batch-21/round_brick_ridge.png" alt="A sketch of round_brick_ridge" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">15</span> <code>round_brick_ridge</code></h3>
+    <p>A beaded ridge, a row of 1x1 round bricks along the roof's peak with a round tile capping each end.</p>
+    <p class="why">A ridge of separate round beads, or a row of cones, with disc end caps, where ridge_cap makes one smooth roll of curved-top bricks.</p>
+    <p class="note"><b>Note:</b> The sources lay the round bricks sideways and loose in the peak gap. Here they stand upright on a plate row so each one is held; that would otherwise be a floating finding. Each end cap is a 1x1 round plate and a 2x2 round tile, so it clears the next bead's stud.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>bead</code>, <code>pattern</code>, <code>caps</code>, <code>color</code>, <code>bead_color</code>, <code>accent</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets since 2015<br><code>14769</code> Tile 2 x 2 Round with Round Underside Stud: 1600 sets since 2015<br><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015<br><code>59900</code> Cone 1 x 1 with Stop: 2353 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/how-to-build-a-lego-cottage-in-the-most-illegal-way-possible-8-1-21">How to Build a LEGO Cottage in the Most Illegal Way Possible</a> (s024)<br><a href="https://www.brothers-brick.com/2021/09/10/lego-winter-village-collection-10293-santas-visit-some-seriously-fun-holiday-cheer-review">set 10293-1: LEGO Winter Village Collection 10293: Santa's Visit [Review]</a> (s018)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/round_brick_ridge.py"><code>batch-21/round_brick_ridge.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for round_brick_ridge">
+      <label><input type="radio" name="d15" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d15" value="reject"> Reject</label>
+      <input type="text" name="note15" placeholder="Note (optional)" aria-label="Note for round_brick_ridge">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="16">
+  <div class="shot"><img src="batch-21/curved_skylight.png" alt="A sketch of curved_skylight" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">16</span> <code>curved_skylight</code></h3>
+    <p>A rounded glass rooflight on a flat roof, curved windscreens back to back over a brick curb.</p>
+    <p class="why">A curved glazed rooflight, where the library's flat-roof details are a square hatch and rooftop units.</p>
+    <p class="note"><b>Note:</b> It doesn't cut the opening (the example's roof plates still lie under the glass), and the curb's end studs show through the glass.</p>
+    <dl>
+      <dt>Family</dt><dd>frames and glass · figure scale · modern, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>tint</code>, <code>color</code>, <code>frame_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>2437</code> Windscreen 3 x 4 x 1.333: 76 sets since 2015<br><code>3710</code> Plate 1 x 4: 4078 sets since 2015<br><code>3004</code> Brick 1 x 2: 3428 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/66305/review-10297-boutique-hotel">set 10297-1: Review: 10297 Boutique Hotel</a> (s013)</dd>
+      <dt>Sketch</dt><dd><a href="batch-21/curved_skylight.py"><code>batch-21/curved_skylight.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for curved_skylight">
+      <label><input type="radio" name="d16" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d16" value="reject"> Reject</label>
+      <input type="text" name="note16" placeholder="Note (optional)" aria-label="Note for curved_skylight">
+    </div>
+  </div>
+</section>
+<footer><button type="button" id="copy">Copy my answers</button><span id="done" aria-live="polite"></span></footer>
+<script>
+  document.getElementById("copy").addEventListener("click", async () => {
+    const lines = [...document.querySelectorAll(".card")].map((c) => {
+      const n = c.dataset.n, name = c.querySelector("code").textContent;
+      const d = c.querySelector("input[type=radio]:checked").value, note = c.querySelector("input[type=text]").value.trim();
+      return n + " " + name + ": " + d + (note ? " (" + note + ")" : "");
+    });
+    await navigator.clipboard.writeText("batch-21" + "\n" + lines.join("\n"));
+    document.getElementById("done").textContent = "Copied. Paste it to Claude.";
+  });
+</script>
+</body>
+</html>

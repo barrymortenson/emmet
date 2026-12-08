@@ -1,0 +1,623 @@
+[
+ {
+  "name": "angled_corner_door",
+  "job": "door",
+  "title": "A door set at 45 degrees across a building's cut-off corner, over a tiled landing.",
+  "why": "The only door in the library set at an angle: it turns on one stud at its foot and is caught by one at its head, so it faces the street corner instead of standing in a straight wall.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "side",
+   "corner",
+   "door",
+   "landing",
+   "color",
+   "frame_color",
+   "door_color",
+   "landing_color",
+   "landing_alt",
+   "title"
+  ],
+  "signature": [
+   "60596",
+   "6141",
+   "3710",
+   "3958"
+  ],
+  "view": "iso",
+  "note": "Corner \"left\" and \"right\" both validate clean. The \"smooth\" door isn't made in the default Dark Red, so it needs another door_color. The keep-clear spaces start 2 plates above the landing, because the turned frame's sill counts as filling its whole box. The 6x6 ceiling plate is what holds the door at the top.",
+  "sources": [
+   "s009",
+   "s019"
+  ]
+ },
+ {
+  "name": "sliding_glass_door",
+  "job": "door",
+  "title": "A glass panel in a door rail behind a doorway, sliding sideways behind the wall instead of swinging.",
+  "why": "Every door in the library swings or lifts; this one slides along a rail and parks behind the wall beside the doorway.",
+  "family": "frames and glass",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "modern",
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "offset",
+   "opened",
+   "surround",
+   "color",
+   "frame_color",
+   "glass",
+   "title"
+  ],
+  "signature": [
+   "30586",
+   "57895",
+   "60596",
+   "3460"
+  ],
+  "view": "back",
+  "note": "The panel carries one m.allow(\"floating\"): the validator doesn't know a door rail holds a panel, only studs, clips, pins and hinges. I used Glass for Window 1 x 4 x 6 as the panel; the source doesn't name the exact part. The back view shows the rail and the panel best.",
+  "sources": [
+   "s008"
+  ]
+ },
+ {
+  "name": "pillar_flanked_door",
+  "job": "door",
+  "title": "A door in a plain wall with a slim pilaster of axle joiners on each side, under a lintel.",
+  "why": "A dressed entrance with columns at its sides but no arch, built from Technic axle joiners on an axle, which no library door uses.",
+  "family": "Technic",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "offset",
+   "pilaster",
+   "color",
+   "trim",
+   "frame_color",
+   "door_color",
+   "title"
+  ],
+  "signature": [
+   "18948",
+   "59443",
+   "44294",
+   "3062b"
+  ],
+  "view": "iso",
+  "note": "The ridged 3L joiner (18948) was only ever made in White, so a ridged pilaster stays White whatever trim is. Each pilaster is a 1x1 round brick, an Axle 7 seated in it, and joiners up to the door's top. Both styles are clean.",
+  "sources": [
+   "s011"
+  ]
+ },
+ {
+  "name": "stacked_plate_stained_glass",
+  "job": "window",
+  "title": "A church window whose glass is a random mosaic of transparent 1x1 plates and bricks, between a stone sill and hood with rounded corners.",
+  "why": "The library's colored glass is a ring plate or lattice panes; this builds the glass itself as a seeded mosaic of stacked transparent pieces.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "medieval",
+   "fantasy",
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "width",
+   "rows",
+   "sill",
+   "above",
+   "palette",
+   "pattern",
+   "color",
+   "stone",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "3024",
+   "3005",
+   "25269",
+   "3070b"
+  ],
+  "view": "iso",
+  "note": "The surround uses a sill and hood with Tile 1 x 1 Corner Round on their front corners instead of the 1x2 half-round jumper, because the validator reads no underside connector on that jumper (1745), so it would float.",
+  "sources": [
+   "s014",
+   "s035"
+  ]
+ },
+ {
+  "name": "ladder_plate_blinds",
+  "job": "window",
+  "title": "An office wall of windows with ladder plates hung inside the glass, their rungs reading as the slats of venetian blinds.",
+  "why": "The library's windows are clear or colored glass; this adds a furnished interior detail, blinds seen through the pane.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "modern",
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "count",
+   "gap",
+   "sill",
+   "above",
+   "pattern",
+   "color",
+   "frame_color",
+   "slats",
+   "title"
+  ],
+  "signature": [
+   "4175",
+   "60592",
+   "60601"
+  ],
+  "view": "front",
+  "note": "Plate 1 x 2 with Ladder hangs its ladder below the plate, so each blind hangs from a lintel course 2 studs deep (bricks 2 x n) over the windows; the blinds go in before the lintel, as step_order wants.",
+  "sources": [
+   "s001"
+  ]
+ },
+ {
+  "name": "candle_mullion_arch",
+  "job": "window",
+  "title": "A round-headed window divided into three lights by two columns of candles standing in front of glass set a stud back.",
+  "why": "The library's arched windows use frames or a single round column; this divides the opening with thin candle mullions under an arch.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "medieval",
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "rows",
+   "sill",
+   "above",
+   "arch",
+   "color",
+   "candle",
+   "glass",
+   "title"
+  ],
+  "signature": [
+   "37762",
+   "15254",
+   "15573",
+   "3066"
+  ],
+  "view": "front",
+  "note": "Every candle is covered by m.allow(\"floating\"): its half-length bar sits in the hollow stud of the round plate or the bar hole of the candle below, a real joint the validator doesn't read because the bar isn't a connector in the parts data. The method's wheel arch is stood in for by an Arch 1 x 6 x 2.",
+  "sources": [
+   "s005"
+  ]
+ },
+ {
+  "name": "one_stud_angled_bay",
+  "job": "window",
+  "title": "A small oriel window turned 45 degrees to the wall, hung on a single stud below and a single stud above.",
+  "why": "bay_window and round_corner_bay sit square on the grid; this one is turned off the grid on two single-stud pivots.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "medieval"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "offset",
+   "sill",
+   "above",
+   "angle",
+   "color",
+   "trim",
+   "glass",
+   "title"
+  ],
+  "signature": [
+   "6141",
+   "3031",
+   "3710",
+   "60592"
+  ],
+  "view": "front",
+  "note": "The bay is placed with Rot(z=180+angle), its position worked out so the round plates land on the outriggers' end studs; clean at 30, 45, and 60 degrees. The front view shows the turn; the iso view makes it look square.",
+  "sources": [
+   "s007"
+  ]
+ },
+ {
+  "name": "sideways_frame_strip_window",
+  "job": "window",
+  "title": "A long, low ribbon window of 1x4x6 frames laid on their sides end to end.",
+  "why": "Every library window stands upright; this turns the tall frame sideways for a landscape-format strip.",
+  "family": "frames and glass",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "count",
+   "sill",
+   "above",
+   "color",
+   "frame_color",
+   "mullion",
+   "glass",
+   "title"
+  ],
+  "signature": [
+   "60596",
+   "57895",
+   "73825",
+   "3710"
+  ],
+  "view": "iso",
+  "note": "The strip is a sub-assembly built upright, then mounted by its first frame's four anti-studs on two brackets 1 x 1 - 2 x 1 up. Two or three frames need above >= 2 (two lintel courses whose joints miss each other).",
+  "sources": [
+   "s008",
+   "s019"
+  ]
+ },
+ {
+  "name": "cone_tessellated_roof",
+  "job": "roof",
+  "title": "A roof covered in 1 x 1 cones in staggered rows, so their round bases nest like fish scales.",
+  "why": "Gives a bumpy scaled texture of cones, where the library's roofs are slopes, tiles, plates, or studs.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "fantasy",
+   "medieval"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "depth",
+   "pattern",
+   "color",
+   "cone",
+   "accent",
+   "seed",
+   "clip_color",
+   "title"
+  ],
+  "signature": [
+   "4589",
+   "15573",
+   "2540",
+   "4081b"
+  ],
+  "view": "iso",
+  "note": "Built on plate_shingle_roof's hinged-panel frame. Every other row sits half a stud over, on jumpers under a plate. The cones point straight out of the slope, so close up they look more like spikes than flat scales.",
+  "sources": [
+   "s033",
+   "s034"
+  ]
+ },
+ {
+  "name": "round_brick_rod_roof",
+  "job": "roof",
+  "title": "A barrel-tile roof of 1 x 1 round bricks lying in runs down the slope, each run on a bar through their hollow studs.",
+  "why": "Gives round ridged rows of Mediterranean barrel tiles, which no flat-tile or slope roof in the library has.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "fantasy"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "depth",
+   "pattern",
+   "color",
+   "tile",
+   "accent",
+   "seed",
+   "clip_color",
+   "rod_color",
+   "title"
+  ],
+  "signature": [
+   "3062b",
+   "36840",
+   "30374",
+   "87994"
+  ],
+  "view": "iso",
+  "note": "Each run starts on a Bracket 1x1-1x1 Up's side stud and lies on a bed of plates. Needs a depth of 16 or more so the front panel fits runs of 3 bricks. The curved Asian eave on a flexible tube is left out: a curved tube can't be placed cleanly.",
+  "sources": [
+   "s034"
+  ]
+ },
+ {
+  "name": "tubes_out_plate_roof",
+  "job": "roof",
+  "title": "An A-frame of big plates turned upside down, tubes out, left bare or thatched with minifig hands pushed into the tubes.",
+  "why": "Shows plate undersides, either a grid of holes or a hand-made straw thatch, instead of studs, tiles, or slopes.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "medieval",
+   "fantasy"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "depth",
+   "thatch",
+   "color",
+   "straw",
+   "straw2",
+   "seed",
+   "clip_color",
+   "title"
+  ],
+  "signature": [
+   "3820",
+   "2540",
+   "3958",
+   "4081b"
+  ],
+  "view": "iso",
+  "note": "Each panel is built upside down: the handle plates are turned over about the slope so their bars stay on the hinge line, and an attic-side layer of plates ties the seams. The validator accepts the hands in the tubes without m.allow. The front panel's top two rows of tubes stay bare where the back panel laps over them.",
+  "sources": [
+   "s034",
+   "s033"
+  ]
+ },
+ {
+  "name": "staggered_curved_slope_roof",
+  "job": "roof",
+  "title": "A gently wavy roof of curved slopes in courses, each course set half a piece over from the one below.",
+  "why": "Gives a soft rippled Parisian zinc or slate surface, unlike the library's straight slopes and flat tile roofs.",
+  "family": "curved slopes",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "depth",
+   "pattern",
+   "color",
+   "slope",
+   "accent",
+   "seed",
+   "clip_color",
+   "title"
+  ],
+  "signature": [
+   "15068",
+   "11477",
+   "2540",
+   "4081b"
+  ],
+  "view": "iso",
+  "note": "Curved slopes hold only by their back row of studs, so each course lies on a row of 2-deep plates that ties the panel together.",
+  "sources": [
+   "s034"
+  ]
+ },
+ {
+  "name": "sideways_brick_curved_roof",
+  "job": "roof",
+  "title": "A streamlined roof edge of brick-and-plate sandwiches hung on their sides, rolling over in a smooth banded curve.",
+  "why": "A studless rounded roof edge with a colored stripe along it, where the library's roofs are all pitched or flat.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "modern",
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "profile",
+   "color",
+   "band",
+   "title"
+  ],
+  "signature": [
+   "30414",
+   "88930",
+   "3001",
+   "3020"
+  ],
+  "view": "iso",
+  "note": "Each 4-stud section is a 2x4 plate, a 2x4 brick, a 2x4 plate in the band color and a 2x4 curved slope (or a 2x4 tile), mounted on Brick 1x4 with Studs on Side. Only one sideways brick layer, and the round wall panels on clips that end the curve are left out, so the ends are cut flat.",
+  "sources": [
+   "s010"
+  ]
+ },
+ {
+  "name": "technic_pin_shingle_roof",
+  "job": "roof",
+  "title": "A stepped gable roof of Technic bricks with a pin pushed into every hole, the pin ends covering it like dark scales.",
+  "why": "A dense, dark pin-end texture, unlike the library's slope, tile and plate roofs.",
+  "family": "Technic",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "medieval",
+   "fantasy",
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "depth",
+   "pattern",
+   "seed",
+   "color",
+   "pin_color",
+   "accent",
+   "ridge",
+   "title"
+  ],
+  "signature": [
+   "2780",
+   "3701",
+   "3894",
+   "3673"
+  ],
+  "view": "iso",
+  "note": "The roof climbs a stud per brick course so the holes face out. A pin's collar stops at the hole face, so each pin stands a full stud out and the roof looks bristly. The 3673 plain pin was never made in Black, so accent pins (banded, speckled) are 3673 in the accent color and the rest are black 2780. The check script calls build without the project seed, so seeds 11 and 4242 built the same pins as the default.",
+  "sources": [
+   "s033"
+  ]
+ },
+ {
+  "name": "round_brick_ridge",
+  "job": "roof detail",
+  "title": "A beaded ridge, a row of 1x1 round bricks along the roof's peak with a round tile capping each end.",
+  "why": "A ridge of separate round beads, or a row of cones, with disc end caps, where ridge_cap makes one smooth roll of curved-top bricks.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "medieval"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "bead",
+   "pattern",
+   "caps",
+   "color",
+   "bead_color",
+   "accent",
+   "title"
+  ],
+  "signature": [
+   "3062b",
+   "14769",
+   "6141",
+   "59900"
+  ],
+  "view": "iso",
+  "note": "The sources lay the round bricks sideways and loose in the peak gap. Here they stand upright on a plate row so each one is held; that would otherwise be a floating finding. Each end cap is a 1x1 round plate and a 2x2 round tile, so it clears the next bead's stud.",
+  "sources": [
+   "s024",
+   "s018"
+  ]
+ },
+ {
+  "name": "curved_skylight",
+  "job": "roof detail",
+  "title": "A rounded glass rooflight on a flat roof, curved windscreens back to back over a brick curb.",
+  "why": "A curved glazed rooflight, where the library's flat-roof details are a square hatch and rooftop units.",
+  "family": "frames and glass",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "modern",
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "tint",
+   "color",
+   "frame_color",
+   "title"
+  ],
+  "signature": [
+   "2437",
+   "3710",
+   "3004"
+  ],
+  "view": "iso",
+  "note": "It doesn't cut the opening (the example's roof plates still lie under the glass), and the curb's end studs show through the glass.",
+  "sources": [
+   "s013"
+  ]
+ }
+]

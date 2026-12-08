@@ -106,12 +106,19 @@ const sources = e10
   ? new Map(JSON.parse(readFileSync(join(ROOT, "docs/techniques/sources.json"), "utf8")).sources.map((x) => [x.id, x]))
   : new Map();
 if (e10) {
+  // Search finds a part by its words; some ids aren't among them, so a miss searches the part's name.
+  const lookup = (words, id) => (JSON.parse(run("--json", "search", words).toString()).data.parts ?? []).find((p) => p.id === id);
   for (const id of new Set(candidates.flatMap((c) => c.signature))) {
-    const found = JSON.parse(run("--json", "search", id).toString()).data;
-    const hit = (found.results ?? found.parts ?? []).find((p) => p.id === id);
+    let hit = lookup(id, id);
     if (!hit) {
-      console.error(`technique-candidates: key part ${id} isn't in the library`);
-      process.exit(1);
+      let part;
+      try {
+        part = JSON.parse(run("--json", "part", id).toString()).data;
+      } catch {
+        console.error(`technique-candidates: key part ${id} isn't in the library`);
+        process.exit(1);
+      }
+      hit = lookup(part.name, id) ?? { id, name: part.name, recent_sets: null };
     }
     recent.set(id, hit);
   }
@@ -164,7 +171,8 @@ const e10Card = (c, i) => {
   const parts = c.signature
     .map((id) => {
       const p = recent.get(id);
-      return `<code>${esc(id)}</code> ${esc(p.name)}: ${p.recent_sets ?? 0} sets since 2015`;
+      const n = p.recent_sets == null ? "not counted" : `${p.recent_sets} sets since 2015`;
+      return `<code>${esc(id)}</code> ${esc(p.name)}: ${n}`;
     })
     .join("<br>");
   const cited = c.sources

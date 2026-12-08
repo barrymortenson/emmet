@@ -1,0 +1,389 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technique candidates: batch-22</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d1d1f; --muted: #5f5f66; --line: #e4e4ea; --soft: #f6f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17181c; --fg: #ececf1; --muted: #a2a4ad; --line: #30323a; --soft: #202228; } }
+  body { margin: 0 auto; max-width: 1040px; padding: 24px; font: 15px/1.5 -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  header p { color: var(--muted); max-width: 760px; }
+  .card { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .shot { background: var(--soft); border-radius: 8px; min-height: 320px; display: grid; place-items: center; }
+  h2, h3 { font-size: 17px; margin: 0 0 6px; } .n { color: var(--muted); font-weight: 400; }
+  h2.job { font-size: 20px; margin: 28px 0 0; text-transform: capitalize; }
+  .why { color: var(--muted); } .note { border-left: 3px solid var(--line); padding-left: 10px; } dl { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; margin: 10px 0; }
+  dt { color: var(--muted); } dd { margin: 0; } .pick { display: flex; gap: 16px; align-items: center; }
+  .pick input[type=text] { flex: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 0; display: flex; gap: 12px; align-items: center; }
+  button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Technique candidates: batch-22</h1>
+  <p>16 candidates for Emmet's technique library (session E10, H-29), grouped by job so the
+  approaches to a job sit side by side. Each is a way builders explain online or LEGO's instructions show, read for
+  the method only (D-54): the sources are cited by page or set, and nothing is copied from them. Each picture is a
+  render of my sketch in Emmet's DSL, which validates with no findings on the full library; the set counts are sets
+  since 2015 that use the key part, from the parts data pack. Every candidate starts as Accept: switch the ones you
+  don't want, add a note if it helps (what to change, what looks wrong), then copy your answers and paste them to
+  Claude. Accepted ones become techniques with tests; rejected ones are dropped.</p>
+</header>
+<h2 class="job">wall</h2>
+<section class="card" data-n="1">
+  <div class="shot"><img src="batch-22/log_bow_wall.png" alt="A sketch of log_bow_wall" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">1</span> <code>log_bow_wall</code></h3>
+    <p>A log-cabin wall of round logs, each course a row of curved-top bow bricks laid on their backs on side studs, the logs running past the wall ends on alternate pairs like notched corners.</p>
+    <p class="why">Big round horizontal logs standing out from the wall, unlike the flat 1 x 2 log bricks in wainscot_split_wall or the flat boards of clapboard_siding.</p>
+    <p class="note"><b>Note:</b> The bows are the 1 x 4 and 1 x 2 bricks with a curved top (79756, 3563). Each 2 x n plate hung on side studs carries two logs, so log ends stick out in pairs, not one by one. The source's wrapping of logs around windows is not built. 79756 isn't made in Reddish Brown, so the 'aged' color defaults to Tan.</p>
+    <dl>
+      <dt>Family</dt><dd>curved slopes · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>units</code>, <code>color</code>, <code>core</code>, <code>corners</code>, <code>finish</code>, <code>aged</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>79756</code> Brick 1 x 4 x 0.667 with Curved Top: 215 sets since 2015<br><code>3563</code> Brick 1 x 2 x 0.667 with Curved Top: 161 sets since 2015<br><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/100244/review-10325-alpine-lodge">set 10325-1: Review: 10325 Alpine Lodge</a> (s017)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/log_bow_wall.py"><code>batch-22/log_bow_wall.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for log_bow_wall">
+      <label><input type="radio" name="d1" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d1" value="reject"> Reject</label>
+      <input type="text" name="note1" placeholder="Note (optional)" aria-label="Note for log_bow_wall">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="2">
+  <div class="shot"><img src="batch-22/bracket_bond_wall.png" alt="A sketch of bracket_bond_wall" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">2</span> <code>bracket_bond_wall</code></h3>
+    <p>A brick wall faced with 1 x 2 brackets, each upright flange a brick face standing proud, with a deep joint under every course and brackets at the ends turned to face sideways so the bond turns the corner.</p>
+    <p class="why">A relief brick bond with deep, colored horizontal joints and bond showing on the wall ends, unlike the flush embossed bricks or tile-faced brick in the library.</p>
+    <p class="note"><b>Note:</b> The 'two directions' are front-facing brackets along the face and sideways ones at the ends of every other course. Vertical joints between flanges are only hairlines; the deep joints are the horizontal half-plate gaps that show the mortar-colored plate. length is capped at 14 so no step goes over 8 parts.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>color</code>, <code>mortar</code>, <code>bond</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>99780</code> Bracket 1 x 2 - 1 x 2 Up: 2303 sets since 2015<br><code>3460</code> Plate 1 x 8: 1993 sets since 2015<br><code>3034</code> Plate 2 x 8: 2211 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.brothers-brick.com/2020/12/10/lego-modular-buildings-collection-10278-police-station-review/">set 10278-1: LEGO Modular Buildings Collection 10278 Police Station [Review]</a> (s002)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/bracket_bond_wall.py"><code>batch-22/bracket_bond_wall.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for bracket_bond_wall">
+      <label><input type="radio" name="d2" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d2" value="reject"> Reject</label>
+      <input type="text" name="note2" placeholder="Note (optional)" aria-label="Note for bracket_bond_wall">
+    </div>
+  </div>
+</section>
+<h2 class="job">floor</h2>
+<section class="card" data-n="3">
+  <div class="shot"><img src="batch-22/quarter_cut_tile_inlay.png" alt="A sketch of quarter_cut_tile_inlay" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">3</span> <code>quarter_cut_tile_inlay</code></h3>
+    <p>A patterned floor of 2 x 2 tiles with curved corner cutouts, turned so four cutouts meet in a circle at every other tile corner, each circle filled with quarter-round tiles.</p>
+    <p class="why">A circle-and-diamond inlay of round shapes, where the library's floors give only squares, checks, borders, and triangles.</p>
+    <p class="note"><b>Note:</b> Uses 3396 (2 x 2 tile with two 1 x 1 curved cutouts) with 25269 quarter tiles filling the circles. The checker catches a wrong turn as a collision, so the alternating orientation is confirmed. Light Nougat stands in for the source's pale nougat.</p>
+    <dl>
+      <dt>Family</dt><dd>tiles · figure scale · town, classic</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>pattern</code>, <code>color</code>, <code>color2</code>, <code>inlay</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3396</code> Tile 2 x 2 with Two 1 x 1 Curved Cutouts: 88 sets since 2015<br><code>25269</code> Tile 1 x 1 Corner Round: 2010 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://ramblingbrick.com/2024/12/12/10350-tudor-corner-rambling-review/">set 10350-1: 10350: Tudor Corner [Rambling Review]</a> (s005)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/quarter_cut_tile_inlay.py"><code>batch-22/quarter_cut_tile_inlay.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for quarter_cut_tile_inlay">
+      <label><input type="radio" name="d3" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d3" value="reject"> Reject</label>
+      <input type="text" name="note3" placeholder="Note (optional)" aria-label="Note for quarter_cut_tile_inlay">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="4">
+  <div class="shot"><img src="batch-22/warm_mixed_tile_floor.png" alt="A sketch of warm_mixed_tile_floor" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">4</span> <code>warm_mixed_tile_floor</code></h3>
+    <p>A floor of 2 x 2 tiles mostly in one pale color, with two related warm colors scattered through it at random so it reads as mottled terracotta.</p>
+    <p class="why">The library's floors are plain, checkered, bordered, or patterned; this one is a random mottle of close tones, like worn terracotta or sandstone.</p>
+    <p class="note"><b>Note:</b> Schemes: terracotta (light yellow with light orange and pearl gold), sandstone, slate. Odd edges get 1 x 2 or 1 x 1 tiles.</p>
+    <dl>
+      <dt>Family</dt><dd>tiles · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>scheme</code>, <code>share</code>, <code>border</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3068b</code> Tile 2 x 2 with Groove: 2688 sets since 2015<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2019/12/lego-creator-expert-review-10270-bookshop.html">set 10270-1: LEGO Creator Expert review: 10270 Bookshop - The techniques</a> (s003)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/warm_mixed_tile_floor.py"><code>batch-22/warm_mixed_tile_floor.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for warm_mixed_tile_floor">
+      <label><input type="radio" name="d4" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d4" value="reject"> Reject</label>
+      <input type="text" name="note4" placeholder="Note (optional)" aria-label="Note for warm_mixed_tile_floor">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="5">
+  <div class="shot"><img src="batch-22/grout_gap_tile_floor.png" alt="A sketch of grout_gap_tile_floor" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">5</span> <code>grout_gap_tile_floor</code></h3>
+    <p>2 x 2 floor tiles set half a stud apart on jumpers, so a narrow dark joint, sunk a plate below them, runs between every tile.</p>
+    <p class="why">Real recessed grout joints narrower than a stud, where the library's tiled floors are flush, seamless, or only bordered.</p>
+    <p class="note"><b>Note:</b> The source sets 1x2x1 wall elements between the tiles as spacers. That arrangement couldn't be pinned down, so this gets the same narrow gaps by spacing the tiles 2.5 studs apart on a smooth bed with 2 x 2 jumpers, 1 x 2 jumpers, and 1 x 1 plates. Barry should judge whether that is close enough to the method. Tile counts are odd only, so the joints are even all round.</p>
+    <dl>
+      <dt>Family</dt><dd>half-stud offsets · figure scale · town, medieval, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>tiles_x</code>, <code>tiles_y</code>, <code>pattern</code>, <code>color</code>, <code>color2</code>, <code>grout</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3068b</code> Tile 2 x 2 with Groove: 2688 sets since 2015<br><code>87580</code> Plate 2 x 2 with Groove with 1 Centre Stud: 2514 sets since 2015<br><code>15573</code> Plate 1 x 2 with Groove with 1 Centre Stud, without Understud: 3796 sets since 2015<br><code>3024</code> Plate 1 x 1: 3503 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/tag/Technique+Tuesday">BrickNerd Technique Tuesday archive (Fa-brick)</a> (s029)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/grout_gap_tile_floor.py"><code>batch-22/grout_gap_tile_floor.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for grout_gap_tile_floor">
+      <label><input type="radio" name="d5" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d5" value="reject"> Reject</label>
+      <input type="text" name="note5" placeholder="Note (optional)" aria-label="Note for grout_gap_tile_floor">
+    </div>
+  </div>
+</section>
+<h2 class="job">column</h2>
+<section class="card" data-n="6">
+  <div class="shot"><img src="batch-22/round_plate_cylinder_column.png" alt="A sketch of round_plate_cylinder_column" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">6</span> <code>round_plate_cylinder_column</code></h3>
+    <p>A beaded round column of 1 x 1 round plates set sideways on every side stud of a side-stud brick core.</p>
+    <p class="why">A beaded, fluted round shaft, where the library's round columns are smooth stacks of round bricks and its SNOT column is flat-faced.</p>
+    <p class="note"><b>Note:</b> The large core uses 26604 (studs on two adjacent sides) at its corners, because four 4733s side by side would have their inner studs clash. The checker does not flag that clash. The small core is one 4733.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · town, classic</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>levels</code>, <code>core</code>, <code>color</code>, <code>band</code>, <code>band_every</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015<br><code>26604</code> Brick 1 x 1 with Studs on Two Adjacent Sides: 678 sets since 2015<br><code>4733</code> Brick 1 x 1 with Studs on Four Sides: 749 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://thebrickblogger.com/2014/12/lego-designer-tips-how-to-build-columns">set 10224-1: LEGO designer tips: how to build columns</a> (s030)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/round_plate_cylinder_column.py"><code>batch-22/round_plate_cylinder_column.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for round_plate_cylinder_column">
+      <label><input type="radio" name="d6" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d6" value="reject"> Reject</label>
+      <input type="text" name="note6" placeholder="Note (optional)" aria-label="Note for round_plate_cylinder_column">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="7">
+  <div class="shot"><img src="batch-22/half_round_pillar_frame.png" alt="A sketch of half_round_pillar_frame" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">7</span> <code>half_round_pillar_frame</code></h3>
+    <p>Shallow half-round pillars stacked from 1 x 1 half-round plates up both sides of a shop door or window, with a beaded sill of the same pieces.</p>
+    <p class="why">Half columns set into the wall line, where the library's pilasters are flat strips standing proud and its posts stand free.</p>
+    <p class="note"><b>Note:</b> Uses 3386 (1 x 1 x 2/3 half round with side stud) with the round face out and the side stud toward the inside. The door opening keeps a 3-stud way through clear on both sides. The window mode leaves the glass to the caller.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · town, classic</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>height</code>, <code>opening</code>, <code>sill</code>, <code>pattern</code>, <code>color</code>, <code>color2</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3386</code> Plate 1 x 1 x 0.667 Half Round with Open Side Stud: 521 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/47549/review-10270-bookshop">set 10270-1: Review: 10270 Bookshop</a> (s004)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/half_round_pillar_frame.py"><code>batch-22/half_round_pillar_frame.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for half_round_pillar_frame">
+      <label><input type="radio" name="d7" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d7" value="reject"> Reject</label>
+      <input type="text" name="note7" placeholder="Note (optional)" aria-label="Note for half_round_pillar_frame">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="8">
+  <div class="shot"><img src="batch-22/candlestick_pillar.png" alt="A sketch of candlestick_pillar" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">8</span> <code>candlestick_pillar</code></h3>
+    <p>Very slim colonnettes of stacked candlestick pieces in round tiles with holes, between two brick piers under a beam, for a bay window or loggia front.</p>
+    <p class="why">Turned colonnettes far thinner than any brick-built column, single or paired.</p>
+    <p class="note"><b>Note:</b> Each candlestick's short bar sits in the hole of a 2 x 2 round tile or of the piece below, and the checker confirms those connections. The source clips the tops into a robot arm; here they only touch the beam, which the piers carry. It is a window front, not a walkway, so it declares no space kept clear for a figure. Length is at most 16 studs so the beam stays in one piece.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · town, classic</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>posts</code>, <code>tiers</code>, <code>gap</code>, <code>pattern</code>, <code>color</code>, <code>candle</code>, <code>trim</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>37762</code> Cylinder 1 x 1.333 with 0.5L Bar and Bar Hole: 547 sets since 2015<br><code>15535</code> Tile 2 x 2 Round with Hole: 1241 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/66305/review-10297-boutique-hotel">set 10297-1: Review: 10297 Boutique Hotel</a> (s013)<br><a href="https://www.newelementary.com/2019/12/lego-creator-expert-review-10270-bookshop.html">set 10270-1: LEGO Creator Expert review: 10270 Bookshop - The techniques</a> (s003)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/candlestick_pillar.py"><code>batch-22/candlestick_pillar.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for candlestick_pillar">
+      <label><input type="radio" name="d8" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d8" value="reject"> Reject</label>
+      <input type="text" name="note8" placeholder="Note (optional)" aria-label="Note for candlestick_pillar">
+    </div>
+  </div>
+</section>
+<h2 class="job">tower</h2>
+<section class="card" data-n="9">
+  <div class="shot"><img src="batch-22/hinge_polygon_tower.png" alt="A sketch of hinge_polygon_tower" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">9</span> <code>hinge_polygon_tower</code></h3>
+    <p>A big round tower wall of 28 flat facets, set out by rings of 1 x 4 hinge plates each bent about 12.9 degrees, with a 1 x 2 brick on every facet.</p>
+    <p class="why">A smooth many-sided round tower about 18 studs across inside, far bigger and cleaner than the 8-stud round_tower of corner round bricks.</p>
+    <p class="note"><b>Note:</b> Placed with add_raw at exact angles. The hinge plate's two halves (2429 and 2430) are placed separately, each swiveled 360/28 degrees. Each ring is two layers of hinge plates, the second set one facet round so its swivels bridge the first layer's joints. A ring also goes in every ring_every courses and reads as a string course. The facets are off the stud grid, so the tower can't stand on a studded plate; it needs a smooth floor. The method's cross-bracing isn't built. I checked that the validator catches a facet brick moved 4 LDU off its studs.</p>
+    <dl>
+      <dt>Family</dt><dd>hinges · figure scale · medieval, fantasy, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>rows</code>, <code>ring_every</code>, <code>color</code>, <code>ring</code>, <code>top</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>2429</code> Hinge Plate 1 x 4 Base: 4 sets since 2015<br><code>2430</code> Hinge Plate 1 x 4 Top: 4 sets since 2015<br><code>3004</code> Brick 1 x 2: 3428 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/squaring-the-circle-building-round-shapes-using-lego-9-29-21">Squaring the Circle: Building Round Shapes Using LEGO</a> (s039)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/hinge_polygon_tower.py"><code>batch-22/hinge_polygon_tower.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for hinge_polygon_tower">
+      <label><input type="radio" name="d9" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d9" value="reject"> Reject</label>
+      <input type="text" name="note9" placeholder="Note (optional)" aria-label="Note for hinge_polygon_tower">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="10">
+  <div class="shot"><img src="batch-22/bent_wall_tower.png" alt="A sketch of bent_wall_tower" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">10</span> <code>bent_wall_tower</code></h3>
+    <p>A big round brick tower whose courses are straight runs of 1 x 2 bricks in running bond, flexed into a circle by the play in the stud joints.</p>
+    <p class="why">A truly round brick-bond tower with no round bricks, hinges or seams, unlike round_tower's corner round bricks.</p>
+    <p class="note"><b>Note:</b> The joints' play is modeled by the validator's 0.5 LDU stud-axis tolerance (crates/emmet-core/src/check/graph.rs TOLERANCE). With 64 or more bricks a course every joint is within it; 60 or fewer fail as floating, so the sketch refuses under 64. 72 bricks, the method's number, make a tower about 46 studs across, so the example is 288 parts. It is off the stud grid, so it needs a smooth floor. Barry should decide whether relying on that tolerance counts as honest.</p>
+    <dl>
+      <dt>Family</dt><dd>bonded bricks · figure scale · medieval, fantasy</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>rows</code>, <code>bricks</code>, <code>color</code>, <code>band</code>, <code>band_every</code>, <code>top</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3004</code> Brick 1 x 2: 3428 sets since 2015<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/squaring-the-circle-building-round-shapes-using-lego-9-29-21">Squaring the Circle: Building Round Shapes Using LEGO</a> (s039)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/bent_wall_tower.py"><code>batch-22/bent_wall_tower.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for bent_wall_tower">
+      <label><input type="radio" name="d10" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d10" value="reject"> Reject</label>
+      <input type="text" name="note10" placeholder="Note (optional)" aria-label="Note for bent_wall_tower">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="11">
+  <div class="shot"><img src="batch-22/curved_slope_minaret.png" alt="A sketch of curved_slope_minaret" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">11</span> <code>curved_slope_minaret</code></h3>
+    <p>A slim round minaret shaft of 4 x 1 double curved slopes on a core with studs on four sides, with a railed balcony, a round lantern, and a dome or cone on top.</p>
+    <p class="why">A slender minaret, its shaft about 6 studs across, with a balcony, lantern and dome, much thinner than the walled towers.</p>
+    <p class="note"><b>Note:</b> The shaft's section is the same 6.4 studs as the library's stave_cylinder (same 4 x 4 core and strip mounting), but with one 4 x 1 double curved slope a row instead of pairs of 2 x 1s. A 2 x 2 core isn't built and the diameter doesn't step down: no 2-wide symmetric curved slope exists, so a 2 x 2 core gives a pinwheel or four-lobed section, not a circle. The 4 x 4 smooth dome (86500) has no connection points in LDraw and floats, so 'dome' is a 4 x 4 inverted dish (3960).</p>
+    <dl>
+      <dt>Family</dt><dd>curved slopes · figure scale · fantasy, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>units</code>, <code>color</code>, <code>trim</code>, <code>roof</code>, <code>roof_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>93273</code> Slope Brick Curved 4 x 1 Double: 1725 sets since 2015<br><code>4733</code> Brick 1 x 1 with Studs on Four Sides: 749 sets since 2015<br><code>74611</code> Plate 8 x 8 Round with Hole and Snapstud: 95 sets since 2015<br><code>3960</code> Dish 4 x 4 Inverted: 228 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/squaring-the-circle-building-round-shapes-using-lego-9-29-21">Squaring the Circle: Building Round Shapes Using LEGO</a> (s039)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/curved_slope_minaret.py"><code>batch-22/curved_slope_minaret.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for curved_slope_minaret">
+      <label><input type="radio" name="d11" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d11" value="reject"> Reject</label>
+      <input type="text" name="note11" placeholder="Note (optional)" aria-label="Note for curved_slope_minaret">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="12">
+  <div class="shot"><img src="batch-22/cupola_crowned_corner.png" alt="A sketch of cupola_crowned_corner" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">12</span> <code>cupola_crowned_corner</code></h3>
+    <p>A city building's corner made a three-quarter round bay of 4 x 4 round bricks that rises past the cornice to a gold dome or an open cupola.</p>
+    <p class="why">A grand corner-building turret with a dome or lantern top, unlike the castle turrets and the flat-topped rounded_building_corner.</p>
+    <p class="note"><b>Note:</b> The drum is centered on the walls' outside corner, so it stands a stud proud of both faces. Below the cornice the walls only butt against it; a 6 x 6 round plate at the cornice grips both wall ends and ties them in. 'cupola' uses four round posts in a pinwheel under a round plate in trim, because 60474 isn't made in Sand Green.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>rows</code>, <code>rise</code>, <code>color</code>, <code>trim</code>, <code>crown</code>, <code>crown_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>87081</code> Brick 4 x 4 Round with Pinhole and Snapstud: 392 sets since 2015<br><code>11213</code> Plate 6 x 6 Round with Hole and Snapstud: 632 sets since 2015<br><code>3960</code> Dish 4 x 4 Inverted: 228 sets since 2015<br><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/66305/review-10297-boutique-hotel">set 10297-1: Review: 10297 Boutique Hotel</a> (s013)<br><a href="https://brickset.com/article/128562/review-11371-shopping-street">set 11371-1: Review: 11371 Shopping Street</a> (s011)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/cupola_crowned_corner.py"><code>batch-22/cupola_crowned_corner.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for cupola_crowned_corner">
+      <label><input type="radio" name="d12" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d12" value="reject"> Reject</label>
+      <input type="text" name="note12" placeholder="Note (optional)" aria-label="Note for cupola_crowned_corner">
+    </div>
+  </div>
+</section>
+<h2 class="job">facade trim</h2>
+<section class="card" data-n="13">
+  <div class="shot"><img src="batch-22/inset_motif_cornice.png" alt="A sketch of inset_motif_cornice" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">13</span> <code>inset_motif_cornice</code></h3>
+    <p>A cornice band along a wall top with a squared block set into it every few studs, under a tiled cap that stands out over them.</p>
+    <p class="why">A rhythmic Art Deco cornice of repeated squared blocks, where the library's cornices are plain dentils, bands, or inverted slopes.</p>
+    <p class="note"><b>Note:</b> The motif is 20308 Animal Head Cuboid, an unprinted squared head made only in light bluish gray, so the motif color is fixed. It is probably the head the source describes, but I couldn't confirm that. The source's parapet of 1x3 inverted curves (70681) and upside-down heads is not built; the band between motifs is inverted curved slopes 2 x 1 (band=&quot;curved&quot;) or stacked plates (band=&quot;plated&quot;).</p>
+    <dl>
+      <dt>Family</dt><dd>brick texture · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>spacing</code>, <code>band</code>, <code>color</code>, <code>trim</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>20308</code> Animal Head Cuboid: 1 sets since 2015<br><code>24201</code> Slope Brick Curved 2 x 1 Inverted: 1218 sets since 2015<br><code>3023b</code> Plate 1 x 2: 5303 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.brothers-brick.com/2020/12/10/lego-modular-buildings-collection-10278-police-station-review/">set 10278-1: LEGO Modular Buildings Collection 10278 Police Station [Review]</a> (s002)<br><a href="https://brickset.com/article/54886/review-10278-police-station">set 10278-1: Review: 10278 Police Station</a> (s001)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/inset_motif_cornice.py"><code>batch-22/inset_motif_cornice.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for inset_motif_cornice">
+      <label><input type="radio" name="d13" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d13" value="reject"> Reject</label>
+      <input type="text" name="note13" placeholder="Note (optional)" aria-label="Note for inset_motif_cornice">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="14">
+  <div class="shot"><img src="batch-22/ironwork_roof_railing.png" alt="A sketch of ironwork_roof_railing" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">14</span> <code>ironwork_roof_railing</code></h3>
+    <p>A light wrought-iron railing along a flat roof's edge: open ornamental fence panels between slim round posts with finials and a thin handrail.</p>
+    <p class="why">A delicate open metal edge for a flat roof, beside the library's solid stone balustrade and parapets.</p>
+    <p class="note"><b>Note:</b> Built from ornamented fence panels (the source's third option), not snakes or droid limbs. A snake in a clip stands at an odd tilt and hangs below the roof, and the droid arm needs bar rails at both ends, so neither gives a clean, stable railing. Color is Black or Pearl Gold, the colors every part was made in. I left out the diagonal lattice fence (3185) because the index shows no top studs for the handrail.</p>
+    <dl>
+      <dt>Family</dt><dd>bars and clips · figure scale · town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>segments</code>, <code>pattern</code>, <code>finial</code>, <code>color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>19121</code> Fence Ornamented 1 x 4 x 2: 99 sets since 2015<br><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets since 2015<br><code>4589</code> Cone 1 x 1: 0 sets since 2015<br><code>2431</code> Tile 1 x 4 with Groove: 2920 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/66305/review-10297-boutique-hotel">set 10297-1: Review: 10297 Boutique Hotel</a> (s013)<br><a href="https://ramblingbrick.com/2024/12/12/10350-tudor-corner-rambling-review/">set 10350-1: 10350: Tudor Corner [Rambling Review]</a> (s005)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/ironwork_roof_railing.py"><code>batch-22/ironwork_roof_railing.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for ironwork_roof_railing">
+      <label><input type="radio" name="d14" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d14" value="reject"> Reject</label>
+      <input type="text" name="note14" placeholder="Note (optional)" aria-label="Note for ironwork_roof_railing">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="15">
+  <div class="shot"><img src="batch-22/climbing_ivy_trellis.png" alt="A sketch of climbing_ivy_trellis" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">15</span> <code>climbing_ivy_trellis</code></h3>
+    <p>A climbing plant up a facade: a woody stem with leaves turned out flat against the wall, left and right in turn, over a lattice trellis, with leafy clumps at its foot.</p>
+    <p class="why">Greenery climbing a wall to soften a facade, which no facade trim technique has.</p>
+    <p class="note"><b>Note:</b> The leaves are 4 x 3 leaf plates on side-stud bricks; trellis=&quot;none&quot; leaves the stem against a bare wall. The foot clumps (4727) come in only one green, so they have their own shrub color. The splat-gear shrubs and hanging baskets from the source are not built.</p>
+    <dl>
+      <dt>Family</dt><dd>plant parts · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>leaves</code>, <code>trellis</code>, <code>bloom</code>, <code>stem</code>, <code>leaf</code>, <code>shrub</code>, <code>frame</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>2423</code> Plant Leaves 4 x 3: 545 sets since 2015<br><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets since 2015<br><code>32932</code> Fence Ornamented 1 x 4 x 2 with Square Lattice: 40 sets since 2015<br><code>4727</code> Plant Flower 2 x 2 Leaves: 99 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.brothers-brick.com/2020/12/10/lego-modular-buildings-collection-10278-police-station-review/">set 10278-1: LEGO Modular Buildings Collection 10278 Police Station [Review]</a> (s002)<br><a href="https://brickset.com/article/86696/review-10312-jazz-club">set 10312-1: Review: 10312 Jazz Club</a> (s019)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/climbing_ivy_trellis.py"><code>batch-22/climbing_ivy_trellis.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for climbing_ivy_trellis">
+      <label><input type="radio" name="d15" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d15" value="reject"> Reject</label>
+      <input type="text" name="note15" placeholder="Note (optional)" aria-label="Note for climbing_ivy_trellis">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="16">
+  <div class="shot"><img src="batch-22/inverted_arch_pediment.png" alt="A sketch of inverted_arch_pediment" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">16</span> <code>inverted_arch_pediment</code></h3>
+    <p>A curved hood at the center of a facade: a car wheel arch hung upside down from studs that point down, its curve a deep swag with both ends sweeping up.</p>
+    <p class="why">A curved hood over the facade center made from a car part hung studs-down, unlike the library's hoods and pediments of slopes, tiles, and round plates.</p>
+    <p class="note"><b>Note:</b> The studs-down section is a submodel: two side-stud bricks with the arch and emblem, mounted on the course's side studs so their own side studs point down. Placed part by part, the arch triggers a step_order warning because the ground closes its way in from below. The source's lock of clips sandwiched between plate and tile with round plates with bar is not reproduced; the side-stud mount holds it instead. The result reads as a U-shaped swag rather than a peaked pediment.</p>
+    <dl>
+      <dt>Family</dt><dd>vehicle parts · figure scale · town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>arch</code>, <code>emblem</code>, <code>wall</code>, <code>hood</code>, <code>accent</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>50745</code> Car Mudguard 4 x 2.5 x 2: 143 sets since 2015<br><code>98282</code> Car Mudguard 4 x 2.5 x 1: 163 sets since 2015<br><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/86696/review-10312-jazz-club">set 10312-1: Review: 10312 Jazz Club</a> (s019)<br><a href="https://www.brothers-brick.com/2022/12/21/lego-icons-10312-modular-buildings-collection-jazz-club-a-great-night-out-on-the-town-modular-review">set 10312-1: LEGO Icons 10312 Jazz Club [Review]</a> (s014)</dd>
+      <dt>Sketch</dt><dd><a href="batch-22/inverted_arch_pediment.py"><code>batch-22/inverted_arch_pediment.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for inverted_arch_pediment">
+      <label><input type="radio" name="d16" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d16" value="reject"> Reject</label>
+      <input type="text" name="note16" placeholder="Note (optional)" aria-label="Note for inverted_arch_pediment">
+    </div>
+  </div>
+</section>
+<footer><button type="button" id="copy">Copy my answers</button><span id="done" aria-live="polite"></span></footer>
+<script>
+  document.getElementById("copy").addEventListener("click", async () => {
+    const lines = [...document.querySelectorAll(".card")].map((c) => {
+      const n = c.dataset.n, name = c.querySelector("code").textContent;
+      const d = c.querySelector("input[type=radio]:checked").value, note = c.querySelector("input[type=text]").value.trim();
+      return n + " " + name + ": " + d + (note ? " (" + note + ")" : "");
+    });
+    await navigator.clipboard.writeText("batch-22" + "\n" + lines.join("\n"));
+    document.getElementById("done").textContent = "Copied. Paste it to Claude.";
+  });
+</script>
+</body>
+</html>
