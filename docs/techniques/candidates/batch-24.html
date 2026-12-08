@@ -1,0 +1,368 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technique candidates: batch-24</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d1d1f; --muted: #5f5f66; --line: #e4e4ea; --soft: #f6f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17181c; --fg: #ececf1; --muted: #a2a4ad; --line: #30323a; --soft: #202228; } }
+  body { margin: 0 auto; max-width: 1040px; padding: 24px; font: 15px/1.5 -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  header p { color: var(--muted); max-width: 760px; }
+  .card { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .shot { background: var(--soft); border-radius: 8px; min-height: 320px; display: grid; place-items: center; }
+  h2, h3 { font-size: 17px; margin: 0 0 6px; } .n { color: var(--muted); font-weight: 400; }
+  h2.job { font-size: 20px; margin: 28px 0 0; text-transform: capitalize; }
+  .why { color: var(--muted); } .note { border-left: 3px solid var(--line); padding-left: 10px; } dl { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; margin: 10px 0; }
+  dt { color: var(--muted); } dd { margin: 0; } .pick { display: flex; gap: 16px; align-items: center; }
+  .pick input[type=text] { flex: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 0; display: flex; gap: 12px; align-items: center; }
+  button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Technique candidates: batch-24</h1>
+  <p>15 candidates for Emmet's technique library (session E10, H-29), grouped by job so the
+  approaches to a job sit side by side. Each is a way builders explain online or LEGO's instructions show, read for
+  the method only (D-54): the sources are cited by page or set, and nothing is copied from them. Each picture is a
+  render of my sketch in Emmet's DSL, which validates with no findings on the full library; the set counts are sets
+  since 2015 that use the key part, from the parts data pack. Every candidate starts as Accept: switch the ones you
+  don't want, add a note if it helps (what to change, what looks wrong), then copy your answers and paste them to
+  Claude. Accepted ones become techniques with tests; rejected ones are dropped.</p>
+</header>
+<h2 class="job">fence</h2>
+<section class="card" data-n="1">
+  <div class="shot"><img src="batch-24/bar_clip_rail_fence.png" alt="A sketch of bar_clip_rail_fence" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">1</span> <code>bar_clip_rail_fence</code></h3>
+    <p>A rustic rail fence of thin bar posts with bar rails held at any height by bar tubes whose clips grip the posts.</p>
+    <p class="why">Thin, hand-built timber rails at varying heights and bay lengths, where the library's fences are stock panels, block posts, or a picket gate.</p>
+    <p class="note"><b>Note:</b> Rails stay level: a clip on an upright post only turns about the post, so a rail can't tilt between two posts; the hand-built look comes from rail heights and 4- or 5-stud bays. The tubes are placed by offsets measured from the part, because attach puts a clip at a bar's middle.</p>
+    <dl>
+      <dt>Family</dt><dd>bars and clips · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>bays</code>, <code>axis</code>, <code>rails</code>, <code>pattern</code>, <code>seed</code>, <code>wood</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>11090</code> Bar Tube with Clip: 998 sets since 2015<br><code>30374</code> Bar 4L Lightsaber Blade: 1535 sets since 2015<br><code>87994</code> Bar 3L: 1346 sets since 2015<br><code>85861</code> Plate 1 x 1 Round with Open Stud: 2466 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://thebricksbox.blogspot.com/2025/12/beyond-fences-original-ideas-for.html">Beyond the Fences: Original Ideas for Building Custom LEGO Barriers</a> (s056)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/bar_clip_rail_fence.py"><code>batch-24/bar_clip_rail_fence.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for bar_clip_rail_fence">
+      <label><input type="radio" name="d1" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d1" value="reject"> Reject</label>
+      <input type="text" name="note1" placeholder="Note (optional)" aria-label="Note for bar_clip_rail_fence">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="2">
+  <div class="shot"><img src="batch-24/wrought_iron_railing.png" alt="A sketch of wrought_iron_railing" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">2</span> <code>wrought_iron_railing</code></h3>
+    <p>A black iron railing of long skeleton legs on a stone plinth, a bar through their hip clips and scrolled horn finials on top.</p>
+    <p class="why">A tall, see-through, ornate black railing on a low wall, finer than the panel fence and the picket garden gate.</p>
+    <p class="note"><b>Note:</b> Paint-roller finials (12885) were tried and dropped: on a tube they read as a crank handle. The horn ornaments stand in bar tubes clipped to the top bar; the uprights come only in black.</p>
+    <dl>
+      <dt>Family</dt><dd>bars and clips · figure scale · town, medieval, fantasy</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>axis</code>, <code>plinth</code>, <code>finial</code>, <code>stone</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>23769</code> Minifig Skeleton Leg Long: 16 sets since 2015<br><code>11437</code> Minifig Helmet Ornament Horn Elaborate: 42 sets since 2015<br><code>11090</code> Bar Tube with Clip: 998 sets since 2015<br><code>30374</code> Bar 4L Lightsaber Blade: 1535 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2016/10/the-new-black-jonas-kramm-fences.html">The New Black: Fences</a> (s057)<br><a href="https://bricknerd.com/home/tag/fence">Fence Designs</a> (s058)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/wrought_iron_railing.py"><code>batch-24/wrought_iron_railing.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for wrought_iron_railing">
+      <label><input type="radio" name="d2" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d2" value="reject"> Reject</label>
+      <input type="text" name="note2" placeholder="Note (optional)" aria-label="Note for wrought_iron_railing">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="3">
+  <div class="shot"><img src="batch-24/lattice_screen_fence.png" alt="A sketch of lattice_screen_fence" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">3</span> <code>lattice_screen_fence</code></h3>
+    <p>A plain modern screen of open bar frames hung on posts with studs on both sides, alternating front and back so they weave into a grid.</p>
+    <p class="why">A flat, gridded modern screen that can rise two frames high, unlike the picket, lattice-panel, and post fences.</p>
+    <p class="note"><b>Note:</b> The plan's 'lattice 3x6 (23444)' is LDraw's Bar 6 x 3 with 4 Studs, an open bar frame, so the screen is built of those frames on side studs. It comes in white, black, red, or flat silver only.</p>
+    <dl>
+      <dt>Family</dt><dd>bars and clips · figure scale · modern, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>posts</code>, <code>axis</code>, <code>layout</code>, <code>tiers</code>, <code>color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>23444</code> Bar 6 x 3 with 4 Studs: 89 sets since 2015<br><code>47905</code> Brick 1 x 1 with Studs on Two Opposite Sides: 584 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2016/10/the-new-black-jonas-kramm-fences.html">The New Black: Fences</a> (s057)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/lattice_screen_fence.py"><code>batch-24/lattice_screen_fence.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for lattice_screen_fence">
+      <label><input type="radio" name="d3" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d3" value="reject"> Reject</label>
+      <input type="text" name="note3" placeholder="Note (optional)" aria-label="Note for lattice_screen_fence">
+    </div>
+  </div>
+</section>
+<h2 class="job">water</h2>
+<section class="card" data-n="4">
+  <div class="shot"><img src="batch-24/rippled_round_stud_stream.png" alt="A sketch of rippled_round_stud_stream" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">4</span> <code>rippled_round_stud_stream</code></h3>
+    <p>A stream whose surface is a dense, uneven scatter of clear 1 x 1 round plates among a few flat tiles, thickest along the middle of the flow.</p>
+    <p class="why">A bumpy, sparkling surface that reads as gently moving water, where the library's ponds and rivers are flat tiles.</p>
+    
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>width</code>, <code>axis</code>, <code>ripple</code>, <code>palette</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015<br><code>3070b</code> Tile 1 x 1 with Groove: 2711 sets since 2015<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://thebrickblogger.com/2011/11/lego-building-technique-lego-water">LEGO Building Technique: LEGO Water</a> (s070)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/rippled_round_stud_stream.py"><code>batch-24/rippled_round_stud_stream.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for rippled_round_stud_stream">
+      <label><input type="radio" name="d4" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d4" value="reject"> Reject</label>
+      <input type="text" name="note4" placeholder="Note (optional)" aria-label="Note for rippled_round_stud_stream">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="5">
+  <div class="shot"><img src="batch-24/cheese_slope_current_river.png" alt="A sketch of cheese_slope_current_river" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">5</span> <code>cheese_slope_current_river</code></h3>
+    <p>A river whose clear tiles are broken by staggered, wandering streaks of clear and white cheese slopes all pointing downstream.</p>
+    <p class="why">Shows the direction of flow with white-flecked streaks, where the existing river and pond surfaces are still.</p>
+    <p class="note"><b>Note:</b> The method's tiles seated only partway are left out: a part not seated on its studs is a floating finding. Jumper plates aren't made in clear, so they're in the bed's color.</p>
+    <dl>
+      <dt>Family</dt><dd>slopes and wedges · figure scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>width</code>, <code>axis</code>, <code>downstream</code>, <code>froth</code>, <code>palette</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>54200</code> Slope Brick 31 1 x 1 x 0.667: 3646 sets since 2015<br><code>15573</code> Plate 1 x 2 with Groove with 1 Centre Stud, without Understud: 3796 sets since 2015<br><code>2431</code> Tile 1 x 4 with Groove: 2920 sets since 2015<br><code>3024</code> Plate 1 x 1: 3503 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://thebrickblogger.com/2011/11/lego-building-technique-lego-water">LEGO Building Technique: LEGO Water</a> (s070)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/cheese_slope_current_river.py"><code>batch-24/cheese_slope_current_river.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for cheese_slope_current_river">
+      <label><input type="radio" name="d5" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d5" value="reject"> Reject</label>
+      <input type="text" name="note5" placeholder="Note (optional)" aria-label="Note for cheese_slope_current_river">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="6">
+  <div class="shot"><img src="batch-24/clear_over_color_depth_water.png" alt="A sketch of clear_over_color_depth_water" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">6</span> <code>clear_over_color_depth_water</code></h3>
+    <p>Clear tiles over a bed laid as a color map, dark in a meandering deep channel, blue in the middle, pale at the shallows and the shore.</p>
+    <p class="why">See-through water whose depth shows and shifts across it, instead of one trans-blue sheet over a single bed color.</p>
+    
+    <dl>
+      <dt>Family</dt><dd>tiles · figure scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>width</code>, <code>axis</code>, <code>course</code>, <code>palette</code>, <code>cover</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>2431</code> Tile 1 x 4 with Groove: 2920 sets since 2015<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets since 2015<br><code>3710</code> Plate 1 x 4: 4078 sets since 2015<br><code>3666</code> Plate 1 x 6: 2989 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://thebrickblogger.com/2011/11/lego-building-technique-lego-water">LEGO Building Technique: LEGO Water</a> (s070)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/clear_over_color_depth_water.py"><code>batch-24/clear_over_color_depth_water.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for clear_over_color_depth_water">
+      <label><input type="radio" name="d6" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d6" value="reject"> Reject</label>
+      <input type="text" name="note6" placeholder="Note (optional)" aria-label="Note for clear_over_color_depth_water">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="7">
+  <div class="shot"><img src="batch-24/churning_rapids.png" alt="A sketch of churning_rapids" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">7</span> <code>churning_rapids</code></h3>
+    <p>A band of broken water across a stream, clear plates stacked to uneven heights on clear bricks, foam rounds on top and white wedge tongues below.</p>
+    <p class="why">A three-dimensional, foaming band of white water across a stream, between the library's flat surfaces and its vertical waterfall.</p>
+    <p class="note"><b>Note:</b> The plates step in uneven heights and offsets rather than lying sideways. Wedge plates aren't made in clear, so the spill into the pool is white wing plates, foam tongues pointing downstream; bed studs show past their tapers.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>width</code>, <code>axis</code>, <code>height</code>, <code>foam</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3004</code> Brick 1 x 2: 3428 sets since 2015<br><code>3023b</code> Plate 1 x 2: 5303 sets since 2015<br><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015<br><code>43722a</code> Wing 2 x 3 Right without Chamfer: 1085 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/lego-waterfall-techniques-dont-go-chasing-them-weve-done-that-for-you-8-9-22">LEGO Waterfall Techniques: Don't Go Chasing Them, We've Done That for You</a> (s071)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/churning_rapids.py"><code>batch-24/churning_rapids.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for churning_rapids">
+      <label><input type="radio" name="d7" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d7" value="reject"> Reject</label>
+      <input type="text" name="note7" placeholder="Note (optional)" aria-label="Note for churning_rapids">
+    </div>
+  </div>
+</section>
+<h2 class="job">rock</h2>
+<section class="card" data-n="8">
+  <div class="shot"><img src="batch-24/striated_sideways_slope_rock.png" alt="A sketch of striated_sideways_slope_rock" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">8</span> <code>striated_sideways_slope_rock</code></h3>
+    <p>A rock face of horizontal bands, curved and cheese slopes laid on their sides on studs-out bricks, each course its own color.</p>
+    <p class="why">Horizontal sedimentary strata like shale or sandstone, unlike the faceted, mosaic, or stepped-brick rock in the library.</p>
+    <p class="note"><b>Note:</b> Curved slope 2 x 2 (15068) is left out: on its side it needs studs 2.5 plates apart, and studs-out courses are 3 plates. The half plate of brick between courses draws the bedding lines.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>courses</code>, <code>side</code>, <code>strata</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets since 2015<br><code>11477</code> Slope Brick Curved 2 x 1: 3217 sets since 2015<br><code>85984</code> Slope Brick 31 1 x 2 x 0.667: 3083 sets since 2015<br><code>54200</code> Slope Brick 31 1 x 1 x 0.667: 3646 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/lego-rockwork-techniques-lets-get-rocking-1-26-23">LEGO Rockwork Techniques: Let's Get Rocking!</a> (s072)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/striated_sideways_slope_rock.py"><code>batch-24/striated_sideways_slope_rock.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for striated_sideways_slope_rock">
+      <label><input type="radio" name="d8" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d8" value="reject"> Reject</label>
+      <input type="text" name="note8" placeholder="Note (optional)" aria-label="Note for striated_sideways_slope_rock">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="9">
+  <div class="shot"><img src="batch-24/stacked_plate_crag.png" alt="A sketch of stacked_plate_crag" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">9</span> <code>stacked_plate_crag</code></h3>
+    <p>A jagged crag of nothing but plates, each layer pulled in or pushed out a stud, shading in color from foot to top.</p>
+    <p class="why">A terraced, pixel-stepped rock with a fine line at every plate, where the library's rocks are slopes or whole bricks.</p>
+    <p class="note"><b>Note:</b> The top layer's studs are left showing, as on a rock top.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>depth</code>, <code>layers</code>, <code>profile</code>, <code>palette</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3022</code> Plate 2 x 2: 4407 sets since 2015<br><code>3020</code> Plate 2 x 4: 4491 sets since 2015<br><code>3795</code> Plate 2 x 6: 3266 sets since 2015<br><code>3024</code> Plate 1 x 1: 3503 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/lego-rockwork-techniques-lets-get-rocking-1-26-23">LEGO Rockwork Techniques: Let's Get Rocking!</a> (s072)<br><a href="https://www.lego.com/categories/adults-welcome/article/star-wars-terrain-building">Terrain Building for LEGO Star Wars Dioramas</a> (s073)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/stacked_plate_crag.py"><code>batch-24/stacked_plate_crag.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for stacked_plate_crag">
+      <label><input type="radio" name="d9" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d9" value="reject"> Reject</label>
+      <input type="text" name="note9" placeholder="Note (optional)" aria-label="Note for stacked_plate_crag">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="10">
+  <div class="shot"><img src="batch-24/pebbled_round_plate_rock.png" alt="A sketch of pebbled_round_plate_rock" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">10</span> <code>pebbled_round_plate_rock</code></h3>
+    <p>A slope-built ridge of rock dotted with contrasting 1 x 1 round plates, rocky-claw plates on its top edges and tooth plates at its ends.</p>
+    <p class="why">A knobbly, speckled rock surface, where the library's rocks show clean faceted slopes.</p>
+    <p class="note"><b>Note:</b> The source describes the texture at micro scale; this applies it at figure scale.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>pebbles</code>, <code>palette</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015<br><code>27261</code> Plate 1 x 2 with 3 Rocky Claws: 224 sets since 2015<br><code>49668</code> Plate 1 x 1 with Tooth In-line: 712 sets since 2015<br><code>60481a</code> Slope Brick 65 2 x 1 x 2 with Symmetric Stud Holder: 775 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/53949/micro-scale-landscaping">Micro-Scale Landscaping</a> (s074)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/pebbled_round_plate_rock.py"><code>batch-24/pebbled_round_plate_rock.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for pebbled_round_plate_rock">
+      <label><input type="radio" name="d10" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d10" value="reject"> Reject</label>
+      <input type="text" name="note10" placeholder="Note (optional)" aria-label="Note for pebbled_round_plate_rock">
+    </div>
+  </div>
+</section>
+<h2 class="job">tree</h2>
+<section class="card" data-n="11">
+  <div class="shot"><img src="batch-24/seasonal_hinged_branch_tree.png" alt="A sketch of seasonal_hinged_branch_tree" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">11</span> <code>seasonal_hinged_branch_tree</code></h3>
+    <p>A tree on a round base whose branches click into hinges on the trunk, each tilted up its own amount, leaves in a season's colors.</p>
+    <p class="why">Angled, irregular branches and one tree that reads as summer, autumn, winter, or spring, where the library's trees have fixed, level foliage.</p>
+    <p class="note"><b>Note:</b> The branch hinge 44301a (with groove) is the variant made in reddish brown, though it's not been in a set since 2015. The toothed-plate winter pine isn't included; winter is white leaves.</p>
+    <dl>
+      <dt>Family</dt><dd>hinges · figure scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>tiers</code>, <code>season</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>54657</code> Hinge Plate 1 x 2 Locking with Dual Finger on End Vertical, 7 Teeth: 352 sets since 2015<br><code>44301a</code> Hinge Plate 1 x 2 Locking with Groove with Single Finger on End Vertical: 0 sets since 2015<br><code>2423</code> Plant Leaves 4 x 3: 545 sets since 2015<br><code>74611</code> Plate 8 x 8 Round with Hole and Snapstud: 95 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.toypro.com/us/news/811/build-a-lego-tree">Build a LEGO Tree</a> (s080)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/seasonal_hinged_branch_tree.py"><code>batch-24/seasonal_hinged_branch_tree.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for seasonal_hinged_branch_tree">
+      <label><input type="radio" name="d11" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d11" value="reject"> Reject</label>
+      <input type="text" name="note11" placeholder="Note (optional)" aria-label="Note for seasonal_hinged_branch_tree">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="12">
+  <div class="shot"><img src="batch-24/birch_stud_shooter.png" alt="A sketch of birch_stud_shooter" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">12</span> <code>birch_stud_shooter</code></h3>
+    <p>A slender birch whose white trunk is stud shooters plugged end to end, a dark trigger at each joint, under an airy crown of small leaf sprays.</p>
+    <p class="why">A thin, white, ringed and marked trunk, very different from the library's brown round-brick trunks.</p>
+    <p class="note"><b>Note:</b> The shooter grips stick out round the trunk like the stubs of lost branches. The leaf sprays seat by a corner socket, so the crown sits a little off the trunk.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>height</code>, <code>crown</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>15391</code> Minifig Gun Shooting Blaster: 172 sets since 2015<br><code>15392</code> Minifig Gun Shooting Blaster Trigger: 412 sets since 2015<br><code>2423</code> Plant Leaves 4 x 3: 545 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://blog.firestartoys.com/lego-tips-bricks-part-2-tree-handbook-review/">LEGO Tips &amp; Bricks, Part 2: Tree Techniques Handbook Review</a> (s077)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/birch_stud_shooter.py"><code>batch-24/birch_stud_shooter.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for birch_stud_shooter">
+      <label><input type="radio" name="d12" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d12" value="reject"> Reject</label>
+      <input type="text" name="note12" placeholder="Note (optional)" aria-label="Note for birch_stud_shooter">
+    </div>
+  </div>
+</section>
+<h2 class="job">plant</h2>
+<section class="card" data-n="13">
+  <div class="shot"><img src="batch-24/vegetable_patch.png" alt="A sketch of vegetable_patch" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">13</span> <code>vegetable_patch</code></h3>
+    <p>A kitchen garden in a boarded bed: rows of hair-piece lettuces, lavender leaf-plate red cabbages, and leaf-plate cauliflowers with white swirls.</p>
+    <p class="why">Orderly rows of food crops, which none of the library's ornamental plantings show.</p>
+    <p class="note"><b>Note:</b> White egg eggplants are left out: the egg (24946) has only a hole on top and no socket to sit on a stud. Carrot tops (33183) carry no connectors.</p>
+    <dl>
+      <dt>Family</dt><dd>plant parts · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>crops</code>, <code>edging</code>, <code>soil</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>87995</code> Minifig Hair Bubble Style (Afro): 4 sets since 2015<br><code>32607</code> Plate 1 x 1 Round with 3 Leaves: 1132 sets since 2015<br><code>15470</code> Plate 1 x 1 Round with Swirled Top: 313 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.brothers-brick.com/2020/10/25/small-autumn-garden-or-maybe-not-so-small-at-all/">Small autumn garden, or maybe not so small at all</a> (s082)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/vegetable_patch.py"><code>batch-24/vegetable_patch.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for vegetable_patch">
+      <label><input type="radio" name="d13" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d13" value="reject"> Reject</label>
+      <input type="text" name="note13" placeholder="Note (optional)" aria-label="Note for vegetable_patch">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="14">
+  <div class="shot"><img src="batch-24/fur_collar_topiary.png" alt="A sketch of fur_collar_topiary" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">14</span> <code>fur_collar_topiary</code></h3>
+    <p>A shaggy tiered topiary of green fur collars threaded on round plates, each turned from the last, capped with a green afro, in a pot.</p>
+    <p class="why">A shaggy, tiered, rounded topiary, unlike the boxy clipped hedge, the loose bush, and the potted plant.</p>
+    <p class="note"><b>Note:</b> The fur collar (26066) has no connectors in the parts data, so it's placed by its neck point measured from its LDraw box; the check finds nothing wrong but can't confirm the clamp between the plates. No m.allow is used.</p>
+    <dl>
+      <dt>Family</dt><dd>plant parts · figure scale · town, fantasy</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>layers</code>, <code>base</code>, <code>cap</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>26066</code> Minifig Collar Fur: 16 sets since 2015<br><code>87995</code> Minifig Hair Bubble Style (Afro): 4 sets since 2015<br><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/lush-landscaping-a-builders-guide-to-lego-foliage-3-20-25">Lush Landscaping: A Builder's Part Guide to LEGO Foliage</a> (s081)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/fur_collar_topiary.py"><code>batch-24/fur_collar_topiary.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for fur_collar_topiary">
+      <label><input type="radio" name="d14" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d14" value="reject"> Reject</label>
+      <input type="text" name="note14" placeholder="Note (optional)" aria-label="Note for fur_collar_topiary">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="15">
+  <div class="shot"><img src="batch-24/fern_ground_cover.png" alt="A sketch of fern_ground_cover" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">15</span> <code>fern_ground_cover</code></h3>
+    <p>A low forest-floor understory of fern fronds and three-leaf round plates, with a big stacked three-leaf plant or two arching over them.</p>
+    <p class="why">A jungle-like ground layer of mixed leaf shapes, rather than the tidy beds, bushes, and hedges in the library.</p>
+    <p class="note"><b>Note:</b> 5151 isn't in the library and 2682 is 2682a here (Plant Serrated Leaf), used as the fern frond. The big plants' outer leaves arch over low round plates; ferns keep 2 studs from their stems.</p>
+    <dl>
+      <dt>Family</dt><dd>plant parts · figure scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>depth</code>, <code>big</code>, <code>mood</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>2682a</code> Plant Serrated Leaf: 153 sets since 2015<br><code>32607</code> Plate 1 x 1 Round with 3 Leaves: 1132 sets since 2015<br><code>6255</code> Plant 1 x 1 x 0.667 Round with 3 Large Leaves: 25 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/lush-landscaping-a-builders-guide-to-lego-foliage-3-20-25">Lush Landscaping: A Builder's Part Guide to LEGO Foliage</a> (s081)</dd>
+      <dt>Sketch</dt><dd><a href="batch-24/fern_ground_cover.py"><code>batch-24/fern_ground_cover.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for fern_ground_cover">
+      <label><input type="radio" name="d15" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d15" value="reject"> Reject</label>
+      <input type="text" name="note15" placeholder="Note (optional)" aria-label="Note for fern_ground_cover">
+    </div>
+  </div>
+</section>
+<footer><button type="button" id="copy">Copy my answers</button><span id="done" aria-live="polite"></span></footer>
+<script>
+  document.getElementById("copy").addEventListener("click", async () => {
+    const lines = [...document.querySelectorAll(".card")].map((c) => {
+      const n = c.dataset.n, name = c.querySelector("code").textContent;
+      const d = c.querySelector("input[type=radio]:checked").value, note = c.querySelector("input[type=text]").value.trim();
+      return n + " " + name + ": " + d + (note ? " (" + note + ")" : "");
+    });
+    await navigator.clipboard.writeText("batch-24" + "\n" + lines.join("\n"));
+    document.getElementById("done").textContent = "Copied. Paste it to Claude.";
+  });
+</script>
+</body>
+</html>
