@@ -276,6 +276,19 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   measures, how many of its parts the library lacks, and its author and license. It holds facts only;
   `scripts/omr-catalog-fetch` and the `catalog-official` dev tool build it.
 
+- A run records which techniques the model's own code used and the parts each placed (`build/manifest.json`'s
+  `techniques`), and every `emmet eval` score shows it as "Technique use", with the parts built by hand
+  (session E10). The baseline before any new technique: `docs/evals/2026-12-07-technique-use.md`.
+- Every technique says its job, family, scale, and style, and `technique` (and `emmet technique`) searches them:
+  no arguments list every job with its approaches, and words, a job, a family, a scale, or a style give the matches
+  grouped by job (session E10).
+- A project can keep its own techniques in `techniques/`: `m.use` runs one before a library technique of the same
+  name, refuses one that leads outside the project, and `technique` marks it the project's. `techniques/` is a source
+  (the inputs hash, the watcher, and versions) (session E10).
+- New projects record a random `seed` in `emmet.toml`, and the techniques with a random texture take their seed from
+  it when the model doesn't pass one, so a project rebuilds the same and two projects differ; a project without a
+  seed builds as before (session E10).
+
 ### Security
 
 - The chat never starts an agent in a project that isn't trusted: the agent CLIs read a project's own instructions,
@@ -322,6 +335,9 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   credential holds, so the sign-in failed after OpenAI's page. Long secrets are now split across credentials on
   Windows (1F, found in its Windows hand check).
 
+- `saucer_petal_panels` could leave a tile floating where its round-corner plate has no stud, and
+  `engine_bay_greebles` could put 10 parts in a step, at seeds other than their examples' (session E10).
+
 ### Changed
 
 - The agent starts from an official model and adapts it (session E8, D-61): the doctrine's new "Adapt, don't invent"
@@ -334,12 +350,6 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   stay in the style block.
 - `emmet eval --rung expert --score` names the official model a run started from and its credit, or says it was built
   from scratch (session E9).
-- A run records which techniques the model's own code used and the parts each placed (`build/manifest.json`'s
-  `techniques`), and every `emmet eval` score shows it as "Technique use", with the parts built by hand
-  (session E10). The baseline before any new technique: `docs/evals/2026-12-07-technique-use.md`.
-- Every technique says its job, family, scale, and style, and `technique` (and `emmet technique`) searches them:
-  no arguments list every job with its approaches, and words, a job, a family, a scale, or a style give the matches
-  grouped by job (session E10).
 
 - Copy diagnostics adds what draws the window (the graphics card or software renderer, the quality picked) and how
   fast it has been: start-up, the last build's run and draw times, and the last motion's frame time (5B).

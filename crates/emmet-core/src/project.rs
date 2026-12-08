@@ -23,6 +23,11 @@ pub struct Config {
     pub name: String,
     pub created_by: String,
     pub library: String,
+    /// The project's seed (E10): techniques with a random texture that the model calls without `seed=` take theirs from
+    /// it, so the project rebuilds the same and two projects differ. A project without one keeps each technique's own
+    /// default. New projects get one at random.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub seed: Option<u64>,
     #[serde(default)]
     pub agent: AgentConfig,
     #[serde(default, skip_serializing_if = "RunConfig::is_default")]
@@ -369,8 +374,9 @@ impl Project {
         let name = title_case(&stem);
         let library = crate::library::installed(data).map_or(crate::library::RELEASE.to_string(), |i| i.release);
         let machine = machine_hash(data)?;
+        let seed = new_seed().map_or(String::new(), |n| format!("seed = {n}\n"));
         let toml = format!(
-            "# The Emmet project file (docs/spec/project-format.md).\nschema = {SCHEMA}\nname = {}\ncreated_by = \"{machine}\"\nlibrary = \"{library}\"\n\n[agent]\npreferred = \"claude\"\n",
+            "# The Emmet project file (docs/spec/project-format.md).\nschema = {SCHEMA}\nname = {}\ncreated_by = \"{machine}\"\nlibrary = \"{library}\"\n{seed}\n[agent]\npreferred = \"claude\"\n",
             toml::Value::String(name.clone())
         );
         let (model, what, note) = match &template {
@@ -516,7 +522,8 @@ impl Project {
         write_atomic(&self.root.join("params.json"), text.as_bytes())
     }
 
-    /// The model's sources: model.py, models/**/*.py, params.json, and emmet.toml, sorted by path.
+    /// The model's sources: model.py, models/**/*.py, the project's own techniques/*.py (E10), params.json, and
+    /// emmet.toml, sorted by path.
     pub fn sources(&self) -> Vec<PathBuf> {
         let mut out: Vec<PathBuf> = ["model.py", "params.json", MANIFEST_FILE]
             .iter()
@@ -533,6 +540,15 @@ impl Project {
                 if kind.is_dir() && !p.ends_with("__pycache__") {
                     stack.push(p);
                 } else if kind.is_file() && p.extension().is_some_and(|x| x == "py") {
+                    out.push(p);
+                }
+            }
+        }
+        // The project's techniques, which m.use runs before the library's: top-level files only, never a link.
+        if let Ok(entries) = std::fs::read_dir(self.root.join("techniques")) {
+            for e in entries.flatten() {
+                let p = e.path();
+                if e.file_type().is_ok_and(|k| k.is_file()) && p.extension().is_some_and(|x| x == "py") {
                     out.push(p);
                 }
             }
@@ -610,6 +626,16 @@ pub fn machine_hash(data: &DataDir) -> Result<String> {
         "m:{}",
         &fsx::sha256_hex(format!("emmet-machine:{id}").as_bytes())[..16]
     ))
+}
+
+/// A new project's seed: random, from 1 to 999,999 so it reads easily in emmet.toml. `EMMET_NEW_SEED` sets it (a
+/// number) or leaves it out (`none`), so the tests' projects build as the library's examples do.
+fn new_seed() -> Option<u64> {
+    match std::env::var("EMMET_NEW_SEED").ok().as_deref().map(str::trim) {
+        Some("none") => None,
+        Some(n) if n.parse::<u64>().is_ok() => n.parse().ok(),
+        _ => Some(u64::from_str_radix(&crate::fsx::random_hex(1), 16).unwrap_or(1) % 999_999 + 1),
+    }
 }
 
 /// What `.emmet/trust` must hold: sha256 of the machine secret and the project's canonical path. Only this machine

@@ -2,7 +2,7 @@
 
 This directory is a subset of the **LDraw.org Parts Library**, release 2026-10, from
 https://library.ldraw.org/library/updates/complete.zip (sha256 `023083918da2d3697c794fb4267975509584f3611b993095874206a803fa610f`). It is a test fixture for Emmet
-(plan section 12): 559 parts, their subparts and primitives, and the library's `LDConfig.ldr`.
+(plan section 12): 560 parts, their subparts and primitives, and the library's `LDConfig.ldr`.
 
 - **Creators:** each file's `0 Author:` line, repeated in the table below. LDraw.org's `CAreadme.txt` names
   "The LDraw Parts Library" as sufficient attribution in place of a full list of authors.
@@ -768,6 +768,7 @@ Regenerate with `scripts/make-ldraw-mini <complete.zip>`; `scripts/ldraw-mini-ch
 | parts/3068bp71.dat | Tile  2 x  2 with Ship Portrait Pattern | Howard Lande [HowardLande] | Licensed under CC BY 2.0 and CC BY 4.0 : see CAreadme.txt |
 | parts/3069b.dat | Tile  1 x  2 with Groove | Santeri Piippo [arezey] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/3069bp0p.dat | Tile  1 x  2 with Tan, White and Dark Orange Koi Fish with Reddish Brown Spots and Blue Outlines Pattern | Vincent Messenet [Cheenzo] | Licensed under CC BY 4.0 : see CAreadme.txt |
+| parts/3069bp0q.dat | Tile  1 x  2 with White Koi Fish with Coral and Light Bluish Grey Spots and Blue Outlines Pattern | Vincent Messenet [Cheenzo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/3070b.dat | Tile  1 x  1 with Groove | Chris Dee [cwdee] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/3070bp1c.dat | Tile  1 x  1 with Black Checkered Pattern | Vincent Messenet [Cheenzo] | Licensed under CC BY 4.0 : see CAreadme.txt |
 | parts/3137.dat | Brick  2 x  2 with Axle Brackets | James Jessiman | Licensed under CC BY 4.0 : see CAreadme.txt |

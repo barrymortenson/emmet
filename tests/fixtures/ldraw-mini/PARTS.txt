@@ -161,6 +161,7 @@
 24866    # lily_and_reeds
 30357    # contour_terraces
 3069bp0p    # tiled_pond_water
+3069bp0q    # tiled_pond_water (its other koi, which some seeds pick, E10)
 3186    # garden_gate
 3187    # garden_gate
 33303    # garden_gate

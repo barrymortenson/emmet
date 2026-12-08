@@ -123,10 +123,13 @@ class Flat:
         self.ground: list[str] = []
         self.studded: list[str] = []
         self.keep_clear: list[dict] = []
+        self.via: list[str | None] = []  # each row's m.use call, if one placed it (a copy's own call, else the copy's)
         identity = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
         self._walk(built, built.main, "", [], [], identity, (0, 0, 0))
 
-    def _walk(self, built: Built, m: Model, prefix: str, path: list, copies: list, outer_r, outer_pos) -> None:
+    def _walk(
+        self, built: Built, m: Model, prefix: str, path: list, copies: list, outer_r, outer_pos, via=None
+    ) -> None:
         first = len(self.rows)
         for step in built.steps_of(m):
             for p in step.parts:
@@ -134,7 +137,9 @@ class Flat:
                 pid = prefix + p.id
                 if p.sub is not None:
                     copy = {"id": pid, "step": p.step}
-                    self._walk(built, p.sub.model, pid + "/", [*path, p.sub.file], [*copies, copy], r, pos)
+                    self._walk(
+                        built, p.sub.model, pid + "/", [*path, p.sub.file], [*copies, copy], r, pos, p.via or via
+                    )
                     continue
                 row = {
                     "id": pid,
@@ -148,6 +153,7 @@ class Flat:
                     row["copies"] = copies
                 row["src"] = f"{p.file}:{p.line}"
                 self.rows.append(row)
+                self.via.append(p.via or via)
                 self.boxes.append(frame.box_in_dsl(frame.transform_box(r, pos, p.body)))
         mine = [row["id"] for row in self.rows[first:]]
         for rule, ids, reason, file, line in m._allowed:
@@ -251,12 +257,18 @@ def techniques_used(m: Model, flat: Flat) -> list[dict]:
     """manifest.json's techniques: each m.use call in the model's own code, by its line, with the parts it placed
     (every submodel copy counted). The parts no call placed were built by hand."""
     ctx = m._context
-    calls = {f"{file}:{line}": name for name, file, line in (ctx.used if ctx else [])}
+    calls = {f"{file}:{line}": (name, words) for name, file, line, words in (ctx.used if ctx else [])}
     parts = dict.fromkeys(calls, 0)
-    for row in flat.rows:
-        if row["src"] in parts:
-            parts[row["src"]] += 1
-    return [{"name": name, "src": src, "parts": parts[src]} for src, name in calls.items()]
+    for via in flat.via:
+        if via in parts:
+            parts[via] += 1
+    out = []
+    for src, (name, words) in calls.items():
+        call = {"name": name, "src": src, "parts": parts[src]}
+        if words:
+            call["args"] = dict(sorted(words.items()))
+        out.append(call)
+    return out
 
 
 def write_all(out_dir: str, name: str, title: str, m: Model, manifest_in: dict, ms: int) -> dict:

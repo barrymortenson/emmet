@@ -42,7 +42,7 @@ ROWS = {
     0: range(2, 6),
     1: range(2, 6),
     2: range(6),
-    3: range(6),
+    3: range(5),
     4: range(5),
     5: range(3),
 }

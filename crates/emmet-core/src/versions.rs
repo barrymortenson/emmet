@@ -146,7 +146,8 @@ fn ldraw_at_top(dir: &Path) -> Vec<String> {
     out
 }
 
-/// The project's sources, relative to its root: the top-level files that exist, its LDraw files, then models/**/*.py.
+/// The project's sources, relative to its root: the top-level files that exist, its LDraw files, then models/**/*.py
+/// and techniques/*.py.
 fn sources(project: &Project) -> Vec<String> {
     let mut out: Vec<String> = TOP
         .iter()
@@ -180,6 +181,13 @@ fn version_sources(dir: &Path) -> Vec<String> {
             if kind.is_dir() {
                 stack.push(e.path());
             } else if kind.is_file() && e.path().extension().is_some_and(|x| x == "py") {
+                models.push(crate::fsx::display_rel(dir, &e.path()));
+            }
+        }
+    }
+    if let Ok(entries) = std::fs::read_dir(dir.join("techniques")) {
+        for e in entries.flatten() {
+            if e.file_type().is_ok_and(|k| k.is_file()) && e.path().extension().is_some_and(|x| x == "py") {
                 models.push(crate::fsx::display_rel(dir, &e.path()));
             }
         }
@@ -395,7 +403,7 @@ fn prune(project: &Project) -> Result<()> {
 }
 
 /// Puts version `n`'s sources back: first saves the current state as Emmet's own version, then writes each of the
-/// version's sources atomically and removes the models/ files and CARD.md it doesn't have.
+/// version's sources atomically and removes the models/ and techniques/ files and CARD.md it doesn't have.
 pub fn restore(data: &DataDir, project: &Project, n: u32) -> Result<Restored> {
     // A read-only project's history is as untrusted as its model.py: it can be looked at, not put back.
     project.require_trusted(data)?;

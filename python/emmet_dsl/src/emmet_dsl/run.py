@@ -51,8 +51,11 @@ class Context:
         # The model's own m.use calls, (technique, file, line): a technique's parts carry that line as their src, so
         # the run can say which parts each technique placed and which were built by hand. Calls a technique makes
         # count as the outer technique's.
-        self.used: list[tuple[str, str, int]] = []
+        self.used: list[tuple[str, str, int, dict]] = []  # (technique, file, line, its word arguments)
         self.use_depth = 0
+        self.use_src: str | None = None  # the outer m.use call's "file:line" while it runs, stamped on its parts
+        self.project_techniques: dict = {}  # name → the project's own techniques/<name>.py module, once loaded
+        self.seed: int | None = None  # emmet.toml's seed: the default for a technique's seed= (E10)
         self.step_target = step_target
         # The @model function's (file, line), once it's known: where an error with no frame of its own points.
         self.model_at: tuple[str | None, int | None] = (None, None)
@@ -229,6 +232,7 @@ def main() -> int:
     colors = _read_json(request.get("colors"), {"colors": []})["colors"]
     known = _read_json(request.get("geometry"), {"parts": {}})
     ctx = Context(root, known["parts"], colors, known.get("helpers"), request.get("step_target") or 8)
+    ctx.seed = request.get("seed")
     model_mod.active = ctx
     try:
         reply = _run(request, ctx)

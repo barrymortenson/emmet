@@ -9,7 +9,8 @@ use std::path::Path;
 use emmet_it::{emmet_in, emmet_json, temp_dir};
 use serde_json::Value;
 
-/// Every source in the project, by its path inside it: model.py, models/**, params.json, emmet.toml, CARD.md.
+/// Every source in the project, by its path inside it: model.py, models/**, techniques/*, params.json, emmet.toml,
+/// CARD.md.
 fn sources(root: &Path) -> BTreeMap<String, Vec<u8>> {
     let mut out = BTreeMap::new();
     for top in ["model.py", "params.json", "emmet.toml", "CARD.md"] {
@@ -17,7 +18,7 @@ fn sources(root: &Path) -> BTreeMap<String, Vec<u8>> {
             out.insert(top.to_string(), b);
         }
     }
-    let mut stack = vec![root.join("models")];
+    let mut stack = vec![root.join("models"), root.join("techniques")];
     while let Some(d) = stack.pop() {
         let Ok(entries) = std::fs::read_dir(&d) else { continue };
         for e in entries.flatten() {
@@ -55,6 +56,9 @@ fn save_change_restore_gives_the_same_bytes() {
     // A models/ file and a built model, so the version holds a submodule and the build's model.mpd.
     std::fs::create_dir_all(dir.join("models")).unwrap();
     std::fs::write(dir.join("models/trim.py"), "# trim helpers\r\nWIDTH = 2\n").unwrap();
+    // And one of the project's own techniques (E10).
+    std::fs::create_dir_all(dir.join("techniques")).unwrap();
+    std::fs::write(dir.join("techniques/porch.py"), "\"\"\"Porch.\"\"\"\nDEPTH = 2\n").unwrap();
     let (v, code) = emmet_in(&dir, &["run"]);
     ok(&v, code);
     let before = sources(&dir);
@@ -81,6 +85,8 @@ fn save_change_restore_gives_the_same_bytes() {
     std::fs::write(dir.join("model.py"), model.replace("cottage", "cottage, changed")).unwrap();
     std::fs::write(dir.join("models/trim.py"), "WIDTH = 3\n").unwrap();
     std::fs::write(dir.join("models/extra.py"), "X = 1\n").unwrap();
+    std::fs::write(dir.join("techniques/porch.py"), "DEPTH = 3\n").unwrap();
+    std::fs::write(dir.join("techniques/gate.py"), "W = 1\n").unwrap();
     std::fs::remove_file(dir.join("CARD.md")).unwrap();
     std::fs::write(dir.join("params.json"), "{\n  \"width\": 14\n}\n").unwrap();
     let toml = std::fs::read_to_string(dir.join("emmet.toml")).unwrap();
@@ -99,7 +105,10 @@ fn save_change_restore_gives_the_same_bytes() {
         before,
         "the restore gives back every source byte for byte"
     );
-    assert_eq!(r["removed"], serde_json::json!(["models/extra.py"]));
+    assert_eq!(
+        r["removed"],
+        serde_json::json!(["models/extra.py", "techniques/gate.py"])
+    );
 
     // The restore saved the changed state first, as Emmet's own version, and it holds exactly what was there.
     assert_eq!(r["saved"]["n"], 2);

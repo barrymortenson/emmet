@@ -485,6 +485,7 @@ fn call(python: &Path, project: &Project, req: &Request, cancel: &AtomicBool) ->
         "out": "build",
         "timeout": timeout,
         "step_target": project.config.build.step_target(),
+        "seed": project.config.seed,
         "manifest": req.manifest,
     });
     if let (Some(all), Some(more)) = (request.as_object_mut(), req.extra.as_object()) {

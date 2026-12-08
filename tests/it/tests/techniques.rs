@@ -464,19 +464,23 @@ techniques!(
     worm_drive,
 );
 
-/// Every technique is named, as a whole word (so pine_tree doesn't count for tree), by when to reach for it: in the
-/// doctrine's (`emmet rules`) "Build with the library" section, or in a build guide (`emmet guide`, session 3D), so
-/// agents use the library without being told to (session 3C's What good looks like). The doctrine keeps the common
-/// ones; the guides name the rest by scale, style, and subject, so the doctrine every session reads stays short.
-#[test]
-fn the_doctrine_or_a_guide_names_every_technique() {
+/// The doctrine's "Build with the library" section (`emmet rules`), as `wc -w` counts it, heading included.
+fn library_section() -> String {
     let out = emmet().arg("rules").output().unwrap();
-    let doctrine = String::from_utf8_lossy(&out.stdout);
+    let doctrine = String::from_utf8_lossy(&out.stdout).into_owned();
     let start = doctrine
         .find("## Build with the library")
         .expect("the doctrine has a library section");
-    let section = &doctrine[start + 3..];
-    let mut text = section[..section.find("\n## ").unwrap_or(section.len())].to_string();
+    let rest = &doctrine[start + 3..];
+    doctrine[start..start + 3 + rest.find("\n## ").unwrap_or(rest.len())].to_string()
+}
+
+/// Every technique has a family, and every family is named in the doctrine's "Build with the library" section or in a
+/// build guide (`emmet guide`), so an agent knows the ways a job can be built without a list of every technique (E10;
+/// it was a test that every technique was named, which the library outgrew).
+#[test]
+fn every_technique_has_a_family_the_doctrine_or_a_guide_names() {
+    let mut text = library_section();
     let (list, code) = emmet_json(&["guide"]);
     assert_eq!(code, 0, "{list}");
     for g in list["data"]["list"].as_array().unwrap() {
@@ -484,17 +488,36 @@ fn the_doctrine_or_a_guide_names_every_technique() {
         assert_eq!(code, 0, "{v}");
         text.push_str(v["data"]["guides"][0]["text"].as_str().unwrap());
     }
-    let words: std::collections::HashSet<&str> =
-        text.split(|c: char| !(c.is_ascii_alphanumeric() || c == '_')).collect();
-    let missing: Vec<&str> = TECHNIQUES
-        .iter()
-        .map(|(n, _)| *n)
-        .filter(|n| !words.contains(n))
-        .collect();
+    let text = text.split_whitespace().collect::<Vec<_>>().join(" ").to_lowercase();
+    let mut missing = Vec::new();
+    for (name, _) in TECHNIQUES {
+        let q = emmet_core::technique::Query {
+            name: Some(name.to_string()),
+            ..Default::default()
+        };
+        let t = emmet_core::technique::techniques(&q, None).unwrap().technique.unwrap();
+        let family = t.summary.family.to_lowercase();
+        assert_ne!(family, "other", "{name} has no FAMILY");
+        if !text.contains(&family) && !missing.contains(&family) {
+            missing.push(family);
+        }
+    }
     assert!(
         missing.is_empty(),
         "neither the library section of crates/emmet-cli/doctrine/EMMET.md nor a guide in \
-         crates/emmet-cli/doctrine/guides/ names {missing:?}"
+         crates/emmet-cli/doctrine/guides/ names the families {missing:?}"
+    );
+}
+
+/// The library section stays no longer than it was before E6 (402 words by `wc -w`, heading included, at 13c70a8),
+/// however many techniques the library holds: it names jobs and families, not techniques (E10).
+#[test]
+fn build_with_the_library_stays_within_402_words() {
+    let section = library_section();
+    let words = section.split_whitespace().count();
+    assert!(
+        words <= 402,
+        "\"Build with the library\" is {words} words (at most 402)"
     );
 }
 
@@ -1162,4 +1185,227 @@ fn search_finds_every_technique_by_job_and_by_its_doc() {
         }
     }
     assert!(missed.is_empty(), "technique search misses:\n  {}", missed.join("\n  "));
+}
+
+/// A project's own technique (techniques/<name>.py) is the one m.use runs, before a library technique of the same name;
+/// `technique` says it's the project's, and its parts count as that call's (E10).
+#[test]
+fn a_project_technique_wins_over_the_library() {
+    let dir = temp_dir("technique-project").join("own");
+    let out = emmet()
+        .arg("--data-dir")
+        .arg(shared_data())
+        .args(["new", "--template", "empty"])
+        .arg(&dir)
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", text(&out));
+    std::fs::create_dir(dir.join("techniques")).unwrap();
+    // Named like the library's bush, built differently: two bricks.
+    std::fs::write(
+        dir.join("techniques/bush.py"),
+        "\"\"\"Bush: the project's own, two green bricks.\"\"\"\n\nJOB = \"plant\"\nFAMILY = \"bonded bricks\"\n\
+         SCALE = (\"figure\",)\nSTYLE = (\"any\",)\n\n\ndef build(m, x, y, z):\n    \
+         m.add(\"3003\", \"Green\", at=(x, y, z))\n    m.add(\"3003\", \"Green\", at=(x, y, z + 3))\n\n\n\
+         def example(m):\n    m.use(\"bush\", x=0, y=0, z=0)\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("model.py"),
+        "from emmet_dsl import Model, model\n\n\n@model\ndef garden():\n    \"\"\"One bush.\"\"\"\n    m = Model()\n    \
+         m.use(\"bush\", x=0, y=0, z=0)\n    return m\n",
+    )
+    .unwrap();
+    let (v, code) = emmet_in(&dir, &["trust"]);
+    assert_eq!(code, 0, "{v}");
+    let (v, code) = emmet_in(&dir, &["run"]);
+    assert_eq!(code, 0, "{v}");
+    assert_eq!(v["data"]["parts"], 2, "the project's bush, not the library's: {v:#}");
+    let manifest: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(dir.join("build/manifest.json")).unwrap()).unwrap();
+    assert_eq!(
+        manifest["techniques"],
+        serde_json::json!([{"name": "bush", "src": "model.py:8", "parts": 2}])
+    );
+    let (v, code) = emmet_in(&dir, &["technique", "bush"]);
+    assert_eq!(code, 0, "{v}");
+    assert_eq!(v["data"]["technique"]["source"], "project", "{v:#}");
+    let (v, code) = emmet_in(&dir, &["technique", "--job", "plant"]);
+    assert_eq!(code, 0, "{v}");
+    let plants = v["data"]["jobs"][0]["techniques"].as_array().unwrap();
+    let bushes: Vec<&serde_json::Value> = plants.iter().filter(|t| t["name"] == "bush").collect();
+    assert_eq!(bushes.len(), 1, "the project's hides the library's: {plants:#?}");
+    assert_eq!(bushes[0]["source"], "project");
+    // Editing it is a change to the model's sources: the build is out of date.
+    let before = manifest["inputs_hash"].clone();
+    let path = dir.join("techniques/bush.py");
+    let edited = std::fs::read_to_string(&path).unwrap().replace("z + 3", "z + 6");
+    std::fs::write(&path, edited).unwrap();
+    let (v, code) = emmet_in(&dir, &["run"]);
+    assert_eq!(code, 0, "{v}");
+    assert_ne!(v["meta"]["inputs_hash"], before, "techniques/ is a source");
+}
+
+/// A project technique that leads outside the project (a link) is refused, by m.use and by `technique`, and never passed
+/// over for the library's technique of the same name.
+#[cfg(unix)]
+#[test]
+fn a_project_technique_outside_the_project_is_refused() {
+    let base = temp_dir("technique-outside");
+    let dir = base.join("own");
+    let out = emmet()
+        .arg("--data-dir")
+        .arg(shared_data())
+        .args(["new", "--template", "empty"])
+        .arg(&dir)
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", text(&out));
+    std::fs::write(
+        base.join("elsewhere.py"),
+        "def build(m, x, y, z):\n    m.add(\"3003\", \"Red\", at=(x, y, z))\n",
+    )
+    .unwrap();
+    std::fs::create_dir(dir.join("techniques")).unwrap();
+    std::os::unix::fs::symlink(base.join("elsewhere.py"), dir.join("techniques/bush.py")).unwrap();
+    std::fs::write(
+        dir.join("model.py"),
+        "from emmet_dsl import Model, model\n\n\n@model\ndef garden():\n    \"\"\"One bush.\"\"\"\n    m = Model()\n    \
+         m.use(\"bush\", x=0, y=0, z=0)\n    return m\n",
+    )
+    .unwrap();
+    let (v, code) = emmet_in(&dir, &["trust"]);
+    assert_eq!(code, 0, "{v}");
+    let (v, code) = emmet_in(&dir, &["run"]);
+    assert_ne!(code, 0, "{v}");
+    assert_eq!(v["error"]["code"], "MODEL_EXEC_FAILED", "{v:#}");
+    assert!(
+        v["error"]["message"]
+            .as_str()
+            .unwrap()
+            .contains("techniques/bush.py leads outside the project"),
+        "{v:#}"
+    );
+    assert_eq!(v["error"]["details"]["line"], 8, "{v:#}");
+    let (v, code) = emmet_in(&dir, &["technique", "bush"]);
+    assert_ne!(code, 0, "{v}");
+    assert!(
+        v["error"]["message"].as_str().unwrap().contains("outside the project"),
+        "{v:#}"
+    );
+}
+
+/// Every technique with a random texture (a `seed` argument) takes its seed from the project's (E10): two seeds build
+/// it differently, the same seed rebuilds it byte for byte, a project with no seed builds it with the technique's own
+/// default as before, and it builds clean at both seeds. The examples pass their own seed=, which would win, so the
+/// model drops it before each call.
+#[test]
+fn seeded_techniques_follow_the_project_seed() {
+    let seeded: Vec<&str> = TECHNIQUES
+        .iter()
+        .filter(|(_, text)| {
+            let sig = &text[text.find("\ndef build(").unwrap_or(0)..];
+            sig[..sig.find("):").unwrap_or(0)].contains("seed=")
+        })
+        .map(|(n, _)| *n)
+        .collect();
+    assert!(seeded.len() >= 70, "{} seeded techniques", seeded.len());
+    let base = temp_dir("technique-seeds");
+    let failures = std::sync::Mutex::new(Vec::new());
+    std::thread::scope(|scope| {
+        for chunk in seeded.chunks(seeded.len().div_ceil(8)) {
+            let (base, failures) = (&base, &failures);
+            scope.spawn(move || {
+                for name in chunk {
+                    if let Err(e) = seed_case(base, name) {
+                        failures.lock().unwrap().push(format!("{name}: {e}"));
+                    }
+                }
+            });
+        }
+    });
+    let failures = failures.into_inner().unwrap();
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
+}
+
+/// One seeded technique's case: the placements at seed 11, again at 11, at 4242 (and 77 if those match), with no seed,
+/// and with no seed but its default passed outright.
+fn seed_case(base: &std::path::Path, name: &str) -> Result<(), String> {
+    let dir = base.join(name);
+    let out = emmet()
+        .arg("--data-dir")
+        .arg(shared_data())
+        .args(["new", "--template", "empty"])
+        .arg(&dir)
+        .output()
+        .unwrap();
+    if !out.status.success() {
+        return Err(text(&out));
+    }
+    // An example that fixes what the seed would pick (the lawn's sockets) gives that up too.
+    let fixed = match name {
+        "lawn_with_plant_sockets" => "kw.pop(\"sockets\", None)",
+        _ => "pass",
+    };
+    let model = |seed: &str| {
+        format!(
+            "import inspect\n\nfrom emmet_dsl import Model, model\nfrom emmet_dsl.techniques import {name} as technique\n\n\n\
+             @model\ndef example():\n    \"\"\"The technique on its own.\"\"\"\n    m = Model()\n    use = m.use\n\n    \
+             def drop_seed(t, **kw):\n        kw.pop(\"seed\", None)\n        {fixed}\n        {seed}\n        return use(t, **kw)\n\n    \
+             m.use = drop_seed\n    technique.example(m)\n    {GROUND}    return m\n"
+        )
+    };
+    let toml = std::fs::read_to_string(dir.join("emmet.toml")).unwrap();
+    let set_seed = |seed: Option<u64>| {
+        let line = seed.map_or(String::new(), |n| format!("seed = {n}\n"));
+        let text = toml.replacen("\n[agent]", &format!("\n{line}[agent]"), 1);
+        std::fs::write(dir.join("emmet.toml"), text).unwrap();
+    };
+    let build = |clean: bool| -> Result<String, String> {
+        let (v, code) = emmet_in(&dir, &["run"]);
+        if code != 0 {
+            return Err(format!("run failed: {v}"));
+        }
+        if clean {
+            let (v, code) = emmet_in(&dir, &["check"]);
+            if code != 0 || v["data"]["findings"] != serde_json::json!([]) {
+                return Err(format!("not clean: {}", v["data"]["findings"]));
+            }
+        }
+        // The parts without their source lines, which move when the model's text does.
+        let mut v: serde_json::Value =
+            serde_json::from_slice(&std::fs::read(dir.join("build/placements.json")).unwrap()).unwrap();
+        for row in v["parts"].as_array_mut().unwrap() {
+            row.as_object_mut().unwrap().remove("src");
+        }
+        Ok(v["parts"].to_string())
+    };
+    std::fs::write(dir.join("model.py"), model("pass")).unwrap();
+    let (v, code) = emmet_in(&dir, &["trust"]);
+    if code != 0 {
+        return Err(format!("trust: {v}"));
+    }
+    set_seed(Some(11));
+    let a = build(true)?;
+    if build(false)? != a {
+        return Err("seed 11 built twice differs".into());
+    }
+    // A short example has few variants, so two seeds may land on the same one; three seeds never all do.
+    set_seed(Some(4242));
+    if build(true)? == a {
+        set_seed(Some(77));
+        if build(true)? == a {
+            return Err("seeds 11, 4242, and 77 build the same".into());
+        }
+    }
+    set_seed(None);
+    let none = build(false)?;
+    let default = "kw[\"seed\"] = inspect.signature(technique.build).parameters[\"seed\"].default if t == \
+                   technique.__name__.rsplit(\".\", 1)[1] else kw.get(\"seed\")\n        \
+                   kw = {k: v for k, v in kw.items() if v is not None}";
+    std::fs::write(dir.join("model.py"), model(default)).unwrap();
+    if build(false)? != none {
+        return Err("a project with no seed doesn't build with the technique's own default".into());
+    }
+    Ok(())
 }

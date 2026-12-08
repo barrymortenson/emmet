@@ -119,8 +119,10 @@ and the step that places its copies shows it as one sub-assembly "× n".
 
 ## Techniques
 
-`m.use(name, **kw)` applies a technique from `data/techniques/` (installed with emmet_dsl as
-`emmet_dsl.techniques`). Each is a module with a doc, its `PARTS`, a `PROVENANCE` note (where its method came from:
+`m.use(name, **kw)` applies a technique: the project's own `techniques/<name>.py` if it has one
+(`docs/spec/project-format.md`), else the library's from `data/techniques/` (installed with emmet_dsl as
+`emmet_dsl.techniques`). A technique whose `build` takes `seed`, called without one in a project with a `seed`, gets a
+seed from the project's (E10). Each is a module with a doc, its `PARTS`, a `PROVENANCE` note (where its method came from:
 Emmet's own, and the instruction books it was read in, by set number; never an OMR model's file, D-48), `build(m, …)`,
 `JOB`, `FAMILY`, `SCALE`, and `STYLE` (E10: what it builds, how, at which scales, and in which styles; `"any"` fits
 every scale or style), and `example(m)`, which builds it on its own. `emmet technique` lists every job and its
@@ -185,7 +187,8 @@ defaults to Letter where the locale is the US, Canada, or Mexico (and a few more
 - `steps.json`: the steps, above.
 - `manifest.json`: the inputs hash, the Emmet, emmet_dsl, library, and parts data versions, the part, step, and
   submodel counts, the bounding box in DSL units, `techniques` (each `m.use` call in the model's own code as
-  `{name, src, parts}`, in call order: the parts it placed, every submodel copy counted, a technique's own `m.use`
+  `{name, src, parts, args}`, in call order, `args` its word arguments but `title` and `id` (a pattern, a trim, a
+  color), when it had any: the parts it placed, every submodel copy counted, a technique's own `m.use`
   calls counted as its own), and a `run` block (generation and timing) that differs from run to run.
 
 Everything but `run.log` and the manifest's `run` block is the same, byte for byte, after a clean rebuild.
