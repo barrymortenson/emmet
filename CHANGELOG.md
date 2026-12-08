@@ -334,6 +334,9 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   stay in the style block.
 - `emmet eval --rung expert --score` names the official model a run started from and its credit, or says it was built
   from scratch (session E9).
+- A run records which techniques the model's own code used and the parts each placed (`build/manifest.json`'s
+  `techniques`), and every `emmet eval` score shows it as "Technique use", with the parts built by hand
+  (session E10). The baseline before any new technique: `docs/evals/2026-12-07-technique-use.md`.
 
 - Copy diagnostics adds what draws the window (the graphics card or software renderer, the quality picked) and how
   fast it has been: start-up, the last build's run and draw times, and the last motion's frame time (5B).

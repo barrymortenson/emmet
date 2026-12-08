@@ -66,11 +66,18 @@ fn a_dry_run_scores_rung_1_with_each_fake_agent() {
             scores.iter().map(|(n, _)| n.as_str()).collect::<Vec<_>>(),
             [
                 "Runs and validates with 0 errors",
+                "Technique use",
                 "Size and features",
                 "Parameters",
                 "Availability",
                 "Budget"
             ]
+        );
+        // Which techniques the run's model used and what it built by hand (E10).
+        let used = data["scores"][1]["detail"].as_str().unwrap();
+        assert!(
+            used.contains(" calls, placed ") && used.contains(" built by hand: ") && used.contains("window_box"),
+            "{cli}: {used}"
         );
         // The question got the script's "style" answer, which names the first option.
         assert_eq!(
@@ -236,6 +243,7 @@ fn a_dry_run_scores_the_photo_rung_with_each_fake_agent() {
             names,
             [
                 "Runs and validates with 0 errors",
+                "Technique use",
                 "Part count",
                 "Built from the photo",
                 "Asked for another angle",
@@ -245,12 +253,12 @@ fn a_dry_run_scores_the_photo_rung_with_each_fake_agent() {
         );
         assert!(scores.iter().all(|s| s.1), "{cli}: {scores:?}");
         // The count is a reference beside what a display set has, never a gate (Barry 2026-11-10).
-        let count = &v["data"]["scores"].as_array().unwrap()[1];
+        let count = &v["data"]["scores"].as_array().unwrap()[2];
         assert_eq!(count["required"], false, "{cli}: {count}");
-        assert!(scores[1].2.contains("a display set of it has "), "{cli}: {scores:?}");
-        assert_eq!(scores[3].2, "asked, and got angle b");
+        assert!(scores[2].2.contains("a display set of it has "), "{cli}: {scores:?}");
+        assert_eq!(scores[4].2, "asked, and got angle b");
         assert_eq!(
-            scores[5].2,
+            scores[6].2,
             "proportions 2, recognizability 2, buildability 1: 5 of 6 (≥ 4)"
         );
         // Both photos reached the CLI, cleaned, each with its turn.
@@ -395,6 +403,7 @@ fn a_dry_run_scores_rung_e_with_each_fake_agent() {
             names,
             [
                 "Runs and validates with 0 errors",
+                "Technique use",
                 "Part count",
                 "Style measures",
                 "Started from",
@@ -405,16 +414,16 @@ fn a_dry_run_scores_rung_e_with_each_fake_agent() {
             "{cli}"
         );
         assert!(
-            scores[2].1.contains(" exposed studs (") && scores[2].1.contains("shaping "),
+            scores[3].1.contains(" exposed studs (") && scores[3].1.contains("shaping "),
             "{scores:?}"
         );
-        assert_eq!(scores[3].1, "no official model: built from scratch");
+        assert_eq!(scores[4].1, "no official model: built from scratch");
         assert_eq!(
-            scores[4].1,
+            scores[5].1,
             "the session's first message carried its photos: truck (subject), set (style)"
         );
         assert_eq!(
-            scores[6].1,
+            scores[7].1,
             "proportions 2, recognizability 2, buildability 1, expert style 1: 6 of 8 (≥ 6)"
         );
         // One turn, with the subject's prompt and both photos.

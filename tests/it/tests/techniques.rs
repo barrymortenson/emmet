@@ -1061,3 +1061,56 @@ fn keep_clear_refuses_a_space_that_could_never_fire() {
         assert_eq!(v["error"]["details"]["line"], 10, "{box_}: {v}");
     }
 }
+
+/// A run says which techniques the model's own code used and the parts each placed (E10's technique use): a technique
+/// another technique calls counts as the outer one's, a technique inside a submodel counts each copy, and what no
+/// technique placed was built by hand. `emmet eval` reports it per run.
+#[test]
+fn a_run_records_each_technique_and_the_parts_it_placed() {
+    let dir = temp_dir("technique-use").join("use");
+    let out = emmet()
+        .arg("--data-dir")
+        .arg(shared_data())
+        .args(["new", "--template", "empty"])
+        .arg(&dir)
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", text(&out));
+    std::fs::write(
+        dir.join("model.py"),
+        "from emmet_dsl import Model, model\n\n\ndef shrub(m):\n    m.use(\"bush\", x=0, y=0, z=0)\n\n\n\
+         @model\ndef camp():\n    \"\"\"A tent, two shrubs, and a brick.\"\"\"\n    m = Model()\n    \
+         m.use(\"a_frame_tent\", x=0, y=0, z=0)\n    s = m.submodel(\"shrub\", shrub)\n    \
+         m.place(s, at=(12, 0, 0))\n    m.place(s, at=(12, 6, 0))\n    m.add(\"3001\", \"Red\", at=(20, 0, 0))\n    \
+         return m\n",
+    )
+    .unwrap();
+    let (v, code) = emmet_in(&dir, &["trust"]);
+    assert_eq!(code, 0, "{v}");
+    let (v, code) = emmet_in(&dir, &["run"]);
+    assert_eq!(code, 0, "{v}");
+    let manifest: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(dir.join("build/manifest.json")).unwrap()).unwrap();
+    let used = manifest["techniques"].as_array().unwrap();
+    let names: Vec<(&str, &str)> = used
+        .iter()
+        .map(|t| (t["name"].as_str().unwrap(), t["src"].as_str().unwrap()))
+        .collect();
+    // In the order the model calls them; the tent's own m.use (its canvas roof) isn't a call of the model's.
+    assert_eq!(
+        names,
+        [("a_frame_tent", "model.py:12"), ("bush", "model.py:5")],
+        "{manifest:#}"
+    );
+    let parts = |i: usize| used[i]["parts"].as_u64().unwrap();
+    assert!(parts(0) > 10, "the tent's parts, its roof's included: {manifest:#}");
+    assert!(
+        parts(1) > 0 && parts(1) % 2 == 0,
+        "both shrub copies count: {manifest:#}"
+    );
+    assert_eq!(
+        manifest["parts"].as_u64().unwrap(),
+        parts(0) + parts(1) + 1,
+        "one brick by hand"
+    );
+}

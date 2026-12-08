@@ -182,8 +182,9 @@ defaults to Letter where the locale is the US, Canada, or Mexico (and a few more
   `m.keep_clear` space in LDraw's frame, once per copy (`docs/spec/validator.md`).
 - `steps.json`: the steps, above.
 - `manifest.json`: the inputs hash, the Emmet, emmet_dsl, library, and parts data versions, the part, step, and
-  submodel counts, the bounding box in DSL units, and a `run` block (generation and timing) that differs from run to
-  run.
+  submodel counts, the bounding box in DSL units, `techniques` (each `m.use` call in the model's own code as
+  `{name, src, parts}`, in call order: the parts it placed, every submodel copy counted, a technique's own `m.use`
+  calls counted as its own), and a `run` block (generation and timing) that differs from run to run.
 
 Everything but `run.log` and the manifest's `run` block is the same, byte for byte, after a clean rebuild.
 `emmet export --format ldr|mpd|lpub3d` writes, to `build/export/`, a flat .ldr (every part in world coordinates, the

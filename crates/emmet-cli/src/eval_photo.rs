@@ -829,6 +829,7 @@ fn score(
             format!("{:?}: {}", e.code, e.message),
         ),
     }
+    push("Technique use", false, true, crate::eval::technique_use(project));
     // The count beside what a display set of the subject has: a reference, never a gate, since no build setting names a
     // part count (Barry 2026-11-10).
     let [lo, hi] = subject.parts;

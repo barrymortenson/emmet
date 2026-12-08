@@ -613,6 +613,8 @@ fn score(data: &DataDir, project: &Project, run: &Run) -> Vec<Score> {
             format!("{:?}: {}", e.code, e.message),
         ),
     }
+    // Read before the parameter check below runs the model again with other values.
+    push("Technique use", false, true, technique_use(project));
     let (placements, _) = emmet_core::ops::built_placements(project).unwrap_or_default();
     let index = emmet_core::index::Index::open(data).ok();
     let category = |part: &str| {
@@ -739,7 +741,65 @@ fn score_technique(data: &DataDir, project: &Project, run: &Run, budget: Duratio
             ),
         ),
     );
+    out.push(Score {
+        name: "Technique use".into(),
+        required: false,
+        pass: true,
+        detail: technique_use(project),
+    });
     out
+}
+
+/// What the last run built with (E10): each technique the model's own code called, with its calls and the parts they
+/// placed, and the parts built by hand, from `build/manifest.json`'s `techniques`. A build from before E10 has none.
+pub(crate) fn technique_use(project: &Project) -> String {
+    let manifest: Option<Value> = project
+        .build_dir()
+        .ok()
+        .and_then(|d| std::fs::read(d.join("manifest.json")).ok())
+        .and_then(|b| serde_json::from_slice(&b).ok());
+    let Some(manifest) = manifest else {
+        return "not measured: the model didn't build".into();
+    };
+    let total = manifest["parts"].as_u64().unwrap_or(0);
+    let Some(calls) = manifest["techniques"].as_array() else {
+        return "not measured: the build predates technique tracking".into();
+    };
+    // By technique, in the order the model first calls each: (name, calls, parts).
+    let mut by: Vec<(String, u64, u64)> = Vec::new();
+    for c in calls {
+        let name = c["name"].as_str().unwrap_or("?");
+        let parts = c["parts"].as_u64().unwrap_or(0);
+        match by.iter_mut().find(|(n, ..)| n == name) {
+            Some(e) => {
+                e.1 += 1;
+                e.2 += parts;
+            }
+            None => by.push((name.to_string(), 1, parts)),
+        }
+    }
+    if by.is_empty() {
+        return format!("no techniques: all {total} parts built by hand");
+    }
+    let placed: u64 = by.iter().map(|(.., p)| p).sum();
+    let percent = if total == 0 { 0 } else { placed * 100 / total };
+    let each: Vec<String> = by
+        .iter()
+        .map(|(n, c, p)| {
+            if *c == 1 {
+                format!("{n} ({p})")
+            } else {
+                format!("{n} ×{c} ({p})")
+            }
+        })
+        .collect();
+    format!(
+        "{} techniques, {} calls, placed {placed} of {total} parts ({percent} %); {} built by hand: {}",
+        by.len(),
+        calls.len(),
+        total - placed,
+        each.join(", ")
+    )
 }
 
 /// Whether a part with this LDraw category and name is a `kind` ("Door", "Window", "Slope"): its category, or a word of

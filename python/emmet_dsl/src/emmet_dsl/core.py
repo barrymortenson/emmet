@@ -923,8 +923,15 @@ class Model:
         next piece goes)."""
         file, line = caller()
         ctx = self._ctx("Model.use", file, line)
-        module = _technique(technique, ctx.rel(file), line)
-        return module.build(self, **kw)
+        rel = ctx.rel(file)
+        module = _technique(technique, rel, line)
+        if ctx.use_depth == 0:
+            ctx.used.append((technique, rel, line))
+        ctx.use_depth += 1
+        try:
+            return module.build(self, **kw)
+        finally:
+            ctx.use_depth -= 1
 
     # What the validator should know
 

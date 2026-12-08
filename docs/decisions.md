@@ -1329,3 +1329,8 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   or ask LEGO first, Barry chose to read them anyway: Emmet is not for profit and doesn't compete with LEGO. They're
   read for methods only, as D-48 and D-54 require: no text, picture, or PDF goes into the repo, and a technique cites
   the set number.
+- **The `technique` tool gains filters** (Barry, 2026-12-07; section 09). `name` stays as it is; optional `words`,
+  `job`, `family`, `scale`, and `style` are added. With no arguments the tool returns the job list, each job with its
+  approaches, instead of every name; a job returns all its approaches together. `emmet technique` takes the same
+  filters. Rejected: a separate `technique_search` tool (one more tool to learn and explain), and words only (scale
+  and style need the right words).

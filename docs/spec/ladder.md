@@ -11,6 +11,8 @@ Rules for every rung:
 - A rung passes for an agent when its one run passes every required score. A failed run gets at most one rerun,
   after a fix (D-38).
 - Questions count toward the turn budget. The eval report lists each question with the answer it got.
+- Every rung's score has a "Technique use" line (E10): the techniques the model's own code called, how many parts each
+  placed, and how many were built by hand. It's a measure beside the scores, never a gate.
 
 ## How answer scripts work
 

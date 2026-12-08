@@ -247,6 +247,18 @@ def dumps(obj) -> str:
     return json.dumps(obj, indent=2) + "\n"
 
 
+def techniques_used(m: Model, flat: Flat) -> list[dict]:
+    """manifest.json's techniques: each m.use call in the model's own code, by its line, with the parts it placed
+    (every submodel copy counted). The parts no call placed were built by hand."""
+    ctx = m._context
+    calls = {f"{file}:{line}": name for name, file, line in (ctx.used if ctx else [])}
+    parts = dict.fromkeys(calls, 0)
+    for row in flat.rows:
+        if row["src"] in parts:
+            parts[row["src"]] += 1
+    return [{"name": name, "src": src, "parts": parts[src]} for src, name in calls.items()]
+
+
 def write_all(out_dir: str, name: str, title: str, m: Model, manifest_in: dict, ms: int) -> dict:
     """Writes the files and returns the run summary."""
     built = Built(m)
@@ -264,6 +276,7 @@ def write_all(out_dir: str, name: str, title: str, m: Model, manifest_in: dict, 
         "parts_data": manifest_in.get("parts_data"),
         **summary,
         "run": {"generation": manifest_in.get("generation"), "ms": ms},
+        "techniques": techniques_used(m, flat),
     }
     placements = {"schema": 1, "model": name, "parts": flat.rows}
     if flat.allow:

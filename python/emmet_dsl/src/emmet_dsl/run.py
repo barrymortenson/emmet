@@ -48,6 +48,11 @@ class Context:
         self.missing_helpers: dict[str, dict] = {}
         self.count = 0  # parts placed so far, every submodel copy counted
         self.submodels: dict = {}  # (name, function, params) → Submodel, in the order they were made
+        # The model's own m.use calls, (technique, file, line): a technique's parts carry that line as their src, so
+        # the run can say which parts each technique placed and which were built by hand. Calls a technique makes
+        # count as the outer technique's.
+        self.used: list[tuple[str, str, int]] = []
+        self.use_depth = 0
         self.step_target = step_target
         # The @model function's (file, line), once it's known: where an error with no frame of its own points.
         self.model_at: tuple[str | None, int | None] = (None, None)
