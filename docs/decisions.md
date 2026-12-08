@@ -1334,3 +1334,41 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   approaches, instead of every name; a job returns all its approaches together. `emmet technique` takes the same
   filters. Rejected: a separate `technique_search` tool (one more tool to learn and explain), and words only (scale
   and style need the right words).
+
+## 2026-12-08, session E10
+
+- **H-29, batch 21 (doors, windows, roofs)** (Barry, 2026-12-08): 14 of 16 accepted. Accepted: angled_corner_door,
+  sliding_glass_door, pillar_flanked_door, stacked_plate_stained_glass, ladder_plate_blinds, candle_mullion_arch,
+  one_stud_angled_bay, sideways_frame_strip_window, cone_tessellated_roof, round_brick_rod_roof,
+  staggered_curved_slope_roof, sideways_brick_curved_roof, round_brick_ridge, curved_skylight. Rejected:
+  tubes_out_plate_roof, technic_pin_shingle_roof.
+- **H-29, batch 22 (walls, floors, columns, towers, facade trim)** (Barry, 2026-12-08): 15 of 16 accepted. Accepted:
+  log_bow_wall, bracket_bond_wall, quarter_cut_tile_inlay, warm_mixed_tile_floor, round_plate_cylinder_column,
+  half_round_pillar_frame, candlestick_pillar, hinge_polygon_tower, bent_wall_tower, curved_slope_minaret,
+  cupola_crowned_corner, inset_motif_cornice, ironwork_roof_railing, climbing_ivy_trellis, inverted_arch_pediment.
+  Rejected: grout_gap_tile_floor.
+- **H-29, batch 23 (track, roads, paths, a lamp)** (Barry, 2026-12-08): 17 of 19 accepted. Accepted:
+  ballast_shoulder, tile_sleeper_retie, ragged_ballast_spill, overgrown_siding, tile_ramp_level_crossing,
+  curved_slope_crown_crossing, jumper_rail_buffer_stop, block_signal_mast, lineside_cable_trough, concrete_slab_track,
+  round_tile_cobble_road, road_plate_lane_dressing, gutter_drain_inlet, mixed_shape_tile_cobble_walk,
+  pinwheel_tile_paving, brick_cobble_hump, ornate_lamp_post. Rejected: sideways_arch_setts, sideways_brick_road_zebra.
+- **H-29, batch 20 (stairs, chimneys, signs, awnings)** (Barry, 2026-12-08): 15 of 16 accepted. Accepted:
+  technic_plate_spiral_stair, bracket_tread_stair, open_stair_element, jumper_tread_stair, hinged_quarter_turn_stair,
+  stepped_chimney_with_pots, hollow_drop_chimney, smoking_chimney_plume, printed_tile_plaque, neon_sign_on_arms,
+  side_wall_billboard, hanging_emblem_sign, pole_street_sign, canopy_on_columns, clip_flag_awning. Rejected:
+  steep_snot_stair.
+- **H-29, batch 24 (fences, water, rock, trees, plants)** (Barry, 2026-12-08): all 15 accepted: bar_clip_rail_fence,
+  wrought_iron_railing, lattice_screen_fence, rippled_round_stud_stream, cheese_slope_current_river,
+  clear_over_color_depth_water, churning_rapids, striated_sideways_slope_rock, stacked_plate_crag,
+  pebbled_round_plate_rock, seasonal_hinged_branch_tree, birch_stud_shooter, vegetable_patch, fur_collar_topiary,
+  fern_ground_cover.
+- **H-29, batch 25 (hulls, wheels, vehicle fronts, sides, and rears)** (Barry, 2026-12-08): all 13 accepted:
+  half_plate_sheer_hull, pinned_technic_brick_hull, sideways_curved_slope_hull, layered_plate_taper_hull,
+  two_tone_waterline_hull, pontoon_curved_brick_fender, tiled_low_arch, clip_and_tile_headlights, beam_bow_bumper,
+  claw_bar_grille, stacked_plate_tail_lights, rail_plate_rocker, two_tone_band_side.
+- **H-29, batch 26 (angle and brace, color texture, strength, bridges, street props)** (Barry, 2026-12-08): all 19
+  accepted: hinge_plate_triple_wall, rectangle_trick_diagonal, turntable_angle, clip_bar_upright_triangle,
+  hinge_polygon_plate_ring, ball_joint_compound_angle, checker_dither, panel_rust_patches, faded_shade_mix,
+  graduated_color_steps, scattered_tile_grime, locked_technic_beam, sideways_box_frame, flange_plate_sandwich,
+  plate_stack_truss_legs, plate_girder_span, bent_plate_arch_span, stacked_traffic_signal, bollard_row. That makes 108
+  of 114 accepted across batches 20 to 26; the variety page is H-29's last part.
