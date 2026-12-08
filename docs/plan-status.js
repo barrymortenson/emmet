@@ -359,7 +359,7 @@ window.EMMET_STATUS = {
     "H-25": { status: "not-needed", note: "Antigravity is out of the MVP (Barry 2026-10-26, D-43)" },
     "H-28": { status: "todo" },
     "H-29": { status: "todo" },
-    "H-30": { status: "done", date: "2026-12-06", note: "E1 baseline scored by Barry 2026-12-05 (docs/evals/2026-12-05-expert.md): work truck 4 of 8, pickup 1, police car 1, Bradbury 7. E5's after runs scored 2026-12-06 (docs/evals/2026-12-06-expert-after.md): 4, 3, 2, 5; rung E's bar not cleared." },
+    "H-30": { status: "done", date: "2026-12-07", note: "E1 baseline scored by Barry 2026-12-05 (docs/evals/2026-12-05-expert.md): work truck 4 of 8, pickup 1, police car 1, Bradbury 7. E5's after runs scored 2026-12-06 (docs/evals/2026-12-06-expert-after.md): 4, 3, 2, 5; rung E's bar not cleared. E9's runs from official models scored 2026-12-07 (docs/evals/2026-12-08-expert-official.md): 8, 7, 7, 7; the bar cleared." },
     "H-31": { status: "done", date: "2026-12-05", note: "Barry accepted all 40 candidates (expert-1 vehicles, expert-2 buildings and street)." },
     "H-33": { status: "done", date: "2026-12-06", note: "Barry approved D-61, D-62, and E6 to E10 on the approval page, and let the agent merge the plan PR once CI is green. Lands with this PR." },
     "H-32": { status: "done", date: "2026-12-05", note: "Barry approved D-57 to D-60 and answered Q-17 (local photos), Q-18 (hand sessions on his plan), and Q-19 (truck, pickup, Bradbury, police car); he let the agent merge the plan PR once CI is green. Lands with this PR." }
