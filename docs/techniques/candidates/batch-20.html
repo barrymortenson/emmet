@@ -1,0 +1,388 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technique candidates: batch-20</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d1d1f; --muted: #5f5f66; --line: #e4e4ea; --soft: #f6f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17181c; --fg: #ececf1; --muted: #a2a4ad; --line: #30323a; --soft: #202228; } }
+  body { margin: 0 auto; max-width: 1040px; padding: 24px; font: 15px/1.5 -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  header p { color: var(--muted); max-width: 760px; }
+  .card { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .shot { background: var(--soft); border-radius: 8px; min-height: 320px; display: grid; place-items: center; }
+  h2, h3 { font-size: 17px; margin: 0 0 6px; } .n { color: var(--muted); font-weight: 400; }
+  h2.job { font-size: 20px; margin: 28px 0 0; text-transform: capitalize; }
+  .why { color: var(--muted); } .note { border-left: 3px solid var(--line); padding-left: 10px; } dl { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; margin: 10px 0; }
+  dt { color: var(--muted); } dd { margin: 0; } .pick { display: flex; gap: 16px; align-items: center; }
+  .pick input[type=text] { flex: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 0; display: flex; gap: 12px; align-items: center; }
+  button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Technique candidates: batch-20</h1>
+  <p>16 candidates for Emmet's technique library (session E10, H-29), grouped by job so the
+  approaches to a job sit side by side. Each is a way builders explain online or LEGO's instructions show, read for
+  the method only (D-54): the sources are cited by page or set, and nothing is copied from them. Each picture is a
+  render of my sketch in Emmet's DSL, which validates with no findings on the full library; the set counts are sets
+  since 2015 that use the key part, from the parts data pack. Every candidate starts as Accept: switch the ones you
+  don't want, add a note if it helps (what to change, what looks wrong), then copy your answers and paste them to
+  Claude. Accepted ones become techniques with tests; rejected ones are dropped.</p>
+</header>
+<h2 class="job">stairs</h2>
+<section class="card" data-n="1">
+  <div class="shot"><img src="batch-20/technic_plate_spiral_stair.png" alt="A sketch of technic_plate_spiral_stair" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">1</span> <code>technic_plate_spiral_stair</code></h3>
+    <p>A light spiral stair of 1 x 5 rotor plates stacked on round plates round one shared stud, each turned a little further.</p>
+    <p class="why">The library's only stair is a straight brick flight; this winds round a point in a few studs of floor with thin fanned treads.</p>
+    <p class="note"><b>Note:</b> Treads are held on one shared stud only; the outer ends aren't tied back to a wall (lean them on one, or tie the top tread to the floor above). figure_clearance is allowed on the treads: the check measures a part turned off the quarter turns by the axis-aligned box round it, which covers the tread below's walk; the treads themselves stand clear (checked by hand geometry). 1-stud treads, as the method has them.</p>
+    <dl>
+      <dt>Family</dt><dd>Technic · figure scale · town, fantasy</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>steps</code>, <code>turn</code>, <code>hand</code>, <code>start</code>, <code>rise</code>, <code>pattern</code>, <code>color</code>, <code>second</code>, <code>spacer</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>32124</code> Technic Rotor 2 Blade with 4 Studs: 392 sets since 2015<br><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2019/12/lego-creator-expert-review-10270-bookshop.html">set 10270-1: LEGO Creator Expert review: 10270 Bookshop - The techniques</a> (s003)<br><a href="https://brickset.com/article/47549/review-10270-bookshop">set 10270-1: Review: 10270 Bookshop</a> (s004)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/technic_plate_spiral_stair.py"><code>batch-20/technic_plate_spiral_stair.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for technic_plate_spiral_stair">
+      <label><input type="radio" name="d1" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d1" value="reject"> Reject</label>
+      <input type="text" name="note1" placeholder="Note (optional)" aria-label="Note for technic_plate_spiral_stair">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="2">
+  <div class="shot"><img src="batch-20/bracket_tread_stair.png" alt="A sketch of bracket_tread_stair" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">2</span> <code>bracket_tread_stair</code></h3>
+    <p>A stairwell whose thin tiled treads stand out from both walls on brackets turned on their sides, with open risers.</p>
+    <p class="why">Crisp thin treads with a dark nosing line, enclosed by walls, instead of the library's solid brick block.</p>
+    <p class="note"><b>Note:</b> Uses Bracket 1 x 2 - 1 x 2 Up (99780), not 99781 Down: turned on its side the Down bracket's face reaches back into the wall; the Up one stands out a stud. Each wall is a sub-assembly (its brackets can't go in once the opposite wall stands). Treads are 2 studs deep; the first rise is 4.5 plates, the rest 3.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>steps</code>, <code>color</code>, <code>bracket</code>, <code>tread</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>99780</code> Bracket 1 x 2 - 1 x 2 Up: 2303 sets since 2015<br><code>11211</code> Brick 1 x 2 with Two Studs on One Side: 2255 sets since 2015<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://ramblingbrick.com/2024/12/12/10350-tudor-corner-rambling-review/">set 10350-1: 10350: Tudor Corner [Rambling Review]</a> (s005)<br><a href="https://www.brothers-brick.com/2024/12/04/lego-icons-10350-tudor-corner-modular-building-a-return-to-the-classic-castle-guarded-inn-review-exclusive-designer-insights/">set 10350-1: LEGO Icons 10350 Tudor Corner modular building [Review]</a> (s006)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/bracket_tread_stair.py"><code>batch-20/bracket_tread_stair.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for bracket_tread_stair">
+      <label><input type="radio" name="d2" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d2" value="reject"> Reject</label>
+      <input type="text" name="note2" placeholder="Note (optional)" aria-label="Note for bracket_tread_stair">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="3">
+  <div class="shot"><img src="batch-20/steep_snot_stair.png" alt="A sketch of steep_snot_stair" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">3</span> <code>steep_snot_stair</code></h3>
+    <p>A steep attic stair built on its side, plate layers studs toward the climber, each step a stud high and two plates deep.</p>
+    <p class="why">About 1.25 steps a stud of floor, steeper than any brick-built flight, with smooth plate-edge treads and studded risers.</p>
+    <p class="note"><b>Note:</b> The half-plate indent per tread and the removable section on a 1 x 4 arch aren't built; the flight hangs from the column at its head by side studs 5 plates apart and rests on the floor. Steps come in even counts (2 to 8) so the column's top lands on a whole plate.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>steps</code>, <code>width</code>, <code>toward</code>, <code>color</code>, <code>wall</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3795</code> Plate 2 x 6: 3266 sets since 2015<br><code>11211</code> Brick 1 x 2 with Two Studs on One Side: 2255 sets since 2015<br><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickarchitect.com/2024/review-10350-lego-icons-modular-tudor-corner/">set 10350-1: Review: #10350 Tudor Corner</a> (s007)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/steep_snot_stair.py"><code>batch-20/steep_snot_stair.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for steep_snot_stair">
+      <label><input type="radio" name="d3" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d3" value="reject"> Reject</label>
+      <input type="text" name="note3" placeholder="Note (optional)" aria-label="Note for steep_snot_stair">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="4">
+  <div class="shot"><img src="batch-20/open_stair_element.png" alt="A sketch of open_stair_element" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">4</span> <code>open_stair_element</code></h3>
+    <p>A whole floor's flight in one open-riser Staircase 7 x 4 x 6, with optional posts or spindles on its open side.</p>
+    <p class="why">A light, open, ladder-like one-piece flight that climbs a full 6-brick floor in 7 x 4 studs, unlike the brick-built stairs.</p>
+    <p class="note"><b>Note:</b> One element per call: chain floors by calling it once per floor, each up to its own floor plates, which lie on the element's top lip.</p>
+    <dl>
+      <dt>Family</dt><dd>game blocks · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>toward</code>, <code>rail</code>, <code>side</code>, <code>color</code>, <code>rail_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30134</code> Staircase 7 x 4 x 6 Open: 102 sets since 2015<br><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickarchitect.com/2025/getting-started-moc-lego-modular-building-standard/">Getting Started: MOC'ing the LEGO Modular Building Standard</a> (s008)<br><a href="https://brickarchitect.com/2019/review-10255-lego-assembly-square/">set 10255-1: Review: #10255 Assembly Square</a> (s009)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/open_stair_element.py"><code>batch-20/open_stair_element.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for open_stair_element">
+      <label><input type="radio" name="d4" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d4" value="reject"> Reject</label>
+      <input type="text" name="note4" placeholder="Note (optional)" aria-label="Note for open_stair_element">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="5">
+  <div class="shot"><img src="batch-20/jumper_tread_stair.png" alt="A sketch of jumper_tread_stair" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">5</span> <code>jumper_tread_stair</code></h3>
+    <p>A sawtooth flight of lapped 2-deep bricks, open underneath, each tread topped with a jumper plate's centered stud.</p>
+    <p class="why">A dotted, stud-per-step look and an open space under the flight (a room or a cupboard), where the library's stairs is solid and tiled.</p>
+    <p class="note"><b>Note:</b> On a studded floor the first rise is 4 plates (3 over a tiled floor). The 3-wide version uses the 1 x 3 jumper, which has two offset studs, not one.</p>
+    <dl>
+      <dt>Family</dt><dd>half-stud offsets · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>steps</code>, <code>width</code>, <code>toward</code>, <code>pattern</code>, <code>color</code>, <code>tread</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>15573</code> Plate 1 x 2 with Groove with 1 Centre Stud, without Understud: 3796 sets since 2015<br><code>34103</code> Plate 1 x 3 with 2 Studs Offset: 983 sets since 2015<br><code>3003</code> Brick 2 x 2: 2603 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.brothers-brick.com/2022/12/21/lego-icons-10312-modular-buildings-collection-jazz-club-a-great-night-out-on-the-town-modular-review">set 10312-1: LEGO Icons 10312 Jazz Club [Review]</a> (s014)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/jumper_tread_stair.py"><code>batch-20/jumper_tread_stair.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for jumper_tread_stair">
+      <label><input type="radio" name="d5" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d5" value="reject"> Reject</label>
+      <input type="text" name="note5" placeholder="Note (optional)" aria-label="Note for jumper_tread_stair">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="6">
+  <div class="shot"><img src="batch-20/hinged_quarter_turn_stair.png" alt="A sketch of hinged_quarter_turn_stair" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">6</span> <code>hinged_quarter_turn_stair</code></h3>
+    <p>A dog-leg stair: a straight flight to a 4 x 4 landing, and an upper flight turned 45 degrees on a pivot in the landing.</p>
+    <p class="why">A stair that changes direction partway up, where the library only has straight runs.</p>
+    <p class="note"><b>Note:</b> The 1 x 2 swivel hinge plate (2429/2430) has no joint between its halves in the connector data, so the upper flight would float; it turns instead on a 2 x 2 round plate on a jumper's center stud, sunk flush in the landing. The landing is continuous, so the wedge gaps the method fills with a cut tile and a shield don't occur and aren't built. The upper flight's walk isn't declared (the check would judge its turned bricks by their axis-aligned boxes).</p>
+    <dl>
+      <dt>Family</dt><dd>half-stud offsets · figure scale · town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>lower</code>, <code>upper</code>, <code>turn</code>, <code>color</code>, <code>tread</code>, <code>landing</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>87580</code> Plate 2 x 2 with Groove with 1 Centre Stud: 2514 sets since 2015<br><code>4032a</code> Plate 2 x 2 Round with Axlehole: 3025 sets since 2015<br><code>3031</code> Plate 4 x 4: 2107 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2019/12/lego-creator-expert-review-10270-bookshop.html">set 10270-1: LEGO Creator Expert review: 10270 Bookshop - The techniques</a> (s003)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/hinged_quarter_turn_stair.py"><code>batch-20/hinged_quarter_turn_stair.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for hinged_quarter_turn_stair">
+      <label><input type="radio" name="d6" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d6" value="reject"> Reject</label>
+      <input type="text" name="note6" placeholder="Note (optional)" aria-label="Note for hinged_quarter_turn_stair">
+    </div>
+  </div>
+</section>
+<h2 class="job">chimney</h2>
+<section class="card" data-n="7">
+  <div class="shot"><img src="batch-20/stepped_chimney_with_pots.png" alt="A sketch of stepped_chimney_with_pots" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">7</span> <code>stepped_chimney_with_pots</code></h3>
+    <p>A chimney stack that steps in at a ledge near its top and carries a row of three pots, tight or spread.</p>
+    <p class="why">A Tudor or terrace silhouette, stepped in under a ledge with three pots in a row, beside the library's capped single-pot and banded stacks.</p>
+    
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>rows</code>, <code>upper</code>, <code>spacing</code>, <code>ledge</code>, <code>pot</code>, <code>color</code>, <code>trim</code>, <code>pots</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>15573</code> Plate 1 x 2 with Groove with 1 Centre Stud, without Understud: 3796 sets since 2015<br><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets since 2015<br><code>59900</code> Cone 1 x 1 with Stop: 2353 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://ramblingbrick.com/2024/12/12/10350-tudor-corner-rambling-review/">set 10350-1: 10350: Tudor Corner [Rambling Review]</a> (s005)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/stepped_chimney_with_pots.py"><code>batch-20/stepped_chimney_with_pots.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for stepped_chimney_with_pots">
+      <label><input type="radio" name="d7" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d7" value="reject"> Reject</label>
+      <input type="text" name="note7" placeholder="Note (optional)" aria-label="Note for stepped_chimney_with_pots">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="8">
+  <div class="shot"><img src="batch-20/hollow_drop_chimney.png" alt="A sketch of hollow_drop_chimney" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">8</span> <code>hollow_drop_chimney</code></h3>
+    <p>A wide hollow stone chimney, its face speckled with round stones, under a snowy cap that lifts off.</p>
+    <p class="why">An open shaft you can look down, a rough speckled stone face, and a removable snow cap, none of which the library's solid stacks have.</p>
+    
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · town, fantasy</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>rows</code>, <code>width</code>, <code>depth</code>, <code>stones</code>, <code>seed</code>, <code>color</code>, <code>stone</code>, <code>cap</code>, <code>snow</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets since 2015<br><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015<br><code>3010</code> Brick 1 x 4: 2586 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.brothers-brick.com/2021/09/10/lego-winter-village-collection-10293-santas-visit-some-seriously-fun-holiday-cheer-review">set 10293-1: LEGO Winter Village Collection 10293: Santa's Visit [Review]</a> (s018)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/hollow_drop_chimney.py"><code>batch-20/hollow_drop_chimney.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for hollow_drop_chimney">
+      <label><input type="radio" name="d8" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d8" value="reject"> Reject</label>
+      <input type="text" name="note8" placeholder="Note (optional)" aria-label="Note for hollow_drop_chimney">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="9">
+  <div class="shot"><img src="batch-20/smoking_chimney_plume.png" alt="A sketch of smoking_chimney_plume" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">9</span> <code>smoking_chimney_plume</code></h3>
+    <p>Brick-built smoke for any chimney: a leaning cloud of domes topped with scoops, or a thin drifting wisp of jumpers.</p>
+    <p class="why">The library has no smoke at all; this adds a lived-in, lit look to any stack's top stud.</p>
+    <p class="note"><b>Note:</b> The thin wisp is round plates and offset jumpers, not tails on connectors or a snake: the snake (30115) has only a short angled bar to hold it, and the tail parts weren't tried. The cloud's top is two ice cream scoops on a round plate. Elsewhere in this batch round plates stand in for the 1 x 1 round tile (98138), whose anti-stud sits in the wrong place in the connector data.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · town, fantasy</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>style</code>, <code>puffs</code>, <code>drift</code>, <code>color</code>, <code>shade</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30367c</code> Cylinder 2 x 2 with Dome Top with Axle Hole and Hollow Stud: 533 sets since 2015<br><code>18674</code> Plate 2 x 2 Round with 1 Centre Stud: 1947 sets since 2015<br><code>6254</code> Minifig Food Ice Cream Scoops: 244 sets since 2015<br><code>15573</code> Plate 1 x 2 with Groove with 1 Centre Stud, without Understud: 3796 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/its-a-smokeshow-lego-smoke-techniques-10-10-23">It's a Smokeshow! Ten LEGO Smoke Techniques</a> (s023)<br><a href="https://bricknerd.com/home/how-to-build-a-lego-cottage-in-the-most-illegal-way-possible-8-1-21">How to Build a LEGO Cottage in the Most Illegal Way Possible</a> (s024)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/smoking_chimney_plume.py"><code>batch-20/smoking_chimney_plume.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for smoking_chimney_plume">
+      <label><input type="radio" name="d9" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d9" value="reject"> Reject</label>
+      <input type="text" name="note9" placeholder="Note (optional)" aria-label="Note for smoking_chimney_plume">
+    </div>
+  </div>
+</section>
+<h2 class="job">sign</h2>
+<section class="card" data-n="10">
+  <div class="shot"><img src="batch-20/printed_tile_plaque.png" alt="A sketch of printed_tile_plaque" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">10</span> <code>printed_tile_plaque</code></h3>
+    <p>A small flush name plaque over a door, a 2 x 4 or 2 x 6 tile on side-stud bricks, with brass rosettes or lamps either side.</p>
+    <p class="why">A small plaque set into the wall, where the library's signs are beams, boards, and blades.</p>
+    <p class="note"><b>Note:</b> Uses the plain black tile; pass a printed tile's id as tile= for lettering. The tile stands a tile's thickness proud of the face, not truly flush.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>trim</code>, <code>color</code>, <code>board</code>, <code>brass</code>, <code>tile</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets since 2015<br><code>87079</code> Tile 2 x 4: 2595 sets since 2015<br><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.brothers-brick.com/2024/12/04/lego-icons-10350-tudor-corner-modular-building-a-return-to-the-classic-castle-guarded-inn-review-exclusive-designer-insights/">set 10350-1: LEGO Icons 10350 Tudor Corner modular building [Review]</a> (s006)<br><a href="https://brickset.com/reviews/58366">set 10270-1: Brickset member review of 10270 Bookshop</a> (s022)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/printed_tile_plaque.py"><code>batch-20/printed_tile_plaque.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for printed_tile_plaque">
+      <label><input type="radio" name="d10" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d10" value="reject"> Reject</label>
+      <input type="text" name="note10" placeholder="Note (optional)" aria-label="Note for printed_tile_plaque">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="11">
+  <div class="shot"><img src="batch-20/neon_sign_on_arms.png" alt="A sketch of neon_sign_on_arms" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">11</span> <code>neon_sign_on_arms</code></h3>
+    <p>A neon-style sign held up off an entrance roof on two mechanical arms, a dark panel outlined in trans tiles.</p>
+    <p class="why">A sign that stands proud of the facade on visible arms, glowing, where the library's signs lie flat on or across the wall.</p>
+    <p class="note"><b>Note:</b> The marquee of word tiles under the vestibule isn't built. The neon is trans tiles round a black panel, not a printed outline.</p>
+    <dl>
+      <dt>Family</dt><dd>bars and clips · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>lean</code>, <code>pattern</code>, <code>backing</code>, <code>neon</code>, <code>glow</code>, <code>arms</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30377</code> Minifig Mechanical Arm with Clips Parallel: 335 sets since 2015<br><code>48336</code> Plate 1 x 2 with Handle Type 2: 1826 sets since 2015<br><code>2431</code> Tile 1 x 4 with Groove: 2920 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.brothers-brick.com/2022/12/21/lego-icons-10312-modular-buildings-collection-jazz-club-a-great-night-out-on-the-town-modular-review">set 10312-1: LEGO Icons 10312 Jazz Club [Review]</a> (s014)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/neon_sign_on_arms.py"><code>batch-20/neon_sign_on_arms.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for neon_sign_on_arms">
+      <label><input type="radio" name="d11" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d11" value="reject"> Reject</label>
+      <input type="text" name="note11" placeholder="Note (optional)" aria-label="Note for neon_sign_on_arms">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="12">
+  <div class="shot"><img src="batch-20/side_wall_billboard.png" alt="A sketch of side_wall_billboard" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">12</span> <code>side_wall_billboard</code></h3>
+    <p>A painted-advert billboard high on a blank side wall, two 6 x 6 tiles butted together on side-stud courses.</p>
+    <p class="why">A big flat advert covering a side wall, where the library's studs-out signs are shop boards over a fascia.</p>
+    <p class="note"><b>Note:</b> Side-stud courses sit 5 plates apart (brick, two plates) to match a tile's 2-stud anti-stud pitch. Plain tiles; a printed 6 x 6 can replace them.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>offset</code>, <code>panels</code>, <code>scheme</code>, <code>color</code>, <code>board</code>, <code>accent</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>10202</code> Tile 6 x 6 with Groove and Underside Studs: 133 sets since 2015<br><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets since 2015<br><code>11211</code> Brick 1 x 2 with Two Studs on One Side: 2255 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/54886/review-10278-police-station">set 10278-1: Review: 10278 Police Station</a> (s001)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/side_wall_billboard.py"><code>batch-20/side_wall_billboard.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for side_wall_billboard">
+      <label><input type="radio" name="d12" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d12" value="reject"> Reject</label>
+      <input type="text" name="note12" placeholder="Note (optional)" aria-label="Note for side_wall_billboard">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="13">
+  <div class="shot"><img src="batch-20/hanging_emblem_sign.png" alt="A sketch of hanging_emblem_sign" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">13</span> <code>hanging_emblem_sign</code></h3>
+    <p>An inn's hanging sign: a small board with an emblem hung by clips under a bar standing out from the wall.</p>
+    <p class="why">A pictorial sign swinging from a bracket, read from up and down the street, beside the library's edge-on blade sign held flush on wall clips.</p>
+    <p class="note"><b>Note:</b> The figures or animals flanking it aren't built. Hung under a single 4L bar pushed into a side stud's hollow.</p>
+    <dl>
+      <dt>Family</dt><dd>bars and clips · figure scale · town, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>emblem</code>, <code>ground</code>, <code>color</code>, <code>bracket</code>, <code>board</code>, <code>emblem_color</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets since 2015<br><code>30374</code> Bar 4L Lightsaber Blade: 1535 sets since 2015<br><code>60470b</code> Plate 1 x 2 with 2 Clips Horizontal (Thick C-Clips): 1462 sets since 2015<br><code>14769</code> Tile 2 x 2 Round with Round Underside Stud: 1600 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickarchitect.com/2024/review-10350-lego-icons-modular-tudor-corner/">set 10350-1: Review: #10350 Tudor Corner</a> (s007)<br><a href="https://brickset.com/article/100244/review-10325-alpine-lodge">set 10325-1: Review: 10325 Alpine Lodge</a> (s017)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/hanging_emblem_sign.py"><code>batch-20/hanging_emblem_sign.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for hanging_emblem_sign">
+      <label><input type="radio" name="d13" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d13" value="reject"> Reject</label>
+      <input type="text" name="note13" placeholder="Note (optional)" aria-label="Note for hanging_emblem_sign">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="14">
+  <div class="shot"><img src="batch-20/pole_street_sign.png" alt="A sketch of pole_street_sign" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">14</span> <code>pole_street_sign</code></h3>
+    <p>A one-sided road sign, square, round, or a warning triangle, clipped to a thin bar pole standing at the curb.</p>
+    <p class="why">A freestanding sign at the curb, where every library sign is on a building.</p>
+    
+    <dl>
+      <dt>Family</dt><dd>bars and clips · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>shape</code>, <code>signs</code>, <code>facing</code>, <code>color</code>, <code>pole</code>, <code>foot</code>, <code>height</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>63965a</code> Bar 6L with Thick Stop: 1149 sets since 2015<br><code>15210</code> Roadsign Clip-on 2 x 2 Square with C-Clip: 191 sets since 2015<br><code>87580</code> Plate 2 x 2 with Groove with 1 Centre Stud: 2514 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.brothers-brick.com/2022/09/29/lego-icons-winter-village-collection-10308-holiday-main-street-wintertime-retail-therapy-review">set 10308-1: LEGO Icons Winter Village Collection 10308: Holiday Main Street [Review]</a> (s027)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/pole_street_sign.py"><code>batch-20/pole_street_sign.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for pole_street_sign">
+      <label><input type="radio" name="d14" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d14" value="reject"> Reject</label>
+      <input type="text" name="note14" placeholder="Note (optional)" aria-label="Note for pole_street_sign">
+    </div>
+  </div>
+</section>
+<h2 class="job">awning</h2>
+<section class="card" data-n="15">
+  <div class="shot"><img src="batch-20/canopy_on_columns.png" alt="A sketch of canopy_on_columns" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">15</span> <code>canopy_on_columns</code></h3>
+    <p>A big flat forecourt canopy on round columns along its open edge, tied into the building's wall, with a deep tiled fascia.</p>
+    <p class="why">A filling-station canopy with a smooth color-scheme fascia and columns on one edge only, unlike the canopy's beams on two rows of columns.</p>
+    <p class="note"><b>Note:</b> Its back row lies on the wall's top course: the wall has to stand at least `height` bricks under it.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>height</code>, <code>spacing</code>, <code>fascia</code>, <code>scheme</code>, <code>color</code>, <code>columns</code>, <code>trim</code>, <code>accent</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3941</code> Brick 2 x 2 Round without Reinforcement: 2045 sets since 2015<br><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets since 2015<br><code>2431</code> Tile 1 x 4 with Groove: 2920 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickarchitect.com/?p=8743">set 10264-1: Review: #10264 Corner Garage</a> (s028)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/canopy_on_columns.py"><code>batch-20/canopy_on_columns.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for canopy_on_columns">
+      <label><input type="radio" name="d15" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d15" value="reject"> Reject</label>
+      <input type="text" name="note15" placeholder="Note (optional)" aria-label="Note for canopy_on_columns">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="16">
+  <div class="shot"><img src="batch-20/clip_flag_awning.png" alt="A sketch of clip_flag_awning" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">16</span> <code>clip_flag_awning</code></h3>
+    <p>A thin fabric-like awning, a row of 2 x 2 flags clipped edge to edge on handle bars over a window and tipped out.</p>
+    <p class="why">A thin, soft-edged canopy with small gaps and a cut or straight front edge, unlike the library's solid slope and plate awnings.</p>
+    <p class="note"><b>Note:</b> Uses the current flared-edge flags (80326, 80324); 2335 is no longer made, and the thick-clip 11055 has no clips in the connector data. Each flag clips onto two neighboring handle bars, which is what holds the row together.</p>
+    <dl>
+      <dt>Family</dt><dd>bars and clips · figure scale · town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>flags</code>, <code>angle</code>, <code>edge</code>, <code>pattern</code>, <code>color</code>, <code>second</code>, <code>plate</code>, <code>ground</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>80326</code> Flag 2 x 2 Square with Flared Edge: 85 sets since 2015<br><code>80324</code> Flag 2 x 2 Trapezoid with Flared Edge: 112 sets since 2015<br><code>48336</code> Plate 1 x 2 with Handle Type 2: 1826 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.brothers-brick.com/2022/09/29/lego-icons-winter-village-collection-10308-holiday-main-street-wintertime-retail-therapy-review">set 10308-1: LEGO Icons Winter Village Collection 10308: Holiday Main Street [Review]</a> (s027)</dd>
+      <dt>Sketch</dt><dd><a href="batch-20/clip_flag_awning.py"><code>batch-20/clip_flag_awning.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for clip_flag_awning">
+      <label><input type="radio" name="d16" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d16" value="reject"> Reject</label>
+      <input type="text" name="note16" placeholder="Note (optional)" aria-label="Note for clip_flag_awning">
+    </div>
+  </div>
+</section>
+<footer><button type="button" id="copy">Copy my answers</button><span id="done" aria-live="polite"></span></footer>
+<script>
+  document.getElementById("copy").addEventListener("click", async () => {
+    const lines = [...document.querySelectorAll(".card")].map((c) => {
+      const n = c.dataset.n, name = c.querySelector("code").textContent;
+      const d = c.querySelector("input[type=radio]:checked").value, note = c.querySelector("input[type=text]").value.trim();
+      return n + " " + name + ": " + d + (note ? " (" + note + ")" : "");
+    });
+    await navigator.clipboard.writeText("batch-20" + "\n" + lines.join("\n"));
+    document.getElementById("done").textContent = "Copied. Paste it to Claude.";
+  });
+</script>
+</body>
+</html>

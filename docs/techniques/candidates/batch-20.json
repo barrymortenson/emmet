@@ -1,0 +1,593 @@
+[
+ {
+  "name": "technic_plate_spiral_stair",
+  "job": "stairs",
+  "title": "A light spiral stair of 1 x 5 rotor plates stacked on round plates round one shared stud, each turned a little further.",
+  "why": "The library's only stair is a straight brick flight; this winds round a point in a few studs of floor with thin fanned treads.",
+  "family": "Technic",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "fantasy"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "steps",
+   "turn",
+   "hand",
+   "start",
+   "rise",
+   "pattern",
+   "color",
+   "second",
+   "spacer",
+   "title"
+  ],
+  "signature": [
+   "32124",
+   "6141"
+  ],
+  "view": "iso",
+  "note": "Treads are held on one shared stud only; the outer ends aren't tied back to a wall (lean them on one, or tie the top tread to the floor above). figure_clearance is allowed on the treads: the check measures a part turned off the quarter turns by the axis-aligned box round it, which covers the tread below's walk; the treads themselves stand clear (checked by hand geometry). 1-stud treads, as the method has them.",
+  "sources": [
+   "s003",
+   "s004"
+  ]
+ },
+ {
+  "name": "bracket_tread_stair",
+  "job": "stairs",
+  "title": "A stairwell whose thin tiled treads stand out from both walls on brackets turned on their sides, with open risers.",
+  "why": "Crisp thin treads with a dark nosing line, enclosed by walls, instead of the library's solid brick block.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "medieval"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "steps",
+   "color",
+   "bracket",
+   "tread",
+   "title"
+  ],
+  "signature": [
+   "99780",
+   "11211",
+   "3069b"
+  ],
+  "view": "left",
+  "note": "Uses Bracket 1 x 2 - 1 x 2 Up (99780), not 99781 Down: turned on its side the Down bracket's face reaches back into the wall; the Up one stands out a stud. Each wall is a sub-assembly (its brackets can't go in once the opposite wall stands). Treads are 2 studs deep; the first rise is 4.5 plates, the rest 3.",
+  "sources": [
+   "s005",
+   "s006"
+  ]
+ },
+ {
+  "name": "steep_snot_stair",
+  "job": "stairs",
+  "title": "A steep attic stair built on its side, plate layers studs toward the climber, each step a stud high and two plates deep.",
+  "why": "About 1.25 steps a stud of floor, steeper than any brick-built flight, with smooth plate-edge treads and studded risers.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "medieval"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "steps",
+   "width",
+   "toward",
+   "color",
+   "wall",
+   "title"
+  ],
+  "signature": [
+   "3795",
+   "11211",
+   "87087"
+  ],
+  "view": "front",
+  "note": "The half-plate indent per tread and the removable section on a 1 x 4 arch aren't built; the flight hangs from the column at its head by side studs 5 plates apart and rests on the floor. Steps come in even counts (2 to 8) so the column's top lands on a whole plate.",
+  "sources": [
+   "s007"
+  ]
+ },
+ {
+  "name": "open_stair_element",
+  "job": "stairs",
+  "title": "A whole floor's flight in one open-riser Staircase 7 x 4 x 6, with optional posts or spindles on its open side.",
+  "why": "A light, open, ladder-like one-piece flight that climbs a full 6-brick floor in 7 x 4 studs, unlike the brick-built stairs.",
+  "family": "game blocks",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "toward",
+   "rail",
+   "side",
+   "color",
+   "rail_color",
+   "title"
+  ],
+  "signature": [
+   "30134",
+   "3062b"
+  ],
+  "view": "iso",
+  "note": "One element per call: chain floors by calling it once per floor, each up to its own floor plates, which lie on the element's top lip.",
+  "sources": [
+   "s008",
+   "s009"
+  ]
+ },
+ {
+  "name": "jumper_tread_stair",
+  "job": "stairs",
+  "title": "A sawtooth flight of lapped 2-deep bricks, open underneath, each tread topped with a jumper plate's centered stud.",
+  "why": "A dotted, stud-per-step look and an open space under the flight (a room or a cupboard), where the library's stairs is solid and tiled.",
+  "family": "half-stud offsets",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "steps",
+   "width",
+   "toward",
+   "pattern",
+   "color",
+   "tread",
+   "title"
+  ],
+  "signature": [
+   "15573",
+   "34103",
+   "3003"
+  ],
+  "view": "front",
+  "note": "On a studded floor the first rise is 4 plates (3 over a tiled floor). The 3-wide version uses the 1 x 3 jumper, which has two offset studs, not one.",
+  "sources": [
+   "s014"
+  ]
+ },
+ {
+  "name": "hinged_quarter_turn_stair",
+  "job": "stairs",
+  "title": "A dog-leg stair: a straight flight to a 4 x 4 landing, and an upper flight turned 45 degrees on a pivot in the landing.",
+  "why": "A stair that changes direction partway up, where the library only has straight runs.",
+  "family": "half-stud offsets",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "lower",
+   "upper",
+   "turn",
+   "color",
+   "tread",
+   "landing",
+   "title"
+  ],
+  "signature": [
+   "87580",
+   "4032a",
+   "3031"
+  ],
+  "view": "iso",
+  "note": "The 1 x 2 swivel hinge plate (2429/2430) has no joint between its halves in the connector data, so the upper flight would float; it turns instead on a 2 x 2 round plate on a jumper's center stud, sunk flush in the landing. The landing is continuous, so the wedge gaps the method fills with a cut tile and a shield don't occur and aren't built. The upper flight's walk isn't declared (the check would judge its turned bricks by their axis-aligned boxes).",
+  "sources": [
+   "s003"
+  ]
+ },
+ {
+  "name": "stepped_chimney_with_pots",
+  "job": "chimney",
+  "title": "A chimney stack that steps in at a ledge near its top and carries a row of three pots, tight or spread.",
+  "why": "A Tudor or terrace silhouette, stepped in under a ledge with three pots in a row, beside the library's capped single-pot and banded stacks.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "medieval"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "rows",
+   "upper",
+   "spacing",
+   "ledge",
+   "pot",
+   "color",
+   "trim",
+   "pots",
+   "title"
+  ],
+  "signature": [
+   "15573",
+   "3062b",
+   "59900"
+  ],
+  "view": "iso",
+  "note": "",
+  "sources": [
+   "s005"
+  ]
+ },
+ {
+  "name": "hollow_drop_chimney",
+  "job": "chimney",
+  "title": "A wide hollow stone chimney, its face speckled with round stones, under a snowy cap that lifts off.",
+  "why": "An open shaft you can look down, a rough speckled stone face, and a removable snow cap, none of which the library's solid stacks have.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "fantasy"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "rows",
+   "width",
+   "depth",
+   "stones",
+   "seed",
+   "color",
+   "stone",
+   "cap",
+   "snow",
+   "title"
+  ],
+  "signature": [
+   "87087",
+   "6141",
+   "3010"
+  ],
+  "view": "iso",
+  "note": "",
+  "sources": [
+   "s018"
+  ]
+ },
+ {
+  "name": "smoking_chimney_plume",
+  "job": "chimney",
+  "title": "Brick-built smoke for any chimney: a leaning cloud of domes topped with scoops, or a thin drifting wisp of jumpers.",
+  "why": "The library has no smoke at all; this adds a lived-in, lit look to any stack's top stud.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "fantasy"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "style",
+   "puffs",
+   "drift",
+   "color",
+   "shade",
+   "title"
+  ],
+  "signature": [
+   "30367c",
+   "18674",
+   "6254",
+   "15573"
+  ],
+  "view": "iso",
+  "note": "The thin wisp is round plates and offset jumpers, not tails on connectors or a snake: the snake (30115) has only a short angled bar to hold it, and the tail parts weren't tried. The cloud's top is two ice cream scoops on a round plate. Elsewhere in this batch round plates stand in for the 1 x 1 round tile (98138), whose anti-stud sits in the wrong place in the connector data.",
+  "sources": [
+   "s023",
+   "s024"
+  ]
+ },
+ {
+  "name": "printed_tile_plaque",
+  "job": "sign",
+  "title": "A small flush name plaque over a door, a 2 x 4 or 2 x 6 tile on side-stud bricks, with brass rosettes or lamps either side.",
+  "why": "A small plaque set into the wall, where the library's signs are beams, boards, and blades.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "medieval"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "width",
+   "trim",
+   "color",
+   "board",
+   "brass",
+   "tile",
+   "title"
+  ],
+  "signature": [
+   "87087",
+   "87079",
+   "6141"
+  ],
+  "view": "iso",
+  "note": "Uses the plain black tile; pass a printed tile's id as tile= for lettering. The tile stands a tile's thickness proud of the face, not truly flush.",
+  "sources": [
+   "s006",
+   "s022"
+  ]
+ },
+ {
+  "name": "neon_sign_on_arms",
+  "job": "sign",
+  "title": "A neon-style sign held up off an entrance roof on two mechanical arms, a dark panel outlined in trans tiles.",
+  "why": "A sign that stands proud of the facade on visible arms, glowing, where the library's signs lie flat on or across the wall.",
+  "family": "bars and clips",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "lean",
+   "pattern",
+   "backing",
+   "neon",
+   "glow",
+   "arms",
+   "title"
+  ],
+  "signature": [
+   "30377",
+   "48336",
+   "2431"
+  ],
+  "view": "iso",
+  "note": "The marquee of word tiles under the vestibule isn't built. The neon is trans tiles round a black panel, not a printed outline.",
+  "sources": [
+   "s014"
+  ]
+ },
+ {
+  "name": "side_wall_billboard",
+  "job": "sign",
+  "title": "A painted-advert billboard high on a blank side wall, two 6 x 6 tiles butted together on side-stud courses.",
+  "why": "A big flat advert covering a side wall, where the library's studs-out signs are shop boards over a fascia.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "offset",
+   "panels",
+   "scheme",
+   "color",
+   "board",
+   "accent",
+   "title"
+  ],
+  "signature": [
+   "10202",
+   "30414",
+   "11211"
+  ],
+  "view": "iso",
+  "note": "Side-stud courses sit 5 plates apart (brick, two plates) to match a tile's 2-stud anti-stud pitch. Plain tiles; a printed 6 x 6 can replace them.",
+  "sources": [
+   "s001"
+  ]
+ },
+ {
+  "name": "hanging_emblem_sign",
+  "job": "sign",
+  "title": "An inn's hanging sign: a small board with an emblem hung by clips under a bar standing out from the wall.",
+  "why": "A pictorial sign swinging from a bracket, read from up and down the street, beside the library's edge-on blade sign held flush on wall clips.",
+  "family": "bars and clips",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "medieval"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "emblem",
+   "ground",
+   "color",
+   "bracket",
+   "board",
+   "emblem_color",
+   "title"
+  ],
+  "signature": [
+   "87087",
+   "30374",
+   "60470b",
+   "14769"
+  ],
+  "view": "iso",
+  "note": "The figures or animals flanking it aren't built. Hung under a single 4L bar pushed into a side stud's hollow.",
+  "sources": [
+   "s007",
+   "s017"
+  ]
+ },
+ {
+  "name": "pole_street_sign",
+  "job": "sign",
+  "title": "A one-sided road sign, square, round, or a warning triangle, clipped to a thin bar pole standing at the curb.",
+  "why": "A freestanding sign at the curb, where every library sign is on a building.",
+  "family": "bars and clips",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "shape",
+   "signs",
+   "facing",
+   "color",
+   "pole",
+   "foot",
+   "height",
+   "title"
+  ],
+  "signature": [
+   "63965a",
+   "15210",
+   "87580"
+  ],
+  "view": "iso",
+  "note": "",
+  "sources": [
+   "s027"
+  ]
+ },
+ {
+  "name": "canopy_on_columns",
+  "job": "awning",
+  "title": "A big flat forecourt canopy on round columns along its open edge, tied into the building's wall, with a deep tiled fascia.",
+  "why": "A filling-station canopy with a smooth color-scheme fascia and columns on one edge only, unlike the canopy's beams on two rows of columns.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "depth",
+   "height",
+   "spacing",
+   "fascia",
+   "scheme",
+   "color",
+   "columns",
+   "trim",
+   "accent",
+   "title"
+  ],
+  "signature": [
+   "3941",
+   "30414",
+   "2431"
+  ],
+  "view": "iso",
+  "note": "Its back row lies on the wall's top course: the wall has to stand at least `height` bricks under it.",
+  "sources": [
+   "s028"
+  ]
+ },
+ {
+  "name": "clip_flag_awning",
+  "job": "awning",
+  "title": "A thin fabric-like awning, a row of 2 x 2 flags clipped edge to edge on handle bars over a window and tipped out.",
+  "why": "A thin, soft-edged canopy with small gaps and a cut or straight front edge, unlike the library's solid slope and plate awnings.",
+  "family": "bars and clips",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "flags",
+   "angle",
+   "edge",
+   "pattern",
+   "color",
+   "second",
+   "plate",
+   "ground",
+   "title"
+  ],
+  "signature": [
+   "80326",
+   "80324",
+   "48336"
+  ],
+  "view": "iso",
+  "note": "Uses the current flared-edge flags (80326, 80324); 2335 is no longer made, and the thick-clip 11055 has no clips in the connector data. Each flag clips onto two neighboring handle bars, which is what holds the row together.",
+  "sources": [
+   "s027"
+  ]
+ }
+]
