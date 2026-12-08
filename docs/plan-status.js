@@ -316,7 +316,7 @@ window.EMMET_STATUS = {
       ],
       note: "D-64 (Barry 2026-12-07): basic_parts warns over a 46 % plain share; exposed_studs and out_of_class are measures only. Leaving props out of the footprint was built and dropped (no rule left to serve, 1,540 catalog footprints changed). The doctrine is 282 lines (was 272)."
     },
-    "E9": { status: "in-progress", branch: "bmortenson/se9-rung-e-official", started: "2026-12-07" },
+    "E9": { status: "review", pr: 83, branch: "bmortenson/se9-rung-e-official", started: "2026-12-07" },
     "E10": { status: "todo", note: "Was 6C, then E6; moved after E9 by D-61 (2026-12-06), its content, steps (H-28, H-29), and sources (D-54) unchanged." },
     "6A": { status: "todo" },
     "6B": { status: "todo" },
