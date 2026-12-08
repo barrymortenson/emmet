@@ -316,7 +316,16 @@ window.EMMET_STATUS = {
       ],
       note: "D-64 (Barry 2026-12-07): basic_parts warns over a 46 % plain share; exposed_studs and out_of_class are measures only. Leaving props out of the footprint was built and dropped (no rule left to serve, 1,540 catalog footprints changed). The doctrine is 282 lines (was 272)."
     },
-    "E9": { status: "todo" },
+    "E9": {
+      status: "done", pr: 83, branch: "bmortenson/se9-rung-e-official", started: "2026-12-07",
+      evidence: [
+        "Expert style 1 or more on every vehicle (work truck 2, pickup 1, police car 1; all were 0) and no subject below the baseline: docs/evals/2026-12-08-expert-official.md, Barry's scores (H-30, 2026-12-07)",
+        "Mean total 7.25 of 8, up 4.0 over the baseline's 3.25 (E5 reached 3.5)",
+        "Rung E's score names the official model a run started from: eval::a_dry_run_scores_rung_e_with_each_fake_agent",
+        "PR #83's ci check green on macOS and Windows, mac E2E included; eval:: and ladder:: dry runs of every rung among its tests"
+      ],
+      note: "Every run called official_models then start_from: 60017-1, 60054-1, 4436-1, 10251-1 (sidewalk only kept). Found, not fixed: leftover_part false positives when wheel rims are swapped; the cars' doors don't open; the Bradbury corner should be angled."
+    },
     "E10": { status: "todo", note: "Was 6C, then E6; moved after E9 by D-61 (2026-12-06), its content, steps (H-28, H-29), and sources (D-54) unchanged." },
     "6A": { status: "todo" },
     "6B": { status: "todo" },
@@ -359,7 +368,7 @@ window.EMMET_STATUS = {
     "H-25": { status: "not-needed", note: "Antigravity is out of the MVP (Barry 2026-10-26, D-43)" },
     "H-28": { status: "todo" },
     "H-29": { status: "todo" },
-    "H-30": { status: "done", date: "2026-12-06", note: "E1 baseline scored by Barry 2026-12-05 (docs/evals/2026-12-05-expert.md): work truck 4 of 8, pickup 1, police car 1, Bradbury 7. E5's after runs scored 2026-12-06 (docs/evals/2026-12-06-expert-after.md): 4, 3, 2, 5; rung E's bar not cleared." },
+    "H-30": { status: "done", date: "2026-12-07", note: "E1 baseline scored by Barry 2026-12-05 (docs/evals/2026-12-05-expert.md): work truck 4 of 8, pickup 1, police car 1, Bradbury 7. E5's after runs scored 2026-12-06 (docs/evals/2026-12-06-expert-after.md): 4, 3, 2, 5; rung E's bar not cleared. E9's runs from official models scored 2026-12-07 (docs/evals/2026-12-08-expert-official.md): 8, 7, 7, 7; the bar cleared." },
     "H-31": { status: "done", date: "2026-12-05", note: "Barry accepted all 40 candidates (expert-1 vehicles, expert-2 buildings and street)." },
     "H-33": { status: "done", date: "2026-12-06", note: "Barry approved D-61, D-62, and E6 to E10 on the approval page, and let the agent merge the plan PR once CI is green. Lands with this PR." },
     "H-32": { status: "done", date: "2026-12-05", note: "Barry approved D-57 to D-60 and answered Q-17 (local photos), Q-18 (hand sessions on his plan), and Q-19 (truck, pickup, Bradbury, police car); he let the agent merge the plan PR once CI is green. Lands with this PR." }

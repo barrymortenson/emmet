@@ -846,6 +846,16 @@ fn score(
             None => "not measured (the model didn't build)".into(),
         };
         push("Style measures", false, true, detail);
+        // The official model the run started from (E9, D-61), from the project's credit, so the report names it.
+        push(
+            "Started from",
+            false,
+            true,
+            project
+                .config
+                .credit()
+                .map_or_else(|| "no official model: built from scratch".into(), |c| c.line()),
+        );
     }
     // A subject with no photo (rung E's prompt-only one) isn't built from one.
     if kind == RungKind::Photo || !subject.images.is_empty() {

@@ -1305,3 +1305,13 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   warnings (they show 0 to 420 studs per 100 parts and run 8 to 32 studs long at 6 wide), and their measures stay in
   the style block. Older sets aren't held to the bar. Leaving loose props out of the footprint was tried and dropped:
   with `out_of_class` gone it served no rule, and it shrank 1,540 catalog footprints, some wrongly.
+
+## 2026-12-07, session E9
+
+- **Rung E from official models cleared its bar** (`docs/evals/2026-12-08-expert-official.md`; Barry's scores, H-30,
+  2026-12-07, on the scoring page): work truck 8 of 8 (expert style 2), pickup 7, police car 7, Bradbury Building 7;
+  the mean 3.25 → 7.25. Expert style is 1 or more on every vehicle and no subject is below its baseline. Each run
+  started from an official model (60017-1, 60054-1, 4436-1, and 10251-1's sidewalk). Barry's open points: the cars'
+  doors don't work (an expert would use LEGO's doors), the Bradbury Building's corner should be angled as in the
+  photo, and its street light's placement. `leftover_part` warned falsely on two builds whose wheel rims were
+  swapped for newer ones; recorded, not fixed in E9.

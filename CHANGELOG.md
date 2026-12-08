@@ -332,6 +332,8 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   plain bricks and plates are over 46 % of a vehicle, the most any of them has, instead of when the shaping share is
   under half; `exposed_studs` and `out_of_class` are no longer warnings (official sets span both), and their measures
   stay in the style block.
+- `emmet eval --rung expert --score` names the official model a run started from and its credit, or says it was built
+  from scratch (session E9).
 
 - Copy diagnostics adds what draws the window (the graphics card or software renderer, the quality picked) and how
   fast it has been: start-up, the last build's run and draw times, and the last motion's frame time (5B).
