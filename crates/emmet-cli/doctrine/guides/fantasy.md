@@ -19,8 +19,9 @@ but with curves where they'd have corners and color where they'd be plain.
   fountain (`fountain_court`).
 - Plants climb everything: vines and flowers on walls and rocks, one twisted tree as the centerpiece (`gnarled_tree`,
   `blossom_tree`, `flower_bed`, `potted_plant`). About one small detail every 4 to 6 studs of wall.
-- Towers lean on taper, not on height: `tapered_tower_cap`, `pyramid_spire_tower`, `round_tower`, with a crooked
-  chimney.
+- Towers lean on taper, not on height: `tapered_tower_cap`, `pyramid_spire_tower`, `round_tower`, `bent_wall_tower`,
+  `curved_slope_minaret`, `cone_tessellated_roof`, with a crooked chimney (`hollow_drop_chimney`,
+  `smoking_chimney_plume`).
 - Rooms are cozy and open at the back: a hearth, a dresser, a round table, a short four-post bed, shelves of jars
   (`hearth_fireplace`, `dresser_shelf`, `figure_bed`, `wall_shelf`).
 - Magic is color and light: trans-clear and trans-colored parts as crystals, glowing windows, a pond with lilies

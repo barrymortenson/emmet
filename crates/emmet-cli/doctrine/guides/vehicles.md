@@ -27,8 +27,14 @@ cab. The width class decides the wheels, the lights, the glass, and where the fi
 | Glass | 2 x 4 x 2 windshield or roll cage | 2 x 6 x 2 windshield | sloped 6-wide screen on a hinge | short upright screen |
 | Figure | sits on the plate, open top | 2 x 2 seat, roof lifts off | one figure on the left seat, roof or screen lifts | a bench, open top |
 
-Use `car_wheels` for the wheels and arches at 4 and 6 wide (and a plain 8-wide car), `racing_scale_base` for a
-racing-scale car's low-profile wheels and its base, and `four_wide_car` for a whole small car (18 studs long).
+Wheels and arches: `car_wheels` (4 and 6 wide, and a plain 8-wide car), `mudguard_wheel_arch`, `tiled_low_arch`,
+`pontoon_curved_brick_fender` (a classic car's), `brick_built_fender`; `racing_scale_base` for a racing-scale car's
+low-profile wheels and its base; `four_wide_car` for a whole small car (18 studs long).
+
+The techniques named here are some of each job's approaches, in no order and none the default: `technique` with the
+job (and `style: "town"`) sets them all side by side. Pick for this build's look, and a different one from the
+last build's.
+
 
 ## Rules
 
@@ -61,10 +67,12 @@ are additions to it, the section a subject has and the model doesn't, or the par
   over each wheel at 6 wide, the body's edge sweeping down either side), `brick_built_fender` (a classic pickup's
   rounded fenders), `mudguard_wedge_nose` (8 wide).
 - Nose: `curved_slope_hood` (tiled, rolling down into the grille, with a stripe if the livery has one),
-  `grille_light_cluster` (studs-forward lights and grille), `inverted_curve_chin` under it, `bumper_subassembly`.
+  `grille_light_cluster` (studs-forward lights and grille), `clip_and_tile_headlights`, `claw_bar_grille` (a classic
+  car's bars), `inverted_curve_chin` under it, `bumper_subassembly` or `beam_bow_bumper`.
 - Cab: `hinged_windscreen` or `van_windscreen_front` (or `windscreen`), `current_car_doors` (hinged at the front edge,
   never the back), `clip_mirrors` at the A-pillars, `rounded_cab_roof` that lifts off.
-- Sides and back: `smooth_side_stripe` (the livery stripe on studs-out bricks), `sill_cheese_rocker`, `rounded_tail`,
+- Sides and back: `smooth_side_stripe` (the livery stripe on studs-out bricks), `two_tone_band_side`,
+  `sill_cheese_rocker` or `rail_plate_rocker`, `rounded_tail`, `stacked_plate_tail_lights`,
   `tow_hitch_exhaust`; a truck's `tiled_bed_with_rails` with a tailgate that drops.
 - Roof: `roof_light_bar` (police, tow, service), `roof_rack_cargo` (a camper's board, a work van's ladder).
 - When it moves or carries: `tilting_hood` (a hood that opens on the engine), `hinged_tailgate`, `rear_spoiler`,

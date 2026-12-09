@@ -1384,3 +1384,10 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   T1–T5, Claude"). After the variety runs, the four rung E subjects run again with the new library (scored against E5
   with the H-30 rubric) and the technique prompts T1 to T5 once each, on his Claude plan and driven through the app the
   same way. Rungs 2 and 3 wait for 5A, which isn't done. Rejected: T1 to T5 on both agents, and T1 to T5 alone.
+- **The guides stop ranking techniques, and the variety prompts run again** (Barry, 2026-12-08, through
+  AskUserQuestion: "Fix guides, rerun 18 tonight"). The first variety runs failed: 8 pairs alike (V1 1, V2 5, V3 2),
+  and the agents used almost none of the 108 new techniques, because the guides named the older ones as defaults
+  ("`gable_roof` is the default"; a castle's `thick_wall`, `battlements`, `round_tower`) and never the new ones. The
+  guides now list each job's approaches unranked, the new ones among them, and tell the agent to look up the job's
+  approaches with `technique` and pick a different one in each build; all 18 runs go again on his plans. Rejected:
+  rerunning Claude's 9 only, and reporting the failure as is.
