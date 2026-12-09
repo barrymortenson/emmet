@@ -819,6 +819,88 @@ fn scoring_a_hand_session_reads_its_chat_and_checks_the_photos() {
     );
 }
 
+/// A variety prompt's hand session (E10: Barry's builds in the app on his plans) is scored with `--score`: from the chat
+/// the app kept, its turns, its questions (Barry answered them, which the report says), and its time, which counts
+/// Barry's answers too, so its budget is shown, not required. It sends nothing to an agent.
+#[test]
+fn a_variety_hand_session_is_scored_from_its_chat() {
+    let dir = temp_dir("eval-variety-score");
+    let project = dir.join("v1-claude-1");
+    let made = emmet()
+        .arg("--data-dir")
+        .arg(eval_data())
+        .arg("new")
+        .arg(&project)
+        .output()
+        .unwrap();
+    assert!(made.status.success(), "{}", emmet_it::text(&made));
+    let chat = project.join(".emmet/chat");
+    std::fs::create_dir_all(&chat).unwrap();
+    std::fs::write(
+        chat.join("sessions.json"),
+        r#"{"sessions":[{"id":"s1","kind":"claude","started":0}]}"#,
+    )
+    .unwrap();
+    let t0 = 1_800_000_000_000.0_f64;
+    let records = [
+        serde_json::json!({ "at": t0, "user": "Build a house on a green 32 x 32 baseplate." }),
+        serde_json::json!({ "at": t0 + 5_000.0, "event": { "type": "tool_call", "id": "t1", "name": "mcp__emmet_host__ask_user", "input": {} } }),
+        serde_json::json!({ "at": t0 + 6_000.0, "event": { "type": "question", "id": "q1", "question": { "question": "What style?", "options": [] } } }),
+        serde_json::json!({ "at": t0 + 9_000.0, "event": { "type": "tool_call", "id": "t2", "name": "mcp__emmet__run_model", "input": {} } }),
+        serde_json::json!({ "at": t0 + 20_000.0, "event": { "type": "tool_result", "id": "t2", "ok": true, "summary": "built" } }),
+        serde_json::json!({ "at": t0 + 25_000.0, "event": { "type": "text", "delta": "The house is built." } }),
+        serde_json::json!({ "at": t0 + 30_000.0 * 60.0, "event": { "type": "turn_done", "reason": "completed" } }),
+    ];
+    std::fs::write(
+        chat.join("s1.jsonl"),
+        records.iter().map(|r| format!("{r}\n")).collect::<String>(),
+    )
+    .unwrap();
+    let out = dir.join("out");
+    let (v, code) = envelope(
+        &emmet()
+            .arg("--json")
+            .arg("--data-dir")
+            .arg(eval_data())
+            .args(["eval", "--rung", "V1", "--agent", "claude", "--score"])
+            .arg(&project)
+            .arg("--out")
+            .arg(&out)
+            .env("EMMET_APP", "/nonexistent/emmet-app")
+            .env("EMMET_CLAUDE_BIN", "/nonexistent/claude")
+            .output()
+            .unwrap(),
+    );
+    assert_eq!(code, 0, "{v}");
+    let run = &v["data"]["run"];
+    assert_eq!(
+        (&run["hand"], &run["turns"], &run["ended"]),
+        (
+            &serde_json::json!(true),
+            &serde_json::json!(2),
+            &serde_json::json!("completed")
+        ),
+        "{v}"
+    );
+    assert_eq!(run["questions"][0][0], "What style?", "{v}");
+    let scores = v["data"]["scores"].as_array().unwrap();
+    let budget = scores.iter().find(|s| s["name"] == "Budget").unwrap();
+    assert_eq!(
+        (&budget["required"], &budget["pass"]),
+        (&serde_json::json!(false), &serde_json::json!(false)),
+        "30 minutes is over the 20-minute budget, but a hand session's time isn't held to it: {v}"
+    );
+    assert!(scores.iter().any(|s| s["name"] == "Technique use"), "{v}");
+    let report = std::fs::read_dir(&out)
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .find(|p| p.to_string_lossy().ends_with("-variety.md"))
+        .expect("a variety report");
+    let text = std::fs::read_to_string(report).unwrap();
+    assert!(text.contains("Barry's hand sessions in the app on his plans"), "{text}");
+    assert!(text.contains("Questions, which Barry answered:"), "{text}");
+}
+
 /// The variety eval (E10): builds that share more than half of all their choices (techniques, the word arguments given
 /// them, and main colors) count as alike, and a prompt passes only when no two builds are. Two identical builds and a
 /// different one fail; the different pair alone passes, and its section replaces the first in the report.

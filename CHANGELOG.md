@@ -291,7 +291,11 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
 - The variety prompts V1 to V3 (a house, a car, a castle; `docs/spec/ladder.md`): `emmet eval --rung V1` runs one
   build at a time into its own folder, and `emmet eval --rung V1 --compare <project> …` sets a prompt's builds side by
   side and scores their choices (techniques, the word arguments given them, main colors); two builds that share more
-  than half count as alike (session E10).
+  than half count as alike (session E10). `--score <project>` scores a technique or variety prompt's hand session in the
+  app from the chat it kept, as the photo and expert rungs do.
+- 108 new techniques, accepted by Barry from batches 20 to 26 (H-29), each written from the method a builder or an
+  official set's instructions describe (`docs/techniques/sources.json`); every one of the 25 jobs now has at least six
+  approaches (`docs/techniques/jobs.md`) (session E10).
 
 ### Security
 

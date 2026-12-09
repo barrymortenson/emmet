@@ -1372,3 +1372,15 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   graduated_color_steps, scattered_tile_grime, locked_technic_beam, sideways_box_frame, flange_plate_sandwich,
   plate_stack_truss_legs, plate_girder_span, bent_plate_arch_span, stacked_traffic_signal, bollard_row. That makes 108
   of 114 accepted across batches 20 to 26; the variety page is H-29's last part.
+- **The variety runs go on Barry's plans, driven through the app as Q-18 did** (Barry, 2026-12-08, through
+  AskUserQuestion). Asked for the 18 runs (3 prompts × 3 builds × Claude and Codex), Barry chose all 18 on his plans,
+  not the eval API keys. Section 10's terms matrix marks scripted runs Build on the API keys only, and plan-billed live
+  evals as Barry's own hand sessions; E1's and E5's rung E runs were instead driven through the app by a WebDriver
+  script on his plan (Q-18). Told so, Barry chose the Q-18 way: a script drives the running app (New model with the
+  prompt's settings, the prompt, Send, the question cards answered from the ladder's script), and each build is scored
+  with `emmet eval --rung V1 --agent <agent> --score <project>`, which `--score` now does for the technique and variety
+  prompts. Rejected: the API keys, and Barry typing each prompt himself.
+- **E10's regression runs: rung E and T1 to T5 on Claude** (Barry, 2026-12-08, through AskUserQuestion: "Rung E +
+  T1–T5, Claude"). After the variety runs, the four rung E subjects run again with the new library (scored against E5
+  with the H-30 rubric) and the technique prompts T1 to T5 once each, on his Claude plan and driven through the app the
+  same way. Rungs 2 and 3 wait for 5A, which isn't done. Rejected: T1 to T5 on both agents, and T1 to T5 alone.

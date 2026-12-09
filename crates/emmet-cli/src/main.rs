@@ -231,8 +231,8 @@ enum Command {
         /// The photo or expert rung's subject (data/ladder/photo/ or data/ladder/expert/, subjects.toml).
         #[arg(long)]
         subject: Option<String>,
-        /// The photo and expert rungs: score this hand session's project instead of running one (it sends nothing to an
-        /// agent).
+        /// The photo, expert, technique, and variety rungs: score this hand session's project instead of running one (it
+        /// sends nothing to an agent).
         #[arg(long, value_name = "PROJECT")]
         score: Option<PathBuf>,
         /// The photo and expert rungs: Barry's scores, 0 to 2 each: proportions, recognizability, and buildability
@@ -925,6 +925,7 @@ fn main() -> ExitCode {
                 yes: *yes,
                 out: out.clone(),
                 work: work.clone(),
+                score: score.clone(),
             };
             let result = data.and_then(|d| {
                 if let Some(kind) = photo {
