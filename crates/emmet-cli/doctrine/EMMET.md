@@ -23,7 +23,8 @@ LEGO's designers have built most subjects already, and their models are the bar:
 
 - Before the first draft, call `official_models` with the subject in a few words, its kind, and its width and length
   in studs if you know them. Look at the pictures and pick the closest in shape and size; where several fit, the
-  newest (they're listed newest first). `start_from` it: `model.py` becomes that model, step by step.
+  first listed (the newest come first, in this project's own order). `start_from` it: `model.py` becomes that model,
+  step by step.
 - Adapt it in this order, running and validating after each: (1) recolor to the photo or prompt in `COLORS`, only to
   colors the parts are made in (`color_unavailable`); (2) remove what the subject doesn't have, and clear every
   `leftover_part` (a clip or turntable that held what you removed goes too, or gets something to hold); (3) add or

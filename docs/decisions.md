@@ -1407,3 +1407,9 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   names, by name. Where a job has several approaches, the guides now name the job and send the agent to `technique`
   for it, keeping their rules and sizes; techniques that are the one way to do a thing (a lift-off roof seat, a
   figure's seat) stay named. All 18 runs go again. Rejected: judging round two as it is, and finishing round three.
+- **The project seed orders the official models that fit about equally** (Barry, 2026-12-09, through
+  AskUserQuestion: "Seed-order close fits, rerun Codex"). In round four Codex started all three houses from the same
+  official model (75968 House), since the doctrine says to take the closest, the newest where several fit; Claude's
+  houses passed. `official_models` now lists models of about equal fit in the order the project's seed sets, the
+  doctrine says to take the first that fits, and Codex's 9 variety runs go again. Rejected: waiting for the rest of
+  round four, and judging the results as they stood.

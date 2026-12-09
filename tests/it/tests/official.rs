@@ -635,6 +635,86 @@ fn search_puts_the_newest_close_match_first() {
     assert_eq!(search(&["police", "--width", "8", "--length", "30"])[0], "4-1");
 }
 
+/// The project's seed orders the close matches of about the newest years (E10, Barry 2026-12-09): two builds of one
+/// prompt start from different models. The seed changes the order, never the set D-62's search returns; a close match
+/// more than five years older than the newest stays after them, and a far one last. With no project, D-62's order.
+#[test]
+fn the_project_seed_orders_the_newest_close_matches() {
+    let entry = |set: &str, year: u16, words: &[&str]| {
+        serde_json::json!({
+            "set": set, "set_name": set, "theme": "City", "year": year, "model_id": 1, "file": format!("{set}.mpd"),
+            "sha256": "x", "submodels": [format!("{set} - house.ldr")], "kind": "building", "words": words,
+            "parts": 600, "main_parts": false, "own_parts": 0, "missing_parts": 0, "footprint": [16.0, 16.0, 20.0],
+            "exposed_per_100": 0, "shaping": 0.5, "basic": 0, "newer": null, "author": "A Builder",
+            "license": "CC BY 4.0",
+        })
+    };
+    let catalog = serde_json::json!([
+        entry("1-1", 2020, &["family", "house"]),
+        entry("2-1", 2019, &["family", "house"]),
+        entry("3-1", 2017, &["family", "house"]),
+        entry("4-1", 2016, &["family", "house"]),
+        entry("5-1", 2008, &["family", "house"]),
+        entry("6-1", 2021, &["house", "boat"]),
+    ]);
+    let base = temp_dir("official-seed-order");
+    let path = base.join("catalog.json");
+    std::fs::write(&path, catalog.to_string()).unwrap();
+    let search = |project: Option<&std::path::Path>| {
+        let mut cmd = emmet();
+        cmd.arg("--json").arg("--data-dir").arg(official_data());
+        if let Some(p) = project {
+            cmd.arg("--project").arg(p);
+        }
+        cmd.args(["official", "search", "family", "house", "--limit", "6"])
+            .env("EMMET_OFFICIAL_CATALOG", &path)
+            .env("EMMET_OMR_URL", "http://127.0.0.1:9/omr");
+        let (v, code) = envelope(&cmd.output().unwrap());
+        assert_eq!(code, 0, "{v}");
+        v["data"]["models"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|m| m["set"].as_str().unwrap().to_string())
+            .collect::<Vec<_>>()
+    };
+    let d62 = search(None);
+    assert_eq!(
+        d62,
+        ["1-1", "2-1", "3-1", "4-1", "5-1", "6-1"],
+        "with no project, D-62's order"
+    );
+    let mut firsts = std::collections::BTreeSet::new();
+    for seed in 1..=8u64 {
+        let dir = base.join(format!("s{seed}"));
+        let out = emmet()
+            .env("EMMET_NEW_SEED", seed.to_string())
+            .arg("--data-dir")
+            .arg(official_data())
+            .args(["new", "--template", "empty"])
+            .arg(&dir)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        let order = search(Some(&dir));
+        assert_eq!(search(Some(&dir)), order, "seed {seed} orders them the same way twice");
+        let mut recent = order[..4].to_vec();
+        recent.sort();
+        assert_eq!(
+            recent,
+            ["1-1", "2-1", "3-1", "4-1"],
+            "seed {seed}: the recent close ones first"
+        );
+        assert_eq!(
+            order[4..],
+            ["5-1", "6-1"],
+            "seed {seed}: the old close one, then the far one"
+        );
+        firsts.insert(order[0].clone());
+    }
+    assert!(firsts.len() >= 3, "8 seeds put only {firsts:?} first");
+}
+
 /// D-63: own.json keeps every record when two starts install at once, gets back a record a stopped install lost, and
 /// an own part another model installed with other content is kept and reported.
 #[test]

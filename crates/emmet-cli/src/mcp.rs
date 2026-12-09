@@ -746,7 +746,8 @@ impl EmmetMcp {
 
     /// The official LEGO models closest to the subject, from LDraw's Official Model Repository: each one's id for
     /// start_from, set, year, part count, size, and credit, and an image of each model whose render could be fetched,
-    /// in the same order (a missing one is in the notes). Newest first among close matches. Look before you build: starting from an official model and adapting it beats inventing one.
+    /// in the same order (a missing one is in the notes). Newest first among close matches; in a project with a seed, the
+    /// recent close ones in the seed's order: take the first that fits. Look before you build: starting from an official model and adapting it beats inventing one.
     #[tool(output_schema = schema_for_output::<Envelope<emmet_core::official::Officials>>())]
     async fn official_models(&self, Parameters(args): Parameters<OfficialArgs>) -> CallToolResult {
         let started = Instant::now();
@@ -758,6 +759,7 @@ impl EmmetMcp {
             length: args.length,
             limit: args.limit.unwrap_or(5),
             runnable: args.runnable.unwrap_or(true),
+            seed: Project::find(self.project.as_deref()).ok().and_then(|p| p.config.seed),
         };
         let out = blocking(move || emmet_core::official::find(&data, &q, true), Err).await;
         let images: Vec<String> = out

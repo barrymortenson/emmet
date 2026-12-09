@@ -453,6 +453,7 @@ async fn official_tools() {
         length: None,
         limit: 3,
         runnable: true,
+        seed: None,
     };
     let cat = emmet_core::official::catalog().unwrap();
     let ids: Vec<u64> = emmet_core::official::search(&q)

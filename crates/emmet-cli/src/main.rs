@@ -839,6 +839,7 @@ fn main() -> ExitCode {
                     length: *length,
                     limit: *limit,
                     runnable: !all,
+                    seed: Project::find(cli.project.as_deref()).ok().and_then(|p| p.config.seed),
                 };
                 let out = data.and_then(|d| emmet_core::official::find(&d, &q, *renders));
                 finish(&cli, started, Output::from(out), mcp::officials_text)

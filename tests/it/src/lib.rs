@@ -294,6 +294,7 @@ pub fn seed_patrol_car(data: &Path) {
         length: None,
         limit: 3,
         runnable: true,
+        seed: None,
     };
     let cat = emmet_core::official::catalog().expect("the catalog");
     let ids: Vec<u64> = emmet_core::official::search(&q)

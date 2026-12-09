@@ -169,6 +169,8 @@ pub struct Query {
     pub limit: usize,
     /// Only models whose every part the library or the file has.
     pub runnable: bool,
+    /// The project's seed (E10): it orders the close matches from within five years of the newest of them.
+    pub seed: Option<u64>,
 }
 
 /// One model `official_models` found.
@@ -257,7 +259,8 @@ pub fn check_query(q: &Query) -> Result<()> {
 }
 
 /// The catalog's models closest to the query, newest first among close matches (D-62): those within 85% of the best
-/// score by year, newest first, then the rest by score.
+/// score by year, newest first, then the rest by score. With a project seed, the close ones from within five years of
+/// the newest come first in the seed's order (E10).
 pub fn search(q: &Query) -> Result<Vec<Found>> {
     check_query(q)?;
     let cat = catalog()?;
@@ -323,6 +326,13 @@ pub fn search(q: &Query) -> Result<Vec<Found>> {
             .then_with(|| a.id.cmp(&b.id))
     });
     found.truncate(q.limit);
+    // The project's seed orders the close matches of about the newest years (E10, Barry 2026-12-09), so two builds of
+    // one prompt start from different models; D-62's set, and the older and farther ones after them, stay as they are.
+    if let Some(seed) = q.seed {
+        let newest = found.iter().filter(|f| close(f)).map(|f| f.year).max().unwrap_or(0);
+        let recent = found.iter().take_while(|f| close(f) && f.year + 5 >= newest).count();
+        found[..recent].sort_by_key(|f| crate::technique::seeded_rank(seed, &f.id));
+    }
     Ok(found)
 }
 
