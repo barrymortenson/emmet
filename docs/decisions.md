@@ -1401,3 +1401,9 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   doctrine says to take the first that suits the look; all 18 variety runs go again on his plans. This changes the
   technique tool's output, which the session asks before doing. Rejected: also changing the compare measure, and
   reporting the failure as is.
+- **The guides name jobs, not picks** (Barry, 2026-12-09, through AskUserQuestion: "Guides name jobs, not picks").
+  Round three stopped after 2 of its 18 runs: neither agent followed the seed order. Claude never asked for a job's
+  approaches, and Codex, offered `round_brick_rod_roof` first, took `gable_roof`; both go to the techniques a guide
+  names, by name. Where a job has several approaches, the guides now name the job and send the agent to `technique`
+  for it, keeping their rules and sizes; techniques that are the one way to do a thing (a lift-off roof seat, a
+  figure's seat) stay named. All 18 runs go again. Rejected: judging round two as it is, and finishing round three.
