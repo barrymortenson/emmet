@@ -288,6 +288,9 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
 - New projects record a random `seed` in `emmet.toml`, and the techniques with a random texture take their seed from
   it when the model doesn't pass one, so a project rebuilds the same and two projects differ; a project without a
   seed builds as before (session E10).
+- In a project with a seed, `technique` lists each job's approaches in an order the seed sets, the project's own
+  first, and the doctrine and guides say to take the first that suits the look, so two builds of one prompt start
+  from different approaches; with no project, or a word search, the order is as before (session E10).
 - The variety prompts V1 to V3 (a house, a car, a castle; `docs/spec/ladder.md`): `emmet eval --rung V1` runs one
   build at a time into its own folder, and `emmet eval --rung V1 --compare <project> …` sets a prompt's builds side by
   side and scores their choices (techniques, the word arguments given them, main colors); two builds that share more

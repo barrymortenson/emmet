@@ -23,8 +23,8 @@ The ground a model stands in: lawns, paths, water, rock, and plants. It turns a 
 ## Pieces
 
 The pieces named here are some of each job's approaches, in no order and none the default: `technique` with the job
-(path, ground, tree, plant, rock, water, fence) sets them all side by side. Pick for this scene's look, and a
-different one from the last scene's.
+(path, ground, tree, plant, rock, water, fence) sets them all side by side. It lists them in this project's own order:
+take the first that suits this scene's look.
 
 - Boundaries: `fence`, `bar_clip_rail_fence`, `lattice_screen_fence`, `wrought_iron_railing`, `garden_gate`,
   `clipped_hedge`, `bush`.

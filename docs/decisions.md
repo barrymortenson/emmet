@@ -1391,3 +1391,13 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   guides now list each job's approaches unranked, the new ones among them, and tell the agent to look up the job's
   approaches with `technique` and pick a different one in each build; all 18 runs go again on his plans. Rejected:
   rerunning Claude's 9 only, and reporting the failure as is.
+
+## 2026-12-09, session E10
+
+- **The project seed orders each job's approaches** (Barry, 2026-12-09, through AskUserQuestion: "Seed-ordered
+  approaches, rerun 18"). The reruns with the unranked guides went from 8 alike pairs to 4 (V1 0, V2 1, V3 3): each
+  build is a new session that can't see the last one, so "pick a different one" can't work, and Claude kept the same
+  few approaches per job. `technique` with a job now lists its approaches in an order the project's seed sets, and the
+  doctrine says to take the first that suits the look; all 18 variety runs go again on his plans. This changes the
+  technique tool's output, which the session asks before doing. Rejected: also changing the compare measure, and
+  reporting the failure as is.

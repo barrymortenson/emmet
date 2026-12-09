@@ -1558,3 +1558,64 @@ fn seed_case(base: &std::path::Path, name: &str) -> Result<(), String> {
     }
     Ok(())
 }
+
+/// The project's seed orders each job's approaches (E10, Barry 2026-12-09): every build starts in a new session that
+/// can't see the last, so the doctrine has it take the first approach that suits, and the seed makes that first one
+/// differ from project to project. The same seed lists them the same way, no approach is lost or added, a project's own
+/// technique still comes first, and with no project the order is by name as before.
+#[test]
+fn the_project_seed_orders_each_jobs_approaches() {
+    use emmet_core::technique::{Query, techniques};
+    let roofs = |project: Option<&std::path::Path>| -> Vec<String> {
+        let q = Query {
+            job: Some("roof".into()),
+            ..Default::default()
+        };
+        let t = techniques(&q, project).unwrap();
+        assert_eq!(t.jobs.len(), 1, "one job");
+        t.jobs[0].techniques.iter().map(|s| s.name.clone()).collect()
+    };
+    let by_name = roofs(None);
+    let mut sorted = by_name.clone();
+    sorted.sort();
+    assert_eq!(by_name, sorted, "with no project, by name");
+    let base = temp_dir("technique-order");
+    let project = |name: &str, seed: u64| {
+        let dir = base.join(name);
+        let out = emmet()
+            .env("EMMET_NEW_SEED", seed.to_string())
+            .arg("--data-dir")
+            .arg(shared_data())
+            .args(["new", "--template", "empty"])
+            .arg(&dir)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{}", text(&out));
+        dir
+    };
+    let mut firsts = std::collections::BTreeSet::new();
+    for seed in 1..=8u64 {
+        let order = roofs(Some(&project(&format!("s{seed}"), seed)));
+        let mut same = order.clone();
+        same.sort();
+        assert_eq!(same, sorted, "seed {seed} lists the same approaches");
+        assert_eq!(
+            roofs(Some(&project(&format!("again{seed}"), seed))),
+            order,
+            "seed {seed} lists them the same way twice"
+        );
+        firsts.insert(order[0].clone());
+    }
+    assert!(firsts.len() >= 4, "8 seeds put only {firsts:?} first");
+    // A project's own roof comes before the library's, whatever the seed.
+    let own = project("own", 3);
+    std::fs::create_dir(own.join("techniques")).unwrap();
+    std::fs::write(
+        own.join("techniques/zz_own_roof.py"),
+        "\"\"\"Own roof: the project's own.\"\"\"\n\nJOB = \"roof\"\nFAMILY = \"slopes and wedges\"\n\
+         SCALE = (\"figure\",)\nSTYLE = (\"any\",)\n\n\ndef build(m, x, y, z):\n    \
+         m.add(\"3003\", \"Red\", at=(x, y, z))\n\n\ndef example(m):\n    m.use(\"zz_own_roof\", x=0, y=0, z=0)\n",
+    )
+    .unwrap();
+    assert_eq!(roofs(Some(&own))[0], "zz_own_roof");
+}

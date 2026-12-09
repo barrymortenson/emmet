@@ -4,9 +4,9 @@ Also: castle, castles, knights, keep, fortress, village medieval
 Castles, walls, towers, and the timber-and-stone villages around them, at figure scale unless the build settings say
 otherwise.
 
-The techniques named here are some of each job's approaches, in no order and none the default: `technique` with the
-job (and `style: "medieval"`) sets them all side by side. Pick for this build's look, and a different one from the
-last build's.
+The techniques named here are some of each job's approaches, in no order and none the default: `technique` with the job
+(and `style: "medieval"`) sets them all side by side. It lists them in this project's own order: take the first that
+suits this build's look.
 
 ## Rules
 

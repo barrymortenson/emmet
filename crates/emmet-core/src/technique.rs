@@ -227,6 +227,17 @@ pub fn techniques(query: &Query, project: Option<&Path>) -> Result<Techniques> {
             }),
         }
     }
+    // The project's seed orders each job's approaches (E10, Barry 2026-12-09): a build takes the first that suits, so
+    // two projects start from different ones. A search keeps its best match first; the project's own come first.
+    let seed = project
+        .and_then(|p| crate::project::Project::find(Some(p)).ok())
+        .and_then(|p| p.config.seed);
+    if let Some(seed) = seed.filter(|_| words.is_empty()) {
+        for j in &mut jobs {
+            j.techniques
+                .sort_by_key(|s| (s.source != "project", seeded_rank(seed, &s.name)));
+        }
+    }
     let all = query.is_empty();
     if all {
         jobs.sort_by(|a, b| {
@@ -241,6 +252,18 @@ pub fn techniques(query: &Query, project: Option<&Path>) -> Result<Techniques> {
         technique: None,
         all,
     })
+}
+
+/// A technique's place in a job's list for a seed: FNV-1a over the seed and the name, mixed by SplitMix64's finalizer,
+/// so it is the same on every machine and in every version.
+fn seeded_rank(seed: u64, name: &str) -> u64 {
+    let mut h: u64 = 0xcbf2_9ce4_8422_2325;
+    for b in seed.to_le_bytes().iter().chain(name.as_bytes()) {
+        h = (h ^ u64::from(*b)).wrapping_mul(0x0100_0000_01b3);
+    }
+    h = (h ^ (h >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+    h = (h ^ (h >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+    h ^ (h >> 31)
 }
 
 fn one(all: &[Module], name: &str, project: Option<&Path>) -> Result<Techniques> {

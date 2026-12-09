@@ -145,6 +145,8 @@ fn every_technique_a_guide_names_exists() {
     let mut have: BTreeSet<&str> = TECHNIQUES.iter().map(|(n, _)| *n).collect();
     // A guide may also name a tool or a validator rule (E8: official_models, start_from, leftover_part).
     have.extend(OFFICIAL_TOOLS);
+    // And the technique tool, which lists a job's approaches in the project's order (E10).
+    have.insert("technique");
     have.extend(emmet_core::check::Rule::ALL.iter().map(|r| r.name()));
     for g in v["data"]["list"].as_array().unwrap() {
         let name = g["name"].as_str().unwrap();

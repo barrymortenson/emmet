@@ -13,9 +13,9 @@ what the subject lacks and clear `leftover_part`, swap its facade's sections (a 
 subject's, and resize by whole bays or floors, never by stretching. The techniques below are additions to it, or
 what you build from when nothing is close; then keep the closest model's floors, stairs, and roof seat.
 
-The techniques named here are some of each job's approaches, in no order and none the default: `technique` with the
-job (and `style: "town"`) sets them all side by side. Pick for this building's look, and a different one from the
-last building's.
+The techniques named here are some of each job's approaches, in no order and none the default: `technique` with the job
+(and `style: "town"`) sets them all side by side. It lists them in this project's own order: take the first that suits
+this building's look.
 
 ## Character
 

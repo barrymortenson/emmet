@@ -803,7 +803,8 @@ impl EmmetMcp {
     /// The technique library: building blocks that `m.use(name, …)` applies, several approaches for each job (walls,
     /// roofs, windows, roads, trees, hulls, …). With no arguments, every job and its approaches; with a job, words, a
     /// family, a scale, or a style, the matches grouped by job; with a name, its doc, an example to copy, and its
-    /// parts. The project's own techniques (techniques/) come first.
+    /// parts. The project's own techniques (techniques/) come first; then, in a project with a seed, each job's
+    /// approaches in the order its seed sets: take the first that suits.
     #[tool(output_schema = schema_for_output::<Envelope<emmet_core::technique::Techniques>>())]
     async fn technique(&self, Parameters(args): Parameters<emmet_core::technique::Query>) -> CallToolResult {
         let started = Instant::now();

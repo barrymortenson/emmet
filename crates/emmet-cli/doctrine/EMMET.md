@@ -163,9 +163,10 @@ you validate your use of it like anything else.
 
 ## Make it yours
 
-A technique is a starting point, not a template. Don't build every house the same way: for each job, choose among
-its approaches for the look this build wants (the subject, the style, the photo), unless the user asks for a
-particular one. Then make it this build's own:
+A technique is a starting point, not a template. Don't build every house the same way: for each job, ask `technique`
+with the job, which lists its approaches in this project's own order, and take the first that suits the look this
+build wants (the subject, the style, the photo), unless the user asks for a particular one. Then make it this build's
+own:
 
 - Vary it through its options: pattern, texture, trim, and color scheme, not only colors.
 - Combine approaches: a masonry wall with a half-timber band, a hip roof with curved dormers, cobbles edged in tiles.

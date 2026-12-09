@@ -126,7 +126,9 @@ seed from the project's (E10). Each is a module with a doc, its `PARTS`, a `PROV
 Emmet's own, and the instruction books it was read in, by set number; never an OMR model's file, D-48), `build(m, …)`,
 `JOB`, `FAMILY`, `SCALE`, and `STYLE` (E10: what it builds, how, at which scales, and in which styles; `"any"` fits
 every scale or style), and `example(m)`, which builds it on its own. `emmet technique` lists every job and its
-approaches; `--words`, `--job`, `--family`, `--scale`, and `--style` search, the matches grouped by job; and
+approaches; `--words`, `--job`, `--family`, `--scale`, and `--style` search, the matches grouped by job. In a
+project with a `seed`, each job's approaches come in an order the seed sets (the project's own first; a `--words`
+search keeps its best match first), so two projects are offered different first approaches.
 `emmet technique <name>` gives the doc, the example, the parts, and the provenance.
 Each has a render (`data/techniques/<name>.png`, from `scripts/render-techniques`) and a test that its example
 validates with no findings (`tests/it/tests/techniques.rs`). Most techniques bring their own small steps, titled

@@ -31,9 +31,9 @@ Wheels and arches: `car_wheels` (4 and 6 wide, and a plain 8-wide car), `mudguar
 `pontoon_curved_brick_fender` (a classic car's), `brick_built_fender`; `racing_scale_base` for a racing-scale car's
 low-profile wheels and its base; `four_wide_car` for a whole small car (18 studs long).
 
-The techniques named here are some of each job's approaches, in no order and none the default: `technique` with the
-job (and `style: "town"`) sets them all side by side. Pick for this build's look, and a different one from the
-last build's.
+The techniques named here are some of each job's approaches, in no order and none the default: `technique` with the job
+(and `style: "town"`) sets them all side by side. It lists them in this project's own order: take the first that suits
+this build's look.
 
 
 ## Rules
