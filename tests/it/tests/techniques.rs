@@ -1562,19 +1562,21 @@ fn seed_case(base: &std::path::Path, name: &str) -> Result<(), String> {
 /// The project's seed orders each job's approaches (E10, Barry 2026-12-09): every build starts in a new session that
 /// can't see the last, so the doctrine has it take the first approach that suits, and the seed makes that first one
 /// differ from project to project. The same seed lists them the same way, no approach is lost or added, a project's own
-/// technique still comes first, and with no project the order is by name as before.
+/// technique still comes first, and with no project, or with `closest` (a build from a photo), by name as before.
 #[test]
 fn the_project_seed_orders_each_jobs_approaches() {
     use emmet_core::technique::{Query, techniques};
-    let roofs = |project: Option<&std::path::Path>| -> Vec<String> {
+    let ordered = |project: Option<&std::path::Path>, closest: bool| -> Vec<String> {
         let q = Query {
             job: Some("roof".into()),
+            closest: closest.then_some(true),
             ..Default::default()
         };
         let t = techniques(&q, project).unwrap();
         assert_eq!(t.jobs.len(), 1, "one job");
         t.jobs[0].techniques.iter().map(|s| s.name.clone()).collect()
     };
+    let roofs = |project: Option<&std::path::Path>| ordered(project, false);
     let by_name = roofs(None);
     let mut sorted = by_name.clone();
     sorted.sort();
@@ -1607,6 +1609,12 @@ fn the_project_seed_orders_each_jobs_approaches() {
         firsts.insert(order[0].clone());
     }
     assert!(firsts.len() >= 4, "8 seeds put only {firsts:?} first");
+    // A build from a photo or a described look asks for `closest`: the library's order, whatever the seed.
+    for seed in [1u64, 5] {
+        let dir = base.join(format!("s{seed}"));
+        assert_ne!(roofs(Some(&dir)), by_name, "seed {seed} reorders the roofs");
+        assert_eq!(ordered(Some(&dir), true), by_name, "seed {seed} with closest: by name");
+    }
     // A project's own roof comes before the library's, whatever the seed.
     let own = project("own", 3);
     std::fs::create_dir(own.join("techniques")).unwrap();

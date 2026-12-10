@@ -1,9 +1,17 @@
 {
   "name": "technique",
-  "description": "The technique library: building blocks that `m.use(name, …)` applies, several approaches for each job (walls,\nroofs, windows, roads, trees, hulls, …). With no arguments, every job and its approaches; with a job, words, a\nfamily, a scale, or a style, the matches grouped by job; with a name, its doc, an example to copy, and its\nparts. The project's own techniques (techniques/) come first; then, in a project with a seed, each job's\napproaches in the order its seed sets: take the first that suits.",
+  "description": "The technique library: building blocks that `m.use(name, …)` applies, several approaches for each job (walls,\nroofs, windows, roads, trees, hulls, …). With no arguments, every job and its approaches; with a job, words, a\nfamily, a scale, or a style, the matches grouped by job; with a name, its doc, an example to copy, and its\nparts. The project's own techniques (techniques/) come first; then, in a project with a seed, each job's\napproaches in the order its seed sets: take the first that suits. When the user gave a photo or described the\nlook, pass `closest` for the library's order.",
   "input": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {
+      "closest": {
+        "default": null,
+        "description": "True when the user gave a photo or described the look: each job's approaches in the library's order, not the\nproject seed's (E10, Barry 2026-12-10).",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "family": {
         "default": null,
         "description": "One family of methods: \"tiles\", \"studs out\", \"curved slopes\", \"hinges\", …",

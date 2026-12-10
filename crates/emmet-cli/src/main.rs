@@ -194,6 +194,9 @@ enum Command {
         /// town, modern, medieval, fantasy, pirate, space, video game, sculpture, or classic.
         #[arg(long)]
         style: Option<String>,
+        /// The library's order, not the project seed's (a build from a photo or a described look).
+        #[arg(long)]
+        closest: bool,
     },
     /// The build guide for a scale, style, or subject (the same text as the MCP `guide` tool); with no name, the
     /// guides for the project's build settings.
@@ -389,6 +392,9 @@ enum OfficialAction {
         /// Fetch each model's OMR render into the data folder.
         #[arg(long)]
         renders: bool,
+        /// The closest models with no seed order and no pick (a build from a photo or a described look).
+        #[arg(long)]
+        closest: bool,
     },
     /// Start the project from an official model: model.py becomes its parts, the old one saved as a version.
     Start {
@@ -831,6 +837,7 @@ fn main() -> ExitCode {
                 limit,
                 all,
                 renders,
+                closest,
             } => {
                 let q = emmet_core::official::Query {
                     words: words.join(" "),
@@ -839,7 +846,10 @@ fn main() -> ExitCode {
                     length: *length,
                     limit: *limit,
                     runnable: !all,
-                    seed: Project::find(cli.project.as_deref()).ok().and_then(|p| p.config.seed),
+                    seed: Project::find(cli.project.as_deref())
+                        .ok()
+                        .and_then(|p| p.config.seed)
+                        .filter(|_| !closest),
                 };
                 let out = data.and_then(|d| emmet_core::official::find(&d, &q, *renders));
                 finish(&cli, started, Output::from(out), mcp::officials_text)
@@ -863,6 +873,7 @@ fn main() -> ExitCode {
             family,
             scale,
             style,
+            closest,
         } => {
             let query = emmet_core::technique::Query {
                 name: name.clone(),
@@ -871,6 +882,7 @@ fn main() -> ExitCode {
                 family: family.clone(),
                 scale: scale.clone(),
                 style: style.clone(),
+                closest: closest.then_some(true),
             };
             let root = Project::find(cli.project.as_deref()).ok().map(|p| p.root);
             finish(

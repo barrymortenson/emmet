@@ -296,6 +296,9 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   older and farther ones after them, and names the first of them its `pick`; the doctrine and guides say to start
   from the pick unless it misses something the user asked for, so two builds of one prompt start from different
   models (session E10).
+- `official_models` and `technique` take `closest` (`--closest` on the command line), and the doctrine passes it when
+  the user gives a photo or describes the look: the closest models with no seed order and no pick, and each job's
+  approaches in the library's order (session E10).
 - The guides name a job, not a technique, where a job has several approaches, and send the agent to `technique` for
   it (session E10).
 - In a project with a seed, `guide` also gives the project's look, a feel and a main and an accent color its seed

@@ -638,7 +638,8 @@ fn search_puts_the_newest_close_match_first() {
 /// The project's seed orders the five newest close sets (E10, Barry 2026-12-10): two builds of one prompt start from
 /// different models, and they stay D-62's modern ones. Each set gives one model, its best match then its biggest file,
 /// and a piece under 30 parts (a figure) is left out; an older close set stays after the five, and a far one last.
-/// The first in the seed's order is the project's pick. With no project, D-62's order, every file listed, no pick.
+/// The first in the seed's order is the project's pick. With no project, or with `--closest` (a build from a photo),
+/// D-62's order, every file listed, no pick.
 #[test]
 fn the_project_seed_orders_the_newest_close_sets_and_picks_one() {
     let entry = |set: &str, year: u16, words: &[&str], model: &str, parts: usize| {
@@ -665,7 +666,7 @@ fn the_project_seed_orders_the_newest_close_sets_and_picks_one() {
     let base = temp_dir("official-seed-order");
     let path = base.join("catalog.json");
     std::fs::write(&path, catalog.to_string()).unwrap();
-    let search = |project: Option<&std::path::Path>| {
+    let ranked = |project: Option<&std::path::Path>, closest: bool| {
         let mut cmd = emmet();
         cmd.arg("--json").arg("--data-dir").arg(official_data());
         if let Some(p) = project {
@@ -674,6 +675,9 @@ fn the_project_seed_orders_the_newest_close_sets_and_picks_one() {
         cmd.args(["official", "search", "family", "house", "--limit", "10"])
             .env("EMMET_OFFICIAL_CATALOG", &path)
             .env("EMMET_OMR_URL", "http://127.0.0.1:9/omr");
+        if closest {
+            cmd.arg("--closest");
+        }
         let (v, code) = envelope(&cmd.output().unwrap());
         assert_eq!(code, 0, "{v}");
         let models = v["data"]["models"].as_array().unwrap();
@@ -685,6 +689,7 @@ fn the_project_seed_orders_the_newest_close_sets_and_picks_one() {
             .collect::<Vec<_>>();
         (order, pick, first)
     };
+    let search = |project: Option<&std::path::Path>| ranked(project, false);
     let (d62, pick, _) = search(None);
     assert_eq!(pick, None, "with no project, no pick");
     let sets: Vec<&str> = d62.iter().map(|m| m.split(' ').next().unwrap()).collect();
@@ -731,6 +736,10 @@ fn the_project_seed_orders_the_newest_close_sets_and_picks_one() {
             "seed {seed}: the older close set, then the far one"
         );
         firsts.insert(order[0].clone());
+        // A build from a photo or a described look asks for the closest: D-62's order and no pick, whatever the seed.
+        let (closest, pick, _) = ranked(Some(&dir), true);
+        assert_eq!(closest, d62, "seed {seed} with --closest: D-62's order");
+        assert_eq!(pick, None, "seed {seed} with --closest: no pick");
     }
     assert!(firsts.len() >= 3, "8 seeds put only {firsts:?} first");
     let text = emmet()

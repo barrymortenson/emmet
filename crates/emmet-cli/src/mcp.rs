@@ -76,6 +76,10 @@ pub struct OfficialArgs {
     /// Only models whose every part the library or the model's own file has (default true).
     #[serde(default)]
     pub runnable: Option<bool>,
+    /// True when the user gave a photo or described the look: the closest models, newest first, with no seed order
+    /// and no pick.
+    #[serde(default)]
+    pub closest: Option<bool>,
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
@@ -748,7 +752,8 @@ impl EmmetMcp {
     /// start_from, set, year, part count, size, and credit, and an image of each model whose render could be fetched,
     /// in the same order (a missing one is in the notes). Newest first among close matches; in a project with a seed, the
     /// recent close ones in the seed's order, and `pick`, the first of them: start from the pick unless it misses
-    /// something the user asked for. Look before you build: starting from an official model and adapting it beats
+    /// something the user asked for. When the user gave a photo or described the look, pass `closest` for the closest
+    /// with no seed order and no pick. Look before you build: starting from an official model and adapting it beats
     /// inventing one.
     #[tool(output_schema = schema_for_output::<Envelope<emmet_core::official::Officials>>())]
     async fn official_models(&self, Parameters(args): Parameters<OfficialArgs>) -> CallToolResult {
@@ -761,7 +766,10 @@ impl EmmetMcp {
             length: args.length,
             limit: args.limit.unwrap_or(5),
             runnable: args.runnable.unwrap_or(true),
-            seed: Project::find(self.project.as_deref()).ok().and_then(|p| p.config.seed),
+            seed: Project::find(self.project.as_deref())
+                .ok()
+                .and_then(|p| p.config.seed)
+                .filter(|_| args.closest != Some(true)),
         };
         let out = blocking(move || emmet_core::official::find(&data, &q, true), Err).await;
         let images: Vec<String> = out
@@ -808,7 +816,8 @@ impl EmmetMcp {
     /// roofs, windows, roads, trees, hulls, …). With no arguments, every job and its approaches; with a job, words, a
     /// family, a scale, or a style, the matches grouped by job; with a name, its doc, an example to copy, and its
     /// parts. The project's own techniques (techniques/) come first; then, in a project with a seed, each job's
-    /// approaches in the order its seed sets: take the first that suits.
+    /// approaches in the order its seed sets: take the first that suits. When the user gave a photo or described the
+    /// look, pass `closest` for the library's order.
     #[tool(output_schema = schema_for_output::<Envelope<emmet_core::technique::Techniques>>())]
     async fn technique(&self, Parameters(args): Parameters<emmet_core::technique::Query>) -> CallToolResult {
         let started = Instant::now();

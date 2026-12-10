@@ -1445,3 +1445,11 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   vehicle, town, and modern guides say to start from the pick unless it misses something the user asked for, even
   where another looks closer. Claude's three cars go again (3 runs on his Max plan). Rejected: a doctrine line alone
   (Claude already passes over the order), and accepting V2 with the pair.
+- **A photo turns the seed off** (Barry, 2026-12-10, through AskUserQuestion: "Photo turns the seed off"). With the
+  pick, V2 passes and Barry judged V1 to V3 different (H-29), but rung E's pickup scored 4 of 8 twice (E9: 7). The
+  rerun's `official_models` named the seed's pick, 3186 (a 2012 Friends pickup, 8 wide), and Claude took it as the
+  doctrine said; the first E10 run made its own roof. Variety is for what the user leaves open, and a photo leaves
+  little. `official_models` and `technique` now take `closest`: the closest models newest first with no seed order and
+  no pick (D-62), and each job's approaches in the library's order. The doctrine passes it when the user gives a photo
+  or describes the look. The pickup goes again (1 run on his Max plan). Rejected: the seed ordering only near-ties
+  (it could bring back V2's alike cars and needs the cars again), and accepting the pickup at 4.

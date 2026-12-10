@@ -90,6 +90,10 @@ pub struct Query {
     /// style match too).
     #[serde(default)]
     pub style: Option<String>,
+    /// True when the user gave a photo or described the look: each job's approaches in the library's order, not the
+    /// project seed's (E10, Barry 2026-12-10).
+    #[serde(default)]
+    pub closest: Option<bool>,
 }
 
 impl Query {
@@ -228,8 +232,10 @@ pub fn techniques(query: &Query, project: Option<&Path>) -> Result<Techniques> {
         }
     }
     // The project's seed orders each job's approaches (E10, Barry 2026-12-09): a build takes the first that suits, so
-    // two projects start from different ones. A search keeps its best match first; the project's own come first.
+    // two projects start from different ones. A search keeps its best match first; the project's own come first. A
+    // build from a photo or a described look asks for `closest` and gets the library's order.
     let seed = project
+        .filter(|_| query.closest != Some(true))
         .and_then(|p| crate::project::Project::find(Some(p)).ok())
         .and_then(|p| p.config.seed);
     if let Some(seed) = seed.filter(|_| words.is_empty()) {

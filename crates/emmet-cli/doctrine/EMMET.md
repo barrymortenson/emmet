@@ -22,10 +22,11 @@ in Emmet's viewer while you work. Call the `api` tool for the DSL vocabulary.
 LEGO's designers have built most subjects already, and their models are the bar: start from the closest and adapt it.
 
 - Before the first draft, call `official_models` with the subject in a few words, its kind, and its width and length
-  in studs if you know them. Where it gives a `pick`, that is this project's start: take it unless it misses
-  something the user asked for, even where another looks closer, so this build differs from the last. Otherwise look
-  at the pictures and pick the closest in shape and size; where several fit, the first listed (the newest come
-  first). `start_from` it: `model.py` becomes that model, step by step.
+  in studs if you know them. When the user gave a photo or described the look, pass `closest: true`: match the
+  subject, not this project's seed. Otherwise, where it gives a `pick`, that is this project's start: take it unless
+  it misses something the user asked for, even where another looks closer, so this build differs from the last.
+  Without a pick, look at the pictures and pick the closest in shape and size; where several fit, the first listed
+  (the newest come first). `start_from` it: `model.py` becomes that model, step by step.
 - Adapt it in this order, running and validating after each: (1) recolor to the photo or prompt in `COLORS`, only to
   colors the parts are made in (`color_unavailable`); (2) remove what the subject doesn't have, and clear every
   `leftover_part` (a clip or turntable that held what you removed goes too, or gets something to hold); (3) add or
@@ -167,8 +168,9 @@ you validate your use of it like anything else.
 
 A technique is a starting point, not a template. Don't build every house the same way: for each job, ask `technique`
 with the job, which lists its approaches in this project's own order, and take the first that suits the look this
-build wants (the subject, the style, the photo), unless the user asks for a particular one. Then make it this build's
-own:
+build wants (the subject, the style), unless the user asks for a particular one. When the user gave a photo or
+described the look, ask with `closest: true` too and take the approach that matches it best: the seed's order is for
+what the user leaves to you. Then make it this build's own:
 
 - When the user leaves the style or the colors to you, build in this project's look, which `guide` gives (a feel and
   two colors), so this build differs from the last; what the user asks for comes first.

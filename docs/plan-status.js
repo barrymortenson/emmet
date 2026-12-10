@@ -367,7 +367,7 @@ window.EMMET_STATUS = {
     "H-24": { status: "not-needed", note: "no note to Rebrickable; Q-14 settled by reading the Terms (Barry 2026-10-24)" },
     "H-25": { status: "not-needed", note: "Antigravity is out of the MVP (Barry 2026-10-26, D-43)" },
     "H-28": { status: "done", date: "2026-12-07", note: "Barry has no list of videos, forums, or blogs: he learned by building from LEGO's official instructions. LEGO's online building instructions come first among E10's sources; the agent finds the forums, blogs, and videos itself (docs/decisions.md)." },
-    "H-29": { status: "in-progress", note: "Batches 20 to 26 reviewed: 108 of 114 accepted. The variety page is still to judge." },
+    "H-29": { status: "done", date: "2026-12-10", note: "Batches 20 to 26 reviewed: 108 of 114 accepted. The variety page judged 2026-12-10 (docs/evals/2026-12-10-variety.md): V1, V2, and V3 pass, no two builds of a prompt alike." },
     "H-30": { status: "done", date: "2026-12-07", note: "E1 baseline scored by Barry 2026-12-05 (docs/evals/2026-12-05-expert.md): work truck 4 of 8, pickup 1, police car 1, Bradbury 7. E5's after runs scored 2026-12-06 (docs/evals/2026-12-06-expert-after.md): 4, 3, 2, 5; rung E's bar not cleared. E9's runs from official models scored 2026-12-07 (docs/evals/2026-12-08-expert-official.md): 8, 7, 7, 7; the bar cleared." },
     "H-31": { status: "done", date: "2026-12-05", note: "Barry accepted all 40 candidates (expert-1 vehicles, expert-2 buildings and street)." },
     "H-33": { status: "done", date: "2026-12-06", note: "Barry approved D-61, D-62, and E6 to E10 on the approval page, and let the agent merge the plan PR once CI is green. Lands with this PR." },
