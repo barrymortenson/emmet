@@ -1413,3 +1413,12 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   houses passed. `official_models` now lists models of about equal fit in the order the project's seed sets, the
   doctrine says to take the first that fits, and Codex's 9 variety runs go again. Rejected: waiting for the rest of
   round four, and judging the results as they stood.
+- **The seed orders the five newest close sets, one model a set** (Barry, 2026-12-10, through AskUserQuestion: "Seed
+  all close fits", then "Newest 5 sets"). Codex's reruns passed V1 (two houses), but all three castles started from
+  40775 again, the one castle building in the catalog's last five years, and two of three cars from 40448, the Vintage
+  Car, past the seed's first; one castle run lost its model to OpenAI's capacity. Seeding every close match, built
+  first, led castle searches with 1980s hay carts and car searches with 4-wide Classic Town cars, since a whole theme
+  matches its word. So in a project with a seed, `official_models` keeps each set's best match (then its biggest file),
+  leaves out pieces under 30 parts (figures, the steps some files carry), and orders the five newest close sets by the
+  seed; the rest follow in D-62's order. Codex's car and castle prompts go again (6 runs). Rejected: every close match
+  (old sets first), the five-year window widened to 15 years (castles would still repeat), and judging as it stood.

@@ -291,9 +291,10 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
 - In a project with a seed, `technique` lists each job's approaches in an order the seed sets, the project's own
   first, and the doctrine and guides say to take the first that suits the look, so two builds of one prompt start
   from different approaches; with no project, or a word search, the order is as before (session E10).
-- In a project with a seed, `official_models` lists the close matches from within five years of the newest in the
-  seed's order, D-62's set and the older and farther ones after them unchanged, and the doctrine and guides say to
-  start from the first listed that fits, so two builds of one prompt start from different models (session E10).
+- In a project with a seed, `official_models` lists one model a set (its best match, then its biggest file), leaves
+  out pieces under 30 parts (figures, steps), and puts the five newest close sets first in the seed's order, the
+  older and farther ones after them, and the doctrine and guides say to start from the first listed that fits, so
+  two builds of one prompt start from different models (session E10).
 - The guides name a job, not a technique, where a job has several approaches, and send the agent to `technique` for
   it (session E10).
 - The variety prompts V1 to V3 (a house, a car, a castle; `docs/spec/ladder.md`): `emmet eval --rung V1` runs one

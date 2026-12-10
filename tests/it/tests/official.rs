@@ -635,27 +635,32 @@ fn search_puts_the_newest_close_match_first() {
     assert_eq!(search(&["police", "--width", "8", "--length", "30"])[0], "4-1");
 }
 
-/// The project's seed orders the close matches of about the newest years (E10, Barry 2026-12-09): two builds of one
-/// prompt start from different models. The seed changes the order, never the set D-62's search returns; a close match
-/// more than five years older than the newest stays after them, and a far one last. With no project, D-62's order.
+/// The project's seed orders the five newest close sets (E10, Barry 2026-12-10): two builds of one prompt start from
+/// different models, and they stay D-62's modern ones. Each set gives one model, its best match then its biggest file,
+/// and a piece under 30 parts (a figure) is left out; an older close set stays after the five, and a far one last.
+/// With no project, D-62's order, every file listed.
 #[test]
-fn the_project_seed_orders_the_newest_close_matches() {
-    let entry = |set: &str, year: u16, words: &[&str]| {
+fn the_project_seed_orders_the_newest_close_sets() {
+    let entry = |set: &str, year: u16, words: &[&str], model: &str, parts: usize| {
         serde_json::json!({
             "set": set, "set_name": set, "theme": "City", "year": year, "model_id": 1, "file": format!("{set}.mpd"),
-            "sha256": "x", "submodels": [format!("{set} - house.ldr")], "kind": "building", "words": words,
-            "parts": 600, "main_parts": false, "own_parts": 0, "missing_parts": 0, "footprint": [16.0, 16.0, 20.0],
+            "sha256": "x", "submodels": [format!("{} - {model}.ldr", set.split('-').next().unwrap())], "kind": "building",
+            "words": words, "parts": parts, "main_parts": false, "own_parts": 0, "missing_parts": 0, "footprint": [16.0, 16.0, 20.0],
             "exposed_per_100": 0, "shaping": 0.5, "basic": 0, "newer": null, "author": "A Builder",
             "license": "CC BY 4.0",
         })
     };
+    let house = |set: &str, year: u16| entry(set, year, &["family", "house"], "house", 600);
     let catalog = serde_json::json!([
-        entry("1-1", 2020, &["family", "house"]),
-        entry("2-1", 2019, &["family", "house"]),
-        entry("3-1", 2017, &["family", "house"]),
-        entry("4-1", 2016, &["family", "house"]),
-        entry("5-1", 2008, &["family", "house"]),
-        entry("6-1", 2021, &["house", "boat"]),
+        house("1-1", 2020),
+        entry("1-1", 2020, &["family", "house"], "garage", 200),
+        entry("1-1", 2020, &["family", "house"], "figure", 20),
+        house("2-1", 2019),
+        house("3-1", 2017),
+        house("4-1", 2016),
+        house("5-1", 2008),
+        house("7-1", 2005),
+        entry("6-1", 2021, &["house", "boat"], "house", 600),
     ]);
     let base = temp_dir("official-seed-order");
     let path = base.join("catalog.json");
@@ -666,7 +671,7 @@ fn the_project_seed_orders_the_newest_close_matches() {
         if let Some(p) = project {
             cmd.arg("--project").arg(p);
         }
-        cmd.args(["official", "search", "family", "house", "--limit", "6"])
+        cmd.args(["official", "search", "family", "house", "--limit", "10"])
             .env("EMMET_OFFICIAL_CATALOG", &path)
             .env("EMMET_OMR_URL", "http://127.0.0.1:9/omr");
         let (v, code) = envelope(&cmd.output().unwrap());
@@ -675,14 +680,15 @@ fn the_project_seed_orders_the_newest_close_matches() {
             .as_array()
             .unwrap()
             .iter()
-            .map(|m| m["set"].as_str().unwrap().to_string())
+            .map(|m| format!("{} {}", m["set"].as_str().unwrap(), m["model"].as_str().unwrap()))
             .collect::<Vec<_>>()
     };
     let d62 = search(None);
+    let sets: Vec<&str> = d62.iter().map(|m| m.split(' ').next().unwrap()).collect();
     assert_eq!(
-        d62,
-        ["1-1", "2-1", "3-1", "4-1", "5-1", "6-1"],
-        "with no project, D-62's order"
+        sets,
+        ["1-1", "1-1", "1-1", "2-1", "3-1", "4-1", "5-1", "7-1", "6-1"],
+        "with no project, D-62's order: {d62:?}"
     );
     let mut firsts = std::collections::BTreeSet::new();
     for seed in 1..=8u64 {
@@ -698,17 +704,22 @@ fn the_project_seed_orders_the_newest_close_matches() {
         assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
         let order = search(Some(&dir));
         assert_eq!(search(Some(&dir)), order, "seed {seed} orders them the same way twice");
-        let mut recent = order[..4].to_vec();
-        recent.sort();
         assert_eq!(
-            recent,
-            ["1-1", "2-1", "3-1", "4-1"],
-            "seed {seed}: the recent close ones first"
+            order.len(),
+            7,
+            "seed {seed}: one model a set, the figure left out: {order:?}"
+        );
+        let mut newest = order[..5].to_vec();
+        newest.sort();
+        assert_eq!(
+            newest,
+            ["1-1 house", "2-1 house", "3-1 house", "4-1 house", "5-1 house"],
+            "seed {seed}: the five newest close sets first, 1-1 by its biggest file"
         );
         assert_eq!(
-            order[4..],
-            ["5-1", "6-1"],
-            "seed {seed}: the old close one, then the far one"
+            order[5..],
+            ["7-1 house", "6-1 house"],
+            "seed {seed}: the older close set, then the far one"
         );
         firsts.insert(order[0].clone());
     }
