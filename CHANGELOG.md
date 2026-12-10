@@ -297,6 +297,9 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   two builds of one prompt start from different models (session E10).
 - The guides name a job, not a technique, where a job has several approaches, and send the agent to `technique` for
   it (session E10).
+- In a project with a seed, `guide` also gives the project's look, a feel and a main and an accent color its seed
+  picks, and the doctrine says to build in it when the user leaves the style or the colors to the agent (session
+  E10).
 - The variety prompts V1 to V3 (a house, a car, a castle; `docs/spec/ladder.md`): `emmet eval --rung V1` runs one
   build at a time into its own folder, and `emmet eval --rung V1 --compare <project> …` sets a prompt's builds side by
   side and scores their choices (techniques, the word arguments given them, main colors); two builds that share more

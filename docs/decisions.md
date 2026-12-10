@@ -1429,3 +1429,11 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   and white among them. The start model (its `[[credit]]`) is now one of a build's choices; Claude's builds, which
   didn't start from one, are unchanged. With it Codex passes V1 to V3, and Claude's two round-four pairs (V2 -11 and
   -12, V3 -10 and -11) are the only alike ones. Rejected: keeping the measure, and judging the page first.
+- **The project seed picks a look** (Barry, 2026-12-10, through AskUserQuestion: "Seed suggests the look"). Claude's
+  transcripts show it asks `technique` for each job and gets the seed's order, but answered "Your choice" for style
+  and colors it settles on the same look each time ("a modern red car", the same castle) and takes that look's
+  approaches over the seed's first. In a project with a seed, `guide` now also gives a look its seed picks: a feel
+  (classic, modern, rustic, grand, playful, weathered), a main color, and an accent. The doctrine's "Make it yours"
+  says to build in it when the user leaves the style or the colors to the agent, materials keeping their own colors;
+  what the user asks for comes first. Claude's car and castle prompts go again (6 runs on his Max plan). Rejected:
+  rerunning Claude as is, and judging the page with the two pairs.

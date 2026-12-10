@@ -817,7 +817,8 @@ impl EmmetMcp {
 
     /// The build guide: the rules for a scale (micro, figure scale, car 1:8, …), a style (town, blocky, video game, …),
     /// or a subject (vehicles, interiors, landscaping): proportions, parts, and which techniques to use. With no name,
-    /// the guides for the project's build settings. Read it before the first draft, and again when the build settings
+    /// the guides for the project's build settings. In a project with a seed, also the project's look, for when the
+    /// user leaves the style or the colors to you. Read it before the first draft, and again when the build settings
     /// change.
     #[tool(output_schema = schema_for_output::<Envelope<crate::guide::Guides>>())]
     async fn guide(&self, Parameters(args): Parameters<GuideArgs>) -> CallToolResult {

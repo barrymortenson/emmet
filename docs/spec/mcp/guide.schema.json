@@ -1,6 +1,6 @@
 {
   "name": "guide",
-  "description": "The build guide: the rules for a scale (micro, figure scale, car 1:8, …), a style (town, blocky, video game, …),\nor a subject (vehicles, interiors, landscaping): proportions, parts, and which techniques to use. With no name,\nthe guides for the project's build settings. Read it before the first draft, and again when the build settings\nchange.",
+  "description": "The build guide: the rules for a scale (micro, figure scale, car 1:8, …), a style (town, blocky, video game, …),\nor a subject (vehicles, interiors, landscaping): proportions, parts, and which techniques to use. With no name,\nthe guides for the project's build settings. In a project with a seed, also the project's look, for when the\nuser leaves the style or the colors to you. Read it before the first draft, and again when the build settings\nchange.",
   "input": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {
@@ -143,6 +143,17 @@
             },
             "type": "array"
           },
+          "look": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Look"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The project's look, which its seed picks, for when the user leaves the style or the colors to the agent (E10)."
+          },
           "note": {
             "description": "What to do about the settings no guide covers: none set, or a scale or style in the user's own words.",
             "type": [
@@ -171,6 +182,29 @@
             "type": "string"
           }
         ]
+      },
+      "Look": {
+        "description": "A look a project's seed picks (E10, Barry 2026-12-10): so two builds of one prompt that leave the style and the\ncolors to the agent don't settle on the same one.",
+        "properties": {
+          "accent": {
+            "description": "The accent color: trim, stripes, doors, banners.",
+            "type": "string"
+          },
+          "feel": {
+            "description": "The feel: classic, modern, rustic, grand, playful, or weathered.",
+            "type": "string"
+          },
+          "main": {
+            "description": "The main color, for what's painted or chosen: a car's body, a house's walls.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "feel",
+          "main",
+          "accent"
+        ],
+        "type": "object"
       },
       "Meta": {
         "description": "Facts about the run that produced a result.",

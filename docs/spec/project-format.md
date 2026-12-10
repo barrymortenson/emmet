@@ -92,7 +92,9 @@ file it names. Starting from another model replaces it.
 the technique's name, and the call's `x`, `y`, and `z`, so the project rebuilds the same, two calls in different places
 differ, and two projects differ. An explicit `seed=` always wins. A project without `seed` (every project made before
 E10, a fixture, a reference model) keeps each technique's own default and builds as before. `emmet new` and the app
-write a random seed from 1 to 999,999; changing it rebuilds the model, like any source.
+write a random seed from 1 to 999,999; changing it rebuilds the model, like any source. The seed also picks the
+project's look, a feel and a main and an accent color, which `guide` gives for when the user leaves the style or the
+colors to the agent (Barry 2026-12-10); a project without `seed` has none.
 
 `schema` is the format version. emmet refuses a project with a newer schema rather than guess. `created_by` is
 `m:` plus 16 hex digits of a hash of a random secret kept in the app data folder. It isn't personal data, and it

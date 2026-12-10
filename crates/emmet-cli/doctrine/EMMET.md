@@ -169,6 +169,8 @@ with the job, which lists its approaches in this project's own order, and take t
 build wants (the subject, the style, the photo), unless the user asks for a particular one. Then make it this build's
 own:
 
+- When the user leaves the style or the colors to you, build in this project's look, which `guide` gives (a feel and
+  two colors), so this build differs from the last; what the user asks for comes first.
 - Vary it through its options: pattern, texture, trim, and color scheme, not only colors.
 - Combine approaches: a masonry wall with a half-timber band, a hip roof with curved dormers, cobbles edged in tiles.
 - Leave `seed=` out: a technique with a random texture takes its seed from the project, so this build differs from

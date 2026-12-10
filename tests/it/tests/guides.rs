@@ -240,6 +240,83 @@ fn a_project_that_cant_be_read_is_an_error() {
     assert_eq!(code, 0, "{v:#}");
 }
 
+/// The project's seed picks a look for when the user leaves the style or the colors to the agent (E10, Barry
+/// 2026-12-10): `guide` gives it with the build settings' guides or a guide by name, the same each time, different
+/// across seeds, its accent never its main color; a project with no seed, and no project, give none.
+#[test]
+fn the_project_seed_picks_a_look() {
+    let base = temp_dir("guide-look");
+    let project = |seed: u64| {
+        let dir = base.join(format!("s{seed}"));
+        let out = emmet()
+            .env("EMMET_NEW_SEED", seed.to_string())
+            .arg("--data-dir")
+            .arg(shared_data())
+            .args(["new", "--template", "empty"])
+            .arg(&dir)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{}", text(&out));
+        dir
+    };
+    let look = |dir: &std::path::Path, args: &[&str]| {
+        let (v, code) = emmet_in(dir, args);
+        assert_eq!(code, 0, "{v:#}");
+        v["data"]["look"].clone()
+    };
+    let mut looks = BTreeSet::new();
+    for seed in 1..=8u64 {
+        let dir = project(seed);
+        let l = look(&dir, &["guide"]);
+        assert!(l["feel"].is_string() && l["main"].is_string(), "seed {seed}: {l:#}");
+        assert_ne!(l["main"], l["accent"], "seed {seed}: {l:#}");
+        assert_eq!(look(&dir, &["guide"]), l, "seed {seed}: the same look twice");
+        assert_eq!(
+            look(&dir, &["guide", "medieval"]),
+            l,
+            "seed {seed}: a guide by name gives it too"
+        );
+        let out = emmet()
+            .arg("--data-dir")
+            .arg(shared_data())
+            .arg("--project")
+            .arg(&dir)
+            .arg("guide")
+            .output()
+            .unwrap();
+        assert!(
+            text(&out).contains(&format!(
+                "This project's look, for when the user leaves the style or the colors to you: {}",
+                l["feel"].as_str().unwrap()
+            )),
+            "{}",
+            text(&out)
+        );
+        looks.insert(l.to_string());
+    }
+    assert!(looks.len() >= 6, "8 seeds gave only {looks:?}");
+    let dir = project(9);
+    let toml = std::fs::read_to_string(dir.join("emmet.toml")).unwrap();
+    let unseeded: String = toml
+        .lines()
+        .filter(|l| !l.starts_with("seed"))
+        .map(|l| format!("{l}\n"))
+        .collect();
+    std::fs::write(dir.join("emmet.toml"), unseeded).unwrap();
+    assert!(look(&dir, &["guide"]).is_null(), "no seed, no look");
+    let out = emmet()
+        .current_dir(temp_dir("guide-look-nowhere"))
+        .arg("--json")
+        .arg("--data-dir")
+        .arg(shared_data())
+        .args(["guide", "medieval"])
+        .output()
+        .unwrap();
+    let (v, code) = emmet_it::envelope(&out);
+    assert_eq!(code, 0, "{v:#}");
+    assert!(v["data"]["look"].is_null(), "no project, no look: {v:#}");
+}
+
 /// Each guide file is a `# Title` line, an `Also:` line, then its text, and no name answers to two guides: `find`
 /// takes the first match, so a clash would send one guide's readers to the other without a word.
 #[test]
