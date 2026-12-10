@@ -266,14 +266,15 @@ and a castle. Each is a figure-scale build on one green 32 × 32 baseplate, run 
 the build settings Base 32 × 32 and Size Figure scale, three times by each agent; each build has its own project
 folder (`v1-claude-1`, `v1-claude-2`, …) and its own section in `docs/evals/<date>-variety.md`, scored as the
 technique prompts are, with its technique use. Then `emmet eval --rung V1 --compare <project> …` (once per build) sets
-the prompt's builds side by side with a picture of each and scores their choices: the techniques each model used, the
-word arguments it gave them (a pattern, a trim, a color), and each color at least 5 % of its parts are in. Two builds
-that share more than half of all the choices either made count as alike; the prompt passes when no two builds are
-alike. The answer script leaves every choice to the agent. Each run's budget is 20 minutes and 80 turns; live runs
-come out of D-38's budget and are asked for first. E10's runs were on Barry's plans, driven through the app as rung E's
-were (Q-18; Barry 2026-12-08), and each build is scored with `emmet eval --rung V1 --agent <agent> --score <project>`,
-which reads the chat the app kept and sends nothing to an agent; a hand session's time includes the answers, so its
-budget is shown, not required. `--score` scores a technique prompt's hand session the same way.
+the prompt's builds side by side with a picture of each and scores their choices: the official model each started
+from (Barry 2026-12-10), the techniques each model used, the word arguments it gave them (a pattern, a trim, a
+color), and each color at least 5 % of its parts are in. Two builds that share more than half of all the choices
+either made count as alike; the prompt passes when no two builds are alike. The answer script leaves every choice to
+the agent. Each run's budget is 20 minutes and 80 turns; live runs come out of D-38's budget and are asked for first.
+E10's runs were on Barry's plans, driven through the app as rung E's were (Q-18; Barry 2026-12-08), and each build is
+scored with `emmet eval --rung V1 --agent <agent> --score <project>`, which reads the chat the app kept and sends
+nothing to an agent; a hand session's time includes the answers, so its budget is shown, not required. `--score`
+scores a technique prompt's hand session the same way.
 
 The answer script for every variety prompt:
 

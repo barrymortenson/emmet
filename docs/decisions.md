@@ -1422,3 +1422,10 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   leaves out pieces under 30 parts (figures, the steps some files carry), and orders the five newest close sets by the
   seed; the rest follow in D-62's order. Codex's car and castle prompts go again (6 runs). Rejected: every close match
   (old sets first), the five-year window widened to 15 years (castles would still repeat), and judging as it stood.
+- **The variety score counts the official model a build started from** (Barry, 2026-12-10, through AskUserQuestion:
+  "Count the start model"). With the five newest sets, Codex's 6 reruns started its cars from three different sets
+  (75968, 42639 to 4436, 60017) and its castles from 10176 twice and 6059 once. Its castles passed, but its three cars,
+  plainly different cars in the renders, counted as alike: their only choices were 4 colors each, the road's two grays
+  and white among them. The start model (its `[[credit]]`) is now one of a build's choices; Claude's builds, which
+  didn't start from one, are unchanged. With it Codex passes V1 to V3, and Claude's two round-four pairs (V2 -11 and
+  -12, V3 -10 and -11) are the only alike ones. Rejected: keeping the measure, and judging the page first.

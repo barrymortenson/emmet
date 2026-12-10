@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //! The variety eval (session E10, docs/spec/ladder.md "Variety prompts"): a prompt's builds side by side, each scored
-//! by its choices (the techniques it used, the word arguments it gave them, and its main colors), and every pair by
+//! by its choices (the official model it started from, the techniques it used, the word arguments it gave them, and
+//! its main colors), and every pair by
 //! how many choices they share. Two builds that share more than half of all their choices count as alike; the prompt
 //! passes when no two are.
 
@@ -24,7 +25,7 @@ pub struct Build {
     pub label: String,
     pub project: String,
     pub parts: usize,
-    /// `technique:<name>`, `<name>.<argument>=<value>`, and `color:<name>`, sorted.
+    /// `start:<official model>`, `technique:<name>`, `<name>.<argument>=<value>`, and `color:<name>`, sorted.
     pub choices: Vec<String>,
     /// The picture's file name beside the report, when the render worked.
     pub render: Option<String>,
@@ -49,8 +50,9 @@ pub struct Compared {
     pub pass: bool,
 }
 
-/// A build's choices, from its model run now: each technique its own code called, the word arguments it gave each
-/// (a pattern, a trim, a color), and each color at least 5 % of its parts are in.
+/// A build's choices, from its model run now: the official model it started from (its `[[credit]]`; Barry 2026-12-10),
+/// each technique its own code called, the word arguments it gave each (a pattern, a trim, a color), and each color
+/// at least 5 % of its parts are in.
 pub fn choices(data: &DataDir, project: &Project) -> Result<(BTreeSet<String>, usize)> {
     emmet_core::ops::run_model(data, project, &BTreeMap::new()).0?;
     let path = project.build_dir()?.join("manifest.json");
@@ -59,6 +61,9 @@ pub fn choices(data: &DataDir, project: &Project) -> Result<(BTreeSet<String>, u
         .and_then(|b| serde_json::from_slice(&b).ok())
         .ok_or_else(|| Error::io(&path, std::io::Error::other("no manifest after the run")))?;
     let mut out = BTreeSet::new();
+    if let Some(c) = project.config.credit() {
+        out.insert(format!("start:{}", c.model));
+    }
     for call in manifest["techniques"].as_array().into_iter().flatten() {
         let name = call["name"].as_str().unwrap_or("?");
         out.insert(format!("technique:{name}"));
@@ -178,8 +183,8 @@ fn write_section(path: &Path, c: &Compared, date: &str) -> Result<()> {
         ),
         String::new(),
         format!(
-            "Each build's choices are the techniques its model used, the word arguments it gave them, and the colors \
-             of at least {:.0} % of its parts. Two builds are alike when they share more than half of all the choices \
+            "Each build's choices are the official model it started from, the techniques its model used, the word \
+             arguments it gave them, and the colors of at least {:.0} % of its parts. Two builds are alike when they share more than half of all the choices \
              either made.",
             MAIN_COLOR * 100.0
         ),

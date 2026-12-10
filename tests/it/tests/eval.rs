@@ -901,8 +901,8 @@ fn a_variety_hand_session_is_scored_from_its_chat() {
     assert!(text.contains("Questions, which Barry answered:"), "{text}");
 }
 
-/// The variety eval (E10): builds that share more than half of all their choices (techniques, the word arguments given
-/// them, and main colors) count as alike, and a prompt passes only when no two builds are. Two identical builds and a
+/// The variety eval (E10): builds that share more than half of all their choices (the official model each started
+/// from, techniques, the word arguments given them, and main colors) count as alike, and a prompt passes only when no two builds are. Two identical builds and a
 /// different one fail; the different pair alone passes, and its section replaces the first in the report.
 #[test]
 fn variety_counts_two_builds_alike_past_half_their_choices() {
@@ -937,6 +937,16 @@ fn variety_counts_two_builds_alike_past_half_their_choices() {
     let a = build("v1-claude-1", &["gable_roof", "masonry_wall"]);
     let b = build("v1-claude-2", &["gable_roof", "masonry_wall"]);
     let c = build("v1-codex-1", &["hip_roof", "clapboard_siding"]);
+    // The two alike builds started from the same official model (Barry 2026-12-10: the start counts as a choice).
+    for root in [&a, &b] {
+        let toml = root.join("emmet.toml");
+        let mut t = std::fs::read_to_string(&toml).unwrap();
+        t.push_str(
+            "\n[[credit]]\nset = \"4436-1\"\nname = \"Patrol Car\"\nmodel = \"4436-1/4436 - Car.ldr\"\n\
+             file = \"4436-1.mpd\"\nauthor = \"A Builder\"\nlicense = \"CC BY 2.0\"\nsource = \"x\"\nsha256 = \"x\"\n",
+        );
+        std::fs::write(&toml, t).unwrap();
+    }
     let compare = |projects: &[&std::path::Path]| {
         let mut cmd = emmet();
         cmd.arg("--json")
@@ -973,6 +983,10 @@ fn variety_counts_two_builds_alike_past_half_their_choices() {
     let choices = v["data"]["builds"][0]["choices"].as_array().unwrap();
     assert!(
         choices.contains(&serde_json::json!("technique:gable_roof")),
+        "{choices:?}"
+    );
+    assert!(
+        choices.contains(&serde_json::json!("start:4436-1/4436 - Car.ldr")),
         "{choices:?}"
     );
     assert!(
