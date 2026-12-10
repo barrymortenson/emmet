@@ -638,9 +638,9 @@ fn search_puts_the_newest_close_match_first() {
 /// The project's seed orders the five newest close sets (E10, Barry 2026-12-10): two builds of one prompt start from
 /// different models, and they stay D-62's modern ones. Each set gives one model, its best match then its biggest file,
 /// and a piece under 30 parts (a figure) is left out; an older close set stays after the five, and a far one last.
-/// With no project, D-62's order, every file listed.
+/// The first in the seed's order is the project's pick. With no project, D-62's order, every file listed, no pick.
 #[test]
-fn the_project_seed_orders_the_newest_close_sets() {
+fn the_project_seed_orders_the_newest_close_sets_and_picks_one() {
     let entry = |set: &str, year: u16, words: &[&str], model: &str, parts: usize| {
         serde_json::json!({
             "set": set, "set_name": set, "theme": "City", "year": year, "model_id": 1, "file": format!("{set}.mpd"),
@@ -676,14 +676,17 @@ fn the_project_seed_orders_the_newest_close_sets() {
             .env("EMMET_OMR_URL", "http://127.0.0.1:9/omr");
         let (v, code) = envelope(&cmd.output().unwrap());
         assert_eq!(code, 0, "{v}");
-        v["data"]["models"]
-            .as_array()
-            .unwrap()
+        let models = v["data"]["models"].as_array().unwrap();
+        let first = models.first().and_then(|m| m["id"].as_str()).map(String::from);
+        let pick = v["data"]["pick"].as_str().map(String::from);
+        let order = models
             .iter()
             .map(|m| format!("{} {}", m["set"].as_str().unwrap(), m["model"].as_str().unwrap()))
-            .collect::<Vec<_>>()
+            .collect::<Vec<_>>();
+        (order, pick, first)
     };
-    let d62 = search(None);
+    let (d62, pick, _) = search(None);
+    assert_eq!(pick, None, "with no project, no pick");
     let sets: Vec<&str> = d62.iter().map(|m| m.split(' ').next().unwrap()).collect();
     assert_eq!(
         sets,
@@ -702,8 +705,14 @@ fn the_project_seed_orders_the_newest_close_sets() {
             .output()
             .unwrap();
         assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
-        let order = search(Some(&dir));
-        assert_eq!(search(Some(&dir)), order, "seed {seed} orders them the same way twice");
+        let (order, pick, first) = search(Some(&dir));
+        assert_eq!(
+            search(Some(&dir)).0,
+            order,
+            "seed {seed} orders them the same way twice"
+        );
+        assert!(pick.is_some(), "seed {seed}: a seeded project gets a pick");
+        assert_eq!(pick, first, "seed {seed}: the pick is the first in the seed's order");
         assert_eq!(
             order.len(),
             7,
@@ -724,6 +733,21 @@ fn the_project_seed_orders_the_newest_close_sets() {
         firsts.insert(order[0].clone());
     }
     assert!(firsts.len() >= 3, "8 seeds put only {firsts:?} first");
+    let text = emmet()
+        .arg("--data-dir")
+        .arg(official_data())
+        .arg("--project")
+        .arg(base.join("s1"))
+        .args(["official", "search", "family", "house"])
+        .env("EMMET_OFFICIAL_CATALOG", &path)
+        .env("EMMET_OMR_URL", "http://127.0.0.1:9/omr")
+        .output()
+        .unwrap();
+    let text = String::from_utf8_lossy(&text.stdout);
+    assert!(
+        text.contains("This project's pick: "),
+        "the summary names the pick: {text}"
+    );
 }
 
 /// D-63: own.json keeps every record when two starts install at once, gets back a record a stopped install lost, and

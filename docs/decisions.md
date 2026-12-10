@@ -1437,3 +1437,11 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   says to build in it when the user leaves the style or the colors to the agent, materials keeping their own colors;
   what the user asks for comes first. Claude's car and castle prompts go again (6 runs on his Max plan). Rejected:
   rerunning Claude as is, and judging the page with the two pairs.
+- **`official_models` names a seeded project's pick** (Barry, 2026-12-10, through AskUserQuestion: "Tool marks the
+  pick"). With the look, Claude's castles pass, but its three cars all started from 4436 Patrol Car, which came 5th,
+  4th and 2nd in their seeds' orders: Claude judged it closest each time ("6 wide, about 14 long, with a seat"), and
+  two of the cars share the start and the street kit, 12 of 20 choices. In a project with a seed, `official_models`
+  now returns `pick`, the first close model in the seed's order, and says it in its summary; the doctrine and the
+  vehicle, town, and modern guides say to start from the pick unless it misses something the user asked for, even
+  where another looks closer. Claude's three cars go again (3 runs on his Max plan). Rejected: a doctrine line alone
+  (Claude already passes over the order), and accepting V2 with the pair.

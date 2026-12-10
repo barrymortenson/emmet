@@ -147,6 +147,8 @@ fn every_technique_a_guide_names_exists() {
     have.extend(OFFICIAL_TOOLS);
     // And the technique tool, which lists a job's approaches in the project's order (E10).
     have.insert("technique");
+    // And official_models' `pick`, a seeded project's start (E10).
+    have.insert("pick");
     have.extend(emmet_core::check::Rule::ALL.iter().map(|r| r.name()));
     for g in v["data"]["list"].as_array().unwrap() {
         let name = g["name"].as_str().unwrap();

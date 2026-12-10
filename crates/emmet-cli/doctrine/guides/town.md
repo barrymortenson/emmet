@@ -7,11 +7,12 @@ as a real one with character, not a box with holes in it.
 ## Start from an official model
 
 The Modular Buildings and Creator houses are the bar for a town building. Call `official_models` first (`kind:
-"building"`, the footprint you want) and `start_from` the closest, the first listed where several fit (the newest come
-first): a hotel, a shop, a corner building, a cottage. Adapt it (the doctrine's order): recolor its walls and roof in
-`COLORS`, remove what the subject lacks and clear `leftover_part`, swap its facade's sections (a shopfront, a floor, a
-roof) for the subject's, and resize by whole bays or floors, never by stretching. The techniques below are additions to
-it, or what you build from when nothing is close; then keep the closest model's floors, stairs, and roof seat.
+"building"`, the footprint you want) and `start_from` its `pick` where it gives one, else the closest, the first
+listed where several fit (the newest come first): a hotel, a shop, a corner building, a cottage. Adapt it (the
+doctrine's order): recolor its walls and roof in `COLORS`, remove what the subject lacks and clear `leftover_part`,
+swap its facade's sections (a shopfront, a floor, a roof) for the subject's, and resize by whole bays or floors, never
+by stretching. The techniques below are additions to it, or what you build from when nothing is close; then keep the
+closest model's floors, stairs, and roof seat.
 
 Each job below has many approaches, and none is the default. Ask `technique` for the job (`job: "roof"`, with
 `style: "town"`): it lists them in this project's own order, so take the first that suits this building's look, then

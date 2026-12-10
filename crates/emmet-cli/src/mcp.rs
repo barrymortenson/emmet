@@ -747,7 +747,9 @@ impl EmmetMcp {
     /// The official LEGO models closest to the subject, from LDraw's Official Model Repository: each one's id for
     /// start_from, set, year, part count, size, and credit, and an image of each model whose render could be fetched,
     /// in the same order (a missing one is in the notes). Newest first among close matches; in a project with a seed, the
-    /// recent close ones in the seed's order: take the first that fits. Look before you build: starting from an official model and adapting it beats inventing one.
+    /// recent close ones in the seed's order, and `pick`, the first of them: start from the pick unless it misses
+    /// something the user asked for. Look before you build: starting from an official model and adapting it beats
+    /// inventing one.
     #[tool(output_schema = schema_for_output::<Envelope<emmet_core::official::Officials>>())]
     async fn official_models(&self, Parameters(args): Parameters<OfficialArgs>) -> CallToolResult {
         let started = Instant::now();
@@ -1078,6 +1080,12 @@ pub fn officials_text(o: &emmet_core::official::Officials) -> String {
             };
             lines.push(format!("{shown} renders follow, in the same order{without}."));
         }
+    }
+    if let Some(pick) = &o.pick {
+        lines.push(format!(
+            "This project's pick: {pick:?}. Start from it unless it misses something the user asked for; another \
+             build of the same prompt starts from another."
+        ));
     }
     lines.extend(o.notes.iter().cloned());
     lines.join("\n")

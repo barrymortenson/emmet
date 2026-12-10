@@ -364,6 +364,10 @@ pub fn search(q: &Query) -> Result<Vec<Found>> {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub struct Officials {
     pub models: Vec<Found>,
+    /// In a project with a seed, this project's start (E10, Barry 2026-12-10): the first close model in the seed's
+    /// order, so two builds of one prompt start from different sets. Absent with no seed or no close match.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pick: Option<String>,
     /// How many models the catalog has.
     pub catalog: usize,
     /// What to know: nothing close, a render that couldn't be fetched.
@@ -411,8 +415,13 @@ pub fn find(data: &DataDir, q: &Query, renders: bool) -> Result<Officials> {
             }
         }
     }
+    let pick = match (q.seed, models.first()) {
+        (Some(_), Some(f)) if f.score >= 0.5 => Some(f.id.clone()),
+        _ => None,
+    };
     Ok(Officials {
         models,
+        pick,
         catalog: cat.len(),
         notes,
     })

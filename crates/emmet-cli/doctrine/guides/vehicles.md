@@ -7,10 +7,11 @@ Cars, trucks, and trains at every scale.
 
 At figure scale, LEGO has built nearly every vehicle: City's police cars, tow trucks, vans, and campers, Speed
 Champions' cars, Creator's trucks. Call `official_models` first (`kind: "vehicle"`, the width and length you want) and
-`start_from` the closest, the first listed where several fit (the newest come first). Then adapt it (the doctrine's
-order): recolor in `COLORS`, remove what the subject lacks and clear `leftover_part`, add or swap sections, and resize
-along its own sections (a longer bed, a longer wheelbase), never by stretching. A police car becomes a taxi by its
-colors, its light bar, and its sign; a tow truck becomes a pickup by its bed.
+`start_from` its `pick` where it gives one, else the closest, the first listed where several fit (the newest come
+first). Then adapt it (the doctrine's order): recolor in `COLORS`, remove what the subject lacks and clear
+`leftover_part`, add or swap sections, and resize along its own sections (a longer bed, a longer wheelbase), never by
+stretching. A police car becomes a taxi by its colors, its light bar, and its sign; a tow truck becomes a pickup by
+its bed.
 
 When nothing is close, start from the nearest vehicle of the same width class and keep its chassis, wheels, and
 cab. The width class decides the wheels, the lights, the glass, and where the figure sits.
