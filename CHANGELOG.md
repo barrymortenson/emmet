@@ -299,6 +299,8 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
 - `official_models` and `technique` take `closest` (`--closest` on the command line), and the doctrine passes it when
   the user gives a photo or describes the look: the closest models with no seed order and no pick, and each job's
   approaches in the library's order (session E10).
+- For a photo of a current car or pickup, the vehicles guide names `current_car_doors` and `rounded_cab_roof` for the
+  cab again (session E10).
 - The guides name a job, not a technique, where a job has several approaches, and send the agent to `technique` for
   it (session E10).
 - In a project with a seed, `guide` also gives the project's look, a feel and a main and an accent color its seed

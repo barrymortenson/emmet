@@ -1453,3 +1453,10 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   no pick (D-62), and each job's approaches in the library's order. The doctrine passes it when the user gives a photo
   or describes the look. The pickup goes again (1 run on his Max plan). Rejected: the seed ordering only near-ties
   (it could bring back V2's alike cars and needs the cars again), and accepting the pickup at 4.
+- **The vehicles guide names the current-set cab for a photo** (Barry, 2026-12-10, through AskUserQuestion: "Name the
+  current-set cab"). With `closest`, the pickup scored 5 of 8 (the first two E10 runs 4, E9 7): Barry's note is "still
+  doing a lot funky things with the roof and the doors". E10's guides name jobs, not techniques, so the Cab line that
+  named `current_car_doors` and `rounded_cab_roof` became "a roof", and the roof job offers a rack with cargo, which
+  this run put on. For a photo of a current car or pickup, the vehicles guide names them again; a prompt without a photo
+  keeps the job's list in the seed's order. The pickup goes again (1 run on his Max plan). Rejected for now: ranking
+  `official_models` by size fit (3186, 8 wide, tops a 6-wide pickup search with or without a seed), and accepting 5.
