@@ -301,6 +301,9 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   approaches in the library's order (session E10).
 - For a photo of a current car or pickup, the vehicles guide names `current_car_doors` and `rounded_cab_roof` for the
   cab again (session E10).
+- `rounded_cab_roof` takes `shape="flat"`, a current pickup's flat roof rounded only at its front edge, and the
+  doctrine says to fit a technique to a photo through its options, not to build your own version of its part
+  (session E10).
 - The guides name a job, not a technique, where a job has several approaches, and send the agent to `technique` for
   it (session E10).
 - In a project with a seed, `guide` also gives the project's look, a feel and a main and an accent color its seed

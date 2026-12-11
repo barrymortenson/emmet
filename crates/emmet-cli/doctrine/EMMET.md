@@ -170,7 +170,9 @@ A technique is a starting point, not a template. Don't build every house the sam
 with the job, which lists its approaches in this project's own order, and take the first that suits the look this
 build wants (the subject, the style), unless the user asks for a particular one. When the user gave a photo or
 described the look, ask with `closest: true` too and take the approach that matches it best: the seed's order is for
-what the user leaves to you. Then make it this build's own:
+what the user leaves to you. With a photo, fit that technique to it through its options (size, shape, color) and use
+it as it builds; don't build your own version of a part a technique builds. Then, for what the user leaves to you,
+make it this build's own:
 
 - When the user leaves the style or the colors to you, build in this project's look, which `guide` gives (a feel and
   two colors), so this build differs from the last; what the user asks for comes first.

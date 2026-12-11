@@ -58,7 +58,8 @@ has and the model doesn't, or build the parts when nothing was close, each from 
 - Nose (job "vehicle front"): a smooth hood rolling into the grille, studs-forward lights, a chin, a bumper.
 - Cab (job "cab"): a windscreen, doors hinged at the front edge (never the back), mirrors at the A-pillars, a roof
   that lifts off. For a photo of a current car or pickup, build the cab as current sets do: `current_car_doors`, and
-  `rounded_cab_roof` for the roof, never a roof of your own and never a rack the photo doesn't show.
+  `rounded_cab_roof` for the roof (`shape="flat"` for a flat roof like a current pickup's or SUV's), never a roof of
+  your own and never a rack the photo doesn't show.
 - Sides and back (jobs "vehicle side", "vehicle rear"): the livery stripe on studs-out bricks, a rocker, a rounded
   tail and its lights, a hitch; a truck's bed with a tailgate that drops.
 - Roof (job "vehicle roof"): a light bar (police, tow, service), a rack with cargo.

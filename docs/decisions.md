@@ -1460,3 +1460,12 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   this run put on. For a photo of a current car or pickup, the vehicles guide names them again; a prompt without a photo
   keeps the job's list in the seed's order. The pickup goes again (1 run on his Max plan). Rejected for now: ranking
   `official_models` by size fit (3186, 8 wide, tops a 6-wide pickup search with or without a seed), and accepting 5.
+- **A photo build fits the technique, not its own version** (Barry, 2026-12-10, through AskUserQuestion: "Keep working
+  the pickup"). With the cab named, the fourth pickup started from 60054 and used `current_car_doors`, but read
+  `rounded_cab_roof` and built its own flat roof with rounded corners, judging the photo's roof flat; Barry: "not
+  getting any better". Two causes: E10's "Make it yours" calls a technique a starting point, which a photo build reads
+  as leave to make its own part, and `rounded_cab_roof` offered only a domed shell. The doctrine now says that with a
+  photo you fit the technique through its options and use it as it builds, and the making-it-yours list is for what
+  the user leaves open; `rounded_cab_roof` takes `shape="flat"` (curved slopes only at the front edge). The pickup goes
+  again (1 run on his Max plan). Rejected for now: a validator check for a hand-built roof, which can't tell one from
+  a technique's without knowing the photo.
