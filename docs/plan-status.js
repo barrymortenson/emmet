@@ -8,7 +8,7 @@
 // A session Barry let start before its "after" sessions were done carries override: "<Barry's note>", which turns
 // plan-check's error into a warning.
 window.EMMET_STATUS = {
-  updated: "2026-12-07",
+  updated: "2026-12-11",
   sessions: {
     "0A": {
       status: "done", pr: 1, branch: "bmortenson/s0a-foundation", started: "2026-10-24",
@@ -326,7 +326,16 @@ window.EMMET_STATUS = {
       ],
       note: "Every run called official_models then start_from: 60017-1, 60054-1, 4436-1, 10251-1 (sidewalk only kept). Found, not fixed: leftover_part false positives when wheel rims are swapped; the cars' doors don't open; the Bradbury corner should be angled."
     },
-    "E10": { status: "in-progress", branch: "bmortenson/se10-technique-variety", started: "2026-12-07", note: "Was 6C, then E6; moved after E9 by D-61 (2026-12-06), its content, steps (H-28, H-29), and sources (D-54) unchanged." },
+    "E10": {
+      status: "review", pr: 84, branch: "bmortenson/se10-technique-variety", started: "2026-12-07",
+      evidence: [
+        "108 of 114 candidates accepted (H-29), data/techniques/ 427 to 535: every_technique_has_a_test, the_audit_has_a_row_for_every_technique, every_job_has_three_approaches",
+        "Seed, project techniques, and search: seeded_techniques_follow_the_project_seed, a_project_technique_outside_the_project_is_refused, search_finds_every_technique_by_job_and_by_its_doc, build_with_the_library_stays_within_402_words",
+        "Rung E holds E5's bar (work truck 8, pickup 4 to 5, police car 7, Bradbury 6; E5 4, 3, 2, 5) with technique use per run: docs/evals/2026-12-11-expert-e10.md; T1 to T5 0 figure_clearance findings: docs/evals/2026-12-08-technique.md",
+        "Variety V1 to V3: no two builds alike, Barry passed all three (H-29): docs/evals/2026-12-10-variety.md"
+      ],
+      note: "Was 6C, then E6; moved after E9 by D-61 (2026-12-06), its content, steps (H-28, H-29), and sources (D-54) unchanged. The pickup stayed at 4 to 5 of 8 through five runs; E11 (D-65) takes that on. Rung 2 and rung 3 wait for 5A."
+    },
     "E11": { status: "todo", note: "Added 2026-12-11 by D-65, after E10's pickup stayed at 4 to 5 of 8: learn from current sets (their parts lists, techniques mined from the newest OMR vehicles, and keeping the start model)." },
     "6A": { status: "todo" },
     "6B": { status: "todo" },
