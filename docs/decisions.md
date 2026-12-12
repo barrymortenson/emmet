@@ -1479,3 +1479,16 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   mined from the newest OMR vehicles with their CC BY credit, and keeping the start model. E10 stops here, since its
   bar holds (the pickup scored 4 and 5 against E5's 3). Barry's example, 10264's tow truck, is in the catalog.
   Rejected for now: his own Studio files of current sets, and a sixth pickup run in E10.
+
+## 2026-12-11, session E11
+
+- **A new `set_parts` tool for current sets' parts lists** (Barry, 2026-12-11, through AskUserQuestion: "New
+  set_parts tool"). The pack keeps each vehicle set's own parts list since 2015 (part, color, quantity), and the MCP
+  tool `set_parts` (words, family, since, limit; CLI `emmet sets parts`) returns how many sets match with a few of
+  their names, then the parts they use grouped by what an inventory can tell (windscreens; doors and frames; fenders
+  and wheels; curves and slopes for hoods and roofs; front and lights; brackets and jumpers; body), each with its set
+  count and top colors. `official_models` stays about OMR models. Measured first: the 62 City pickup and truck sets
+  since 2018 use parts none of E10's five pickups chose (35336, 93273, 52031, 32028, 3387), and E10's pickups used a
+  2 x 2 steering wheel holder, seat, and wheel holder that these sets almost never use (`docs/spec/sessions/E11.md`).
+  Rejected: a flag on `official_models` (it would mix OMR models with Rebrickable inventories) and a filter on
+  `search_parts` (no grouping, no set names).
