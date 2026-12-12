@@ -7,6 +7,7 @@ pub mod base64;
 pub mod bom;
 pub mod check;
 pub mod colors;
+pub mod current_sets;
 pub mod data;
 pub mod envelope;
 pub mod export;

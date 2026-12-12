@@ -175,6 +175,11 @@ enum Command {
         #[command(subcommand)]
         action: OfficialAction,
     },
+    /// Current sets (the same as the MCP `set_parts` tool, E11): the parts current vehicle sets of a subject use.
+    Sets {
+        #[command(subcommand)]
+        action: SetsAction,
+    },
     /// The technique library (the same as the MCP `technique` tool): every job and its approaches; the matches for
     /// words, a job, a family, a scale, or a style, grouped by job; or one technique's doc, example, and parts.
     Technique {
@@ -401,6 +406,24 @@ enum OfficialAction {
     Start {
         /// An id `emmet official search` gave, like "4436-1/4436 - Car.ldr".
         model: String,
+    },
+}
+
+#[derive(Subcommand)]
+enum SetsAction {
+    /// The parts current vehicle sets of a subject use, grouped by job, with how many sets use each.
+    Parts {
+        /// Words from the sets' names or themes, like "pickup truck".
+        words: Vec<String>,
+        /// Only one family's sets: city, creator, friends, or modular.
+        #[arg(long)]
+        family: Option<String>,
+        /// The first year counted (2015 or later).
+        #[arg(long, default_value_t = emmet_core::current_sets::DEFAULT_SINCE)]
+        since: i64,
+        /// Parts a group (1 to 20).
+        #[arg(long, default_value_t = emmet_core::current_sets::DEFAULT_LIMIT)]
+        limit: usize,
     },
 }
 
@@ -867,6 +890,24 @@ fn main() -> ExitCode {
                 finish(&cli, started, out, mcp::started_text)
             }
         },
+        Command::Sets {
+            action:
+                SetsAction::Parts {
+                    words,
+                    family,
+                    since,
+                    limit,
+                },
+        } => {
+            let q = emmet_core::current_sets::Query {
+                words: words.join(" "),
+                family: family.clone(),
+                since: *since,
+                limit: *limit,
+            };
+            let out = data.and_then(|d| emmet_core::current_sets::set_parts(&d, &q));
+            finish(&cli, started, Output::from(out), emmet_core::current_sets::text)
+        }
         Command::Technique {
             name,
             words,

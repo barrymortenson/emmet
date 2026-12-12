@@ -141,6 +141,7 @@ async fn lists_exactly_the_tools_built_so_far() {
             "search_parts",
             "selection",
             "set_params",
+            "set_parts",
             "start_from",
             "steps",
             "technique",
@@ -512,6 +513,107 @@ async fn official_tools() {
         .await;
     assert!(c.is_error);
     assert_eq!(c.envelope["error"]["code"], "PARAM_INVALID");
+}
+
+/// set_parts (E11, D-65): the vehicle sets matching the words since a year, newest first, and the parts they use by
+/// group with set counts and colors, from each set's newest inventory, spares left out; a set with no vehicle part and
+/// one before `since` don't count; bad values are PARAM_INVALID.
+#[tokio::test]
+async fn set_parts_tool() {
+    let client = connect_with(None, emmet_it::shared_data_with_vehicle_sets()).await;
+    assert_matches_committed(&client, "set_parts");
+
+    let c = client
+        .call("set_parts", json!({ "words": "pickup", "family": "city" }))
+        .await;
+    assert!(!c.is_error, "{}", c.envelope);
+    let d = &c.envelope["data"];
+    assert_eq!(
+        d["sets"], 2,
+        "2019 and 2021; the 2016 one is before 2018, the stand has no vehicle part: {d}"
+    );
+    assert_eq!(d["newest"][0]["set"], "990001-1");
+    assert_eq!(
+        d["newest"][1]["name"], "Pick-Up Truck",
+        "a hyphen inside a word joins it"
+    );
+    assert_eq!(d["newest"][0]["theme"], "City");
+    let group = |g: &str| -> Vec<(String, u64, Vec<String>)> {
+        d["groups"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|x| x["group"] == g)
+            .unwrap_or_else(|| panic!("no {g} group: {d}"))["parts"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|p| {
+                (
+                    p["id"].as_str().unwrap().to_string(),
+                    p["sets"].as_u64().unwrap(),
+                    p["colors"]
+                        .as_array()
+                        .unwrap()
+                        .iter()
+                        .map(|c| c.as_str().unwrap().to_string())
+                        .collect(),
+                )
+            })
+            .collect()
+    };
+    assert_eq!(
+        group("windscreens and windows"),
+        [("92583".into(), 2, vec!["Trans-Clear".into()])]
+    );
+    assert_eq!(
+        group("doors and pillars"),
+        [("32028".into(), 2, vec!["Black".into(), "Red".into()])]
+    );
+    assert_eq!(
+        group("fenders and wheels")
+            .iter()
+            .map(|p| p.0.as_str())
+            .collect::<Vec<_>>(),
+        ["50745", "98282"]
+    );
+    assert_eq!(group("hoods and roofs")[0].0, "93273");
+    let body = group("body");
+    assert_eq!(
+        body.len(),
+        1,
+        "the spare 3024 and the first inventory's 3001 are left out: {body:?}"
+    );
+    assert_eq!(body[0].0, "3023b", "listed by its LDraw id");
+    assert!(
+        c.text.starts_with("2 vehicle sets since 2018 in city match \"pickup\""),
+        "{}",
+        c.text
+    );
+    assert!(c.text.contains("from Rebrickable"), "{}", c.text);
+
+    let c = client
+        .call("set_parts", json!({ "words": "pickup", "since": 2015 }))
+        .await;
+    assert_eq!(c.envelope["data"]["sets"], 3, "{}", c.envelope);
+
+    let c = client
+        .call("set_parts", json!({ "words": "pickup", "family": "friends" }))
+        .await;
+    assert!(!c.is_error);
+    assert_eq!(c.envelope["data"]["sets"], 0);
+    assert!(c.text.contains("No vehicle set since 2018 in friends"), "{}", c.text);
+
+    for bad in [
+        json!({ "words": "pickup", "family": "all" }),
+        json!({ "words": "pickup", "since": 2014 }),
+        json!({ "words": "pickup", "limit": 21 }),
+        json!({ "words": "the" }),
+    ] {
+        let c = client.call("set_parts", bad.clone()).await;
+        assert!(c.is_error, "{bad}");
+        assert_eq!(c.envelope["error"]["code"], "PARAM_INVALID", "{bad}");
+    }
 }
 
 /// A PNG's width and height, from its IHDR.

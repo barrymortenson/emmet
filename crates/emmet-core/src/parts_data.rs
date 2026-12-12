@@ -59,6 +59,10 @@ CREATE TABLE set_parts(part_num TEXT NOT NULL, color_id INTEGER NOT NULL, set_co
   year_from INTEGER, year_to INTEGER, PRIMARY KEY(part_num, color_id)) WITHOUT ROWID;
 CREATE TABLE part_use(part_num TEXT NOT NULL, family TEXT NOT NULL, sets INTEGER NOT NULL,
   PRIMARY KEY(part_num, family)) WITHOUT ROWID;
+CREATE TABLE vehicle_sets(id INTEGER PRIMARY KEY, set_num TEXT NOT NULL, name TEXT NOT NULL, year INTEGER NOT NULL,
+  theme TEXT NOT NULL, families TEXT NOT NULL);
+CREATE TABLE vehicle_set_parts(set_id INTEGER NOT NULL, part_num TEXT NOT NULL, color_id INTEGER NOT NULL,
+  quantity INTEGER NOT NULL, PRIMARY KEY(set_id, part_num, color_id)) WITHOUT ROWID;
 CREATE INDEX color_mappings_ext ON color_mappings(system, ext_id);
 CREATE INDEX color_mappings_color ON color_mappings(color_id, system);
 CREATE INDEX part_mappings_ext ON part_mappings(system, ext_id);
@@ -229,10 +233,13 @@ const COLUMNS: &[(&str, &[&str])] = &[
     ),
     ("part_relationships", &["rel_type", "child_part_num", "parent_part_num"]),
     ("elements", &["element_id", "part_num", "color_id"]),
-    ("sets", &["set_num", "year", "theme_id"]),
+    ("sets", &["set_num", "name", "year", "theme_id"]),
     ("themes", &["id", "name", "parent_id"]),
-    ("inventories", &["id", "set_num"]),
-    ("inventory_parts", &["inventory_id", "part_num", "color_id"]),
+    ("inventories", &["id", "version", "set_num"]),
+    (
+        "inventory_parts",
+        &["inventory_id", "part_num", "color_id", "quantity", "is_spare"],
+    ),
 ];
 
 /// A failed pre-publish check: names the check, and nothing was written.
@@ -494,6 +501,41 @@ struct Catalogue {
     set_parts: Vec<(PartColor, SetCount)>,
     /// (part, family) → how many sets since [`RECENT_FROM`] use it in any color, sorted (D-58).
     part_use: Vec<((String, &'static str), u32)>,
+    /// Each vehicle set since [`RECENT_FROM`], by set number (E11, D-65).
+    vehicle_sets: Vec<VehicleSet>,
+    /// (index into `vehicle_sets`, part, color, quantity): each vehicle set's own parts, spares, figures, and stickers
+    /// left out, sorted.
+    vehicle_set_parts: Vec<(usize, String, i64, u32)>,
+}
+
+/// A vehicle set as the pack reads it back (E11).
+pub(crate) struct VehicleSetRow {
+    pub id: i64,
+    pub num: String,
+    pub name: String,
+    pub year: i64,
+    pub theme: String,
+    pub families: String,
+}
+
+/// A vehicle set the pack keeps the parts list of (E11, D-65).
+struct VehicleSet {
+    num: String,
+    name: String,
+    year: i64,
+    /// The theme and every theme above it, outermost first: "City > Fire".
+    theme: String,
+    /// Its [`FAMILIES`] but "all", space-separated.
+    families: String,
+}
+
+/// A set since [`RECENT_FROM`] is a vehicle set when it has one of these (E11, D-65): 1,384 sets on the 2026-12-05
+/// archive, about 3.7 MB in the pack. Wheels alone would add trains, trolleys, and carts.
+const VEHICLE_PARTS: &[&str] = &["Wheel Arch", "Mudguard", "Vehicle Base", "Car Base", "Vehicle, Base"];
+
+/// Part categories a set's list leaves out: its figures, stickers, and tools, which no build places.
+fn left_out_of_lists(category: &str) -> bool {
+    category.starts_with("Minifig") || matches!(category, "Stickers" | "Tools" | "Non-LEGO" | "Minidoll Heads")
 }
 
 /// The first year a set counts toward a part's recent use (D-58).
@@ -640,12 +682,18 @@ impl Catalogue {
         })?;
         let families = theme_families(&themes)?;
         let mut recent: HashMap<String, Vec<&'static str>> = HashMap::new();
+        // Each recent set's name, year, and theme_id, for the vehicle sets' lists.
+        let mut recent_sets: HashMap<String, (String, i64, Option<i64>)> = HashMap::new();
         let s = t("sets");
-        let (num, year, theme) = (s.col("set_num"), s.col("year"), s.col("theme_id"));
+        let (num, sname, year, theme) = (s.col("set_num"), s.col("name"), s.col("year"), s.col("theme_id"));
         s.each(|r| {
             let y = opt_int(&r[year]);
             years.insert(r[num].to_string(), y);
-            if y.is_some_and(|y| y >= RECENT_FROM) {
+            if let Some(y) = y.filter(|y| *y >= RECENT_FROM) {
+                recent_sets.insert(
+                    r[num].to_string(),
+                    (r[sname].to_string(), y, blank_or_int("sets", &r[theme])?),
+                );
                 let mut f = vec!["all"];
                 if let Some(t) = blank_or_int("sets", &r[theme])? {
                     f.extend(families.get(&t).ok_or_else(|| {
@@ -660,12 +708,33 @@ impl Catalogue {
             Ok(())
         })?;
         let mut inventories: HashMap<String, String> = HashMap::new();
+        // A recent set's newest inventory (its highest version): the one its list comes from.
+        let mut newest: HashMap<String, (i64, String)> = HashMap::new();
         let inv = t("inventories");
-        let (id, num) = (inv.col("id"), inv.col("set_num"));
+        let (id, version, num) = (inv.col("id"), inv.col("version"), inv.col("set_num"));
         inv.each(|r| {
             inventories.insert(r[id].to_string(), r[num].to_string());
+            if recent_sets.contains_key(r[num].as_ref()) {
+                let v = int("inventories", &r[version])?;
+                let e = newest.entry(r[num].to_string()).or_insert((v, r[id].to_string()));
+                if v > e.0 {
+                    *e = (v, r[id].to_string());
+                }
+            }
             Ok(())
         })?;
+        let newest: HashMap<String, String> = newest.into_iter().map(|(set, (_, id))| (id, set)).collect();
+        let category: HashMap<i64, &str> = categories.iter().map(|(id, n)| (*id, n.as_str())).collect();
+        // Each part's name and category name, for picking vehicle sets and leaving figures out of their lists.
+        let part_info: HashMap<&str, (&str, &str)> = parts
+            .iter()
+            .map(|(num, name, cat, _)| {
+                let c = cat.and_then(|c| category.get(&c).copied()).unwrap_or("");
+                (num.as_str(), (name.as_str(), c))
+            })
+            .collect();
+        let mut lists: HashMap<String, BTreeMap<(String, i64), u32>> = HashMap::new();
+        let mut vehicles: HashSet<String> = HashSet::new();
         #[derive(Default)]
         struct Agg {
             sets: HashSet<String>,
@@ -676,7 +745,23 @@ impl Catalogue {
         let mut uses: HashMap<(String, &'static str), HashSet<String>> = HashMap::new();
         let ip = t("inventory_parts");
         let (iid, part, color) = (ip.col("inventory_id"), ip.col("part_num"), ip.col("color_id"));
+        let (qty, spare) = (ip.col("quantity"), ip.col("is_spare"));
         ip.each(|r| {
+            if let Some(set) = newest.get(r[iid].as_ref())
+                && !truthy(&r[spare])
+            {
+                let (name, cat) = part_info.get(r[part].as_ref()).copied().unwrap_or(("", ""));
+                if VEHICLE_PARTS.iter().any(|v| name.starts_with(v)) {
+                    vehicles.insert(set.clone());
+                }
+                if !left_out_of_lists(cat) {
+                    *lists
+                        .entry(set.clone())
+                        .or_default()
+                        .entry((r[part].to_string(), int("inventory_parts", &r[color])?))
+                        .or_default() += int("inventory_parts", &r[qty])? as u32;
+                }
+            }
             let Some(set) = inventories.get(r[iid].as_ref()) else {
                 return Ok(());
             };
@@ -705,6 +790,34 @@ impl Catalogue {
         let mut part_use: Vec<_> = uses.into_iter().map(|(k, sets)| (k, sets.len() as u32)).collect();
         part_use.sort_by(|a, b| a.0.cmp(&b.0));
 
+        let mut vehicle_sets: Vec<VehicleSet> = Vec::new();
+        let mut vehicle_set_parts = Vec::new();
+        let mut kept: Vec<&String> = vehicles.iter().collect();
+        kept.sort();
+        for num in kept {
+            let (name, year, theme) = &recent_sets[num];
+            let mut path = Vec::new();
+            let mut at = *theme;
+            while let Some(t) = at {
+                // theme_families has already failed the build on a parent that names no theme, or a loop.
+                let (n, parent) = &themes[&t];
+                path.push(n.as_str());
+                at = *parent;
+            }
+            path.reverse();
+            let fams = theme.and_then(|t| families.get(&t)).cloned().unwrap_or_default();
+            for ((part, color), q) in lists.remove(num).unwrap_or_default() {
+                vehicle_set_parts.push((vehicle_sets.len(), part, color, q));
+            }
+            vehicle_sets.push(VehicleSet {
+                num: num.clone(),
+                name: name.clone(),
+                year: *year,
+                theme: path.join(" > "),
+                families: fams.join(" "),
+            });
+        }
+
         Ok(Self {
             colors,
             color_mappings,
@@ -715,6 +828,8 @@ impl Catalogue {
             elements,
             set_parts,
             part_use,
+            vehicle_sets,
+            vehicle_set_parts,
         })
     }
 
@@ -729,6 +844,8 @@ impl Catalogue {
             ("elements", self.elements.len()),
             ("set_parts", self.set_parts.len()),
             ("part_use", self.part_use.len()),
+            ("vehicle_sets", self.vehicle_sets.len()),
+            ("vehicle_set_parts", self.vehicle_set_parts.len()),
         ]
         .into_iter()
         .map(|(k, n)| (k.to_string(), n as u64))
@@ -1029,6 +1146,19 @@ fn write_sqlite(path: &Path, cat: &Catalogue, date: &str) -> Result<()> {
             .map_err(db)?;
         for ((part, family), sets) in &cat.part_use {
             ins.execute(params![part, family, sets]).map_err(db)?;
+        }
+        let mut ins = tx
+            .prepare("INSERT INTO vehicle_sets(id, set_num, name, year, theme, families) VALUES (?, ?, ?, ?, ?, ?)")
+            .map_err(db)?;
+        for (i, v) in cat.vehicle_sets.iter().enumerate() {
+            ins.execute(params![i as i64, v.num, v.name, v.year, v.theme, v.families])
+                .map_err(db)?;
+        }
+        let mut ins = tx
+            .prepare("INSERT INTO vehicle_set_parts(set_id, part_num, color_id, quantity) VALUES (?, ?, ?, ?)")
+            .map_err(db)?;
+        for (set, part, color, q) in &cat.vehicle_set_parts {
+            ins.execute(params![*set as i64, part, color, q]).map_err(db)?;
         }
     }
     tx.commit().map_err(db)?;
@@ -1429,6 +1559,8 @@ pub struct PartsData {
     manifest: Manifest,
     /// The pack has `part_use` (built with themes, E2); an older pack reads without it, its counts absent.
     has_use: bool,
+    /// The pack has the vehicle sets' parts lists (E11); an older pack reads without them.
+    has_lists: bool,
     /// New LDraw id → the old ids moved to it, from the parts index (rule 2), built on first use.
     moves: OnceCell<Moves>,
 }
@@ -1474,17 +1606,21 @@ impl PartsData {
 
     /// A pack over an open connection, noting whether it has the recent-use counts (E2).
     fn from_conn(conn: Connection, manifest: Manifest) -> Result<Self> {
-        let has_use = conn
-            .query_row(
-                "SELECT count(*) > 0 FROM sqlite_master WHERE type = 'table' AND name = 'part_use'",
-                [],
+        let has = |table: &str| {
+            conn.query_row(
+                "SELECT count(*) > 0 FROM sqlite_master WHERE type = 'table' AND name = ?",
+                [table],
                 |r| r.get::<_, bool>(0),
             )
-            .map_err(db)?;
+            .map_err(db)
+        };
+        let has_use = has("part_use")?;
+        let has_lists = has("vehicle_sets")?;
         Ok(Self {
             conn,
             manifest,
             has_use,
+            has_lists,
             moves: OnceCell::new(),
         })
     }
@@ -1702,6 +1838,74 @@ impl PartsData {
             .map_err(db)?;
         let id = crate::index::normalize_id(&exported.unwrap_or_else(|| rebrickable.to_string()));
         Ok(index.part(&id)?.map(|p| p.id))
+    }
+
+    /// [`Self::to_ldraw`] for `current_sets`.
+    pub(crate) fn ldraw_part(&self, index: &Index, rebrickable: &str) -> Result<Option<String>> {
+        self.to_ldraw(index, rebrickable)
+    }
+
+    /// Every vehicle set whose parts list the pack keeps (E11), or None for an older pack without them.
+    pub(crate) fn vehicle_sets(&self) -> Result<Option<Vec<VehicleSetRow>>> {
+        if !self.has_lists {
+            return Ok(None);
+        }
+        let mut stmt = self
+            .conn
+            .prepare_cached("SELECT id, set_num, name, year, theme, families FROM vehicle_sets ORDER BY id")
+            .map_err(db)?;
+        let rows = stmt
+            .query_map([], |r| {
+                Ok(VehicleSetRow {
+                    id: r.get(0)?,
+                    num: r.get(1)?,
+                    name: r.get(2)?,
+                    year: r.get(3)?,
+                    theme: r.get(4)?,
+                    families: r.get(5)?,
+                })
+            })
+            .map_err(db)?
+            .collect::<std::result::Result<Vec<_>, _>>()
+            .map_err(db)?;
+        Ok(Some(rows))
+    }
+
+    /// (set id, Rebrickable part, Rebrickable color) for every line of these vehicle sets' lists.
+    pub(crate) fn vehicle_set_parts(&self, sets: &[i64]) -> Result<Vec<(i64, String, i64)>> {
+        let mut stmt = self
+            .conn
+            .prepare_cached("SELECT set_id, part_num, color_id FROM vehicle_set_parts WHERE set_id = ?")
+            .map_err(db)?;
+        let mut out = Vec::new();
+        for id in sets {
+            let rows = stmt
+                .query_map([id], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))
+                .map_err(db)?;
+            for row in rows {
+                out.push(row.map_err(db)?);
+            }
+        }
+        Ok(out)
+    }
+
+    /// A Rebrickable part's name and its category's name.
+    pub(crate) fn part_and_category(&self, rebrickable: &str) -> Result<Option<(String, String)>> {
+        self.conn
+            .prepare_cached(
+                "SELECT p.name, coalesce(c.name, '') FROM parts p LEFT JOIN part_categories c ON c.id = p.category_id
+                 WHERE p.part_num = ?",
+            )
+            .and_then(|mut s| s.query_row([rebrickable], |r| Ok((r.get(0)?, r.get(1)?))).optional())
+            .map_err(db)
+    }
+
+    /// Rebrickable's name for one of its colors.
+    pub(crate) fn rebrickable_color_name(&self, id: i64) -> Result<Option<String>> {
+        self.conn
+            .prepare_cached("SELECT name FROM colors WHERE id = ?")
+            .and_then(|mut s| s.query_row([id], |r| r.get(0)).optional())
+            .map_err(db)
     }
 
     /// How many sets since [`RECENT_FROM`] use an LDraw part, in any color, in all themes and in each family

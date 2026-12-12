@@ -211,10 +211,15 @@ pub const MINI_PACK_DATE: &str = "2026-10-24";
 /// Builds a parts data pack from `tests/fixtures/rebrickable-mini` into `out` with `emmet parts-data build`, signed
 /// with the fixture key, and returns the manifest.
 pub fn build_mini_pack(out: &Path, date: &str) -> Value {
+    build_pack(&fixture("rebrickable-mini"), out, date)
+}
+
+/// [`build_mini_pack`] from any catalog folder.
+pub fn build_pack(catalog: &Path, out: &Path, date: &str) -> Value {
     let built = emmet()
         .arg("--json")
         .args(["parts-data", "build"])
-        .arg(fixture("rebrickable-mini"))
+        .arg(catalog)
         .arg("--out")
         .arg(out)
         .args(["--date", date, "--key"])
@@ -320,6 +325,69 @@ pub fn shared_data_with_parts() -> &'static Path {
         let data = data_beside("parts");
         let pack = temp_dir("mini-pack");
         build_mini_pack(&pack, MINI_PACK_DATE);
+        let out = emmet()
+            .arg("--data-dir")
+            .arg(&data)
+            .args(["parts-data", "install"])
+            .arg(&pack)
+            .output()
+            .expect("run emmet parts-data install");
+        assert!(out.status.success(), "parts-data install failed: {}", text(&out));
+        data
+    })
+}
+
+/// rebrickable-mini with four made-up City sets added (E11): "Test Pickup" (2021, its second inventory the newest,
+/// with a spare), "Pick-Up Truck" (2019), "Old Pickup" (2016), and "Pickup Stand" (2021, no vehicle part). Their parts
+/// are ldraw-mini's; the mudguards, windscreen, and curved brick rows the cut lacks are added to parts.csv.
+pub fn vehicle_catalog() -> PathBuf {
+    let dir = temp_dir("vehicle-catalog");
+    for entry in std::fs::read_dir(fixture("rebrickable-mini")).expect("rebrickable-mini") {
+        let path = entry.expect("entry").path();
+        std::fs::copy(&path, dir.join(path.file_name().unwrap())).expect("copy");
+    }
+    let add = |name: &str, rows: &str| {
+        let path = dir.join(format!("{name}.csv"));
+        let mut text = std::fs::read_to_string(&path).expect("read");
+        text.push_str(rows);
+        std::fs::write(&path, text).expect("write");
+    };
+    add(
+        "parts",
+        "98282,\"Wheel Arch, Mudguard 4 x 2 1/2 x 1\",36,Plastic\n\
+         50745,\"Wheel Arch, Mudguard 4 x 2 1/2 x 2 with 2 x 2 Plate\",36,Plastic\n\
+         92583,Windscreen 3 x 6 x 2,47,Plastic\n\
+         93273,\"Brick Curved 4 x 1 Double, No Studs\",37,Plastic\n",
+    );
+    add(
+        "sets",
+        "990001-1,Test Pickup,2021,52,0\n990002-1,Pick-Up Truck,2019,52,0\n990003-1,Old Pickup,2016,52,0\n\
+         990004-1,Pickup Stand,2021,52,0\n",
+    );
+    add(
+        "inventories",
+        "990010,1,990001-1\n990011,2,990001-1\n990020,1,990002-1\n990030,1,990003-1\n990040,1,990004-1\n",
+    );
+    add(
+        "inventory_parts",
+        "990010,3001,4,9,False\n\
+         990011,98282,0,2,False\n990011,92583,47,1,False\n990011,32028,4,2,False\n990011,93273,4,2,False\n\
+         990011,3023,4,3,False\n990011,3023,4,1,False\n990011,3024,4,1,True\n\
+         990020,50745,0,2,False\n990020,92583,47,1,False\n990020,32028,0,2,False\n990020,93273,0,2,False\n\
+         990020,3023,0,2,False\n\
+         990030,98282,0,2,False\n990030,3069b,0,1,False\n\
+         990040,3023,4,4,False\n",
+    );
+    dir
+}
+
+/// A data dir like [`shared_data_with_parts`] whose pack is built from [`vehicle_catalog`].
+pub fn shared_data_with_vehicle_sets() -> &'static Path {
+    static DATA: OnceLock<PathBuf> = OnceLock::new();
+    DATA.get_or_init(|| {
+        let data = data_beside("vehicle-sets");
+        let pack = temp_dir("vehicle-pack");
+        build_pack(&vehicle_catalog(), &pack, MINI_PACK_DATE);
         let out = emmet()
             .arg("--data-dir")
             .arg(&data)

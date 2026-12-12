@@ -83,6 +83,21 @@ pub struct OfficialArgs {
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
+pub struct SetPartsArgs {
+    /// Words from the sets' names or themes: "pickup truck", "police car", "speed champions".
+    pub words: String,
+    /// Only one family's sets: city, creator, friends, or modular (default: every theme).
+    #[serde(default)]
+    pub family: Option<String>,
+    /// The first year counted, 2015 or later (default 2018).
+    #[serde(default)]
+    pub since: Option<i64>,
+    /// Parts a group, 1 to 20 (default 8).
+    #[serde(default)]
+    pub limit: Option<usize>,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
 pub struct StartFromArgs {
     /// An id official_models gave, like "4436-1/4436 - Car.ldr".
     pub model: String,
@@ -791,6 +806,25 @@ impl EmmetMcp {
         call.content
             .extend(images.into_iter().map(|png| ContentBlock::image(png, "image/png")));
         call
+    }
+
+    /// The parts current LEGO vehicle sets of a subject are built from (Rebrickable's set inventories since 2015):
+    /// how many sets match the words, the newest of them, and their parts grouped by job (windscreens and windows,
+    /// doors and pillars, fenders and wheels, front and lights, brackets and side studs, hoods and roofs, body), each
+    /// with how many of the sets use it and its commonest colors. Ask before you choose the cab, hood, roof, doors, and
+    /// windscreen of a vehicle, and build with the parts most of the sets use.
+    #[tool(output_schema = schema_for_output::<Envelope<emmet_core::current_sets::SetParts>>())]
+    async fn set_parts(&self, Parameters(args): Parameters<SetPartsArgs>) -> CallToolResult {
+        let started = Instant::now();
+        let data = self.data.clone();
+        let q = emmet_core::current_sets::Query {
+            words: args.words,
+            family: args.family,
+            since: args.since.unwrap_or(emmet_core::current_sets::DEFAULT_SINCE),
+            limit: args.limit.unwrap_or(emmet_core::current_sets::DEFAULT_LIMIT),
+        };
+        let out = blocking(move || emmet_core::current_sets::set_parts(&data, &q), Err).await;
+        result(started, out, RunMeta::default(), None, emmet_core::current_sets::text)
     }
 
     /// Start the project from an official model (an id official_models gave): model.py becomes every part of that

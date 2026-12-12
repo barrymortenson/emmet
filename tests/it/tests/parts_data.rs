@@ -48,12 +48,14 @@ fn builds_from_rebrickable_mini_and_installs_with_a_good_signature() {
     let pack = temp_dir("pack-good");
     let manifest = build_mini_pack(&pack, MINI_PACK_DATE);
     // Every table, with img_url, MOC data, and minifigs left out; the inventories become one row per part × color, and
-    // with the sets' themes, one row per part × family for the sets since 2015 (E2).
+    // with the sets' themes, one row per part × family for the sets since 2015 (E2). No set in the cut is a vehicle set
+    // since 2015, so the vehicle sets' lists are empty (E11; set_parts_tool builds a pack with some).
     assert_eq!(
         manifest["rows"],
         json!({
             "color_mappings": 438, "colors": 275, "elements": 9822, "part_categories": 76, "part_mappings": 394,
-            "part_relationships": 25, "part_use": 53, "parts": 185, "set_parts": 212
+            "part_relationships": 25, "part_use": 53, "parts": 185, "set_parts": 212, "vehicle_set_parts": 0,
+            "vehicle_sets": 0
         })
     );
     assert_eq!(
