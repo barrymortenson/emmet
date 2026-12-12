@@ -59,6 +59,10 @@ pub struct Credit {
     /// The file's address on the OMR.
     pub source: String,
     pub sha256: String,
+    /// The turn and move `start_from` squared the model up by (E11), a 4 x 4 LDraw matrix by columns: the model sat at
+    /// an angle in its file. Absent when it didn't, and in projects started before E11, which kept the file's frame.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub frame: Option<Vec<f64>>,
 }
 
 impl Credit {

@@ -83,6 +83,7 @@ impl Entry {
             license: self.license.clone(),
             source: format!("{OMR}/{}/{}", self.model_id, encode(&self.file)),
             sha256: self.sha256.clone(),
+            frame: None,
         }
     }
 }
@@ -213,22 +214,24 @@ pub const MIN_SEEDED_PARTS: usize = 30;
 /// D-62's modern ones.
 pub const SEEDED_SETS: usize = 5;
 
-const STOP: [&str; 8] = ["a", "an", "the", "of", "and", "with", "for", "lego"];
+/// Words a model answers to that its set's and file's names don't say (E11): what it is, for the newest vehicles the
+/// catalog's names hide ("10264 - truck.ldr" is a tow truck on a pickup's body).
+const MORE_WORDS: &[(&str, &[&str])] = &[("10264-1/10264 - truck.ldr", &["tow", "pickup", "wrecker"])];
 
 /// A word as search compares it: lowercase letters and digits, a plural's s dropped.
 fn stem(w: &str) -> String {
-    let w = w.to_lowercase();
-    match w.strip_suffix('s') {
-        Some(s) if s.len() > 2 && !s.ends_with('s') => s.to_string(),
-        _ => w,
-    }
+    crate::current_sets::tokens(w).into_iter().next().unwrap_or_default()
 }
 
+/// The words of a query or a name, as `set_parts` reads them too: "Pick-Up" is "pickup".
 fn tokens(s: &str) -> Vec<String> {
-    s.split(|c: char| !c.is_alphanumeric())
-        .filter(|w| !w.is_empty() && !STOP.contains(&w.to_lowercase().as_str()))
-        .map(stem)
-        .collect()
+    crate::current_sets::tokens(s)
+}
+
+/// How well a model's size fits the size asked for, 0 to 1: 1 less the gap over the larger, so a 7-wide model fits a
+/// 6-wide ask at 0.86, an 8-wide one at 0.75, and a 21-wide one at 0.29.
+fn fit(asked: f64, have: f64) -> f64 {
+    1.0 - (asked - have).abs() / asked.max(have).max(1e-9)
 }
 
 /// Checks a query's values: `PARAM_INVALID` for a kind the catalog doesn't have, a size that isn't a positive number
@@ -284,7 +287,10 @@ pub fn search(q: &Query) -> Result<Vec<Found>> {
         {
             continue;
         }
-        let have: BTreeSet<String> = e.words.iter().map(|w| stem(w)).collect();
+        let mut have: BTreeSet<String> = e.words.iter().map(|w| stem(w)).collect();
+        if let Some((_, more)) = MORE_WORDS.iter().find(|(m, _)| *m == id.as_str()) {
+            have.extend(more.iter().map(|w| stem(w)));
+        }
         let hit = want
             .iter()
             .filter(|w| {
@@ -302,12 +308,13 @@ pub fn search(q: &Query) -> Result<Vec<Found>> {
         let (w, l) = (e.footprint[0].min(e.footprint[1]), e.footprint[0].max(e.footprint[1]));
         let sizes: Vec<f64> = [(q.width, w), (q.length, l)]
             .iter()
-            .filter_map(|(asked, have)| asked.map(|a| a.min(*have) / a.max(*have).max(1e-9)))
+            .filter_map(|(asked, have)| asked.map(|a| fit(a, *have)))
             .collect();
+        // The size counts as much as the words (E11): a model of the right words and the wrong size isn't close.
         let score = if sizes.is_empty() {
             words
         } else {
-            0.6 * words + 0.4 * sizes.iter().sum::<f64>() / sizes.len() as f64
+            words * sizes.iter().sum::<f64>() / sizes.len() as f64
         };
         found.push(Found {
             id: id.clone(),
@@ -971,6 +978,121 @@ fn walk(
     Ok((w.steps, w.rows))
 }
 
+/// The turn about the vertical, and the move, that square a model up (E11): many OMR files place a model at an angle
+/// in its set's scene (10264's tow truck at 30°, 60216's fire truck at 11°), which makes its footprint read wider than
+/// it is and leaves no grid for an adapted model's own parts. The angle is the commonest one, modulo a quarter turn, of
+/// the parts' level axes; the move puts the parts' box corners on the stud grid (multiples of 20 LDU, as the DSL's
+/// footprints are) and the model's middle near the origin, keeping its height. None when fewer than half the parts'
+/// level axes agree on one angle within a degree, or that angle is under a degree, so a square model keeps its file's
+/// frame. `parts` are each part's placement and its
+/// body box in its own frame, when the index has one.
+pub fn square_up(parts: &[(DMat4, Option<[f64; 6]>)]) -> Option<DMat4> {
+    let level = |m: &DMat4| -> Vec<f64> {
+        [m.x_axis, m.y_axis, m.z_axis]
+            .iter()
+            .filter(|a| a.y.abs() < 0.02 && a.x.hypot(a.z) > 0.5)
+            .map(|a| (a.z.atan2(a.x).to_degrees() + 45.0).rem_euclid(90.0) - 45.0)
+            .collect()
+    };
+    let angles: Vec<f64> = parts.iter().flat_map(|(m, _)| level(m)).collect();
+    let mut bins: BTreeMap<i64, usize> = BTreeMap::new();
+    for a in &angles {
+        *bins.entry((a * 2.0).round() as i64).or_default() += 1;
+    }
+    let (&bin, _) = bins
+        .iter()
+        .max_by(|a, b| a.1.cmp(b.1).then(b.0.abs().cmp(&a.0.abs())))?;
+    let near: Vec<f64> = angles
+        .iter()
+        .copied()
+        .filter(|a| (a * 2.0 - bin as f64).abs() <= 1.0)
+        .collect();
+    let angle = near.iter().sum::<f64>() / near.len() as f64;
+    // Only a model most of whose parts agree on a turn of a degree or more: a bow window's panes or a figure's arms at
+    // their own angles don't turn the model they're in.
+    if angle.abs() < 1.0 || near.len() * 2 < angles.len() {
+        return None;
+    }
+    // The turn that brings the commonest angle to 0: whichever sign does.
+    let turn = [angle, -angle]
+        .into_iter()
+        .map(|a| DMat4::from_rotation_y(a.to_radians()))
+        .min_by(|a, b| {
+            let off = |t: &DMat4| {
+                parts
+                    .iter()
+                    .flat_map(|(m, _)| level(&(*t * *m)))
+                    .map(f64::abs)
+                    .fold(0.0, |s, v| s + v.min(1.0))
+            };
+            off(a).total_cmp(&off(b))
+        })
+        .expect("two turns");
+    // Each square part's box, turned: its corners vote for where the grid is, and together they give the middle.
+    let boxes: Vec<(DVec3, DVec3)> = parts
+        .iter()
+        .filter_map(|(m, b)| {
+            let t = turn * *m;
+            let square = [t.x_axis, t.z_axis]
+                .iter()
+                .all(|a| a.y.abs() < 0.02 && (a.x.abs() < 0.02 || a.z.abs() < 0.02));
+            let b = (*b)?;
+            square.then(|| {
+                let (mut lo, mut hi) = (DVec3::splat(f64::INFINITY), DVec3::splat(f64::NEG_INFINITY));
+                for i in 0..8 {
+                    let c = DVec3::new(
+                        b[if i & 1 == 0 { 0 } else { 3 }],
+                        b[if i & 2 == 0 { 1 } else { 4 }],
+                        b[if i & 4 == 0 { 2 } else { 5 }],
+                    );
+                    let w = t.transform_point3(c);
+                    lo = lo.min(w);
+                    hi = hi.max(w);
+                }
+                (lo, hi)
+            })
+        })
+        .collect();
+    let mut votes: BTreeMap<(i64, i64), usize> = BTreeMap::new();
+    for (lo, _) in &boxes {
+        let r = |v: f64| ((v.rem_euclid(20.0) * 10.0).round() as i64).rem_euclid(200);
+        *votes.entry((r(lo.x), r(lo.z))).or_default() += 1;
+    }
+    let (dx, dz) = votes
+        .iter()
+        .max_by(|a, b| a.1.cmp(b.1).then(b.0.cmp(a.0)))
+        .map_or((0.0, 0.0), |(&(x, z), _)| (x as f64 / 10.0, z as f64 / 10.0));
+    let (lo, hi) = boxes.iter().fold(
+        (DVec3::splat(f64::INFINITY), DVec3::splat(f64::NEG_INFINITY)),
+        |(l, h), (a, b)| (l.min(*a), h.max(*b)),
+    );
+    let mid = if lo.is_finite() { (lo + hi) / 2.0 } else { DVec3::ZERO };
+    let grid = |v: f64, d: f64| ((v - d) / 20.0).round() * 20.0 + d;
+    Some(DMat4::from_translation(DVec3::new(-grid(mid.x, dx), 0.0, -grid(mid.z, dz))) * turn)
+}
+
+/// A part squared up by `frame`, cleaned of what the file's rounding leaves (its 0.866 and 0.5 aren't quite a turn):
+/// a turn entry within 0.001 of 0 or ±1 is that, and a coordinate within 0.06 LDU of a whole LDU is that.
+fn squared(frame: &DMat4, world: &DMat4) -> DMat4 {
+    let mut a = (*frame * *world).to_cols_array();
+    for (i, v) in a.iter_mut().enumerate() {
+        let near = if i >= 12 { 0.06 } else { 0.001 };
+        if (*v - v.round()).abs() <= near {
+            *v = v.round() + 0.0;
+        }
+    }
+    DMat4::from_cols_array(&a)
+}
+
+/// A credit's frame as a matrix, or None.
+fn frame_of(credit: &Credit) -> Option<DMat4> {
+    credit
+        .frame
+        .as_ref()
+        .and_then(|f| <[f64; 16]>::try_from(f.as_slice()).ok())
+        .map(|a| DMat4::from_cols_array(&a))
+}
+
 /// Every part of the official model's file the project started from, in LDraw's frame (LDU, -Y up) as model.py
 /// places them: for the validator's `leftover_part`, which compares the adapted model with it. The whole file, not
 /// only the model started from, since a model's clips can hold what its set places beside it (60054's car holds the
@@ -1016,6 +1138,7 @@ pub fn original(data: &DataDir, project: &Project) -> Result<Option<Vec<Placemen
         })
         .unwrap_or_default();
     let (_, rows) = walk(&doc, &all, &lib, &rename)?;
+    let frame = frame_of(credit);
     Ok(Some(
         rows.iter()
             .filter(|r| r.why.is_none())
@@ -1024,7 +1147,7 @@ pub fn original(data: &DataDir, project: &Project) -> Result<Option<Vec<Placemen
                 id: format!("original/{}", i + 1),
                 part: r.part.clone(),
                 color: r.color,
-                matrix: r.world.to_cols_array(),
+                matrix: frame.map_or(r.world, |f| squared(&f, &r.world)).to_cols_array(),
                 step: r.step as u32 + 1,
                 submodel: Vec::new(),
                 copies: Vec::new(),
@@ -1032,6 +1155,96 @@ pub fn original(data: &DataDir, project: &Project) -> Result<Option<Vec<Placemen
             })
             .collect(),
     ))
+}
+
+/// The parts of the official model a project started from, that model only and squared as `start_from` squared it,
+/// and its name ("60054-1 Light Repair Truck's car"), for the start share `check` reports (E11). None when the project
+/// didn't start from an official model; an error when it did and the original can't be read.
+pub fn start_model(data: &DataDir, project: &Project) -> Result<Option<(String, Vec<Placement>)>> {
+    let Some(credit) = project.config.credit() else {
+        return Ok(None);
+    };
+    let Some((_, e)) = catalog()?.get(&credit.model) else {
+        return Ok(None);
+    };
+    let path = fetch_model(data, e)?;
+    let bytes = std::fs::read(&path).map_err(|err| Error::io(&path, err))?;
+    let text = String::from_utf8_lossy(&bytes);
+    let doc = ldraw::parse(&text).map_err(|err| Error::internal(format!("{} doesn't read as LDraw: {err}", e.file)))?;
+    let lib = LibFiles::probe_data(data);
+    let (rename, _) = own_files(&text, &e.set, &lib);
+    let (_, rows) = walk(&doc, e, &lib, &rename)?;
+    let frame = frame_of(credit);
+    let parts = rows
+        .iter()
+        .filter(|r| r.why.is_none())
+        .enumerate()
+        .map(|(i, r)| Placement {
+            id: format!("start/{}", i + 1),
+            part: r.part.clone(),
+            color: r.color,
+            matrix: frame.map_or(r.world, |f| squared(&f, &r.world)).to_cols_array(),
+            step: r.step as u32 + 1,
+            submodel: Vec::new(),
+            copies: Vec::new(),
+            src: String::new(),
+        })
+        .collect();
+    Ok(Some((format!("{} {}'s {}", e.set, e.set_name, e.model_name()), parts)))
+}
+
+/// How many of `start`'s parts the build still has: the same part at the same place and turn, color ignored, each
+/// part of the build matched once. The places are compared after the move most of the matches share, so a start model
+/// moved whole (lifted onto a base, slid back a stud) is still kept.
+pub fn kept(start: &[Placement], built: &[Placement]) -> usize {
+    let turn_same = |a: &[f64; 16], b: &[f64; 16]| (0..12).all(|i| (a[i] - b[i]).abs() <= 0.01);
+    let mut by_part: HashMap<String, Vec<usize>> = HashMap::new();
+    for (i, b) in built.iter().enumerate() {
+        by_part.entry(b.part.to_lowercase()).or_default().push(i);
+    }
+    // The move: the commonest offset, to the nearest LDU, between a start part and a built one of the same part and
+    // turn; ties go to no move, then the smallest.
+    let mut moves: HashMap<(i64, i64, i64), usize> = HashMap::new();
+    for s in start {
+        for &i in by_part.get(&s.part.to_lowercase()).into_iter().flatten() {
+            let b = &built[i].matrix;
+            if turn_same(b, &s.matrix) {
+                let d = |k: usize| (b[k] - s.matrix[k]).round() as i64;
+                *moves.entry((d(12), d(13), d(14))).or_default() += 1;
+            }
+        }
+    }
+    let shift = moves
+        .iter()
+        .max_by(|a, b| {
+            a.1.cmp(b.1)
+                .then_with(|| (*b.0 == (0, 0, 0)).cmp(&(*a.0 == (0, 0, 0))).reverse())
+                .then_with(|| b.0.cmp(a.0))
+        })
+        .map_or((0, 0, 0), |(m, _)| *m);
+    let mut taken = vec![false; built.len()];
+    let mut n = 0;
+    for s in start {
+        let want = [
+            s.matrix[12] + shift.0 as f64,
+            s.matrix[13] + shift.1 as f64,
+            s.matrix[14] + shift.2 as f64,
+        ];
+        let found = by_part
+            .get(&s.part.to_lowercase())
+            .into_iter()
+            .flatten()
+            .copied()
+            .find(|&i| {
+                let b = &built[i].matrix;
+                !taken[i] && turn_same(b, &s.matrix) && (0..3).all(|k| (b[12 + k] - want[k]).abs() <= 1.0)
+            });
+        if let Some(i) = found {
+            taken[i] = true;
+            n += 1;
+        }
+    }
+    n
 }
 
 /// A Python string literal.
@@ -1147,8 +1360,18 @@ pub fn start_from(data: &DataDir, project: &mut Project, id: &str) -> Result<Sta
     let lib = LibFiles::probe_data(data);
     let (rename, files) = own_files(&text, &e.set, &lib);
     let kept = install_own(data, e, &files)?;
-    let (steps, rows) = walk(&doc, e, &lib, &rename)?;
+    let (steps, mut rows) = walk(&doc, e, &lib, &rename)?;
     let index = crate::index::Index::ensure(data)?;
+    let mut placed = Vec::new();
+    for r in rows.iter().filter(|r| r.why.is_none()) {
+        placed.push((r.world, index.part(&r.part)?.and_then(|p| p.body_box)));
+    }
+    let frame = square_up(&placed);
+    if let Some(f) = frame {
+        for r in &mut rows {
+            r.world = squared(&f, &r.world);
+        }
+    }
     let names: HashMap<u32, String> = index.colors()?.into_iter().map(|c| (c.code, c.name)).collect();
     let text = model_py(e, id, &steps, &rows, &names);
 
@@ -1166,7 +1389,8 @@ pub fn start_from(data: &DataDir, project: &mut Project, id: &str) -> Result<Sta
         None
     };
     write_atomic(&project.root.join("model.py"), text.as_bytes())?;
-    let credit = e.credit(id);
+    let mut credit = e.credit(id);
+    credit.frame = frame.map(|f| f.to_cols_array().iter().map(|v| (v * 1e6).round() / 1e6).collect());
     project.config.credit = vec![credit.clone()];
     project.write_config()?;
     let card_path = project.root.join("CARD.md");
@@ -1282,6 +1506,7 @@ mod tests {
             license: "CC BY 4.0".into(),
             source: "https://example.com".into(),
             sha256: "x".into(),
+            frame: None,
         };
         let card = "# M\n\n## What it is\n\nA car.\n\n## Design notes\n\n- n\n";
         let once = card_credit(card, &credit);

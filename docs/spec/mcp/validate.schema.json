@@ -100,6 +100,17 @@
             },
             "type": "array"
           },
+          "start": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/StartKept"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How much of the official model the project started from is still in place (E11); absent when it didn't start\nfrom one."
+          },
           "total": {
             "format": "uint",
             "minimum": 0,
@@ -353,6 +364,37 @@
         "required": [
           "file",
           "line"
+        ],
+        "type": "object"
+      },
+      "StartKept": {
+        "description": "How much of the official model a project started from is still in place (E11, D-65): its parts that are the same\npart at the same place and turn in the build, color ignored, over the model started from only.",
+        "properties": {
+          "kept": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "model": {
+            "description": "The model: \"60054-1 Light Repair Truck's car\".",
+            "type": "string"
+          },
+          "of": {
+            "format": "uint",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "share": {
+            "description": "kept over of, 0 to 1, to two places.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "model",
+          "kept",
+          "of",
+          "share"
         ],
         "type": "object"
       },

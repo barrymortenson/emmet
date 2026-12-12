@@ -559,6 +559,18 @@ pub fn check_build(
         }
     }
     let mut validation = validate_placements(data, &placements, &rules, &options, hash)?;
+    // How much of the official start model is still in place (E11); a start that can't be read is a note.
+    match crate::official::start_model(data, project) {
+        Ok(Some((model, start))) => {
+            let kept = crate::official::kept(&start, &placements);
+            validation.start = Some(crate::check::StartKept::new(model, kept, start.len()));
+        }
+        Ok(None) => {}
+        Err(e) => notes.push(format!(
+            "The start model's share couldn't be measured: {} {}",
+            e.message, e.hint
+        )),
+    }
     validation.notes = notes;
     if all {
         let text = serde_json::to_string_pretty(&validation).expect("validation serializes") + "\n";

@@ -465,6 +465,166 @@ fn search_finds_the_closest_and_checks_its_values() {
     assert_eq!(v["error"]["code"], "PARAM_INVALID");
 }
 
+/// E11: check reports how much of the start model is still in place. Fresh from start_from, all of the Patrol Car's 61
+/// parts; with ten of its lines gone, 51; moved whole a stud to the side and recolored, still 51.
+#[test]
+fn check_reports_the_start_models_share() {
+    seed();
+    let (dir, _) = started("official-share", CAR, false);
+    run(&dir);
+    let start = |dir: &Path| check(dir)["start"].clone();
+    let s = start(&dir);
+    assert_eq!(
+        (s["kept"].as_u64(), s["of"].as_u64(), s["share"].as_f64()),
+        (Some(61), Some(61), Some(1.0)),
+        "{s}"
+    );
+    assert_eq!(s["model"], "4436-1 Patrol Car's Car");
+
+    let path = dir.join("model.py");
+    let py = std::fs::read_to_string(&path).unwrap();
+    let mut gone = 0;
+    let fewer: String = py
+        .lines()
+        .map(|l| {
+            let drop = l.contains("m.add_raw(") && gone < 10;
+            gone += usize::from(drop);
+            match drop {
+                true => format!("{}pass\n", &l[..l.len() - l.trim_start().len()]),
+                false => format!("{l}\n"),
+            }
+        })
+        .collect();
+    std::fs::write(&path, &fewer).unwrap();
+    run(&dir);
+    assert_eq!(start(&dir)["kept"], 51);
+
+    // Every part 20 LDU along X (a stud), and every color changed: the same model, moved and recolored.
+    let moved: String = fewer
+        .lines()
+        .map(|l| match l.find("c(").zip(l.find(", (")) {
+            Some((c, at)) if l.contains("m.add_raw(") => {
+                let rest = &l[at + 3..];
+                let comma = rest.find(',').unwrap();
+                let x: f64 = rest[..comma].trim().parse().unwrap();
+                format!(
+                    "{}\"Red\"{}{}{}\n",
+                    &l[..c],
+                    &l[l[c..].find(')').unwrap() + c + 1..at + 3],
+                    x + 20.0,
+                    &rest[comma..]
+                )
+            }
+            _ => format!("{l}\n"),
+        })
+        .collect();
+    std::fs::write(&path, moved).unwrap();
+    run(&dir);
+    let s = start(&dir);
+    assert_eq!(s["kept"], 51, "{s}");
+    assert_eq!(s["share"], 0.84);
+}
+
+/// E11: a model its file places at an angle starts square. The Patrol Car's file, with the car turned 30°, starts as
+/// the car as designed: every part, color, and turn the same, every part at the same place relative to the others; the
+/// turn is in emmet.toml's credit, and leftover_part, which compares with the file turned the same way, finds nothing.
+#[test]
+fn a_model_at_an_angle_starts_square() {
+    let text = std::fs::read_to_string(fixture("official/4436-1.mpd")).unwrap();
+    let turned = text.replacen(
+        "1 0 0 -22 -340 1 0 0 0 1 0 0 0 1 4436 - Car.ldr",
+        "1 0 37 -22 -351 0.866025 0 0.5 0 1 0 -0.5 0 0.866025 4436 - Car.ldr",
+        1,
+    );
+    assert_ne!(turned, text, "the fixture's car line moved");
+    let dir = temp_dir("official-turned");
+    let models = official_data().join("official/models");
+    std::fs::create_dir_all(&models).unwrap();
+    let sha = emmet_it::sha256(turned.as_bytes());
+    std::fs::write(models.join(format!("{sha}.mpd")), &turned).unwrap();
+    let catalog: Vec<Value> =
+        serde_json::from_str(&std::fs::read_to_string(fixture("official/catalog.json")).unwrap()).unwrap();
+    let mut car = catalog.iter().find(|e| e["set"] == "4436-1").unwrap().clone();
+    car["set"] = "4436-9".into();
+    car["sha256"] = sha.into();
+    let path = dir.join("catalog.json");
+    std::fs::write(&path, serde_json::to_string(&[car]).unwrap()).unwrap();
+    let project = dir.join("project");
+    let cli = |args: &[&str]| {
+        let mut cmd = emmet();
+        cmd.arg("--json")
+            .arg("--data-dir")
+            .arg(official_data())
+            .arg("--project")
+            .arg(&project)
+            .args(args);
+        cmd.env("EMMET_OFFICIAL_CATALOG", &path)
+            .env("EMMET_OMR_URL", "http://127.0.0.1:9/omr");
+        envelope(&cmd.output().unwrap())
+    };
+    let out = emmet()
+        .arg("--data-dir")
+        .arg(official_data())
+        .arg("new")
+        .arg(&project)
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", emmet_it::text(&out));
+    let (v, code) = cli(&["official", "start", "4436-9/4436 - Car.ldr"]);
+    assert_eq!(code, 0, "{v}");
+    assert!(
+        std::fs::read_to_string(project.join("emmet.toml"))
+            .unwrap()
+            .contains("frame = [")
+    );
+    let (v, code) = cli(&["run"]);
+    assert_eq!(code, 0, "{v}");
+    // Each part's place relative to the first part's, so the move that centers the model drops out.
+    let relative = |rows: Vec<Row>| -> Vec<Row> {
+        let o = rows[0].2.clone();
+        let mut out: Vec<Row> = rows
+            .into_iter()
+            .map(|(p, c, m)| {
+                let m = m
+                    .iter()
+                    .enumerate()
+                    .map(|(i, v)| if (12..15).contains(&i) { v - o[i] } else { *v })
+                    .collect();
+                (p, c, m)
+            })
+            .collect();
+        out.sort();
+        out
+    };
+    assert_eq!(
+        relative(built(&project)),
+        relative(original("4436-1.mpd", &["4436 - Car.ldr"])),
+        "the turned car starts as the car as designed"
+    );
+    let (v, code) = cli(&["check", "--rule", "leftover_part"]);
+    assert_eq!(code, 0, "{v}");
+    assert_eq!(v["data"]["findings"].as_array().unwrap().len(), 0, "{v}");
+    assert!(v["data"]["notes"].as_array().is_none_or(|n| n.is_empty()), "{v}");
+}
+
+/// E11: the newest truck in the catalog, 10264's, is the start for "pickup" and "tow truck", and a model its file
+/// places at an angle measures square: the truck's width is its body's 7 studs, not the 13.6 of its slanted box.
+#[test]
+fn search_finds_the_tow_truck_for_a_pickup() {
+    let first = |args: &[&str]| {
+        let (v, code) = official(args, None, false, None);
+        assert_eq!(code, 0, "{v}");
+        v["data"]["models"][0].clone()
+    };
+    let truck = first(&["official", "search", "pickup", "--width", "6", "--kind", "vehicle"]);
+    assert_eq!(truck["id"], "10264-1/10264 - truck.ldr", "{truck}");
+    assert_eq!(truck["width"], 7.0, "{truck}");
+    assert_eq!(
+        first(&["official", "search", "tow", "truck"])["id"],
+        "10264-1/10264 - truck.ldr"
+    );
+}
+
 /// A server on this machine standing in for the OMR: it serves tests/fixtures/official/ by file name and counts the
 /// requests.
 fn omr() -> (String, Arc<AtomicUsize>) {
@@ -607,6 +767,7 @@ fn search_puts_the_newest_close_match_first() {
         entry("3-1", 2014, &["police", "car"], [6.0, 14.0, 6.0], 0),
         entry("4-1", 2020, &["police", "boat"], [8.0, 30.0, 6.0], 0),
         entry("5-1", 2021, &["police", "car"], [6.0, 14.0, 6.0], 3),
+        entry("6-1", 2022, &["police", "car"], [8.0, 14.0, 6.0], 0),
     ]);
     let path = temp_dir("official-order").join("catalog.json");
     std::fs::write(&path, catalog.to_string()).unwrap();
@@ -629,8 +790,13 @@ fn search_puts_the_newest_close_match_first() {
             .collect::<Vec<_>>()
     };
     // The cars match both words: close, newest first. The boat matches one: after them. 5-1 has parts nowhere.
-    assert_eq!(search(&["police", "car"]), ["2-1", "3-1", "1-1", "4-1"]);
-    assert_eq!(search(&["police", "car", "--all", "--limit", "2"]), ["5-1", "2-1"]);
+    assert_eq!(search(&["police", "car"]), ["6-1", "2-1", "3-1", "1-1", "4-1"]);
+    assert_eq!(search(&["police", "car", "--all", "--limit", "2"]), ["6-1", "5-1"]);
+    // Asked for 6 wide, the newest car is 8 wide: no longer close, it goes after the 6-wide ones (E11).
+    assert_eq!(
+        search(&["police", "car", "--width", "6"]),
+        ["2-1", "3-1", "1-1", "6-1", "4-1"]
+    );
     // Asked for the boat's size, its 30-stud length outweighs the cars' match.
     assert_eq!(search(&["police", "--width", "8", "--length", "30"])[0], "4-1");
 }

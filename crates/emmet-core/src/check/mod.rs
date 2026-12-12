@@ -186,6 +186,44 @@ pub struct Validation {
     /// The style measures (session E1, `docs/spec/expert-style.md`): numbers, not findings.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub style: Option<style::Style>,
+    /// How much of the official model the project started from is still in place (E11); absent when it didn't start
+    /// from one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub start: Option<StartKept>,
+}
+
+/// How much of the official model a project started from is still in place (E11, D-65): its parts that are the same
+/// part at the same place and turn in the build, color ignored, over the model started from only.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+pub struct StartKept {
+    /// The model: "60054-1 Light Repair Truck's car".
+    pub model: String,
+    pub kept: usize,
+    pub of: usize,
+    /// kept over of, 0 to 1, to two places.
+    pub share: f64,
+}
+
+impl StartKept {
+    pub fn new(model: String, kept: usize, of: usize) -> Self {
+        let share = if of == 0 {
+            0.0
+        } else {
+            (kept as f64 / of as f64 * 100.0).round() / 100.0
+        };
+        Self { model, kept, of, share }
+    }
+
+    /// "Started from 60054-1 Light Repair Truck's car: 48 of 61 of its parts still in place (79 %)."
+    pub fn line(&self) -> String {
+        format!(
+            "Started from {}: {} of {} of its parts still in place ({} %).",
+            self.model,
+            self.kept,
+            self.of,
+            (self.share * 100.0).round()
+        )
+    }
 }
 
 impl Validation {
@@ -729,6 +767,7 @@ fn finish(placed: &[Placed], raw: Vec<Raw>, allow: &[Allow], inputs_hash: Option
         allowed,
         notes: Vec::new(),
         style: None,
+        start: None,
     }
 }
 

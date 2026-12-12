@@ -1310,13 +1310,14 @@ fn steps_text(s: &emmet_core::steps::Steps) -> String {
 }
 
 fn check_text(v: &emmet_core::check::Validation) -> String {
+    let start = v.start.as_ref().map(|s| format!("\n{}", s.line())).unwrap_or_default();
     if v.findings.is_empty() {
         let allowed = if v.allowed.is_empty() {
             String::new()
         } else {
             format!(" ({} allowed)", v.allowed.len())
         };
-        return format!("No findings{allowed}. → build/validation.json");
+        return format!("No findings{allowed}. → build/validation.json{start}");
     }
     let mut out = Vec::new();
     for f in &v.findings {
@@ -1332,7 +1333,7 @@ fn check_text(v: &emmet_core::check::Validation) -> String {
     }
     let counts: Vec<String> = v.counts.iter().map(|(r, n)| format!("{n} {r}")).collect();
     out.push(format!(
-        "{} findings ({}) → build/validation.json",
+        "{} findings ({}) → build/validation.json{start}",
         v.findings.len(),
         counts.join(", ")
     ));

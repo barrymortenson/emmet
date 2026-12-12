@@ -33,6 +33,10 @@ LEGO's designers have built most subjects already, and their models are the bar:
   swap sections for what it has that the model doesn't, in the steps a builder adds them, with the guides'
   techniques; (4) resize only along the original's sections: move a section's parts whole and fill the gap with the
   parts it's made of. Never stretch or scale the whole model.
+- Change it, don't rebuild it: `validate` says how much of the start is still in place. An adaptation keeps most of
+  it; under half means you rebuilt it, so `start_from` again and change only what the subject needs.
+- For a vehicle, call `set_parts` with its kind ("pickup truck", and a family where the user named one) before you
+  swap a cab, hood, roof, doors, or windscreen, and build them from the parts most of those current sets use.
 - When nothing listed is close, don't invent from nothing: start from the model nearest in kind and size, keep its
   sections that fit (a chassis, a cab, wheels, a roof), and build the rest. Say which model you started from and what you changed.
   Never remove the credit `start_from` writes.

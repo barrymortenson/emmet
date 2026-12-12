@@ -299,7 +299,7 @@ pub fn entries(
         .clone()
         .ok_or_else(|| "no sha256: the fetch didn't finish it".to_string())?;
     for m in stack(index, split(ldraw::placements::placements(&doc)))? {
-        let style = measure(index, lib, pack, &m.placements)?;
+        let style = measure(index, lib, pack, &squared_up(index, &m.placements)?)?;
         let (own, missing) = unknown(index, &embedded, &m.placements)?;
         let sub = m.submodels.join(" ");
         out.push(Entry {
@@ -452,6 +452,29 @@ impl Embedded {
         path.pop();
         Ok(n)
     }
+}
+
+/// The placements squared up as `start_from` squares them (E11), so a model the file places at an angle measures its
+/// own width and length, not its slanted box's.
+fn squared_up(index: &Index, placements: &[Placement]) -> Result<Vec<Placement>, String> {
+    let mut parts = Vec::new();
+    for p in placements {
+        let body = index
+            .part(&p.part)
+            .map_err(|e| format!("the parts index, looking up {}: {e}", p.part))?
+            .and_then(|x| x.body_box);
+        parts.push((glam::DMat4::from_cols_array(&p.matrix), body));
+    }
+    let Some(frame) = emmet_core::official::square_up(&parts) else {
+        return Ok(placements.to_vec());
+    };
+    Ok(placements
+        .iter()
+        .map(|p| Placement {
+            matrix: (frame * glam::DMat4::from_cols_array(&p.matrix)).to_cols_array(),
+            ..p.clone()
+        })
+        .collect())
 }
 
 /// The validator's style measures for some placements: the same numbers `emmet check` gives for them.

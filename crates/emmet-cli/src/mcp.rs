@@ -226,6 +226,10 @@ pub struct Checked {
     /// The rules checked, when the call named some; empty when every rule ran.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub only: Vec<String>,
+    /// How much of the official model the project started from is still in place (E11); absent when it didn't start
+    /// from one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub start: Option<emmet_core::check::StartKept>,
 }
 
 /// The most findings `validate` returns; the rest are in build/validation.json.
@@ -601,6 +605,7 @@ impl EmmetMcp {
                 notes: v.notes.clone(),
                 findings: v.findings.into_iter().take(MAX_FINDINGS).collect(),
                 only,
+                start: v.start,
             }
         });
         result(started, out, meta, root, validate_text)
@@ -1004,6 +1009,10 @@ fn bom_text(b: &emmet_core::bom::Bom) -> String {
 /// next.
 fn validate_text(c: &Checked) -> String {
     let mut text = findings_text(c);
+    if let Some(s) = &c.start {
+        text.push('\n');
+        text.push_str(&s.line());
+    }
     for n in &c.notes {
         text.push('\n');
         text.push_str(n);
