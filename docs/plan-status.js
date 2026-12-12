@@ -327,6 +327,7 @@ window.EMMET_STATUS = {
       note: "Every run called official_models then start_from: 60017-1, 60054-1, 4436-1, 10251-1 (sidewalk only kept). Found, not fixed: leftover_part false positives when wheel rims are swapped; the cars' doors don't open; the Bradbury corner should be angled."
     },
     "E10": { status: "in-progress", branch: "bmortenson/se10-technique-variety", started: "2026-12-07", note: "Was 6C, then E6; moved after E9 by D-61 (2026-12-06), its content, steps (H-28, H-29), and sources (D-54) unchanged." },
+    "E11": { status: "todo", note: "Added 2026-12-11 by D-65, after E10's pickup stayed at 4 to 5 of 8: learn from current sets (their parts lists, techniques mined from the newest OMR vehicles, and keeping the start model)." },
     "6A": { status: "todo" },
     "6B": { status: "todo" },
     "7A": { status: "todo" },

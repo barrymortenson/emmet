@@ -1469,3 +1469,13 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   the user leaves open; `rounded_cab_roof` takes `shape="flat"` (curved slopes only at the front edge). The pickup goes
   again (1 run on his Max plan). Rejected for now: a validator check for a hand-built roof, which can't tell one from
   a technique's without knowing the photo.
+- **Learn from current sets, in a session of its own** (Barry, 2026-12-11, through AskUserQuestion: "Current parts
+  lists", "Mine the newest cars", "Change, don't rewrite"). The fifth pickup used `rounded_cab_roof` (flat),
+  `current_car_doors`, and `grille_light_cluster` as the doctrine asked; Barry: the roof, doors, and door pillars are
+  still odd, the hood hangs over strangely, the proportions are off, and Emmet never picks the hood and roof parts that
+  would help. The cause is data: no City vehicle in the OMR is from 2020 or later, so the "current set" techniques
+  were written without an example, and the run rewrote its start model (60054) and kept only the wheels and
+  mudguards. E11 (D-65) teaches from real builds: each set's parts list from Rebrickable's inventories, techniques
+  mined from the newest OMR vehicles with their CC BY credit, and keeping the start model. E10 stops here, since its
+  bar holds (the pickup scored 4 and 5 against E5's 3). Barry's example, 10264's tow truck, is in the catalog.
+  Rejected for now: his own Studio files of current sets, and a sixth pickup run in E10.

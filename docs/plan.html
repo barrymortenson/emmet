@@ -496,6 +496,7 @@ Sections 02–18 are the specification: what to build and why. Sections 19–22 
 <tr><td class="id">D-62</td><td>The newest official model first</td><td>Where several official models fit, the agent starts from the newest. The OMR's newest City vehicles are from 2014 to 2016, so City subjects score about 1 on expert style until newer ones reach the OMR; Speed Champions and Creator Expert from 2019 to 2021 are used where they fit. Rejected for now: building official models from Barry's instruction books.</td><td><span class="pill decided">Barry 2026-12-06</span></td></tr>
 <tr><td class="id">D-63</td><td>A model's own parts</td><td>The newer parts an official model's file carries inside itself install into the data folder's <code>own-parts/</code>, an LDraw folder beside the library, when a project starts from that model. The parts index, the checks, the viewer, renders, and exports read them as library parts; a library part of the same name wins, so a part LDraw later publishes replaces its copy. The .mpd export carries the own parts a model uses inside it. Built in E7 (over a session of its own, and over waiting for LDraw to publish the parts).</td><td><span class="pill decided">Barry 2026-12-06</span></td></tr>
 <tr><td class="id">D-64</td><td>The style warnings pass current sets</td><td>The style warnings never fire on a current figure-scale vehicle as designed (2010 on; City, Town, Friends, Creator, Speed Champions: 72 in the catalog). <code>basic_parts</code> fires on a plain-brick share above theirs (over 46 %); <code>exposed_studs</code> and <code>out_of_class</code> stop being warnings, since those sets span 0 to 420 studs per 100 parts and 8 to 32 studs long at 6 wide, and stay measures in the style block. Older sets aren't held to the bar. From E8's sweep over the whole OMR (over every year's vehicles, which would leave no warning, and over keeping E5's bars, which 65 of the 72 fail).</td><td><span class="pill decided">Barry 2026-12-07</span></td></tr>
+<tr><td class="id">D-65</td><td>Learn from current sets</td><td>E10's pickup stayed at 4 to 5 of 8 through five runs and four rule changes, because no current City vehicle is in Emmet's data: the OMR's newest City cars are from 2014 to 2016, and the "current set" techniques E10 wrote for doors and roofs were written without an example. E11 teaches from real builds three ways: each set's own parts list from Rebrickable's inventories (the download D-25 and D-58 already use; only facts about which parts a set uses, under Rebrickable's terms); techniques mined from the newest vehicles in the OMR, which changes D-48 for these (each one keeps its model's CC BY credit, as <code>start_from</code> does, D-61); and a build that starts from an official model keeps it and changes only what the subject needs. Rejected for now: building official models from Barry's own Studio files or instruction books (as in D-62).</td><td><span class="pill decided">Barry 2026-12-11</span></td></tr>
 <tr><td class="id">D-60</td><td>The compare tool and style findings</td><td>A <code>compare</code> MCP tool returns the reference photo and the render from its angle side by side, and the build loop uses it twice a turn (after the first full draft, and before ending). Four style warnings (<code>exposed_studs</code>, <code>basic_parts</code>, <code>dated_part</code>, <code>out_of_class</code>) join the checks. E5 shows the tool's shape before building it.</td><td><span class="pill decided">Barry 2026-12-05</span></td></tr>
 </table></div>
 </section>
@@ -2622,6 +2623,7 @@ pass in about an hour, then wait for my results and fix what I find before openi
 <li><span class="pill you">YOU</span> <b>H-31</b>: accept or reject E4's shaping techniques, in batches of 20, each with its render beside the set feature it copies the look of.</li>
 <li><span class="pill you">YOU</span> <b>H-33</b>: approve the rethink after rung E's miss (D-61, D-62, Q-20 open), and merge its plan PR.</li>
 <li><span class="pill you">YOU</span> <b>H-28</b> and <b>H-29</b>: as before, for E10 (it was 6C, then E6).</li>
+<li><span class="pill you">YOU</span> <b>H-30</b> again for E11: score its pickup and the other rung E subjects, and judge its mined techniques beside the sets they come from.</li>
 </ul></div>
 <div class="table-wrap"><table>
 <tr><th>Session</th><th>Builds</th><th>After</th><th>Can run alongside</th><th>Size</th></tr>
@@ -2635,6 +2637,7 @@ pass in about an hour, then wait for my results and fix what I find before openi
 <tr data-session="E8"><td><a href="#session-e8">E8</a></td><td>Adapt, don't invent</td><td>E7</td><td>6A, 6B</td><td>S</td></tr>
 <tr data-session="E9"><td><a href="#session-e9">E9</a></td><td>Rung E from official models</td><td>E8</td><td>6A, 6B</td><td>S</td></tr>
 <tr data-session="E10"><td><a href="#session-e10">E10</a></td><td>Technique library v2: builds that don't look alike (was 6C, then E6)</td><td>E9</td><td>6A, 6B</td><td>L</td></tr>
+<tr data-session="E11"><td><a href="#session-e11">E11</a></td><td>Learn from current sets</td><td>E10</td><td>6A, 6B</td><td>L</td></tr>
 </table></div>
 
 <div class="session" id="session-e1" data-session="E1" data-phase="E" data-title="The expert bar, style measures, and rung E's baseline" data-after="3E 4D 4G 4H" data-waits="H-32" data-waits-merge="H-30" data-read="02, 03, 11, 12, 16, 21">
@@ -2933,6 +2936,32 @@ names; ask me before any new tool for videos. Present candidates in batches of 2
 the accepted ones into techniques. Ask before changing the technique tool's shape, and before each live variety
 run (show the run count and cost).</code></pre></details>
 </div>
+
+<div class="session" id="session-e11" data-session="E11" data-phase="E" data-title="Learn from current sets" data-after="E10" data-waits="" data-waits-merge="H-30" data-read="09, 11, 12, 13, 16">
+<h4><span class="s-id">E11</span> Learn from current sets<span class="s-meta">after E10 · alongside 6A, 6B · size L · YOU: H-30 before merge</span></h4>
+<p class="goal"><b>Goal:</b> Emmet builds vehicles the way current sets do because it learns from real current builds, not from rules written without an example (D-65). E10's pickup scored 4 to 5 of 8 over five runs; its roof, doors, pillars, hood overhang, and proportions looked wrong to Barry, and the agent never chose the hood and roof parts current sets use.</p>
+<div class="s-dh">What gets built</div>
+<ul class="build">
+<li><b>Each set's parts:</b> the parts pack keeps each vehicle set's own parts list since 2015 (part, color, quantity) from Rebrickable's <code>inventory_parts</code>, which it already downloads and today folds into counts (D-25, D-58). The agent can ask for the parts current sets of a subject use, grouped by job (hood, cab roof, doors and pillars, windscreen, fenders, front), with how many sets use each: for a pickup, the City pickups and trucks since 2018. Ask before changing a tool's shape (section 09). The pack's size stays within section 12's budget.</li>
+<li><b>Techniques mined from the newest vehicles:</b> the hood, cab roof, doors and pillars, windscreen, and front of the newest vehicles in the catalog (10264's tow truck, Speed Champions 75892, 75893, 75895, and 76897, Creator 10271, Friends 42639, Ideas 40448, and 60216's vehicles), each a technique with its model's CC BY credit in its provenance (D-65) and its options for width and color. Barry judges each beside the set it comes from (H-30). <code>current_car_doors</code> and <code>rounded_cab_roof</code>, written in E10 without an example, are kept only where Barry judges them as good.</li>
+<li><b>Change, don't rewrite:</b> a build that starts from an official model keeps it and changes what the subject needs (colors, length, doors, the bed) instead of rebuilding it. <code>check</code> reports the share of the start model's parts still in place, and the doctrine says what a low share means. E10's last pickup started from 60054 and kept only its wheels and mudguards.</li>
+<li><b>Search finds the right start:</b> <code>official_models</code> finds 10264's truck for "tow truck" and "pickup", and ranks by size fit as well as words (E10 found 3186, 8 wide, and 21-wide Technic trucks first for a 6-wide pickup). A model's width is its body's, not its tow arm's.</li>
+</ul>
+<div class="s-dh">Done when</div>
+<ul class="done">
+<li>The parts lists, the mined techniques, the start-model share, and the search changes each have a test.</li>
+<li>Rung E's pickup scores at least E9's 7 of 8, with expert style 2, and no rung E subject falls below its E10 score (H-30).</li>
+<li>T1 to T5 still give no <code>figure_clearance</code> findings; <code>just ci</code> passes.</li>
+</ul>
+<div class="s-dh">What good looks like</div>
+<ul class="good">
+<li>Barry says the pickup's cab, doors, and hood look like a current set's.</li>
+<li>The agent's transcripts show it choosing parts from a current set's list and keeping its start model.</li>
+</ul>
+<details class="prompt"><summary>Prompt for the agent</summary><pre><code>Execute session E11 (D-65). Measure first: which parts current City pickups and trucks use that E10's pickups
+didn't. Show me one mined technique beside its set before mining the rest. Ask before changing a tool's shape and
+before each live run (show the run count and cost).</code></pre></details>
+</div>
 </div>
 
 <!-- ======================= PHASE 6 -->
@@ -2946,12 +2975,12 @@ run (show the run count and cost).</code></pre></details>
 </ul></div>
 <div class="table-wrap"><table>
 <tr><th>Session</th><th>Builds</th><th>After</th><th>Can run alongside</th><th>Size</th></tr>
-<tr data-session="6A"><td><a href="#session-6a">6A</a></td><td>Release pipeline and updates</td><td>5A, 5B</td><td>6B, E6 to E10</td><td>M</td></tr>
-<tr data-session="6B"><td><a href="#session-6b">6B</a></td><td>Beta readiness and the beta</td><td>5A, 5B, E5</td><td>6A, E6 to E10</td><td>M</td></tr>
+<tr data-session="6A"><td><a href="#session-6a">6A</a></td><td>Release pipeline and updates</td><td>5A, 5B</td><td>6B, E6 to E11</td><td>M</td></tr>
+<tr data-session="6B"><td><a href="#session-6b">6B</a></td><td>Beta readiness and the beta</td><td>5A, 5B, E5</td><td>6A, E6 to E11</td><td>M</td></tr>
 </table></div>
 
 <div class="session" id="session-6a" data-session="6A" data-phase="6" data-title="Release pipeline and updates" data-after="5A 5B" data-waits="H-09" data-waits-merge="H-13" data-read="15, 17">
-<h4><span class="s-id">6A</span> Release pipeline and updates<span class="s-meta">after 5A, 5B · alongside 6B, E6 to E10 · size M · YOU: G2 (H-09) before start, H-13 before merge</span></h4>
+<h4><span class="s-id">6A</span> Release pipeline and updates<span class="s-meta">after 5A, 5B · alongside 6B, E6 to E11 · size M · YOU: G2 (H-09) before start, H-13 before merge</span></h4>
 <p class="goal"><b>Goal:</b> One tag produces signed, notarized, auto-updating builds for both platforms in a draft release that Barry publishes. Rollback is rehearsed.</p>
 <div class="s-dh">What gets built</div>
 <ul class="build">
@@ -2983,7 +3012,7 @@ the rc drafts afterwards with my approval.</code></pre></details>
 </div>
 
 <div class="session" id="session-6b" data-session="6B" data-phase="6" data-title="Beta readiness and the beta" data-after="5A 5B E5" data-waits="H-09" data-waits-merge="H-12" data-read="02, 14, 15">
-<h4><span class="s-id">6B</span> Beta readiness and the beta<span class="s-meta">after 5A, 5B, E5 · alongside 6A, E6 to E10 · size M · YOU: G2 (H-09) before start, H-12 before merge</span></h4>
+<h4><span class="s-id">6B</span> Beta readiness and the beta<span class="s-meta">after 5A, 5B, E5 · alongside 6A, E6 to E11 · size M · YOU: G2 (H-09) before start, H-12 before merge</span></h4>
 <p class="goal"><b>Goal:</b> A stranger can install Emmet, connect their agent, and build their first model without help, and the beta shows where they still get stuck.</p>
 <div class="s-dh">What gets built</div>
 <ul class="build">
