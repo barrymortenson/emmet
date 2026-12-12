@@ -13,6 +13,11 @@ a spire (an antenna 4H on a round plate). It's hollow under the corbel. Returns 
 
 from emmet_dsl import Brick
 
+JOB = "tower"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43302. Not derived from any
 model file."""
 

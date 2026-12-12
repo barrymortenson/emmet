@@ -9,6 +9,11 @@ from two hinges of its own, is set on them `rake` degrees back from upright (0 t
 above the cowl. Center it on a 6-wide cab, its pillars beside it. Returns the id of the screen's copy.
 """
 
+JOB = "cab"
+FAMILY = "hinges"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: vans and sports cars in current sets
 rake a clear panel or screen back on click hinges at the cowl (sets 60440 and 76918 show the look). Not derived from
 any model file."""

@@ -19,6 +19,11 @@ the 3 studs a door's way out needs (rule 2): set it under a window, not a door. 
 from emmet_dsl import Plate
 from emmet_dsl.core import fit
 
+JOB = "balcony"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("town", "medieval")
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11377. Not derived from any
 model file."""
 

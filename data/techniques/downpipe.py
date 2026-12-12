@@ -7,6 +7,11 @@ x + 1), which ties the pipe on. Put it against a wall corner, the wall `rows` br
 its top.
 """
 
+JOB = "facade trim"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 10350. Not derived
 from any model file."""
 

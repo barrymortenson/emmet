@@ -9,6 +9,11 @@ is two plates 1 x 2 in `window` (3023b), the slit window; and four curved slopes
 and back. It's a submodel on studs, so it lifts off to show the seat. Returns the z of its top (z + 7).
 """
 
+JOB = "vehicle roof"
+FAMILY = "round parts"
+SCALE = ("large",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction book 6670152. Not derived from any model
 file."""
 

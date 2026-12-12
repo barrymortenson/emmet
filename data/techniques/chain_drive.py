@@ -19,6 +19,11 @@ import math
 from emmet_dsl import frame as dsl_frame
 from emmet_dsl.core import in_steps
 
+JOB = "bike"
+FAMILY = "Technic"
+SCALE = ("large",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 4G), written from general building knowledge of Technic motorbikes. Not derived
 from any model file."""
 

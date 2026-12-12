@@ -15,6 +15,11 @@ top.
 
 from emmet_dsl import Plate, Rot
 
+JOB = "shape"
+FAMILY = "studs out"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10341. Not derived from any
 model file."""
 

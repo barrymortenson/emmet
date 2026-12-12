@@ -58,13 +58,6 @@ pub struct RunArgs {
 pub struct NoArgs {}
 
 #[derive(Debug, Deserialize, JsonSchema)]
-pub struct TechniqueArgs {
-    /// A technique's name, like "gable_roof"; leave it out for the list.
-    #[serde(default)]
-    pub name: Option<String>,
-}
-
-#[derive(Debug, Deserialize, JsonSchema)]
 pub struct OfficialArgs {
     /// What the subject is, in a few words: "police car", "fire station", "pickup truck".
     pub words: String,
@@ -83,6 +76,10 @@ pub struct OfficialArgs {
     /// Only models whose every part the library or the model's own file has (default true).
     #[serde(default)]
     pub runnable: Option<bool>,
+    /// True when the user gave a photo or described the look: the closest models, newest first, with no seed order
+    /// and no pick.
+    #[serde(default)]
+    pub closest: Option<bool>,
 }
 
 #[derive(Debug, Deserialize, JsonSchema)]
@@ -753,20 +750,32 @@ impl EmmetMcp {
 
     /// The official LEGO models closest to the subject, from LDraw's Official Model Repository: each one's id for
     /// start_from, set, year, part count, size, and credit, and an image of each model whose render could be fetched,
-    /// in the same order (a missing one is in the notes). Newest first among close matches. Look before you build: starting from an official model and adapting it beats inventing one.
+    /// in the same order (a missing one is in the notes). Newest first among close matches; in a project with a seed, the
+    /// recent close ones in the seed's order, and `pick`, the first of them: start from the pick unless it misses
+    /// something the user asked for. When the user gave a photo or described the look, pass `closest` for the closest
+    /// with no seed order and no pick. Look before you build: starting from an official model and adapting it beats
+    /// inventing one.
     #[tool(output_schema = schema_for_output::<Envelope<emmet_core::official::Officials>>())]
     async fn official_models(&self, Parameters(args): Parameters<OfficialArgs>) -> CallToolResult {
         let started = Instant::now();
         let data = self.data.clone();
-        let q = emmet_core::official::Query {
-            words: args.words,
-            kind: args.kind,
-            width: args.width,
-            length: args.length,
-            limit: args.limit.unwrap_or(5),
-            runnable: args.runnable.unwrap_or(true),
+        let out = match Project::find_if_any(self.project.as_deref()) {
+            Err(e) => Err(e),
+            Ok(project) => {
+                let q = emmet_core::official::Query {
+                    words: args.words,
+                    kind: args.kind,
+                    width: args.width,
+                    length: args.length,
+                    limit: args.limit.unwrap_or(5),
+                    runnable: args.runnable.unwrap_or(true),
+                    seed: project
+                        .and_then(|p| p.config.seed)
+                        .filter(|_| args.closest != Some(true)),
+                };
+                blocking(move || emmet_core::official::find(&data, &q, true), Err).await
+            }
         };
-        let out = blocking(move || emmet_core::official::find(&data, &q, true), Err).await;
         let images: Vec<String> = out
             .as_ref()
             .map(|o| {
@@ -807,18 +816,24 @@ impl EmmetMcp {
         result(started, out, RunMeta::default(), root, started_text)
     }
 
-    /// The technique library: proven building blocks (gable roof, SNOT panel, window frame, track curve, …) that
-    /// `m.use(name, …)` applies. With no name, the list; with a name, its doc, an example to copy, and its parts.
+    /// The technique library: building blocks that `m.use(name, …)` applies, several approaches for each job (walls,
+    /// roofs, windows, roads, trees, hulls, …). With no arguments, every job and its approaches; with a job, words, a
+    /// family, a scale, or a style, the matches grouped by job; with a name, its doc, an example to copy, and its
+    /// parts. The project's own techniques (techniques/) come first; then, in a project with a seed, each job's
+    /// approaches in the order its seed sets: take the first that suits. When the user gave a photo or described the
+    /// look, pass `closest` for the plain order (best match first, otherwise by name).
     #[tool(output_schema = schema_for_output::<Envelope<emmet_core::technique::Techniques>>())]
-    async fn technique(&self, Parameters(args): Parameters<TechniqueArgs>) -> CallToolResult {
+    async fn technique(&self, Parameters(args): Parameters<emmet_core::technique::Query>) -> CallToolResult {
         let started = Instant::now();
-        let out = emmet_core::technique::techniques(args.name.as_deref());
+        let out = Project::find_if_any(self.project.as_deref())
+            .and_then(|p| emmet_core::technique::techniques(&args, p.map(|p| p.root).as_deref()));
         result(started, out, RunMeta::default(), None, technique_text)
     }
 
     /// The build guide: the rules for a scale (micro, figure scale, car 1:8, …), a style (town, blocky, video game, …),
     /// or a subject (vehicles, interiors, landscaping): proportions, parts, and which techniques to use. With no name,
-    /// the guides for the project's build settings. Read it before the first draft, and again when the build settings
+    /// the guides for the project's build settings. In a project with a seed, also the project's look, for when the
+    /// user leaves the style or the colors to you. Read it before the first draft, and again when the build settings
     /// change.
     #[tool(output_schema = schema_for_output::<Envelope<crate::guide::Guides>>())]
     async fn guide(&self, Parameters(args): Parameters<GuideArgs>) -> CallToolResult {
@@ -846,22 +861,61 @@ impl EmmetMcp {
     }
 }
 
-/// The list, one technique a line; or one technique's doc and example.
+/// Every job with its approaches by name; the matches by job, one a line; or one technique's doc and example.
 pub fn technique_text(t: &emmet_core::technique::Techniques) -> String {
-    match &t.technique {
-        Some(one) => format!(
-            "{}\n\nExample:\n{}\n\nParts: {}",
+    if let Some(one) = &t.technique {
+        let s = &one.summary;
+        let from = if s.source == "project" {
+            " · the project's own (techniques/)"
+        } else {
+            ""
+        };
+        return format!(
+            "{}\n\nJob: {} · family: {} · scale: {} · style: {}{from}\n\nExample:\n{}\n\nParts: {}",
             one.doc,
+            s.job,
+            s.family,
+            s.scale.join(", "),
+            s.style.join(", "),
             one.snippet,
             one.parts.join(", ")
-        ),
-        None => t
-            .techniques
-            .iter()
-            .map(|s| format!("{}: {}", s.name, s.title))
-            .collect::<Vec<_>>()
-            .join("\n"),
+        );
     }
+    if t.jobs.is_empty() {
+        return "No technique matches. Try fewer words, or technique with no arguments for every job.".into();
+    }
+    if t.all {
+        let n: usize = t.jobs.iter().map(|j| j.techniques.len()).sum();
+        let mut out = format!(
+            "{n} techniques for {} jobs. Ask with a job for its approaches side by side, or with words to search.\n",
+            t.jobs.len()
+        );
+        for j in &t.jobs {
+            let names: Vec<&str> = j.techniques.iter().map(|s| s.name.as_str()).collect();
+            out.push_str(&format!("\n{} ({}): {}", j.job, names.len(), names.join(", ")));
+        }
+        return out;
+    }
+    let mut out = Vec::new();
+    for j in &t.jobs {
+        out.push(format!("{} ({}):", j.job, j.techniques.len()));
+        for s in &j.techniques {
+            let from = if s.source == "project" {
+                ", the project's own"
+            } else {
+                ""
+            };
+            out.push(format!(
+                "  {}: {} [{}; {}; {}{from}]",
+                s.name,
+                s.title,
+                s.family,
+                s.scale.join(", "),
+                s.style.join(", ")
+            ));
+        }
+    }
+    out.join("\n")
 }
 
 /// The totals, the most used lines, and every line never made in its color (or never made at all).
@@ -1039,6 +1093,12 @@ pub fn officials_text(o: &emmet_core::official::Officials) -> String {
             };
             lines.push(format!("{shown} renders follow, in the same order{without}."));
         }
+    }
+    if let Some(pick) = &o.pick {
+        lines.push(format!(
+            "This project's pick: {pick:?}. Start from it unless it misses something the user asked for; another \
+             build of the same prompt starts from another."
+        ));
     }
     lines.extend(o.notes.iter().cloned());
     lines.join("\n")

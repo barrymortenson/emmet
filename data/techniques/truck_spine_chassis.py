@@ -14,6 +14,11 @@ Returns the z of the top of the plates across, where the cab and the bed go (the
 
 from emmet_dsl import Plate
 
+JOB = "chassis"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 60509, set 60440. Not derived
 from any model file."""
 

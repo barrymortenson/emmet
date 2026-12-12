@@ -11,6 +11,11 @@ in `trim`, all the way round: a plinth, a sill line, or a cornice band. `length`
 
 from emmet_dsl import Brick
 
+JOB = "wall"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a building's street corner rounded
 with round corner bricks, often with a curved corner window, as current City shops and corner modular buildings show
 it. Not derived from any model file."""

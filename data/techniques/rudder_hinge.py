@@ -9,6 +9,11 @@ it reaches 4 plates below the course at z, 2.5 studs aft, and turns about the po
 course's top.
 """
 
+JOB = "ship fitting"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("pirate",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["60475b", "30374", "2335"]

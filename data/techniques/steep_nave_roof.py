@@ -13,6 +13,11 @@ frame on the wall tops only, so it lifts straight off. Returns the placed copy's
 
 from emmet_dsl import Brick, Plate
 
+JOB = "roof"
+FAMILY = "slopes and wedges"
+SCALE = ("midi",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21061. Not derived from any
 model file."""
 

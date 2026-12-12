@@ -1,0 +1,473 @@
+[
+ {
+  "name": "half_plate_sheer_hull",
+  "job": "hull",
+  "title": "A ship's hull sides clad sideways in six-stud runs, each hung half a plate higher than the next toward the ends, so the gunwale sweeps up to the bow and the stern.",
+  "why": "The only hull whose top edge curves up at the ends (a sheer line): every other hull in the library has a flat gunwale.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "pirate"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "sections",
+   "width",
+   "rise",
+   "color",
+   "band",
+   "trim",
+   "title"
+  ],
+  "signature": [
+   "87609",
+   "30414",
+   "3795",
+   "6636"
+  ],
+  "view": "front",
+  "note": "The rise is half a plate a section, as the method says, so the sweep is gentle: it shows best with 5 sections (the example) in the front (side) view. Only the sides: the bow and stern are left for another technique.",
+  "sources": [
+   "s095"
+  ]
+ },
+ {
+  "name": "pinned_technic_brick_hull",
+  "job": "hull",
+  "title": "A tug's riveted steel hull with walls two Technic bricks thick, pinned together through their holes, the outer row a course lower so its studs run along the side as rivets, with round fenders on pins.",
+  "why": "A plated, riveted work-boat look from Technic bricks and pins, beside the library's smooth or wedge-built hulls.",
+  "family": "Technic",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "color",
+   "gunwale",
+   "fenders",
+   "fender_every",
+   "bottom",
+   "title"
+  ],
+  "signature": [
+   "3702",
+   "2780",
+   "6558",
+   "18654"
+  ],
+  "view": "front",
+  "note": "The fenders are round 1L Technic beams on 3L pins, so they stand out sideways as short cylinders rather than hanging; the method's hanging fenders with rings need a string or chain the DSL can't place. The bow and stern are square (a barge or tug end). The 1 x 8 Technic brick isn't made in Dark Bluish Gray, hence the Dark Blue default.",
+  "sources": [
+   "s096"
+  ]
+ },
+ {
+  "name": "sideways_curved_slope_hull",
+  "job": "hull",
+  "title": "A small boat's round-bilged hull: curved slopes stood sideways on brackets along its sides and ends, their round making the turn of the bilge, with panels lining the side tops and a tiled deck.",
+  "why": "A smooth, rounded small hull with no studs on its flanks, where the library's hulls are stepped plates, wedges, or angled panels.",
+  "family": "curved slopes",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "width",
+   "color",
+   "deck",
+   "keel",
+   "rail",
+   "title"
+  ],
+  "signature": [
+   "99780",
+   "11477",
+   "23950"
+  ],
+  "view": "left",
+  "note": "The slopes stand with their thin end on the bracket's stud and their thick end up (the only way 11477 seats cleanly), so the flanks rise 4 plates above the bracket tops as the boat's sides; from inside, the slopes' hollow undersides show above the panels. The corners between the side and end slopes are open.",
+  "sources": [
+   "s098"
+  ]
+ },
+ {
+  "name": "layered_plate_taper_hull",
+  "job": "hull",
+  "title": "A low longship hull built from plate courses, each a stud longer at both ends than the one below, so it tapers to points that climb in steps to a post at each end, with a rail of round shields.",
+  "why": "The only double-ended open boat in the library: its ends taper and rise, where the existing hulls are decked ships with a transom.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "medieval",
+   "fantasy"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "layers",
+   "color",
+   "shields",
+   "shield_colors",
+   "title"
+  ],
+  "signature": [
+   "43722a",
+   "43723a",
+   "87087",
+   "14769"
+  ],
+  "view": "front",
+  "note": "The shields are 2 x 2 round tiles on side-stud bricks (they pull off), not minifigure shields, which have no connector the rail could take. The bottom two courses are solid and their studs show inside the hull. The method's hidden bright inner colors are left out.",
+  "sources": [
+   "s104"
+  ]
+ },
+ {
+  "name": "two_tone_waterline_hull",
+  "job": "hull",
+  "title": "A modern ship's hull, dark red below the waterline and blue above it, the bottom tucked in on inverted slopes to a V forefoot, with round boat studs under the keel.",
+  "why": "The library's hulls are one color with a flat bottom; this one has the merchant-ship color split, a shaped underwater body, and boat studs to slide on a table.",
+  "family": "slopes and wedges",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "modern",
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "color",
+   "bottom",
+   "boot",
+   "deck",
+   "title"
+  ],
+  "signature": [
+   "3660b",
+   "41764",
+   "41765",
+   "2654a"
+  ],
+  "view": "front",
+  "note": "The method's clip-on curved bow and the stern block fixed by axles are replaced by wedge bricks over the inverted-wedge forefoot (the bow pattern ship_hull also uses), and the stern is a square transom. 3660b is used because the older inverted slope isn't made in Dark Red.",
+  "sources": [
+   "s105",
+   "s106"
+  ]
+ },
+ {
+  "name": "pontoon_curved_brick_fender",
+  "job": "wheel",
+  "title": "A 1940s-50s car's freestanding front fenders: a pod of curved-top and corner curved-top bricks over each wheel, rolling down at the front, back, and outside, apart from a narrow hood.",
+  "why": "Whole rounded pods that stand apart from the hood, where brick_built_fender only caps a mudguard with one curved brick.",
+  "family": "curved slopes",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "classic"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "tail",
+   "color",
+   "chassis",
+   "rim",
+   "title"
+  ],
+  "signature": [
+   "6081",
+   "67810",
+   "98282",
+   "15068"
+  ],
+  "view": "left",
+  "note": "The method's rear mudguards hung from inverted-slope brackets under the load bed are left out; this covers one axle's front fenders. The pods' lower ends are 2 x 2 bricks, so they read squared off below the curves.",
+  "sources": [
+   "s108"
+  ]
+ },
+ {
+  "name": "tiled_low_arch",
+  "job": "wheel",
+  "title": "One axle of a 6-wide car under low round-ended mudguards, every stud on them tiled flush so the fender tops are smooth, with an optional stripe along their crests.",
+  "why": "A stud-free arch top that runs on into tiled bodywork, where mudguard_wheel_arch and car_wheels leave the mudguards' studs bare.",
+  "family": "vehicle parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "top",
+   "color",
+   "stripe",
+   "chassis",
+   "rim",
+   "title"
+  ],
+  "signature": [
+   "35789",
+   "3070b",
+   "3069b",
+   "3005"
+  ],
+  "view": "left",
+  "note": "It uses the rounded Speed Champions mudguard (35789): the redesigned 2 x 4 x 2 arch (3387) has no anti-studs in the parts data, so it can't seat. The wheel covers the method mentions aren't used: none in the library fits the 14 mm rim. The 1 x 1 bricks under the low inner ends make the arch's ends square.",
+  "sources": [
+   "s110",
+   "s111",
+   "s112"
+  ]
+ },
+ {
+  "name": "clip_and_tile_headlights",
+  "job": "vehicle front",
+  "title": "A car's small slit headlights along the top of its nose: trans-clear clip plates poking forward as lenses, or round-ended plates capped with clear half-round tiles.",
+  "why": "Small inset lights read from above the nose, where the library's headlights are round 1 x 1 tiles on side studs or quarter tiles.",
+  "family": "tiles",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "width",
+   "lights",
+   "color",
+   "lens",
+   "grille",
+   "title"
+  ],
+  "signature": [
+   "61252",
+   "77850",
+   "1748",
+   "2412b"
+  ],
+  "view": "left",
+  "note": "The axe-head light blade (22407) is left out: its 0.5L bar has no bar connector in the parts data, so it can't be clipped on. half_round needs a width of 6. The printed jumper is left out (no prints).",
+  "sources": [
+   "s109",
+   "s110",
+   "s114"
+  ]
+ },
+ {
+  "name": "beam_bow_bumper",
+  "job": "vehicle front",
+  "title": "A classic small car's thin tube bumper: a silver Technic beam standing a stud off the nose on two pins, with a curved-top brick at each corner.",
+  "why": "A raised bar bumper standing off the body, where the library's bumpers are flat plates and tiles.",
+  "family": "Technic",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "classic"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "color",
+   "beam",
+   "corners",
+   "trim",
+   "title"
+  ],
+  "signature": [
+   "32523",
+   "3700",
+   "2780",
+   "6091"
+  ],
+  "view": "left",
+  "note": "The corner bows sit on the face row beside the beam's ends rather than wrapping in front of them: 6091's only anti-stud is under its high end, so it can't overhang the nose. The method's windscreen on hinge bricks is left to the windscreen techniques.",
+  "sources": [
+   "s118"
+  ]
+ },
+ {
+  "name": "claw_bar_grille",
+  "job": "vehicle front",
+  "title": "A classic truck's tall chrome grille: silver claws clipped upright on handle plates as vertical bars, with a round silver shield on a clip at each side as a headlight.",
+  "why": "An ornate vertical-bar chrome grille from accessories, where the library's grilles are grille tiles on side studs.",
+  "family": "bars and clips",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "classic"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "width",
+   "color",
+   "chrome",
+   "bars",
+   "title"
+  ],
+  "signature": [
+   "16770",
+   "26047",
+   "91884",
+   "61252"
+  ],
+  "view": "left",
+  "note": "The shields are 2.5 studs across, so on a 6-wide nose they reach three quarters of a stud past the body's sides; at 8 wide they sit inside it. The stacked grappling hooks variant isn't built.",
+  "sources": [
+   "s108",
+   "s117"
+  ]
+ },
+ {
+  "name": "stacked_plate_tail_lights",
+  "job": "vehicle rear",
+  "title": "A car's tall striped tail lamps: a column of 1 x 2 plates at each back corner in gray and trans-red by turns, over a bumper with an exhaust pinned on.",
+  "why": "Tall vertical lamps with stripes, where the library's tail lights are round tiles or single studs-out tiles.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "classic",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "width",
+   "bands",
+   "color",
+   "bumper",
+   "lens",
+   "spacer",
+   "exhaust",
+   "title"
+  ],
+  "signature": [
+   "3023b",
+   "3700",
+   "2780",
+   "62462"
+  ],
+  "view": "iso",
+  "note": "The plates stack studs-up, so the stripes run across the lamp (horizontal bands up a tall lamp).",
+  "sources": [
+   "s107"
+  ]
+ },
+ {
+  "name": "rail_plate_rocker",
+  "job": "vehicle side",
+  "title": "A car's sill with a bright metal trim line: rail plates whose rails stand out along the bottom of the side, under sideways cheese slopes on brackets.",
+  "why": "Adds the silver strip under the sill that sill_cheese_rocker lacks.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "modern",
+   "classic"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "side",
+   "color",
+   "rail",
+   "trim",
+   "title"
+  ],
+  "signature": [
+   "32028",
+   "99780",
+   "54200"
+  ],
+  "view": "iso",
+  "note": "The rails are Pearl Silver (LDraw's flat silver), the color the door-rail plate comes in.",
+  "sources": [
+   "s112"
+  ]
+ },
+ {
+  "name": "two_tone_band_side",
+  "job": "vehicle side",
+  "title": "A vehicle side split in two colors at the belt line, the lower body in one color and the upper in white, smooth with tiles and rounded off on curved-top bricks.",
+  "why": "A full two-tone livery split with an optional pinstripe and a rounded top, where smooth_side_stripe is one stripe on a one-color side.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "classic",
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "side",
+   "lower",
+   "upper",
+   "rows",
+   "pinstripe",
+   "top",
+   "title"
+  ],
+  "signature": [
+   "30414",
+   "2431",
+   "79756"
+  ],
+  "view": "iso",
+  "note": "The pinstripe is the half plate of brick a side tile leaves bare, so it shows as a thin line only where the upper bricks' color differs. Some colors (Dark Blue) aren't made in the side-stud brick.",
+  "sources": [
+   "s120"
+  ]
+ }
+]

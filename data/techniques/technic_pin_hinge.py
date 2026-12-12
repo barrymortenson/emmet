@@ -15,6 +15,11 @@ import math
 
 from emmet_dsl import frame
 
+JOB = "mechanism"
+FAMILY = "Technic"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 60440. Not derived from any model file."""
 

@@ -15,6 +15,11 @@ Returns {(x, y): z of the top} for each 2 x 2 cell, so props can stand on it.
 
 import random
 
+JOB = "ground"
+FAMILY = "game blocks"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21128. Not derived from any
 model file."""
 

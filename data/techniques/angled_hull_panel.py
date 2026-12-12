@@ -16,6 +16,11 @@ length is 2 to 12 and depth 2 to 8. It brings its own steps and returns the lowe
 
 from emmet_dsl import Plate, Rot, Tile, frame
 
+JOB = "hull"
+FAMILY = "hinges"
+SCALE = ("figure",)
+STYLE = ("space", "pirate")
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

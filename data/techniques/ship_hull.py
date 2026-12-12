@@ -13,6 +13,11 @@ the sides of the hull and a middle strip that runs on out over the bow, tying it
 
 from emmet_dsl import Brick, Plate
 
+JOB = "hull"
+FAMILY = "bonded bricks"
+SCALE = ("figure",)
+STYLE = ("pirate",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

@@ -19,6 +19,11 @@ import random
 
 from emmet_dsl.core import HEADROOM, fit, in_steps
 
+JOB = "bridge"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

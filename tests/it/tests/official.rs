@@ -635,6 +635,130 @@ fn search_puts_the_newest_close_match_first() {
     assert_eq!(search(&["police", "--width", "8", "--length", "30"])[0], "4-1");
 }
 
+/// The project's seed orders the five newest close sets (E10, Barry 2026-12-10): two builds of one prompt start from
+/// different models, and they stay D-62's modern ones. Each set gives one model, its best match then its biggest file,
+/// and a piece under 30 parts (a figure) is left out; an older close set stays after the five, and a far one last.
+/// The first in the seed's order is the project's pick. With no project, or with `--closest` (a build from a photo),
+/// D-62's order, every file listed, no pick.
+#[test]
+fn the_project_seed_orders_the_newest_close_sets_and_picks_one() {
+    let entry = |set: &str, year: u16, words: &[&str], model: &str, parts: usize| {
+        serde_json::json!({
+            "set": set, "set_name": set, "theme": "City", "year": year, "model_id": 1, "file": format!("{set}.mpd"),
+            "sha256": "x", "submodels": [format!("{} - {model}.ldr", set.split('-').next().unwrap())], "kind": "building",
+            "words": words, "parts": parts, "main_parts": false, "own_parts": 0, "missing_parts": 0, "footprint": [16.0, 16.0, 20.0],
+            "exposed_per_100": 0, "shaping": 0.5, "basic": 0, "newer": null, "author": "A Builder",
+            "license": "CC BY 4.0",
+        })
+    };
+    let house = |set: &str, year: u16| entry(set, year, &["family", "house"], "house", 600);
+    let catalog = serde_json::json!([
+        house("1-1", 2020),
+        entry("1-1", 2020, &["family", "house"], "garage", 200),
+        entry("1-1", 2020, &["family", "house"], "figure", 20),
+        house("2-1", 2019),
+        house("3-1", 2017),
+        house("4-1", 2016),
+        house("5-1", 2008),
+        house("7-1", 2005),
+        entry("6-1", 2021, &["house", "boat"], "house", 600),
+    ]);
+    let base = temp_dir("official-seed-order");
+    let path = base.join("catalog.json");
+    std::fs::write(&path, catalog.to_string()).unwrap();
+    let ranked = |project: Option<&std::path::Path>, closest: bool| {
+        let mut cmd = emmet();
+        cmd.arg("--json").arg("--data-dir").arg(official_data());
+        if let Some(p) = project {
+            cmd.arg("--project").arg(p);
+        }
+        cmd.args(["official", "search", "family", "house", "--limit", "10"])
+            .env("EMMET_OFFICIAL_CATALOG", &path)
+            .env("EMMET_OMR_URL", "http://127.0.0.1:9/omr");
+        if closest {
+            cmd.arg("--closest");
+        }
+        let (v, code) = envelope(&cmd.output().unwrap());
+        assert_eq!(code, 0, "{v}");
+        let models = v["data"]["models"].as_array().unwrap();
+        let first = models.first().and_then(|m| m["id"].as_str()).map(String::from);
+        let pick = v["data"]["pick"].as_str().map(String::from);
+        let order = models
+            .iter()
+            .map(|m| format!("{} {}", m["set"].as_str().unwrap(), m["model"].as_str().unwrap()))
+            .collect::<Vec<_>>();
+        (order, pick, first)
+    };
+    let search = |project: Option<&std::path::Path>| ranked(project, false);
+    let (d62, pick, _) = search(None);
+    assert_eq!(pick, None, "with no project, no pick");
+    let sets: Vec<&str> = d62.iter().map(|m| m.split(' ').next().unwrap()).collect();
+    assert_eq!(
+        sets,
+        ["1-1", "1-1", "1-1", "2-1", "3-1", "4-1", "5-1", "7-1", "6-1"],
+        "with no project, D-62's order: {d62:?}"
+    );
+    let mut firsts = std::collections::BTreeSet::new();
+    for seed in 1..=8u64 {
+        let dir = base.join(format!("s{seed}"));
+        let out = emmet()
+            .env("EMMET_NEW_SEED", seed.to_string())
+            .arg("--data-dir")
+            .arg(official_data())
+            .args(["new", "--template", "empty"])
+            .arg(&dir)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        let (order, pick, first) = search(Some(&dir));
+        assert_eq!(
+            search(Some(&dir)).0,
+            order,
+            "seed {seed} orders them the same way twice"
+        );
+        assert!(pick.is_some(), "seed {seed}: a seeded project gets a pick");
+        assert_eq!(pick, first, "seed {seed}: the pick is the first in the seed's order");
+        assert_eq!(
+            order.len(),
+            7,
+            "seed {seed}: one model a set, the figure left out: {order:?}"
+        );
+        let mut newest = order[..5].to_vec();
+        newest.sort();
+        assert_eq!(
+            newest,
+            ["1-1 house", "2-1 house", "3-1 house", "4-1 house", "5-1 house"],
+            "seed {seed}: the five newest close sets first, 1-1 by its biggest file"
+        );
+        assert_eq!(
+            order[5..],
+            ["7-1 house", "6-1 house"],
+            "seed {seed}: the older close set, then the far one"
+        );
+        firsts.insert(order[0].clone());
+        // A build from a photo or a described look asks for the closest: D-62's order and no pick, whatever the seed.
+        let (closest, pick, _) = ranked(Some(&dir), true);
+        assert_eq!(closest, d62, "seed {seed} with --closest: D-62's order");
+        assert_eq!(pick, None, "seed {seed} with --closest: no pick");
+    }
+    assert!(firsts.len() >= 3, "8 seeds put only {firsts:?} first");
+    let text = emmet()
+        .arg("--data-dir")
+        .arg(official_data())
+        .arg("--project")
+        .arg(base.join("s1"))
+        .args(["official", "search", "family", "house"])
+        .env("EMMET_OFFICIAL_CATALOG", &path)
+        .env("EMMET_OMR_URL", "http://127.0.0.1:9/omr")
+        .output()
+        .unwrap();
+    let text = String::from_utf8_lossy(&text.stdout);
+    assert!(
+        text.contains("This project's pick: "),
+        "the summary names the pick: {text}"
+    );
+}
+
 /// D-63: own.json keeps every record when two starts install at once, gets back a record a stopped install lost, and
 /// an own part another model installed with other content is kept and reported.
 #[test]

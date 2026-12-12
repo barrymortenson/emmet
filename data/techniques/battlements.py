@@ -12,6 +12,11 @@ the next technique know where to stand.
 
 from emmet_dsl import Brick, Plate, Tile
 
+JOB = "castle top"
+FAMILY = "bonded bricks"
+SCALE = ("figure",)
+STYLE = ("medieval", "fantasy")
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

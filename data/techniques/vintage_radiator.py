@@ -12,6 +12,11 @@ tile on its stud, the lamps. The face is 5 plates tall. Returns the z of the cap
 
 from emmet_dsl import Rot
 
+JOB = "vehicle front"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("classic",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43302, set 43277. Not
 derived from any model file."""
 

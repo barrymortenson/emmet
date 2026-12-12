@@ -14,6 +14,11 @@ forward. Returns the placed copy's Handle, whose .max[2] is the top of the cap.
 
 from emmet_dsl import Rot
 
+JOB = "character"
+FAMILY = "game blocks"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 72036 and set 72040. Not
 derived from any model file."""
 

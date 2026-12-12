@@ -14,6 +14,11 @@ or a turntable). The column stands over (x + 5, y + 5). Returns the z of the col
 from emmet_dsl import Plate, Tile
 from emmet_dsl.core import in_steps, row_actions
 
+JOB = "base"
+FAMILY = "slopes and wedges"
+SCALE = ("any",)
+STYLE = ("sculpture",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43014. Not derived from any
 model file."""
 

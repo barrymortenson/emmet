@@ -5,9 +5,12 @@ from __future__ import annotations
 
 import contextlib
 import difflib
+import hashlib
 import importlib
+import importlib.util
 import inspect
 import math
+import os
 import pkgutil
 import re
 from dataclasses import dataclass, field
@@ -72,6 +75,7 @@ class Placed:
     line: int
     step: int = 0
     sub: Submodel | None = None
+    via: str | None = None  # the model's own m.use call ("file:line") that placed it, if one did
 
 
 @dataclass
@@ -668,6 +672,8 @@ class Model:
                 line,
             )
         placed.id = id
+        if self._context is not None and placed.via is None:
+            placed.via = self._context.use_src
         step.parts.append(placed)
         self._ids[id] = placed
         return Handle(placed)
@@ -918,13 +924,29 @@ class Model:
     # Techniques
 
     def use(self, technique: str, **kw):
-        """Applies a technique from Emmet's library (emmet technique lists them): gable_roof, snot_panel, window_frame,
-        track_curve, … with its keyword arguments. Returns what the technique returns (track gives the pose where the
-        next piece goes)."""
+        """Applies a technique (emmet technique lists them): gable_roof, snot_panel, window_frame, track_curve, …
+        with its keyword arguments. The project's own techniques/<name>.py comes first, so one with a library
+        technique's name is the one used. Returns what the technique returns (track gives the pose where the next
+        piece goes)."""
         file, line = caller()
         ctx = self._ctx("Model.use", file, line)
-        module = _technique(technique, ctx.rel(file), line)
-        return module.build(self, **kw)
+        rel = ctx.rel(file)
+        module = _technique(technique, rel, line, ctx)
+        if ctx.seed is not None and "seed" not in kw and _takes_seed(module):
+            kw["seed"] = _call_seed(ctx.seed, technique, kw)
+        outer = ctx.use_depth == 0
+        if outer:
+            # Its style choices too (pattern, texture, trim, colors): the words it was given, not sizes or places.
+            words = {k: v for k, v in kw.items() if isinstance(v, str) and k not in ("title", "id")}
+            ctx.used.append((technique, rel, line, words))
+            ctx.use_src = f"{rel}:{line}"
+        ctx.use_depth += 1
+        try:
+            return module.build(self, **kw)
+        finally:
+            ctx.use_depth -= 1
+            if outer:
+                ctx.use_src = None
 
     # What the validator should know
 
@@ -1311,7 +1333,7 @@ def _gaps(cells, holes, axis: str):
     return out
 
 
-def _technique(name: str, rel: str, line: int):
+def _technique(name: str, rel: str, line: int, ctx=None):
     if not isinstance(name, str) or not name.isidentifier():
         raise EmmetError(
             "MODEL_EXEC_FAILED",
@@ -1320,6 +1342,9 @@ def _technique(name: str, rel: str, line: int):
             rel,
             line,
         )
+    own = _project_technique(name, rel, line, ctx) if ctx is not None else None
+    if own is not None:
+        return own
     try:
         return importlib.import_module(f"emmet_dsl.techniques.{name}")
     except ModuleNotFoundError as e:
@@ -1331,6 +1356,48 @@ def _technique(name: str, rel: str, line: int):
         raise EmmetError(
             "MODEL_EXEC_FAILED", f"There's no technique '{name}'.", f"{maybe}emmet technique lists them all.", rel, line
         ) from None
+
+
+def _takes_seed(module) -> bool:
+    try:
+        return "seed" in inspect.signature(module.build).parameters
+    except (AttributeError, TypeError, ValueError):
+        return False
+
+
+def _call_seed(project_seed: int, technique: str, kw: dict) -> int:
+    """A technique call's seed from the project's (E10): the same project and call give the same seed on every run,
+    and calls at different places, or in another project, give different ones."""
+    key = f"{project_seed}:{technique}:{kw.get('x')!r}:{kw.get('y')!r}:{kw.get('z')!r}"
+    return int.from_bytes(hashlib.sha256(key.encode()).digest()[:4], "big")
+
+
+def _project_technique(name: str, rel: str, line: int, ctx):
+    """The project's own techniques/<name>.py, loaded once per run, or None when it has none. A file that leads
+    outside the project (a link, or a link in the way) or isn't a file is refused, never passed over for the
+    library's."""
+    path = os.path.join(ctx.root, "techniques", name + ".py")
+    if not os.path.lexists(path):
+        return None
+    loaded = ctx.project_techniques.get(name)
+    if loaded is not None:
+        return loaded
+    root = os.path.realpath(ctx.root)
+    real = os.path.realpath(path)
+    if not real.startswith(root + os.sep) or not os.path.isfile(real):
+        why = "leads outside the project" if not real.startswith(root + os.sep) else "isn't a file"
+        raise EmmetError(
+            "MODEL_EXEC_FAILED",
+            f"The project's technique techniques/{name}.py {why}.",
+            f"Make techniques/{name}.py a file inside the project, or remove it to use the library's '{name}'.",
+            rel,
+            line,
+        )
+    spec = importlib.util.spec_from_file_location(f"emmet_project_techniques.{name}", real)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    ctx.project_techniques[name] = module
+    return module
 
 
 def techniques() -> list[str]:

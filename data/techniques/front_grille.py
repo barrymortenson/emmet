@@ -8,6 +8,11 @@ one side (11211) facing front with a 1 x 2 grille tile on each. Even widths. Ret
 
 from emmet_dsl import Rot
 
+JOB = "vehicle front"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 60440. Not derived from any model file."""
 

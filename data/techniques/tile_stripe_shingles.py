@@ -20,6 +20,11 @@ import random
 from emmet_dsl import Plate, Rot, Tile, frame
 from emmet_dsl.core import in_steps, row_actions
 
+JOB = "roof"
+FAMILY = "hinges"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43268. Not derived from any
 model file."""
 

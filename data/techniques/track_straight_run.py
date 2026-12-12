@@ -18,6 +18,11 @@ import math
 from emmet_dsl import frame
 from emmet_dsl.core import in_steps
 
+JOB = "track"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3B), written from general building knowledge; not derived from any model
 file."""
 

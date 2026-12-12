@@ -19,6 +19,11 @@ copy's Handle.
 from emmet_dsl import Rot
 from emmet_dsl.core import seat_space
 
+JOB = "furniture"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11387, set 43217, set 21335.
 Not derived from any model file."""
 

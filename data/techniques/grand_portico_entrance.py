@@ -13,6 +13,11 @@ columns and all. Returns the z of the wall's top, with .door_top and .door from 
 
 from emmet_dsl import Brick, Plate, Tile
 
+JOB = "door"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a classical entrance (steps,
 columns either side, an entablature and a pediment over the door) as civic buildings, banks, and the grander modular
 buildings carry it. Not derived from any model file."""

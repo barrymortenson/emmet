@@ -226,9 +226,10 @@ The copy's parts get ids "<copy id>/<part id>"; the copy's id is by default "<su
 
 ### Model.use(technique: str, **kw)
 
-Applies a technique from Emmet's library (emmet technique lists them): gable_roof, snot_panel, window_frame,
-track_curve, … with its keyword arguments. Returns what the technique returns (track gives the pose where the
-next piece goes).
+Applies a technique (emmet technique lists them): gable_roof, snot_panel, window_frame, track_curve, …
+with its keyword arguments. The project's own techniques/<name>.py comes first, so one with a library
+technique's name is the one used. Returns what the technique returns (track gives the pose where the next
+piece goes).
 
 ### Model.allow(rule: str, ids, reason: str) -> None
 

@@ -16,6 +16,11 @@ plate's bottom, z + 10).
 from emmet_dsl import Plate, Tile
 from emmet_dsl.core import fit
 
+JOB = "cab"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction book of set 60509. Not derived from any
 model file."""
 

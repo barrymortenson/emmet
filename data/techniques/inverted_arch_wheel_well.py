@@ -12,6 +12,11 @@ piers or the body either side; the body builds up from its top. Returns the z of
 
 from emmet_dsl import Brick, Plate
 
+JOB = "wheel"
+FAMILY = "arches"
+SCALE = ("large",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10300. Not derived from any
 model file."""
 

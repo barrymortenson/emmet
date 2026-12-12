@@ -13,6 +13,11 @@ sections the band shows. A plate in the core color caps the tower. Returns the z
 
 from emmet_dsl import Plate, Rot
 
+JOB = "tower"
+FAMILY = "studs out"
+SCALE = ("micro",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21066. Not derived from any
 model file."""
 

@@ -10,6 +10,11 @@ joint before the second row presses on over them. Lengths are multiples of 4 fro
 
 from emmet_dsl.core import in_steps
 
+JOB = "chassis"
+FAMILY = "Technic"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 60440. Not derived from any model file."""
 

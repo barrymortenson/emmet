@@ -1,0 +1,697 @@
+[
+ {
+  "name": "hinge_plate_triple_wall",
+  "job": "angle and brace",
+  "title": "A building corner cut off by a diagonal wall on the whole-stud hypotenuse of a 3-4-5 or 6-8-10 triangle, joined to the two straight walls by swivel hinge plates whose pivots sit on the triangle's corners.",
+  "why": "A cut corner at 36.9 or 53.1 degrees with the diagonal's studs on a clean grid of their own, where hinge_roof and the wedge plates give only roof pitches or fixed wedge angles.",
+  "family": "hinges",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "triangle",
+   "run",
+   "rows",
+   "turn",
+   "color",
+   "hinge_color",
+   "pattern",
+   "accent",
+   "top",
+   "title"
+  ],
+  "signature": [
+   "2429",
+   "2430",
+   "78329",
+   "3622"
+  ],
+  "view": "iso",
+  "note": "The collision rule reads the two halves of one swivel hinge as overlapping when the base half (2429) is the one turned off the grid at these Pythagorean angles (the same pair passes when the top half is the turned one, and at 45 degrees), so each hinge pair carries an m.allow('collision', ...) naming the two halves of one hinge; a validator quirk worth a look. The diagonal's footing slides on a patch of tiles that also shows outside the cut corner. turn rotates the whole corner so any corner of a building can be cut.",
+  "sources": [
+   "s123",
+   "s124"
+  ]
+ },
+ {
+  "name": "rectangle_trick_diagonal",
+  "job": "angle and brace",
+  "title": "A wall that jogs back 3 (or 6) studs through a hinge-free diagonal, its 1 x 6 (or 1 x 12) footing plate gripped at each end by a 1 x 1 plate set among tiles in the straight walls' footing.",
+  "why": "An angled wall section with no hinges showing at all, the diagonal held stud to anti-stud on a whole-number triangle, unlike the hinged angle techniques.",
+  "family": "tiles",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "triangle",
+   "run",
+   "jog",
+   "axis",
+   "rows",
+   "color",
+   "pattern",
+   "accent",
+   "top",
+   "title"
+  ],
+  "signature": [
+   "3666",
+   "3024",
+   "3070b",
+   "3622"
+  ],
+  "view": "top",
+  "note": "The source's rectangle is a jumper or a tile-plate-tile 1 x 3 under each end; this builds the tile-plate-tile form (the jumper form isn't needed when both ends fall on whole studs). The straight walls stop where the diagonal's footprint begins, so there is a small notch at each bend.",
+  "sources": [
+   "s123"
+  ]
+ },
+ {
+  "name": "turntable_angle",
+  "job": "angle and brace",
+  "title": "A walkway or bridge deck swung off the grid onto two 2 x 2 turntables whose centers are the ends of a 3-4-5 or 6-8-10 hypotenuse.",
+  "why": "A whole section set at 36.9 or 53.1 degrees on round bases, held by studs on both turntable tops, with no hinge, unlike the hinged angle techniques.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "triangle",
+   "finish",
+   "color",
+   "deck",
+   "plank",
+   "title"
+  ],
+  "signature": [
+   "3680",
+   "3679",
+   "3034"
+  ],
+  "view": "iso",
+  "note": "The turntable tops are turned to the triangle's angle; the deck is two staggered layers of 2-wide plates and a tile top. The source's 2 x 2 tile-with-hole pivot is not built.",
+  "sources": [
+   "s124",
+   "s127"
+  ]
+ },
+ {
+  "name": "clip_bar_upright_triangle",
+  "job": "angle and brace",
+  "title": "An upright triangle (a truss) of a 1-wide base, a post, and a sloping panel of two handle plates tied by tiles, held at both corners by clip plates facing each other on a 3 x 10-plate (or 6 x 20, 8 x 15) whole-number triangle.",
+  "why": "A braced sloping panel in the upright plane, closed by clip plates whose offsets cancel, where bar_truss_brace uses a thin bar strut and the hinged roofs have no closing leg.",
+  "family": "bars and clips",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "medieval",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "shape",
+   "count",
+   "spacing",
+   "color",
+   "panel",
+   "finish",
+   "title"
+  ],
+  "signature": [
+   "63868",
+   "60478",
+   "3004"
+  ],
+  "view": "front",
+  "note": "The panel's tie layer (tiles or plates) faces into the triangle; the outer face shows the handle plates' undersides (m.hinge aligns the handle's axis with the clip's, so the panel can't be flipped over). The upper handle lands in the upper clip within 0.04 LDU for all three shapes.",
+  "sources": [
+   "s128"
+  ]
+ },
+ {
+  "name": "hinge_polygon_plate_ring",
+  "job": "angle and brace",
+  "title": "A faceted drum or tank of 4-stud facets set out by 1 x 4 swivel hinge plates at the corners, with a ring of 1 x 3 plates over the facets tying each facet's two hinge halves into one piece.",
+  "why": "A 6-, 9-, 12-, or 18-sided drum with long flat facets, rather than batch 22's many 2-stud facets locked by a second offset hinge layer.",
+  "family": "hinges",
+  "scale": [
+   "figure",
+   "any"
+  ],
+  "style": [
+   "space",
+   "fantasy",
+   "medieval"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "sides",
+   "rows",
+   "color",
+   "band",
+   "top",
+   "title"
+  ],
+  "signature": [
+   "2429",
+   "2430",
+   "3623",
+   "3010"
+  ],
+  "view": "iso",
+  "note": "The 1 x 3 plates can't bridge two facets that meet at an angle, so each one ties the two hinge halves within its own facet (with a 1 x 1 plate on the facet's first stud); the corners still turn, as hinges do, so the ring keeps its shape by closing on itself. Sits off the stud grid, on a smooth floor.",
+  "sources": [
+   "s129"
+  ]
+ },
+ {
+  "name": "ball_joint_compound_angle",
+  "job": "angle and brace",
+  "title": "A panel held out past an edge on one ball joint, rolled about its own length, tipped up or down, and swung sideways, so it leans two ways at once.",
+  "why": "A compound angle (dihedral and sweep together) that no single hinge or clip gives, where ball_joint_arm only bends a chain in one plane.",
+  "family": "ball joints",
+  "scale": [
+   "any"
+  ],
+  "style": [
+   "space",
+   "sculpture",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "pitch",
+   "roll",
+   "swing",
+   "color",
+   "accent",
+   "joint_color",
+   "finish",
+   "title"
+  ],
+  "signature": [
+   "22890",
+   "14418",
+   "3031"
+  ],
+  "view": "iso",
+  "note": "The source's bracing with two reflected triangles at right angles is not built; the panel is held by one ball joint only. The 4 x 4 panel sits half a stud to one side of its socket plate, since its anti-studs fall on whole studs.",
+  "sources": [
+   "s126",
+   "s097"
+  ]
+ },
+ {
+  "name": "checker_dither",
+  "job": "color texture",
+  "title": "An area of 1 x 1 tiles, round tiles, or plates in two colors laid in a 4 x 4 ordered (Bayer) pattern, so it reads as an in-between shade or as a smooth fade along or across.",
+  "why": "Shades and fades the palette lacks, made from two colors evenly mixed, where pixel_mosaic_panel and checker_light_wall place colors as a picture or a fixed checker.",
+  "family": "tiles",
+  "scale": [
+   "any"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "depth",
+   "colors",
+   "ratio",
+   "fade",
+   "piece",
+   "title"
+  ],
+  "signature": [
+   "3070b",
+   "98138"
+  ],
+  "view": "top",
+  "note": "",
+  "sources": [
+   "s130"
+  ]
+ },
+ {
+  "name": "panel_rust_patches",
+  "job": "color texture",
+  "title": "A tiled body surface in 2-stud panels, a few of them near the ends rusted in dark orange and browns, creeping from one edge or covering the whole panel, the rest a faded base color.",
+  "why": "Rust kept to whole chosen panels, mostly at the ends, for a distressed vehicle or container, where the library's textures scatter accent colors evenly.",
+  "family": "tiles",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "depth",
+   "color",
+   "rust",
+   "patches",
+   "style",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "3068b"
+  ],
+  "view": "top",
+  "note": "Built as tiles on a stud surface (hood, roof, deck, or a side laid flat), not as a vertical side panel.",
+  "sources": [
+   "s131"
+  ]
+ },
+ {
+  "name": "faded_shade_mix",
+  "job": "color texture",
+  "title": "A body side or hull of thin 1-wide plates in two or three neighboring shades of one hue, no plate matching any it touches, paler toward the top.",
+  "why": "A sun-faded, never-flat plate surface weighted by height, where speckled_block_wall mixes random accent bricks in game-block style.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "layers",
+   "shades",
+   "sun",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "3710",
+   "3666",
+   "3623"
+  ],
+  "view": "front",
+  "note": "The source's red palette (with Sand Red) was dropped: Sand Red isn't made in most 1-wide plates. Palettes: olive, tan, blue, or any two or three colors.",
+  "sources": [
+   "s131",
+   "s132"
+  ]
+ },
+ {
+  "name": "graduated_color_steps",
+  "job": "color texture",
+  "title": "A brick or plate wall whose courses step through a run of neighboring colors in narrow bands, each band's first course mixed with the one below so the change reads soft.",
+  "why": "A graded fade from bottom to top, where two_story_color_split and color_block_facade change color in one hard line.",
+  "family": "bonded bricks",
+  "scale": [
+   "any"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "palette",
+   "kind",
+   "blend",
+   "title"
+  ],
+  "signature": [
+   "3010",
+   "3004",
+   "3710"
+  ],
+  "view": "front",
+  "note": "",
+  "sources": [
+   "s133",
+   "s134"
+  ]
+ },
+ {
+  "name": "scattered_tile_grime",
+  "job": "color texture",
+  "title": "A wall clad in 2 x 2 tiles on bricks with side studs, mostly in its base color with paler tiles scattered over it, thicker at the bottom row and the ends.",
+  "why": "A dirty, patched tile cladding on a studs-out wall, where the library's tiled walls and textures are clean or evenly speckled.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "modern",
+   "space",
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "color",
+   "grime",
+   "amount",
+   "spread",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "30414",
+   "3068b",
+   "11211"
+  ],
+  "view": "front",
+  "note": "Each cladding row is a course of 30414 and two plate layers (5 plates), so the 2 x 2 tiles meet edge to edge; the source's colors are the default grime (Light Bluish Gray, Tan), White can be added.",
+  "sources": [
+   "s106"
+  ]
+ },
+ {
+  "name": "locked_technic_beam",
+  "job": "strength",
+  "title": "A deep beam of two rows of Technic bricks two plates apart with offset joints, locked by upright Technic beams 3 pinned across both rows either side of every joint.",
+  "why": "A vertically stacked, liftarm-locked spine that can't open at a seam, where technic_spine pins two rows side by side.",
+  "family": "Technic",
+  "scale": [
+   "any"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "color",
+   "lock_color",
+   "pin_color",
+   "faces",
+   "finish",
+   "title"
+  ],
+  "signature": [
+   "3702",
+   "32523",
+   "2780"
+  ],
+  "view": "front",
+  "note": "The source's brackets over every gap are not built; finish 'plates' adds the full-length top plates it mentions.",
+  "sources": [
+   "s135",
+   "s095"
+  ]
+ },
+ {
+  "name": "sideways_box_frame",
+  "job": "strength",
+  "title": "A box-section frame member: a hollow core of back-to-back side-stud brick courses, 4-wide plates stood on edge as its two side walls, and plate layers closing it top and bottom.",
+  "why": "A light, twist-stiff member with its material in the outer walls, where the library's chassis and spines are solid brick or Technic rows.",
+  "family": "studs out",
+  "scale": [
+   "any"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "color",
+   "loop",
+   "finish",
+   "title"
+  ],
+  "signature": [
+   "30414",
+   "3035",
+   "3034"
+  ],
+  "view": "iso",
+  "note": "The 'loop' is the top and bottom plate layers plus the two edge-standing side walls; the side walls' joints sit away from the bricks' joints so each wall ties every seam behind it.",
+  "sources": [
+   "s126"
+  ]
+ },
+ {
+  "name": "flange_plate_sandwich",
+  "job": "strength",
+  "title": "A thin beam of 3 to 8 stacked plate layers, each layer's joints away from its neighbors', full width only at top and bottom like an I-beam's flanges with a 2-wide web between.",
+  "why": "A stiff beam only a few plates deep for decks, floors, and spars, where the library's beams are brick or Technic rows.",
+  "family": "plates",
+  "scale": [
+   "any"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "width",
+   "layers",
+   "section",
+   "color",
+   "flange",
+   "title"
+  ],
+  "signature": [
+   "3035",
+   "3034",
+   "3032"
+  ],
+  "view": "iso",
+  "note": "",
+  "sources": [
+   "s136"
+  ]
+ },
+ {
+  "name": "plate_stack_truss_legs",
+  "job": "strength",
+  "title": "An 8 x 8 open tower tier on four corner legs of stacked plates, its front and back faces braced by zigzag struts of clips and bars on 3-stud by 10-plate triangles, between 8 x 8 plates.",
+  "why": "A braced lattice tier whose legs carry the load through clipped struts, where lattice_tower uses ready-made girder panels and bar_truss_brace braces a single leg.",
+  "family": "bars and clips",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "bays",
+   "legs",
+   "color",
+   "strut",
+   "deck",
+   "title"
+  ],
+  "signature": [
+   "18649",
+   "11090",
+   "87994",
+   "41539"
+  ],
+  "view": "front",
+  "note": "The source's clips on the legs are turned around: the legs carry handle plates (18649) and the struts end in bar holders with clips (11090), the way the library's bar_truss_brace makes struts land exactly; the side faces are unbraced, and the struts alternate between the legs' outer and inner rows so no handle holds two. The source's upside-down tier tops and pushed hose arches are not built.",
+  "sources": [
+   "s127"
+  ]
+ },
+ {
+  "name": "plate_girder_span",
+  "job": "bridge",
+  "title": "A railway or road span of a plate deck between two flat-sided steel girders of side-stud bricks clad in dark 2 x 2 panels, with a proud rib every third stud, a curved-slope top flange, and danger-stripe tiles at their feet.",
+  "why": "A heavy industrial plate-girder bridge with a regular rib rhythm, a type none of footbridge, dock_pier, drawbridge, or flip_bridge cover.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "width",
+   "color",
+   "panel",
+   "flange",
+   "trim",
+   "title"
+  ],
+  "signature": [
+   "30414",
+   "3068b",
+   "11477",
+   "2431p04"
+  ],
+  "view": "iso",
+  "note": "The girders stand on the deck's second rows rather than being clipped to its sides; the striped tiles lie flat on the deck's outer rows at the girders' feet. The source's 87087-only girder is built mostly from 30414 and 11211, which carry the same side studs in fewer parts.",
+  "sources": [
+   "s049"
+  ]
+ },
+ {
+  "name": "bent_plate_arch_span",
+  "job": "bridge",
+  "title": "An arch footbridge whose deck is a staggered wall of 1 x 2 plates laid on its side, each plate turned a couple of degrees from the last so the whole strip bends into a smooth arch sprung on two pillars' side studs.",
+  "why": "A thin, continuously curved deck with no stepped edges, unlike the flat or hinged decks of footbridge and drawbridge.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "fantasy",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "span",
+   "layers",
+   "height",
+   "color",
+   "pier",
+   "pattern",
+   "accent",
+   "title"
+  ],
+  "signature": [
+   "3023b",
+   "87087",
+   "3069b"
+  ],
+  "view": "iso",
+  "note": "The bend per stud is capped at 2.7 degrees (two plates meeting end to end at more than that overlap by over 1 LDU), and the arch's whole rise comes from one stud of extra length, so spans are 22 to 32 studs (rise about 3 studs); shorter spans would need more bend than a joint gives. The front face shows the first layer's undersides; the source's railings (round plates or fences) are not built.",
+  "sources": [
+   "s092"
+  ]
+ },
+ {
+  "name": "stacked_traffic_signal",
+  "job": "street prop",
+  "title": "A slim traffic signal: three 1 x 1 side-stud bricks with red, yellow, and green round plates under a curved hood, on a pole of 1 x 1 round bricks on a jumper, with a yellow push button on the pole.",
+  "why": "A street signal, a prop none of street_furniture, lamp_post, or the other street props build.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "height",
+   "faces",
+   "button",
+   "scheme",
+   "title"
+  ],
+  "signature": [
+   "87087",
+   "6141",
+   "87580",
+   "11477"
+  ],
+  "view": "iso",
+  "note": "The button sits on a side stud in the pole (a 1 x 1 brick with a side stud) rather than a clip, since a pole of round bricks has no bar to clip to. faces 2 builds a two-way head (47905) under a round cap and drops the button.",
+  "sources": [
+   "s088"
+  ]
+ },
+ {
+  "name": "bollard_row",
+  "job": "street prop",
+  "title": "A row of bollards, each 1 x 1 post centered on a 2 x 2 jumper: short ones with a brass cap, tall red-and-white cordon posts, or sturdy 2 x 2 round ones.",
+  "why": "A repeating line of small centered posts along a curb or plaza, unlike the single larger props in street_furniture.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "count",
+   "spacing",
+   "axis",
+   "kind",
+   "color",
+   "cap",
+   "title"
+  ],
+  "signature": [
+   "87580",
+   "3062b",
+   "98138"
+  ],
+  "view": "iso",
+  "note": "The source's candle pieces (37762) can't be stacked here: the connection data gives them only a bar holder, not their top bar, so the cordon posts alternate red and white 1 x 1 round bricks instead; the 'sturdy' kind is a 2 x 2 round post rather than Technic tubes.",
+  "sources": [
+   "s091"
+  ]
+ }
+]

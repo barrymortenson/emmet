@@ -16,6 +16,11 @@ import math
 
 from emmet_dsl import frame
 
+JOB = "mechanism"
+FAMILY = "ball joints"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

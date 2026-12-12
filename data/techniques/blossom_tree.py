@@ -15,6 +15,11 @@ It's a submodel, with its own steps; returns the placed copy's Handle, whose .ma
 
 from emmet_dsl import frame
 
+JOB = "tree"
+FAMILY = "half-stud offsets"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 10315 and 31218. Not derived
 from any model file."""
 

@@ -12,6 +12,11 @@ is even, 4 or more. Returns the z of the top.
 
 import random
 
+JOB = "facade trim"
+FAMILY = "brick texture"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10350. Not derived from any
 model file."""
 

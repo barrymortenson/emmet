@@ -10,6 +10,11 @@ bricks around its edge and a 4 x 6 plate on it; a post of two round 1 x 1 bricks
 slopes 2 x 2 that fall to both sides, the canopy. Returns the z of the canopy's ridge.
 """
 
+JOB = "street prop"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43302, set 60440. Not derived
 from any model file."""
 

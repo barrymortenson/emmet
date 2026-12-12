@@ -123,10 +123,13 @@ class Flat:
         self.ground: list[str] = []
         self.studded: list[str] = []
         self.keep_clear: list[dict] = []
+        self.via: list[str | None] = []  # each row's m.use call, if one placed it (a copy's own call, else the copy's)
         identity = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
         self._walk(built, built.main, "", [], [], identity, (0, 0, 0))
 
-    def _walk(self, built: Built, m: Model, prefix: str, path: list, copies: list, outer_r, outer_pos) -> None:
+    def _walk(
+        self, built: Built, m: Model, prefix: str, path: list, copies: list, outer_r, outer_pos, via=None
+    ) -> None:
         first = len(self.rows)
         for step in built.steps_of(m):
             for p in step.parts:
@@ -134,7 +137,9 @@ class Flat:
                 pid = prefix + p.id
                 if p.sub is not None:
                     copy = {"id": pid, "step": p.step}
-                    self._walk(built, p.sub.model, pid + "/", [*path, p.sub.file], [*copies, copy], r, pos)
+                    self._walk(
+                        built, p.sub.model, pid + "/", [*path, p.sub.file], [*copies, copy], r, pos, p.via or via
+                    )
                     continue
                 row = {
                     "id": pid,
@@ -148,6 +153,7 @@ class Flat:
                     row["copies"] = copies
                 row["src"] = f"{p.file}:{p.line}"
                 self.rows.append(row)
+                self.via.append(p.via or via)
                 self.boxes.append(frame.box_in_dsl(frame.transform_box(r, pos, p.body)))
         mine = [row["id"] for row in self.rows[first:]]
         for rule, ids, reason, file, line in m._allowed:
@@ -247,6 +253,35 @@ def dumps(obj) -> str:
     return json.dumps(obj, indent=2) + "\n"
 
 
+def techniques_used(m: Model, flat: Flat) -> list[dict]:
+    """manifest.json's techniques: each m.use line in the model's own code, with the parts it placed (every submodel
+    copy counted). A line that runs more than once (in a loop) says how many times in `calls`, and an argument it
+    was given different words for lists them all, in the order first given. The parts no call placed were built by
+    hand."""
+    ctx = m._context
+    lines: dict[str, tuple[str, int, dict[str, list[str]]]] = {}
+    for name, file, line, words in ctx.used if ctx else []:
+        src = f"{file}:{line}"
+        _, n, args = lines.get(src, (name, 0, {}))
+        for k, v in words.items():
+            if v not in args.setdefault(k, []):
+                args[k].append(v)
+        lines[src] = (name, n + 1, args)
+    parts = dict.fromkeys(lines, 0)
+    for via in flat.via:
+        if via in parts:
+            parts[via] += 1
+    out = []
+    for src, (name, n, args) in lines.items():
+        call = {"name": name, "src": src, "parts": parts[src]}
+        if n > 1:
+            call["calls"] = n
+        if args:
+            call["args"] = {k: v[0] if len(v) == 1 else v for k, v in sorted(args.items())}
+        out.append(call)
+    return out
+
+
 def write_all(out_dir: str, name: str, title: str, m: Model, manifest_in: dict, ms: int) -> dict:
     """Writes the files and returns the run summary."""
     built = Built(m)
@@ -264,6 +299,7 @@ def write_all(out_dir: str, name: str, title: str, m: Model, manifest_in: dict, 
         "parts_data": manifest_in.get("parts_data"),
         **summary,
         "run": {"generation": manifest_in.get("generation"), "ms": ms},
+        "techniques": techniques_used(m, flat),
     }
     placements = {"schema": 1, "model": name, "parts": flat.rows}
     if flat.allow:

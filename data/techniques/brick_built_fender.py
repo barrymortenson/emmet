@@ -8,6 +8,11 @@ y + width - 2, as car_wheels and mudguard_wheel_arch put them; the front is -x) 
 on each, its curve rolling down to the outside, from z, the mudguards' top. Returns the z of the caps' top.
 """
 
+JOB = "wheel"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("classic",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: classic pickups and vans in current
 sets round their fenders with curved-top bricks (set 10290's front fenders show the look). Not derived from any model
 file."""

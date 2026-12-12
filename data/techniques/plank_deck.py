@@ -15,6 +15,11 @@ import random
 
 from emmet_dsl import Brick, Plate
 
+JOB = "floor"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("pirate", "any")
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10335, set 21363. Not derived
 from any model file."""
 

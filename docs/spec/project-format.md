@@ -8,6 +8,7 @@ cottage/
 ├─ emmet.toml        project metadata
 ├─ model.py          the entry model (one @model function)
 ├─ models/           optional modules model.py imports (*.py)
+├─ techniques/       optional: the project's own techniques (*.py), which m.use runs before the library's (E10)
 ├─ params.json       parameter overrides: only values that differ from model.py's defaults
 ├─ CARD.md           What it is · Design notes · Don't · an AUTO block for emmet
 ├─ AGENTS.md         a short guide for terminal agents; CLAUDE.md links to it (a copy on Windows)
@@ -17,6 +18,12 @@ cottage/
 ├─ history/          saved versions, one folder each (below)
 └─ .emmet/           local only: trust, generation
 ```
+
+A project technique is a module like the library's (`docs/spec/dsl.md`, Techniques): a doc, `JOB`, `FAMILY`,
+`SCALE`, `STYLE`, `build(m, …)`, and `example(m)`. `m.use(name)` runs `techniques/<name>.py` before a library technique
+of the same name, and `technique` marks it the project's. One that's a link leading outside the project, or isn't a
+file, is refused, never passed over for the library's. The agent saves one there when it designs a technique the user
+keeps.
 
 `emmet new <dir> [--template cottage|empty]` makes one. The folder must be new or empty. `emmet new <dir> --import
 <file>` makes one around an existing LDraw model (an `.ldr` or `.mpd`): the file is copied in, and `model.py` places
@@ -29,6 +36,7 @@ schema = 1
 name = "Cottage"
 created_by = "m:4f1c9a0b2d3e5f67"   # this install's machine hash
 library = "2026-09"                 # the LDraw release the project was made with
+seed = 48213                        # techniques' random textures (E10); new projects get one at random; optional
 
 [agent]
 preferred = "claude"
@@ -79,20 +87,29 @@ the model's author credited. It goes into CARD.md's `## Credit` section, model.p
 LDraw export, the instructions' last page, and the app's Parts tab, and `leftover_part` compares the model with the
 file it names. Starting from another model replaces it.
 
+`seed` (E10) is where a technique with a random texture (masonry_wall, rock_outcrop, flower_bed, …: any whose
+`build` takes `seed`) gets its seed when the model calls it without `seed=`: each call's seed comes from the project's,
+the technique's name, and the call's `x`, `y`, and `z`, so the project rebuilds the same, two calls in different places
+differ, and two projects differ. An explicit `seed=` always wins. A project without `seed` (every project made before
+E10, a fixture, a reference model) keeps each technique's own default and builds as before. `emmet new` and the app
+write a random seed from 1 to 999,999; changing it rebuilds the model, like any source. The seed also picks the
+project's look, a feel and a main and an accent color, which `guide` gives for when the user leaves the style or the
+colors to the agent (Barry 2026-12-10); a project without `seed` has none.
+
 `schema` is the format version. emmet refuses a project with a newer schema rather than guess. `created_by` is
 `m:` plus 16 hex digits of a hash of a random secret kept in the app data folder. It isn't personal data, and it
 isn't used for trust (below).
 
 ## Sources and the inputs hash
 
-The sources are `model.py`, `models/**/*.py`, `params.json`, and `emmet.toml`. `manifest.json`'s `inputs_hash` is
+The sources are `model.py`, `models/**/*.py`, `techniques/*.py`, `params.json`, and `emmet.toml`. `manifest.json`'s `inputs_hash` is
 the sha256 of the sources (line ends normalized to LF), the run's `--params` overrides, and the Emmet, library, and
 parts data versions. A run whose hash differs from the manifest's is out of date.
 
 ## Versions
 
 `history/<n>-<slug>/` holds version `n` (from 1; the slug is its name in lowercase words, `3-roof-and-chimney`): a copy
-of the sources (`model.py`, `models/`, `params.json`, `emmet.toml`, `CARD.md`, and the `.ldr` and `.mpd` files at the
+of the sources (`model.py`, `models/`, `techniques/`, `params.json`, `emmet.toml`, `CARD.md`, and the `.ldr` and `.mpd` files at the
 top, which an imported model brings in), that build's `model.mpd` and
 `placements.json` when the build was current (so the app can show the version to compare without running it), a
 `thumbnail.png` when the app saved it, and `version.json`:

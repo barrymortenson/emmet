@@ -22,8 +22,11 @@ in Emmet's viewer while you work. Call the `api` tool for the DSL vocabulary.
 LEGO's designers have built most subjects already, and their models are the bar: start from the closest and adapt it.
 
 - Before the first draft, call `official_models` with the subject in a few words, its kind, and its width and length
-  in studs if you know them. Look at the pictures and pick the closest in shape and size; where several fit, the
-  newest (they're listed newest first). `start_from` it: `model.py` becomes that model, step by step.
+  in studs if you know them. When the user gave a photo or described the look, pass `closest: true`: match the
+  subject, not this project's seed. Otherwise, where it gives a `pick`, that is this project's start: take it unless
+  it misses something the user asked for, even where another looks closer, so this build differs from the last.
+  Without a pick, look at the pictures and pick the closest in shape and size; where several fit, the first listed
+  (the newest come first). `start_from` it: `model.py` becomes that model, step by step.
 - Adapt it in this order, running and validating after each: (1) recolor to the photo or prompt in `COLORS`, only to
   colors the parts are made in (`color_unavailable`); (2) remove what the subject doesn't have, and clear every
   `leftover_part` (a clip or turntable that held what you removed goes too, or gets something to hold); (3) add or
@@ -124,39 +127,33 @@ there is one. What you add follows its designers:
 - Hold together like a set: no joint on a joint (`m.wall`), wall_top_tie, spliced_chassis, lift_off_floor.
 - Open and detailed like a set: a lift-off roof (lift_off_roof_seat), mirrors, lights, a grille, a grand entrance.
 
+The principles behind the techniques, for designing what none of them covers:
+
+- Angles: a hinge, a clip on a bar, or a ball joint sets a part at any angle; a turntable or a hinge plate turns it in
+  plan. Fix both ends of anything angled (a wedge or a brace at the far end), or it sags. Whole-stud triangles (3, 4,
+  5) give exact angles on studs; wedge plates and slopes give fixed ones.
+- Texture: two or three close shades of one color, mixed at random (a seed), read as stone, earth, or weathering;
+  a part with texture (masonry, logs, grilles, round tiles) reads as a material; studs read as rough, tiles as smooth.
+  Dither one color into the next across a band, never in a straight line.
+- Proportion: size for the figure first (doors, seats, rooms), then let the outline follow the subject's own
+  proportions; a detail a stud wide at figure scale is a whole part at micro scale, or nothing.
+- Strength: overlap every joint (bricks in bond, plates across seams), tie the tops of walls and the halves of a long
+  base, and give a big model a hidden frame (Technic bricks and beams) that the outside hangs on.
+
 ## Build with the library
 
 Techniques are what you add to an official model, or build the rest from when none is close: never a reason to skip
-`official_models`. Call `technique` before you build something common; the guides name more, by scale, style, and
-subject. `m.use(name, …)` applies one, with its own steps, and you validate your use of it like anything else.
+`official_models`. The library has several approaches to each job, and none of them is the answer. `technique` with
+no arguments lists every job; with `job` it sets that job's approaches side by side, each with its family, scale, and
+style; with `words`, `family`, `scale`, or `style` it searches. `m.use(name, …)` applies one, with its own steps, and
+you validate your use of it like anything else.
 
-- Houses and town buildings. Walls: masonry_wall (brick texture), clapboard_siding (lap siding), half_timber_band
-  (Tudor), quoin_corner (stone corners), jettied_floor (an upper story that overhangs), snot_panel (tiled faces).
-  Windows and doors: window_frame, door_frame, window_sill, window_hood, shuttered_window, shop_window, door_hood,
-  brick_built_arch, wall_vent; a shop or grand building's entrance: glass_double_doors, revolving_door. Roofs:
-  gable_roof, hip_roof, hinge_roof, roof_dormer, ridge_cap, chimney_stack, downpipe. Tops and floors: wall_top_tie,
-  lift_off_roof_seat, lift_off_floor, tiled_floor. Outside: porch_posts, sidewalk, stairs, fence, tree, bench,
-  lamp_post, canopy, baseplate_road.
-- Vehicles and trains. A car or truck as a current set builds it: curved_slope_hood, grille_light_cluster,
-  mudguard_wheel_arch, current_car_doors, rounded_cab_roof, smooth_side_stripe, clip_mirrors, rounded_tail (the rest
-  are in `guide vehicles`); cab_seat for the driver; spliced_chassis or technic_spine for a long base.
-  A train: train_carriage on a train base.
-- Stations and track: track_straight_run, track_curve, track_switch, platform_edge, canopy, bench, lamp_post.
-- Landscape and nature. Rock: rock_outcrop, rock_spire, rock_facet (a slope on a side stud), cliff_wall, cave_mouth,
-  snow_cap. Water: river, pond, waterfall, surf_line (a shore), footbridge. Ground: hillside (rising in steps),
-  grass_edge (an uneven overhang), flagstone_paving, dirt_path, landing_zone (a frame a building drops into). Plants:
-  tree, pine_tree, bush, flower_bed, woodpile.
-- Castles: thick_wall, battlements (with the wall walk), machicolation, wooden_hoarding, buttress, arrow_slit,
-  round_tower, bartizan (a corner turret), portcullis, drawbridge, torch_sconce, wall_banner.
-- Ships and harbors: ship_hull, mast_and_yard, crows_nest, cannon_port, portholes, oars, rudder_hinge, dock_pier.
-- Sci-fi: angled_hull_panel and wedge_wing for a hull's shape, greeble_strip for surface detail, engine_nozzle,
-  cockpit_canopy, hatch_on_hinge, landing_leg, turret, radar_dish, antenna_mast, solar_panel, control_console.
-- Mechanisms that move: gear_pair, worm_drive, crank_winch, technic_pin_hinge, lift_arm_linkage, technic_brace,
-  rotating_platform, ball_joint_arm.
-- Display bikes (`guide large`): motorbike_frame, swingarm_shock (with the rear brake disc and the
-  chain's sprocket), chain_drive, kickstand, suspension_fork (with the front discs and, for a fender, its brackets),
-  front_fender, handlebars, bike_seat_rack, battery_case, sized to the photo through their options. A bike
-  stands on its kickstand, not a base.
+- The jobs: walls, roofs, windows, doors, floors, stairs, columns, towers, chimneys, awnings, facade trim, signs,
+  lamps, fences, roads, paths, track, ground, trees, plants, rock, water, hulls, vehicle fronts, and wheels, and more
+  (cabs, chassis, furniture, creatures, mechanisms, spacecraft).
+- The families say how an approach builds: bonded bricks, brick texture, plates, tiles, studs out, slopes and wedges,
+  curved slopes, arches, round parts, hinges, bars and clips, ball joints, Technic, half-stud offsets, frames and
+  glass, plant parts, vehicle parts, game blocks, and micro parts. Approaches from different families look different.
 - A technique's doc (`technique <name>`) is its whole interface: when one doesn't fit, use its options, or build that
   part yourself. Never read Emmet's own source to work round one.
 - Small tricks: jumper_offset (half a stud over).
@@ -166,6 +163,27 @@ subject. `m.use(name, …)` applies one, with its own steps, and you validate yo
 - A unit that appears more than once (a window, a lamp post, a bench, a tower) is a submodel: define it once with
   `m.submodel(name, fn)`, then `m.place` each copy. A change to it reaches every copy, and the steps build it once,
   "× 4".
+
+## Make it yours
+
+A technique is a starting point, not a template. Don't build every house the same way: for each job, ask `technique`
+with the job, which lists its approaches in this project's own order, and take the first that suits the look this
+build wants (the subject, the style), unless the user asks for a particular one. When the user gave a photo or
+described the look, ask with `closest: true` too and take the approach that matches it best: the seed's order is for
+what the user leaves to you. With a photo, fit that technique to it through its options (size, shape, color) and use
+it as it builds; don't build your own version of a part a technique builds. Then, for what the user leaves to you,
+make it this build's own:
+
+- When the user leaves the style or the colors to you, build in this project's look, which `guide` gives (a feel and
+  two colors), so this build differs from the last; what the user asks for comes first.
+- Vary it through its options: pattern, texture, trim, and color scheme, not only colors.
+- Combine approaches: a masonry wall with a half-timber band, a hip roof with curved dormers, cobbles edged in tiles.
+- Leave `seed=` out: a technique with a random texture takes its seed from the project, so this build differs from
+  the last. Pass one only for a look you've picked.
+- When nothing fits, design your own from the principles in Build like an expert, and validate it like anything
+  else. When the user keeps it, save it as `techniques/<name>.py` in the project, a module like the library's (a doc,
+  `JOB`, `FAMILY`, `SCALE`, `STYLE`, `build(m, …)`, and `example(m)`): `m.use` runs it before a library technique
+  of the same name.
 
 ## Real parts for real things
 

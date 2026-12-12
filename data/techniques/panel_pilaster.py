@@ -13,6 +13,11 @@ the z of the capital's top, which a wall of bricks beside it meets every 5 cours
 
 from emmet_dsl import Rot
 
+JOB = "facade trim"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10350. Not derived from any
 model file."""
 

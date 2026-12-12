@@ -16,6 +16,11 @@ in a step titled "<title>"; it returns the placed copy's Handle.
 from emmet_dsl import Plate, Rot
 from emmet_dsl.core import in_steps
 
+JOB = "furniture"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43268, set 10352. Not derived
 from any model file."""
 

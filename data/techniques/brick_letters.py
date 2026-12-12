@@ -19,6 +19,11 @@ the x just past the last letter and the z of the letters' top.
 from emmet_dsl import Brick
 from emmet_dsl.core import in_steps, row_actions
 
+JOB = "sign"
+FAMILY = "bonded bricks"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43008. Not derived from any
 model file."""
 

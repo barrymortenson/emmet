@@ -11,6 +11,11 @@ stringers, one per stud, are the planks. Returns the z of the planks' top.
 
 from emmet_dsl import Plate
 
+JOB = "bridge"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("town", "pirate")
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

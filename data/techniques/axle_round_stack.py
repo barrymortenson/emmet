@@ -11,6 +11,11 @@ stack stays straight and can be clipped or laid on its side. Returns the z of th
 
 from emmet_dsl import Rot
 
+JOB = "greeble"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10341 and set 42221. Not
 derived from any model file."""
 

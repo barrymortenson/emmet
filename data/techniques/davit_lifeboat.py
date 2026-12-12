@@ -10,6 +10,11 @@ bricks 1 x 1 in `davit`, a plate 1 x 3 reaching out over the boat, its underside
 slope 2 x 1 on it bending down outboard. Returns the z of the davits' top.
 """
 
+JOB = "ship fitting"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("modern", "pirate")
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10335. Not derived from any
 model file."""
 

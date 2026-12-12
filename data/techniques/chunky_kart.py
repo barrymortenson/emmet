@@ -14,6 +14,11 @@ the seat's base (z + 7).
 
 from emmet_dsl import Rot, frame
 
+JOB = "whole vehicle"
+FAMILY = "game blocks"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 72036. Not derived from any
 model file."""
 

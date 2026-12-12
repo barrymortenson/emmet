@@ -12,6 +12,11 @@ seats use it. Returns the placed copy's Handle; its .max[2] is the top of the ba
 
 from emmet_dsl import Plate, Rot, Tile
 
+JOB = "cab"
+FAMILY = "slopes and wedges"
+SCALE = ("large",)
+STYLE = ("classic",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11381. Not derived from any
 model file."""
 

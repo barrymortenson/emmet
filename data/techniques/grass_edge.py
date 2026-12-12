@@ -15,6 +15,11 @@ import random
 from emmet_dsl import Plate
 from emmet_dsl.core import in_steps, row_actions
 
+JOB = "ground"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 21335 (grass cap with an overhanging edge). Not derived from any model file."""
 

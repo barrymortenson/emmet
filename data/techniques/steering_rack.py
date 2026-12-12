@@ -14,6 +14,11 @@ holes, at x + 2.5, take the wheel hubs. Returns the z of the tie rods' top (z + 
 
 from emmet_dsl import frame
 
+JOB = "mechanism"
+FAMILY = "Technic"
+SCALE = ("large",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11381, set 42213, set 42212.
 Not derived from any model file."""
 

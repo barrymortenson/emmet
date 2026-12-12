@@ -11,6 +11,11 @@ wall's top.
 
 from emmet_dsl import Brick, Rot
 
+JOB = "wall"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 43217. Not derived from any
 model file."""
 

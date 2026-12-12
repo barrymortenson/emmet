@@ -7,6 +7,11 @@ wall, and on that row two 1 x 1 cheese slopes facing away from each other over t
 the ends. Returns the z of the plate's top (where the wall goes on).
 """
 
+JOB = "facade trim"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 10350, set 43217. Not derived
 from any model file."""
 

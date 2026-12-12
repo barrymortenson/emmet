@@ -24,6 +24,11 @@ on, and returns the z of the wall's top, with .door_top (the z the arch springs 
 from emmet_dsl import Brick
 from emmet_dsl.core import HEADROOM, door_space, fit, in_steps
 
+JOB = "door"
+FAMILY = "arches"
+SCALE = ("figure",)
+STYLE = ("town", "medieval")
+
 PROVENANCE = """Emmet's own (session 3B), written from general building knowledge; not derived from any model
 file."""
 

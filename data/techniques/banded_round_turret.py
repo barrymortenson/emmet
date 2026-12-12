@@ -10,6 +10,11 @@ ring, set in) under a 2 x 2 round plate in `color` (the lip). A 2 x 2 round plat
 Returns the placed copy's Handle; its .max[2] is the top.
 """
 
+JOB = "tower"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("town", "fantasy")
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21067. Not derived from any
 model file."""
 

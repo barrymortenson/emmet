@@ -13,6 +13,11 @@ top.
 
 from emmet_dsl import Plate
 
+JOB = "cab"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: the short rounded front and big raked
 windscreen of current City vans and food trucks (sets 60283 and 60253 show the look). Not derived from any model
 file."""

@@ -8,6 +8,11 @@ at each end with a round 1 x 1 tile on its front stud, and bricks between. Retur
 
 from emmet_dsl import Brick, Rot
 
+JOB = "vehicle front"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 60440. Not derived from any model file."""
 

@@ -1,0 +1,725 @@
+[
+ {
+  "name": "ballast_shoulder",
+  "job": "track",
+  "title": "Straight track raised on a plate ballast bed, the gaps between its sleepers filled flush and the edge stepped down in a shoulder.",
+  "why": "Gives track a raised, flat ballast bed with a two-step shoulder, where the library's track pieces only lie bare on the table.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "count",
+   "color",
+   "shoulder",
+   "track",
+   "title"
+  ],
+  "signature": [
+   "53401",
+   "3034",
+   "3020",
+   "3023b"
+  ],
+  "view": "iso",
+  "note": "Straights along +x only (heading 0); curves would need rotated ballast held by one stud, which is left out.",
+  "sources": [
+   "s042",
+   "s043"
+  ]
+ },
+ {
+  "name": "tile_sleeper_retie",
+  "job": "track",
+  "title": "Straight track buried in plate ballast with new tile sleepers every other stud, colored for the sleeper material.",
+  "why": "Replaces the chunky stock sleepers with crisp tile sleepers in a chosen material color (timber, concrete, steel, and others), which no track piece offers.",
+  "family": "tiles",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "count",
+   "material",
+   "pattern",
+   "ballast",
+   "track",
+   "title"
+  ],
+  "signature": [
+   "53401",
+   "2431",
+   "3070b",
+   "3020"
+  ],
+  "view": "iso",
+  "note": "Straights along +x only. The new sleepers alternate between lying on the stock sleepers and on the fill between them.",
+  "sources": [
+   "s042",
+   "s044",
+   "s045"
+  ]
+ },
+ {
+  "name": "ragged_ballast_spill",
+  "job": "track",
+  "title": "A ballast bed whose edge breaks up, with ballast spilled onto a dark tan border and gray speckles among the sleepers.",
+  "why": "Adds a soft, irregular ballast edge with speckled texture, unlike a clean-edged plate bed.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "count",
+   "seed",
+   "ballast",
+   "speckle",
+   "border",
+   "spill",
+   "speckles",
+   "track",
+   "title"
+  ],
+  "signature": [
+   "53401",
+   "6141",
+   "26601",
+   "3024"
+  ],
+  "view": "iso",
+  "note": "The method's small wedge plates are 2 x 2 plates with a corner cut off (26601): the 2 x 2 wings (24299, 24307) are a part of a stud narrower and sit off the grid.",
+  "sources": [
+   "s042"
+  ]
+ },
+ {
+  "name": "overgrown_siding",
+  "job": "track",
+  "title": "An abandoned siding: green patches spreading across the ballast toward the dead end, sleepers rotting from black to reddish brown, and grass tufts.",
+  "why": "Shows neglected, weedy track, where every library track piece is tidy.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "count",
+   "seed",
+   "weeds",
+   "toward",
+   "tufts",
+   "ballast",
+   "grass",
+   "track",
+   "title"
+  ],
+  "signature": [
+   "53401",
+   "3023b",
+   "2431",
+   "15279"
+  ],
+  "view": "iso",
+  "note": "The method's lifted-rail variant (rails left off, empty chairs on clip plates) can't be built: plastic straights are one piece with their rails. Weeds between the rails are 1 x 1 round plates; leafy plant plates collided with the tile sleepers.",
+  "sources": [
+   "s042"
+  ]
+ },
+ {
+  "name": "tile_ramp_level_crossing",
+  "job": "track",
+  "title": "A level crossing: long tiles between the rails level with the railheads, road panels that ramp down in curved slopes, and hinged barrier arms.",
+  "why": "Adds a road crossing over the track with flangeways, ramps, and working hinged barriers, a crossing type no track piece covers.",
+  "family": "tiles",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "arms",
+   "road",
+   "infill",
+   "stripes",
+   "footing",
+   "track",
+   "title"
+  ],
+  "signature": [
+   "53401",
+   "4162",
+   "93606",
+   "44301b"
+  ],
+  "view": "iso",
+  "note": "The St Andrew's cross sign is left out: the only cross-sign parts are obsolete printed road signs. Each barrier post carries a red light on a headlight brick instead. The crossing's deck keeps clear a figure's space; the barriers stand just outside it.",
+  "sources": [
+   "s046",
+   "s047"
+  ]
+ },
+ {
+  "name": "curved_slope_crown_crossing",
+  "job": "track",
+  "title": "A road crossing one or two ballasted tracks, its approaches rows of curved slopes, so the road rises in a rounded crown over the rails.",
+  "why": "Gives a humped crossing on a ballast bed with plain ballast either side and a two-track option, where tile_ramp_level_crossing has flat panels, ramps, and barriers.",
+  "family": "curved slopes",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "tracks",
+   "deck",
+   "road",
+   "ballast",
+   "track",
+   "title"
+  ],
+  "signature": [
+   "53401",
+   "93606",
+   "4162",
+   "3034"
+  ],
+  "view": "iso",
+  "note": "Shares the 4 x 2 curved slope with tile_ramp_level_crossing; this one has no flat panels or barriers, sits on ballast, and crosses one or two tracks. deck picks the infill (concrete, timber, rubber).",
+  "sources": [
+   "s048",
+   "s049"
+  ]
+ },
+ {
+  "name": "jumper_rail_buffer_stop",
+  "job": "track",
+  "title": "A low, blocky buffer stop past the end of the track, on plate rails, faced with grille-tile pads and capped with overhanging jumpers.",
+  "why": "Ends a line with a buffer stop, where every library track piece runs on.",
+  "family": "half-stud offsets",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "at",
+   "color",
+   "pads",
+   "bed",
+   "cap",
+   "title"
+  ],
+  "signature": [
+   "99780",
+   "2412b",
+   "3794b",
+   "3008"
+  ],
+  "view": "left",
+  "note": "The stop starts a stud past the last straight, clear of its end tab, so its plate rails stand beyond the real rails rather than between the last sleepers.",
+  "sources": [
+   "s051",
+   "s052"
+  ]
+ },
+ {
+  "name": "block_signal_mast",
+  "job": "track",
+  "title": "A trackside color-light signal: a box head of headlight bricks with round lights on a round mast in a gray brick base, with a number plate and an optional junction head.",
+  "why": "Adds an upright colored-light signal at the track side, which no library technique has.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "facing",
+   "heads",
+   "aspects",
+   "mast",
+   "color",
+   "pole",
+   "base",
+   "title"
+  ],
+  "signature": [
+   "4070",
+   "6141",
+   "3062b",
+   "87087"
+  ],
+  "view": "iso",
+  "note": "",
+  "sources": [
+   "s051",
+   "s053",
+   "s054"
+  ]
+ },
+ {
+  "name": "lineside_cable_trough",
+  "job": "track",
+  "title": "Lineside clutter: a concrete cable trough that sinks under the ground in places, equipment cabinets, a track magnet with a guard slope, and a pair of loops.",
+  "why": "Dresses plain track with fine railway detail beside and between the rails, a dressing no library technique adds.",
+  "family": "tiles",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "count",
+   "seed",
+   "side",
+   "buried",
+   "cabinets",
+   "magnet",
+   "loops",
+   "trough",
+   "cover",
+   "cabinet",
+   "track",
+   "title"
+  ],
+  "signature": [
+   "2431",
+   "2877",
+   "85984",
+   "3069b"
+  ],
+  "view": "iso",
+  "note": "The magnet and loops sit on a fill plate laid in the gaps before the track goes down.",
+  "sources": [
+   "s053"
+  ]
+ },
+ {
+  "name": "concrete_slab_track",
+  "job": "track",
+  "title": "Modern slab track: the rails standing in a smooth gray tiled slab between low side walls with a raised edge, on a plate base.",
+  "why": "Gives a smooth concrete bed with no sleepers or ballast showing, a modern look none of the library's track has.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "count",
+   "sides",
+   "slab",
+   "edge",
+   "base",
+   "track",
+   "title"
+  ],
+  "signature": [
+   "53401",
+   "4162",
+   "87087",
+   "2431"
+  ],
+  "view": "iso",
+  "note": "Uses stock straights with their sleepers buried under the tiles (no loose rails exist as parts); the slab stops a plate below the railheads, which leaves the flanges room.",
+  "sources": [
+   "s050",
+   "s042"
+  ]
+ },
+ {
+  "name": "round_tile_cobble_road",
+  "job": "road",
+  "title": "A cobbled street of 1 x 1 round tiles, one on every stud, between raised tiled pavements.",
+  "why": "Gives a dense, studded cobble texture across the whole carriageway, unlike the library's flat tiled roads.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "medieval"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "width",
+   "pavement",
+   "curb",
+   "seed",
+   "pattern",
+   "cobbles",
+   "base",
+   "walk",
+   "title"
+  ],
+  "signature": [
+   "98138",
+   "3068b",
+   "3034"
+  ],
+  "view": "iso",
+  "note": "",
+  "sources": [
+   "s065"
+  ]
+ },
+ {
+  "name": "sideways_arch_setts",
+  "job": "road",
+  "title": "A studless cobbled street of 1 x 2 inverted arches laid on their sides in stacks across the road, each stack turned the other way from the next.",
+  "why": "Gives rows of rounded setts with no studs showing, finer and more regular than round-tile cobbles.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "medieval"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "courses",
+   "seed",
+   "pattern",
+   "setts",
+   "curb",
+   "bed",
+   "title"
+  ],
+  "signature": [
+   "78666",
+   "87087",
+   "4162"
+  ],
+  "view": "iso",
+  "note": "Each stack hangs from two side-stud bricks in one curb and lies a quarter plate over a tiled bed (tiles stand in for the source's hollow studs). The arches' curved ends show as half-moon notches between the setts; judge from the render whether that reads as cobbles. Straight only (the source's recessed corners are left out).",
+  "sources": [
+   "s066"
+  ]
+ },
+ {
+  "name": "sideways_brick_road_zebra",
+  "job": "road",
+  "title": "A studless road of bricks and plates laid on their sides, with the center line and a zebra crossing built into the same courses.",
+  "why": "Gives a smooth, finely seamed road with markings built in, unlike baseplate_road's tiles or road plates.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "lanes",
+   "zebra",
+   "line_style",
+   "road",
+   "line",
+   "curb",
+   "title"
+  ],
+  "signature": [
+   "3008",
+   "3460",
+   "87087",
+   "4162"
+  ],
+  "view": "iso",
+  "note": "The whole surface is one sub-assembly hung from a row of side-stud bricks in the near curb. Straight only; the source's curves from slopes and inverted slopes are left out.",
+  "sources": [
+   "s063",
+   "s064"
+  ]
+ },
+ {
+  "name": "road_plate_lane_dressing",
+  "job": "road",
+  "title": "Road plates with each cutout filled for a job: center dashes or a planted median, speed bumps, curb drains, and curved ramps at the ends.",
+  "why": "Turns plain road plates into a busy street with traffic calming and greenery, beyond baseplate_road.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "plates",
+   "center",
+   "bumps",
+   "drains",
+   "ramps",
+   "road",
+   "line",
+   "bump",
+   "planting",
+   "title"
+  ],
+  "signature": [
+   "69958",
+   "3299",
+   "2412b",
+   "71771"
+  ],
+  "view": "iso",
+  "note": "The 8 x 16 crosswalk plate (71772) is left out: its crosswalk is a print, and the plain part adds nothing a road plate doesn't. Center dashes are plain 2 x 4 tiles, not the printed lane tiles.",
+  "sources": [
+   "s067",
+   "s068"
+  ]
+ },
+ {
+  "name": "gutter_drain_inlet",
+  "job": "road",
+  "title": "The curb edge of a brick-built road, a one-stud gutter in a slightly different gray with grille-tile drain inlets, flush or sunk a plate.",
+  "why": "Adds a defined gutter line with drains, a detail the library's curbs and sidewalks don't have.",
+  "family": "tiles",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "width",
+   "pavement",
+   "spacing",
+   "inlet",
+   "both",
+   "road",
+   "gutter",
+   "grille",
+   "curb",
+   "title"
+  ],
+  "signature": [
+   "2412b",
+   "3069b",
+   "4162",
+   "3460"
+  ],
+  "view": "iso",
+  "note": "The gutter defaults to Dark Gray (the old dark gray) beside the Dark Bluish Gray road. The sideways-built drain variant is left out.",
+  "sources": [
+   "s064",
+   "s067",
+   "s069"
+  ]
+ },
+ {
+  "name": "mixed_shape_tile_cobble_walk",
+  "job": "path",
+  "title": "A cobbled walk of 1 x 1 tiles in four shapes and two grays, no stone matching its neighbors, with a raised cobbled edge at a doorstep.",
+  "why": "Gives a fine, busy cobbled texture of small stones, unlike the larger slabs of flagstone_paving or stepping_stones.",
+  "family": "tiles",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "medieval",
+   "town",
+   "fantasy"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "width",
+   "seed",
+   "colors",
+   "threshold",
+   "title"
+  ],
+  "signature": [
+   "3070b",
+   "98138",
+   "25269",
+   "24246"
+  ],
+  "view": "iso",
+  "note": "",
+  "sources": [
+   "s060"
+  ]
+ },
+ {
+  "name": "pinwheel_tile_paving",
+  "job": "path",
+  "title": "A formal pinwheel paving of 2 x 2 tiles each with a 1 x 1 tile at one corner, the small tiles stepping round the large ones.",
+  "why": "Lays a regular, formal paving pattern for plazas and conservatories, unlike the irregular flagstone_paving or dirt_path.",
+  "family": "tiles",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "modern",
+   "classic"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "depth",
+   "hand",
+   "colors",
+   "title"
+  ],
+  "signature": [
+   "3068b",
+   "3070b"
+  ],
+  "view": "top",
+  "note": "",
+  "sources": [
+   "s061"
+  ]
+ },
+ {
+  "name": "brick_cobble_hump",
+  "job": "path",
+  "title": "A worn, lumpy cobbled path: staggered 1 x 2 tiles in two colors between edge plates, some stones lifted or swapped for curved slopes and round tiles.",
+  "why": "Gives a slightly uneven cobbled surface that rises and falls, rougher than the flat flagstone_paving.",
+  "family": "curved slopes",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "medieval",
+   "fantasy",
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "width",
+   "seed",
+   "lumps",
+   "colors",
+   "mix",
+   "edge",
+   "title"
+  ],
+  "signature": [
+   "3069b",
+   "11477",
+   "98138",
+   "3460"
+  ],
+  "view": "iso",
+  "note": "The path's keep-clear space starts above its highest lumps.",
+  "sources": [
+   "s062"
+  ]
+ },
+ {
+  "name": "ornate_lamp_post",
+  "job": "lamp",
+  "title": "A Victorian street lamp: the fluted one-piece lamp post with a lantern under a dish shade and green street-name signs, or a short garden lamp.",
+  "why": "Adds a tall ornate post with a fluted base, lantern, and street signs, which the library's plain lamp posts don't cover.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "classic"
+  ],
+  "params": [
+   "at",
+   "rot",
+   "kind",
+   "flutes",
+   "signs",
+   "color",
+   "light",
+   "sign",
+   "id"
+  ],
+  "signature": [
+   "2039",
+   "4733",
+   "43898",
+   "3062b"
+  ],
+  "view": "iso",
+  "note": "The brick with studs on four sides (4733) has no bottom connector in the parts data, so it's placed by footprint on the post's top stud. The garden lamp's stem is round bricks on a 2 x 2 round plate with a center stud, not a bar. The lance-and-robot-arm variant is left out.",
+  "sources": [
+   "s086",
+   "s087"
+  ]
+ }
+]

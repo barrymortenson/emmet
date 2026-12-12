@@ -15,6 +15,11 @@ import random
 
 from emmet_dsl import Brick, frame
 
+JOB = "furniture"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

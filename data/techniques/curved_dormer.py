@@ -11,6 +11,11 @@ next course's top row, and on it two rows of curved slopes 2 x 1 (11477) back to
 side to side. (roof_dormer is the same box with a pointed gable of 45° slopes.) Returns that function.
 """
 
+JOB = "roof detail"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10350. Not derived from any
 model file."""
 

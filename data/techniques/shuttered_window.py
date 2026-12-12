@@ -9,6 +9,11 @@ on the side studs. The wall is 4 studs of it: x - 1 to x + 3. Returns the z of t
 
 from emmet_dsl import Rot
 
+JOB = "window"
+FAMILY = "hinges"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 21335, set 43217. Not derived
 from any model file."""
 

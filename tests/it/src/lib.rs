@@ -89,6 +89,9 @@ pub fn isolate(cmd: &mut Command) {
             cmd.env_remove(&key);
         }
     }
+    // A test's new project has no seed, so its techniques build as their examples and renders do; the seed's own test
+    // takes this out (E10).
+    cmd.env("EMMET_NEW_SEED", "none");
 }
 
 /// A fresh, empty directory for one test under `target/it-tmp/`.
@@ -291,6 +294,7 @@ pub fn seed_patrol_car(data: &Path) {
         length: None,
         limit: 3,
         runnable: true,
+        seed: None,
     };
     let cat = emmet_core::official::catalog().expect("the catalog");
     let ids: Vec<u64> = emmet_core::official::search(&q)

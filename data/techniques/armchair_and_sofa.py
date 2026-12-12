@@ -17,6 +17,11 @@ once in its own steps, "<title>, base and arms", "<title>, seat", and "<title>, 
 from emmet_dsl import Brick, Plate, Rot, Tile
 from emmet_dsl.core import LEG_ROOM, SEAT_HEADROOM
 
+JOB = "furniture"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43217, set 43268, set 10350.
 Not derived from any model file."""
 

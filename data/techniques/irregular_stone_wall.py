@@ -12,6 +12,11 @@ the top is ragged. Returns the z of the top of the full courses.
 
 import random
 
+JOB = "wall"
+FAMILY = "brick texture"
+SCALE = ("figure",)
+STYLE = ("medieval", "fantasy")
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21363. Not derived from any
 model file."""
 

@@ -13,6 +13,11 @@ standing across the two rows between, the whole length, slats that tie the panel
 
 from emmet_dsl import Plate, Rot, Tile
 
+JOB = "vehicle side"
+FAMILY = "tiles"
+SCALE = ("large",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 42202. Not derived from any
 model file."""
 

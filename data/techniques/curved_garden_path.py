@@ -13,6 +13,11 @@ the rings leave. A leg can be 0 (two bends back to back make an S). Returns the 
 
 from emmet_dsl import Tile
 
+JOB = "path"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 43217 and 21335. Not derived
 from any model file."""
 

@@ -12,6 +12,11 @@ patchy look of an old wall. Returns the z of the top.
 
 import random
 
+JOB = "wall"
+FAMILY = "bonded bricks"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["3001", "3002", "3003", "3004", "3622", "3010", "3005"]

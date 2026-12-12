@@ -16,6 +16,11 @@ import math
 
 from emmet_dsl import Rot, frame
 
+JOB = "spacecraft"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction book 6670152. Not derived from any model
 file."""
 

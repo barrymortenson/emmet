@@ -10,6 +10,11 @@ right side, each a column of round bricks 1 x 1 at x + 4 (y + 1 and y + 2), one 
 with a round tile. Keep x + 4 to x + 5 free for them. height: 2 to 8. Returns the z of the rim's top.
 """
 
+JOB = "ship fitting"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10335. Not derived from any
 model file."""
 

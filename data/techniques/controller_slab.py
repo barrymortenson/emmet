@@ -14,6 +14,11 @@ plate 3 x 3 cross (15397) as the direction pad at the left, two 1 x 2 tiles in `
 from emmet_dsl import Brick, Plate, Rot
 from emmet_dsl.core import in_steps
 
+JOB = "game object"
+FAMILY = "studs out"
+SCALE = ("any",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 71374. Not derived from any
 model file."""
 

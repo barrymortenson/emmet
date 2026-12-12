@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-//! The project watcher (plan section 07): sources only (model.py, models/**/*.py, params.json, emmet.toml), never
-//! build/, debounced 150 ms, ignoring editor temp files.
+//! The project watcher (plan section 07): sources only (model.py, models/**/*.py, techniques/*.py, params.json,
+//! emmet.toml), never build/, debounced 150 ms, ignoring editor temp files.
 
 use std::path::{Component, Path, PathBuf};
 use std::sync::mpsc;
@@ -68,7 +68,10 @@ pub fn is_source(root: &Path, path: &Path) -> bool {
     let parts: Vec<String> = parts.iter().map(|p| p.to_lowercase()).collect();
     match parts.as_slice() {
         [one] => matches!(one.as_str(), "model.py" | "params.json" | "emmet.toml"),
-        [first, .., last] => first == "models" && last.ends_with(".py"),
+        [first, .., last] if first == "models" => last.ends_with(".py"),
+        // The project's own techniques (E10), which m.use runs before the library's: top-level files only.
+        [first, last] => first == "techniques" && last.ends_with(".py"),
+        [_, _, ..] => false,
         [] => false,
     }
 }

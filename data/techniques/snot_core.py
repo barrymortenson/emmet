@@ -15,6 +15,11 @@ course at a time, and returns the z of its top, where a cap or the next part goe
 
 from emmet_dsl import Plate
 
+JOB = "shape"
+FAMILY = "studs out"
+SCALE = ("any",)
+STYLE = ("sculpture",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 21350, 43014, 21368, and
 43290. Not derived from any model file."""
 

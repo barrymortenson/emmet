@@ -19,6 +19,11 @@ y0), (x1, y1), the opening's footprint in the wall).
 from emmet_dsl import Brick, Rot
 from emmet_dsl.core import APPROACH, fit
 
+JOB = "door"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43302. Not derived from any
 model file."""
 

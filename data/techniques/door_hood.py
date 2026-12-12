@@ -11,6 +11,11 @@ hood's cells free in that course. Returns the z of its top, with .underside (z).
 from emmet_dsl import Plate, Tile
 from emmet_dsl.core import fit
 
+JOB = "awning"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 10350, set 43217. Not derived
 from any model file."""
 

@@ -9,6 +9,11 @@ of `rows` round bricks 2 x 2 in the middle, a round plate 2 x 2 in `trim` as a c
 cone 1 x 1 on the dome's stud. Returns the z of the finial's top.
 """
 
+JOB = "tower"
+FAMILY = "round parts"
+SCALE = ("micro",)
+STYLE = ("medieval", "fantasy")
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11377. Not derived from any
 model file."""
 

@@ -5,8 +5,9 @@
 //! tools and edits to the model files and deny everything else. `--dry-run` is for the fake agents in CI: no keychain,
 //! no question before it starts. A turn is one tool call; questions are `ask_user` calls, so they count.
 //!
-//! It runs rung 1 and the technique prompts T1 to T5 (3E); the photo rung is eval_photo.rs (4D); 5A adds the other
-//! rungs.
+//! It runs rung 1, the technique prompts T1 to T5 (3E), and the variety prompts V1 to V3 (E10); the photo rung is
+//! eval_photo.rs (4D); 5A adds the other rungs. `--score <project>` scores a technique or variety prompt's hand session
+//! instead (E10: Barry's runs in the app on his plans), from the chat the app kept.
 
 use std::collections::BTreeMap;
 use std::io::{BufRead, Write};
@@ -48,6 +49,8 @@ pub struct Options {
     pub out: Option<PathBuf>,
     /// Where to keep the run's project (default: a new temp folder).
     pub work: Option<PathBuf>,
+    /// The technique and variety prompts: score this hand session's project instead of running one (E10).
+    pub score: Option<PathBuf>,
 }
 
 /// One rung of docs/spec/ladder.md.
@@ -81,9 +84,14 @@ pub fn rung(ladder: &str, n: &str) -> Option<Rung> {
         .map(|p| p.split_whitespace().collect::<Vec<_>>().join(" "))
         .unwrap_or_default();
     let mut script = script_in(section);
-    // The technique prompts (3E) share one script, in the section before them.
-    if script.is_empty() && n.starts_with('T') {
-        let shared = ladder.find("## Technique prompts").map(|i| &ladder[i..]).unwrap_or("");
+    // The technique prompts (3E) share one script, in the section before them, and so do the variety prompts (E10).
+    let shared = match n.chars().next() {
+        Some('T') => "## Technique prompts",
+        Some('V') => "## Variety prompts",
+        _ => "",
+    };
+    if script.is_empty() && !shared.is_empty() {
+        let shared = ladder.find(shared).map(|i| &ladder[i..]).unwrap_or("");
         script = script_in(&shared[..shared[3..].find("\n## ").map_or(shared.len(), |i| i + 3)]);
     }
     (!prompt.is_empty()).then_some(Rung {
@@ -227,6 +235,8 @@ pub struct Run {
     pub errors: Vec<String>,
     pub last_message: String,
     pub transcript: Option<String>,
+    /// Barry's hand session in the app, scored with `--score`: he answered the questions, and its time includes his.
+    pub hand: bool,
 }
 
 /// One scored line of section 16.1.
@@ -253,15 +263,23 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
     let technique = is_technique(&opts.rung);
     if opts.rung != "1" && !technique {
         return Err(usage(format!(
-            "emmet eval runs rung 1 and the technique prompts T1 to T5 for now; rung {} arrives with 5A.",
+            "emmet eval runs rung 1, the technique prompts T1 to T5, and the variety prompts V1 to V3 for now; rung {} \
+             arrives with 5A.",
             opts.rung
         )));
     }
     // `--rung t1` names the same prompt as T1.
     let rung = rung(LADDER, &opts.rung.to_ascii_uppercase())
         .ok_or_else(|| Error::internal(format!("docs/spec/ladder.md has no rung {}", opts.rung)))?;
+    if let Some(dir) = &opts.score {
+        if !technique {
+            return Err(usage(
+                "--score is for the photo and expert rungs, the technique prompts, and the variety prompts.".into(),
+            ));
+        }
+        return score_hand(data, opts, &rung, dir);
+    }
     let (budget, max_turns) = limits(&opts.rung);
-    let tag = opts.rung.to_lowercase();
     // The bus: the eval answers questions and approvals itself, so no app may hold this data dir's bus.
     if emmet_bus::listening(data) {
         return Err(Error::new(
@@ -319,7 +337,15 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
         Some(w) => w.clone(),
         None => std::env::temp_dir().join(format!("emmet-eval-{}", emmet_core::fsx::random_hex(1))),
     };
-    let root = work.join(format!("{}-{}", dir_name(&opts.rung), name(opts.agent)));
+    // A variety prompt is built three times by each agent (E10): each build has a folder of its own.
+    let root = if is_variety(&opts.rung) {
+        (1..)
+            .map(|n| work.join(format!("{}-{}-{n}", dir_name(&opts.rung), name(opts.agent))))
+            .find(|p| !p.exists())
+            .expect("a free folder")
+    } else {
+        work.join(format!("{}-{}", dir_name(&opts.rung), name(opts.agent)))
+    };
     let created = emmet_core::ops::new_project(data, &root, Template::empty())?;
     let mut project = Project::find(Some(Path::new(&created.project)))?;
     if technique {
@@ -450,10 +476,23 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
     let last: Vec<char> = run.last_message.trim().chars().collect();
     run.last_message = last[last.len().saturating_sub(1200)..].iter().collect();
 
+    let report = write_up(data, opts, &rung, &project, run)?;
+    // The technique prompts measure the library; their transcripts aren't replay fixtures.
+    if !opts.dry_run && !technique && report.run.transcript.is_some() {
+        offer_fixture(opts.agent, &report)?;
+    }
+    Ok(report)
+}
+
+/// Scores the run's project, renders it, and writes its section into the rung's report.
+fn write_up(data: &DataDir, opts: &Options, rung: &Rung, project: &Project, run: Run) -> Result<Report> {
+    let technique = is_technique(&opts.rung);
+    let (budget, max_turns) = limits(&opts.rung);
+    let tag = opts.rung.to_lowercase();
     let scores = if technique {
-        score_technique(data, &project, &run, budget, max_turns)
+        score_technique(data, project, &run, budget, max_turns)
     } else {
-        score(data, &project, &run)
+        score(data, project, &run)
     };
     let pass = scores.iter().filter(|s| s.required).all(|s| s.pass);
     let out_dir = match &opts.out {
@@ -470,7 +509,7 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
         })
         .find(|f| !out_dir.join(f).exists())
         .expect("a free name");
-    let render = match crate::render::render(data, &project, "iso", 768, &[]) {
+    let render = match crate::render::render(data, project, "iso", 768, &[]) {
         Ok(png) => {
             crate::render::write_png(&out_dir.join(&png_name), &png)?;
             Some(png_name)
@@ -489,22 +528,66 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
         project: project.root.display().to_string(),
     };
     write_report(
-        &out_dir.join(if technique {
+        &out_dir.join(if is_variety(&opts.rung) {
+            format!("{date}-variety.md")
+        } else if technique {
             format!("{date}-technique.md")
         } else {
             format!("{date}-rung1.md")
         }),
         opts.agent,
         &tag,
-        &rung,
+        rung,
         &report,
         &date,
     )?;
-    // The technique prompts measure the library; their transcripts aren't replay fixtures.
-    if !opts.dry_run && !technique && report.run.transcript.is_some() {
-        offer_fixture(opts.agent, &report)?;
-    }
     Ok(report)
+}
+
+/// Scores Barry's hand session of a technique or variety prompt (E10): the project he built in the app on his plan,
+/// and its chat, which the app keeps in `.emmet/chat/`. It sends nothing to an agent.
+fn score_hand(data: &DataDir, opts: &Options, rung: &Rung, dir: &Path) -> Result<Report> {
+    let project = Project::find(Some(dir))?;
+    let (mut run, seen) = crate::eval_photo::read_session(&project, opts.agent)?;
+    run.hand = true;
+    let start = seen
+        .iter()
+        .find(|(_, s)| matches!(s, crate::eval_photo::Seen::User { .. }))
+        .map(|(at, _)| *at);
+    let mut words = String::new();
+    for (at, s) in &seen {
+        if let crate::eval_photo::Seen::Event(e) = s {
+            match e {
+                AgentEvent::ToolCall { .. } => {
+                    run.turns += 1;
+                    words.clear();
+                }
+                AgentEvent::Question { question, .. } => {
+                    run.questions.push((question.question.clone(), "Barry answered".into()));
+                }
+                AgentEvent::Text { delta, .. } => words.push_str(delta),
+                AgentEvent::TurnDone { reason } => {
+                    run.ended = match reason {
+                        DoneReason::Completed => "completed",
+                        DoneReason::Interrupted => "stopped",
+                        DoneReason::Failed => "failed",
+                        DoneReason::Crashed => "crashed",
+                    }
+                    .into();
+                    if !words.trim().is_empty() {
+                        run.last_message = words.trim().to_string();
+                    }
+                }
+                _ => {}
+            }
+        }
+        if let Some(start) = start {
+            run.seconds = ((at - start) / 1000.0).max(0.0) as u64;
+        }
+    }
+    let last: Vec<char> = run.last_message.chars().collect();
+    run.last_message = last[last.len().saturating_sub(1200)..].iter().collect();
+    write_up(data, opts, rung, &project, run)
 }
 
 /// An agent session the eval drives: the eval holds the data dir's bus, answering questions and approvals itself.
@@ -613,6 +696,8 @@ fn score(data: &DataDir, project: &Project, run: &Run) -> Vec<Score> {
             format!("{:?}: {}", e.code, e.message),
         ),
     }
+    // Read before the parameter check below runs the model again with other values.
+    push("Technique use", false, true, technique_use(project));
     let (placements, _) = emmet_core::ops::built_placements(project).unwrap_or_default();
     let index = emmet_core::index::Index::open(data).ok();
     let category = |part: &str| {
@@ -725,21 +810,86 @@ fn score_technique(data: &DataDir, project: &Project, run: &Run, budget: Duratio
     };
     push("Runs and validates with 0 errors", runs);
     push("figure_clearance", clearance);
-    push(
-        "Budget",
-        (
-            run.seconds <= budget.as_secs() && run.turns <= max_turns && run.ended == "completed",
-            format!(
-                "{} min {} s (≤ {} min), {} turns (≤ {max_turns}), ended: {}",
-                run.seconds / 60,
-                run.seconds % 60,
-                budget.as_secs() / 60,
-                run.turns,
-                run.ended
-            ),
+    // A hand session's time includes Barry's answers and his reading, so its budget is shown, not required.
+    out.push(Score {
+        name: "Budget".into(),
+        required: !run.hand,
+        pass: run.seconds <= budget.as_secs() && run.turns <= max_turns && run.ended == "completed",
+        detail: format!(
+            "{} min {} s (≤ {} min{}), {} turns (≤ {max_turns}), ended: {}",
+            run.seconds / 60,
+            run.seconds % 60,
+            budget.as_secs() / 60,
+            if run.hand {
+                ", a hand session: its time includes the answers"
+            } else {
+                ""
+            },
+            run.turns,
+            run.ended
         ),
-    );
+    });
+    out.push(Score {
+        name: "Technique use".into(),
+        required: false,
+        pass: true,
+        detail: technique_use(project),
+    });
     out
+}
+
+/// What the last run built with (E10): each technique the model's own code called, with its calls and the parts they
+/// placed, and the parts built by hand, from `build/manifest.json`'s `techniques`. A build from before E10 has none.
+pub(crate) fn technique_use(project: &Project) -> String {
+    let manifest: Option<Value> = project
+        .build_dir()
+        .ok()
+        .and_then(|d| std::fs::read(d.join("manifest.json")).ok())
+        .and_then(|b| serde_json::from_slice(&b).ok());
+    let Some(manifest) = manifest else {
+        return "not measured: the model didn't build".into();
+    };
+    let total = manifest["parts"].as_u64().unwrap_or(0);
+    let Some(calls) = manifest["techniques"].as_array() else {
+        return "not measured: the build predates technique tracking".into();
+    };
+    // By technique, in the order the model first calls each: (name, calls, parts).
+    let mut by: Vec<(String, u64, u64)> = Vec::new();
+    for c in calls {
+        let name = c["name"].as_str().unwrap_or("?");
+        let parts = c["parts"].as_u64().unwrap_or(0);
+        // A line run in a loop counts each time it ran.
+        let runs = c["calls"].as_u64().unwrap_or(1);
+        match by.iter_mut().find(|(n, ..)| n == name) {
+            Some(e) => {
+                e.1 += runs;
+                e.2 += parts;
+            }
+            None => by.push((name.to_string(), runs, parts)),
+        }
+    }
+    if by.is_empty() {
+        return format!("no techniques: all {total} parts built by hand");
+    }
+    let placed: u64 = by.iter().map(|(.., p)| p).sum();
+    let percent = (placed * 100).checked_div(total).unwrap_or(0);
+    let each: Vec<String> = by
+        .iter()
+        .map(|(n, c, p)| {
+            if *c == 1 {
+                format!("{n} ({p})")
+            } else {
+                format!("{n} ×{c} ({p})")
+            }
+        })
+        .collect();
+    format!(
+        "{} techniques, {} calls, placed {placed} of {total} parts ({percent} %); {} built by hand: {}",
+        by.len(),
+        calls.len(),
+        total - placed,
+        each.join(", ")
+    )
 }
 
 /// Whether a part with this LDraw category and name is a `kind` ("Door", "Window", "Slope"): its category, or a word of
@@ -874,7 +1024,11 @@ fn write_report(path: &Path, agent: AgentKind, rung_tag: &str, rung: &Rung, r: &
     if r.run.questions.is_empty() {
         section.push("Questions: none.".into());
     } else {
-        section.push("Questions, answered from the script:".into());
+        section.push(if r.run.hand {
+            "Questions, which Barry answered:".into()
+        } else {
+            "Questions, answered from the script:".into()
+        });
         section.push(String::new());
         for (q, a) in &r.run.questions {
             section.push(format!("- \"{q}\" → {a}"));
@@ -921,13 +1075,33 @@ fn write_report(path: &Path, agent: AgentKind, rung_tag: &str, rung: &Rung, r: &
                     &format!("<!-- /eval:{tag} -->"),
                     &format!("<!-- /eval:{tag}-run{earlier} -->"),
                 );
+            // A variety prompt's later builds aren't reruns: each agent builds it three times (E10).
+            let again = if is_variety(rung_tag) {
+                format!("(build {})", earlier + 1)
+            } else {
+                "(rerun)".into()
+            };
             let section = if kept != text {
-                section.replacen(&format!("## {heading}"), &format!("## {heading} (rerun)"), 1)
+                section.replacen(&format!("## {heading}"), &format!("## {heading} {again}"), 1)
             } else {
                 section
             };
             format!("{}\n\n{section}\n", kept.trim_end())
         }
+        None if is_variety(rung_tag) && r.run.hand => format!(
+            "# Live eval: the variety prompts ({date})\n\nThe variety prompts (docs/spec/ladder.md, \"Variety \
+             prompts\", session E10), each built three times by each agent in Barry's hand sessions in the app on his \
+             plans, at figure scale on a 32 × 32 base, Barry answering the questions; each scored with `emmet eval \
+             --rung V1 --agent <agent> --score <project>`, which sends nothing to an agent. `emmet eval --rung V1 \
+             --compare <project> …` sets a prompt's builds side by side and scores how alike they are.\n\n{section}\n"
+        ),
+        None if is_variety(rung_tag) => format!(
+            "# Live eval: the variety prompts ({date})\n\nRun by `emmet eval --rung V1` to `V3` (docs/spec/ladder.md, \
+             \"Variety prompts\", session E10): each prompt built three times by each agent on the eval API keys, \
+             headless, at figure scale on a 32 × 32 base, with questions answered from the prompts' script. \
+             `emmet eval --rung V1 --compare <project> …` sets a prompt's builds side by side and scores how alike \
+             they are.\n\n{section}\n"
+        ),
         None if technique => format!(
             "# Live eval: the technique prompts ({date})\n\nRun by `emmet eval --rung T1` to `T5` (docs/spec/ladder.md, \
              \"Technique prompts\", session 3E): one run per prompt and agent on the eval API keys, headless, at figure \
@@ -1019,8 +1193,14 @@ pub(crate) fn repo_dir() -> Result<PathBuf> {
 }
 
 /// A technique prompt: T1 to T5 (or the report's tag for one, t1 to t5).
+/// The technique prompts (3E) and the variety prompts (E10), which run and score the same way.
 fn is_technique(rung: &str) -> bool {
-    matches!(rung.to_ascii_uppercase().as_str(), "T1" | "T2" | "T3" | "T4" | "T5")
+    matches!(rung.to_ascii_uppercase().as_str(), "T1" | "T2" | "T3" | "T4" | "T5") || is_variety(rung)
+}
+
+/// The variety prompts (E10): a house, a car, and a castle, each built three times by each agent.
+pub(crate) fn is_variety(rung: &str) -> bool {
+    matches!(rung.to_ascii_uppercase().as_str(), "V1" | "V2" | "V3")
 }
 
 /// The run's time and turn budget.

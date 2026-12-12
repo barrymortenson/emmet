@@ -1315,3 +1315,167 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   doors don't work (an expert would use LEGO's doors), the Bradbury Building's corner should be angled as in the
   photo, and its street light's placement. `leftover_part` warned falsely on two builds whose wheel rims were
   swapped for newer ones; recorded, not fixed in E9.
+
+## 2026-12-07, session E10
+
+- **H-28: no list beyond LEGO's instructions.** Barry learned to build from LEGO's official building instructions, not
+  from videos, forums, or blogs. LEGO's online building instructions come first among E10's sources (D-54); the agent
+  finds the forums, blogs, and videos where builders explain their methods itself.
+- **LEGO's online building instructions are read despite the "No AI" clause** (Barry, 2026-12-07). LEGO's website
+  Terms of Use (https://www.lego.com/en-us/legal/terms-of-use, last modified 2026-02-27) say users are "prohibited from
+  using any of the contents of the Site for Artificial Intelligence Purposes" (developing, training, or operating AI or
+  machine learning systems, including through automated access). The building-instructions page has no terms of its
+  own, and robots.txt doesn't disallow it. Asked whether to drop the source, have him read the instructions himself,
+  or ask LEGO first, Barry chose to read them anyway: Emmet is not for profit and doesn't compete with LEGO. They're
+  read for methods only, as D-48 and D-54 require: no text, picture, or PDF goes into the repo, and a technique cites
+  the set number.
+- **The `technique` tool gains filters** (Barry, 2026-12-07; section 09). `name` stays as it is; optional `words`,
+  `job`, `family`, `scale`, and `style` are added. With no arguments the tool returns the job list, each job with its
+  approaches, instead of every name; a job returns all its approaches together. `emmet technique` takes the same
+  filters. Rejected: a separate `technique_search` tool (one more tool to learn and explain), and words only (scale
+  and style need the right words).
+
+## 2026-12-08, session E10
+
+- **H-29, batch 21 (doors, windows, roofs)** (Barry, 2026-12-08): 14 of 16 accepted. Accepted: angled_corner_door,
+  sliding_glass_door, pillar_flanked_door, stacked_plate_stained_glass, ladder_plate_blinds, candle_mullion_arch,
+  one_stud_angled_bay, sideways_frame_strip_window, cone_tessellated_roof, round_brick_rod_roof,
+  staggered_curved_slope_roof, sideways_brick_curved_roof, round_brick_ridge, curved_skylight. Rejected:
+  tubes_out_plate_roof, technic_pin_shingle_roof.
+- **H-29, batch 22 (walls, floors, columns, towers, facade trim)** (Barry, 2026-12-08): 15 of 16 accepted. Accepted:
+  log_bow_wall, bracket_bond_wall, quarter_cut_tile_inlay, warm_mixed_tile_floor, round_plate_cylinder_column,
+  half_round_pillar_frame, candlestick_pillar, hinge_polygon_tower, bent_wall_tower, curved_slope_minaret,
+  cupola_crowned_corner, inset_motif_cornice, ironwork_roof_railing, climbing_ivy_trellis, inverted_arch_pediment.
+  Rejected: grout_gap_tile_floor.
+- **H-29, batch 23 (track, roads, paths, a lamp)** (Barry, 2026-12-08): 17 of 19 accepted. Accepted:
+  ballast_shoulder, tile_sleeper_retie, ragged_ballast_spill, overgrown_siding, tile_ramp_level_crossing,
+  curved_slope_crown_crossing, jumper_rail_buffer_stop, block_signal_mast, lineside_cable_trough, concrete_slab_track,
+  round_tile_cobble_road, road_plate_lane_dressing, gutter_drain_inlet, mixed_shape_tile_cobble_walk,
+  pinwheel_tile_paving, brick_cobble_hump, ornate_lamp_post. Rejected: sideways_arch_setts, sideways_brick_road_zebra.
+- **H-29, batch 20 (stairs, chimneys, signs, awnings)** (Barry, 2026-12-08): 15 of 16 accepted. Accepted:
+  technic_plate_spiral_stair, bracket_tread_stair, open_stair_element, jumper_tread_stair, hinged_quarter_turn_stair,
+  stepped_chimney_with_pots, hollow_drop_chimney, smoking_chimney_plume, printed_tile_plaque, neon_sign_on_arms,
+  side_wall_billboard, hanging_emblem_sign, pole_street_sign, canopy_on_columns, clip_flag_awning. Rejected:
+  steep_snot_stair.
+- **H-29, batch 24 (fences, water, rock, trees, plants)** (Barry, 2026-12-08): all 15 accepted: bar_clip_rail_fence,
+  wrought_iron_railing, lattice_screen_fence, rippled_round_stud_stream, cheese_slope_current_river,
+  clear_over_color_depth_water, churning_rapids, striated_sideways_slope_rock, stacked_plate_crag,
+  pebbled_round_plate_rock, seasonal_hinged_branch_tree, birch_stud_shooter, vegetable_patch, fur_collar_topiary,
+  fern_ground_cover.
+- **H-29, batch 25 (hulls, wheels, vehicle fronts, sides, and rears)** (Barry, 2026-12-08): all 13 accepted:
+  half_plate_sheer_hull, pinned_technic_brick_hull, sideways_curved_slope_hull, layered_plate_taper_hull,
+  two_tone_waterline_hull, pontoon_curved_brick_fender, tiled_low_arch, clip_and_tile_headlights, beam_bow_bumper,
+  claw_bar_grille, stacked_plate_tail_lights, rail_plate_rocker, two_tone_band_side.
+- **H-29, batch 26 (angle and brace, color texture, strength, bridges, street props)** (Barry, 2026-12-08): all 19
+  accepted: hinge_plate_triple_wall, rectangle_trick_diagonal, turntable_angle, clip_bar_upright_triangle,
+  hinge_polygon_plate_ring, ball_joint_compound_angle, checker_dither, panel_rust_patches, faded_shade_mix,
+  graduated_color_steps, scattered_tile_grime, locked_technic_beam, sideways_box_frame, flange_plate_sandwich,
+  plate_stack_truss_legs, plate_girder_span, bent_plate_arch_span, stacked_traffic_signal, bollard_row. That makes 108
+  of 114 accepted across batches 20 to 26; the variety page is H-29's last part.
+- **The variety runs go on Barry's plans, driven through the app as Q-18 did** (Barry, 2026-12-08, through
+  AskUserQuestion). Asked for the 18 runs (3 prompts × 3 builds × Claude and Codex), Barry chose all 18 on his plans,
+  not the eval API keys. Section 10's terms matrix marks scripted runs Build on the API keys only, and plan-billed live
+  evals as Barry's own hand sessions; E1's and E5's rung E runs were instead driven through the app by a WebDriver
+  script on his plan (Q-18). Told so, Barry chose the Q-18 way: a script drives the running app (New model with the
+  prompt's settings, the prompt, Send, the question cards answered from the ladder's script), and each build is scored
+  with `emmet eval --rung V1 --agent <agent> --score <project>`, which `--score` now does for the technique and variety
+  prompts. Rejected: the API keys, and Barry typing each prompt himself.
+- **E10's regression runs: rung E and T1 to T5 on Claude** (Barry, 2026-12-08, through AskUserQuestion: "Rung E +
+  T1–T5, Claude"). After the variety runs, the four rung E subjects run again with the new library (scored against E5
+  with the H-30 rubric) and the technique prompts T1 to T5 once each, on his Claude plan and driven through the app the
+  same way. Rungs 2 and 3 wait for 5A, which isn't done. Rejected: T1 to T5 on both agents, and T1 to T5 alone.
+- **The guides stop ranking techniques, and the variety prompts run again** (Barry, 2026-12-08, through
+  AskUserQuestion: "Fix guides, rerun 18 tonight"). The first variety runs failed: 8 pairs alike (V1 1, V2 5, V3 2),
+  and the agents used almost none of the 108 new techniques, because the guides named the older ones as defaults
+  ("`gable_roof` is the default"; a castle's `thick_wall`, `battlements`, `round_tower`) and never the new ones. The
+  guides now list each job's approaches unranked, the new ones among them, and tell the agent to look up the job's
+  approaches with `technique` and pick a different one in each build; all 18 runs go again on his plans. Rejected:
+  rerunning Claude's 9 only, and reporting the failure as is.
+
+## 2026-12-09, session E10
+
+- **The project seed orders each job's approaches** (Barry, 2026-12-09, through AskUserQuestion: "Seed-ordered
+  approaches, rerun 18"). The reruns with the unranked guides went from 8 alike pairs to 4 (V1 0, V2 1, V3 3): each
+  build is a new session that can't see the last one, so "pick a different one" can't work, and Claude kept the same
+  few approaches per job. `technique` with a job now lists its approaches in an order the project's seed sets, and the
+  doctrine says to take the first that suits the look; all 18 variety runs go again on his plans. This changes the
+  technique tool's output, which the session asks before doing. Rejected: also changing the compare measure, and
+  reporting the failure as is.
+- **The guides name jobs, not picks** (Barry, 2026-12-09, through AskUserQuestion: "Guides name jobs, not picks").
+  Round three stopped after 2 of its 18 runs: neither agent followed the seed order. Claude never asked for a job's
+  approaches, and Codex, offered `round_brick_rod_roof` first, took `gable_roof`; both go to the techniques a guide
+  names, by name. Where a job has several approaches, the guides now name the job and send the agent to `technique`
+  for it, keeping their rules and sizes; techniques that are the one way to do a thing (a lift-off roof seat, a
+  figure's seat) stay named. All 18 runs go again. Rejected: judging round two as it is, and finishing round three.
+- **The project seed orders the official models that fit about equally** (Barry, 2026-12-09, through
+  AskUserQuestion: "Seed-order close fits, rerun Codex"). In round four Codex started all three houses from the same
+  official model (75968 House), since the doctrine says to take the closest, the newest where several fit; Claude's
+  houses passed. `official_models` now lists models of about equal fit in the order the project's seed sets, the
+  doctrine says to take the first that fits, and Codex's 9 variety runs go again. Rejected: waiting for the rest of
+  round four, and judging the results as they stood.
+- **The seed orders the five newest close sets, one model a set** (Barry, 2026-12-10, through AskUserQuestion: "Seed
+  all close fits", then "Newest 5 sets"). Codex's reruns passed V1 (two houses), but all three castles started from
+  40775 again, the one castle building in the catalog's last five years, and two of three cars from 40448, the Vintage
+  Car, past the seed's first; one castle run lost its model to OpenAI's capacity. Seeding every close match, built
+  first, led castle searches with 1980s hay carts and car searches with 4-wide Classic Town cars, since a whole theme
+  matches its word. So in a project with a seed, `official_models` keeps each set's best match (then its biggest file),
+  leaves out pieces under 30 parts (figures, the steps some files carry), and orders the five newest close sets by the
+  seed; the rest follow in D-62's order. Codex's car and castle prompts go again (6 runs). Rejected: every close match
+  (old sets first), the five-year window widened to 15 years (castles would still repeat), and judging as it stood.
+- **The variety score counts the official model a build started from** (Barry, 2026-12-10, through AskUserQuestion:
+  "Count the start model"). With the five newest sets, Codex's 6 reruns started its cars from three different sets
+  (75968, 42639 to 4436, 60017) and its castles from 10176 twice and 6059 once. Its castles passed, but its three cars,
+  plainly different cars in the renders, counted as alike: their only choices were 4 colors each, the road's two grays
+  and white among them. The start model (its `[[credit]]`) is now one of a build's choices; Claude's builds, which
+  didn't start from one, are unchanged. With it Codex passes V1 to V3, and Claude's two round-four pairs (V2 -11 and
+  -12, V3 -10 and -11) are the only alike ones. Rejected: keeping the measure, and judging the page first.
+- **The project seed picks a look** (Barry, 2026-12-10, through AskUserQuestion: "Seed suggests the look"). Claude's
+  transcripts show it asks `technique` for each job and gets the seed's order, but answered "Your choice" for style
+  and colors it settles on the same look each time ("a modern red car", the same castle) and takes that look's
+  approaches over the seed's first. In a project with a seed, `guide` now also gives a look its seed picks: a feel
+  (classic, modern, rustic, grand, playful, weathered), a main color, and an accent. The doctrine's "Make it yours"
+  says to build in it when the user leaves the style or the colors to the agent, materials keeping their own colors;
+  what the user asks for comes first. Claude's car and castle prompts go again (6 runs on his Max plan). Rejected:
+  rerunning Claude as is, and judging the page with the two pairs.
+- **`official_models` names a seeded project's pick** (Barry, 2026-12-10, through AskUserQuestion: "Tool marks the
+  pick"). With the look, Claude's castles pass, but its three cars all started from 4436 Patrol Car, which came 5th,
+  4th and 2nd in their seeds' orders: Claude judged it closest each time ("6 wide, about 14 long, with a seat"), and
+  two of the cars share the start and the street kit, 12 of 20 choices. In a project with a seed, `official_models`
+  now returns `pick`, the first close model in the seed's order, and says it in its summary; the doctrine and the
+  vehicle, town, and modern guides say to start from the pick unless it misses something the user asked for, even
+  where another looks closer. Claude's three cars go again (3 runs on his Max plan). Rejected: a doctrine line alone
+  (Claude already passes over the order), and accepting V2 with the pair.
+- **A photo turns the seed off** (Barry, 2026-12-10, through AskUserQuestion: "Photo turns the seed off"). With the
+  pick, V2 passes and Barry judged V1 to V3 different (H-29), but rung E's pickup scored 4 of 8 twice (E9: 7). The
+  rerun's `official_models` named the seed's pick, 3186 (a 2012 Friends pickup, 8 wide), and Claude took it as the
+  doctrine said; the first E10 run made its own roof. Variety is for what the user leaves open, and a photo leaves
+  little. `official_models` and `technique` now take `closest`: the closest models newest first with no seed order and
+  no pick (D-62), and each job's approaches in the library's order. The doctrine passes it when the user gives a photo
+  or describes the look. The pickup goes again (1 run on his Max plan). Rejected: the seed ordering only near-ties
+  (it could bring back V2's alike cars and needs the cars again), and accepting the pickup at 4.
+- **The vehicles guide names the current-set cab for a photo** (Barry, 2026-12-10, through AskUserQuestion: "Name the
+  current-set cab"). With `closest`, the pickup scored 5 of 8 (the first two E10 runs 4, E9 7): Barry's note is "still
+  doing a lot funky things with the roof and the doors". E10's guides name jobs, not techniques, so the Cab line that
+  named `current_car_doors` and `rounded_cab_roof` became "a roof", and the roof job offers a rack with cargo, which
+  this run put on. For a photo of a current car or pickup, the vehicles guide names them again; a prompt without a photo
+  keeps the job's list in the seed's order. The pickup goes again (1 run on his Max plan). Rejected for now: ranking
+  `official_models` by size fit (3186, 8 wide, tops a 6-wide pickup search with or without a seed), and accepting 5.
+- **A photo build fits the technique, not its own version** (Barry, 2026-12-10, through AskUserQuestion: "Keep working
+  the pickup"). With the cab named, the fourth pickup started from 60054 and used `current_car_doors`, but read
+  `rounded_cab_roof` and built its own flat roof with rounded corners, judging the photo's roof flat; Barry: "not
+  getting any better". Two causes: E10's "Make it yours" calls a technique a starting point, which a photo build reads
+  as leave to make its own part, and `rounded_cab_roof` offered only a domed shell. The doctrine now says that with a
+  photo you fit the technique through its options and use it as it builds, and the making-it-yours list is for what
+  the user leaves open; `rounded_cab_roof` takes `shape="flat"` (curved slopes only at the front edge). The pickup goes
+  again (1 run on his Max plan). Rejected for now: a validator check for a hand-built roof, which can't tell one from
+  a technique's without knowing the photo.
+- **Learn from current sets, in a session of its own** (Barry, 2026-12-11, through AskUserQuestion: "Current parts
+  lists", "Mine the newest cars", "Change, don't rewrite"). The fifth pickup used `rounded_cab_roof` (flat),
+  `current_car_doors`, and `grille_light_cluster` as the doctrine asked; Barry: the roof, doors, and door pillars are
+  still odd, the hood hangs over strangely, the proportions are off, and Emmet never picks the hood and roof parts that
+  would help. The cause is data: no City vehicle in the OMR is from 2020 or later, so the "current set" techniques
+  were written without an example, and the run rewrote its start model (60054) and kept only the wheels and
+  mudguards. E11 (D-65) teaches from real builds: each set's parts list from Rebrickable's inventories, techniques
+  mined from the newest OMR vehicles with their CC BY credit, and keeping the start model. E10 stops here, since its
+  bar holds (the pickup scored 4 and 5 against E5's 3). Barry's example, 10264's tow truck, is in the catalog.
+  Rejected for now: his own Studio files of current sets, and a sixth pickup run in E10.

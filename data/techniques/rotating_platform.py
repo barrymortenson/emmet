@@ -12,6 +12,11 @@ returns the z of the plates' top inside the rim of tiles (z + 4), where a crane 
 
 from emmet_dsl import Plate, Rot, Tile, frame
 
+JOB = "mechanism"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

@@ -21,6 +21,11 @@ placed copy's Handle.
 from emmet_dsl import Plate, Rot, Tile
 from emmet_dsl.core import in_steps, row_actions
 
+JOB = "shape"
+FAMILY = "plates"
+SCALE = ("any",)
+STYLE = ("sculpture",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 21368, 43279, and 43290. Not
 derived from any model file."""
 

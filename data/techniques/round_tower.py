@@ -11,6 +11,11 @@ floor_color is given). With merlons, a 1 x 2 brick sits over each of the four se
 tile, the gaps between them the crenels. Returns the z of the top floor.
 """
 
+JOB = "tower"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("medieval", "fantasy")
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["48092", "74611", "3004", "3069b"]

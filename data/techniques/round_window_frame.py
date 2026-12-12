@@ -13,6 +13,11 @@ the beam's top.
 
 from emmet_dsl import Rot
 
+JOB = "window"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10354. Not derived from any
 model file."""
 

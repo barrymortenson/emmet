@@ -41,6 +41,11 @@ and "left", each a dict of the "top", "seat", "down", "link", and "rail" beams' 
 import functools
 import math
 
+JOB = "bike"
+FAMILY = "Technic"
+SCALE = ("large",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 4G), written from general building knowledge of Technic frames and Barry's notes
 on his e-bike hand sessions: the axles need something to retain them, and the head mustn't tip. Not derived from any
 model file."""

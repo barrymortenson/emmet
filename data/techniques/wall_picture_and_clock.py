@@ -15,6 +15,11 @@ step titled "<title>" ("Picture" or "Clock" by default); it returns the placed c
 
 from emmet_dsl import Rot
 
+JOB = "furniture"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21335, set 43217, set 11387.
 Not derived from any model file."""
 

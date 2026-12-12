@@ -17,6 +17,11 @@ floor's top) and .underside (the z of the roof plates' bottom).
 from emmet_dsl import Brick, Plate
 from emmet_dsl.core import fit
 
+JOB = "castle top"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

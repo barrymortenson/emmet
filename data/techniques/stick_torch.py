@@ -9,6 +9,11 @@ round plate and `height` 1 x 1 round bricks in the stick color, then the flame: 
 `flame`, bottom up. Returns the z of the flame's top.
 """
 
+JOB = "lamp"
+FAMILY = "game blocks"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21128. Not derived from any
 model file."""
 

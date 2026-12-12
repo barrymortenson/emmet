@@ -10,6 +10,11 @@ plate's middle studs, a cone, a bar 4L in the cone's hollow stud, and a flag 2 x
 aft (-x). Returns the z of the platform's top.
 """
 
+JOB = "ship fitting"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("pirate",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["74611", "48092", "3941", "3942c", "30374", "2335"]

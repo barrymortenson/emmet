@@ -11,6 +11,11 @@ right, or back, never the way the spire faces, so the tip reads as a broken poin
 
 from emmet_dsl import Brick
 
+JOB = "rock"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("fantasy",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 21335 (sea stack rock spire). Not derived from any model file."""
 

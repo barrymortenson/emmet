@@ -16,6 +16,11 @@ import random
 
 from emmet_dsl.core import in_steps
 
+JOB = "spacecraft"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10356. Not derived from any
 model file."""
 
@@ -37,7 +42,7 @@ ROWS = {
     0: range(2, 6),
     1: range(2, 6),
     2: range(6),
-    3: range(6),
+    3: range(5),
     4: range(5),
     5: range(3),
 }

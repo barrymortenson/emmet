@@ -9,6 +9,11 @@ and the next course a stud back as usual, then call the function it returns, whi
 has to go in first: the gable closes the way in to it). Returns that function.
 """
 
+JOB = "roof detail"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 21335, set 43217, set 10350. Not derived
 from any model file."""
 

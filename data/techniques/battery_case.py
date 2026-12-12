@@ -13,6 +13,11 @@ its own step and returns how many courses it has.
 
 import math
 
+JOB = "bike"
+FAMILY = "bonded bricks"
+SCALE = ("large",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 4G), written from general building knowledge of e-bikes and Barry's note that the
 e-bike he builds carries its battery in the frame's triangle. Not derived from any model file."""
 

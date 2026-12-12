@@ -13,6 +13,11 @@ it. length must be a whole number of spacing, plus 1. Returns (y, z) of the slab
 
 from emmet_dsl import Brick, Plate
 
+JOB = "castle top"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

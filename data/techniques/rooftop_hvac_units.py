@@ -10,6 +10,11 @@ and a hatch 2 x 3 at (x + 5, y), a plate under a 2 x 2 tile and a 1 x 2 tile wit
 unit's top.
 """
 
+JOB = "roof detail"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: air-conditioning units with grille
 fronts and fans, vent pipes, and roof hatches, as current modular buildings and City sets put them on flat roofs. Not
 derived from any model file."""

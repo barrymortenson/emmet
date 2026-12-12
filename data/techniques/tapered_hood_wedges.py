@@ -10,6 +10,11 @@ stud behind the front to the cowl. It sits on a narrow chassis: anything carryin
 Returns the z of the wings' top.
 """
 
+JOB = "vehicle front"
+FAMILY = "slopes and wedges"
+SCALE = ("large",)
+STYLE = ("classic",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction book of set 43277. Not derived from any
 model file."""
 

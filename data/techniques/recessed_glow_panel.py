@@ -12,6 +12,11 @@ slot: it stands 0.4 studs out from the wall, the lips 0.8. Returns the z of the 
 
 from emmet_dsl import Rot
 
+JOB = "wall"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10356. Not derived from any
 model file."""
 

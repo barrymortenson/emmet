@@ -13,6 +13,11 @@ y) each way. Returns the z of the cube's top.
 
 from emmet_dsl import Rot
 
+JOB = "game object"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 72036. Not derived from any
 model file."""
 

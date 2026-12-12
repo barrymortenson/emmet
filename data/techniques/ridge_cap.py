@@ -9,6 +9,11 @@ top.
 
 from emmet_dsl import Brick
 
+JOB = "roof detail"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 21335, set 10350. Not derived
 from any model file."""
 

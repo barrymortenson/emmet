@@ -11,6 +11,11 @@ holds it at that angle, as on a set's stand. It brings its own step and returns 
 
 import math
 
+JOB = "bike"
+FAMILY = "Technic"
+SCALE = ("large",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 4G), written from general building knowledge of motorbikes and Barry's notes that a
 kickstand, not a base, stands the bike, and that it goes on the rear left swingarm arm. Not derived from any model
 file."""

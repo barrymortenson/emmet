@@ -12,6 +12,11 @@ raise it, as the example does. Returns the z of the roof's top, with .underside 
 from emmet_dsl import Tile
 from emmet_dsl.core import fit
 
+JOB = "cab"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

@@ -15,6 +15,11 @@ Handle.
 
 from emmet_dsl import Plate, Tile
 
+JOB = "furniture"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10350. Not derived from any
 model file."""
 

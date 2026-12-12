@@ -12,6 +12,11 @@ without, the top is smooth all around. Returns the z of the top (the tiles', und
 
 from emmet_dsl import Plate, Tile
 
+JOB = "facade trim"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21335. Not derived from any
 model file."""
 

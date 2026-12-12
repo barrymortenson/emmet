@@ -11,6 +11,11 @@ finial. The roof reaches a stud past the plinth each way. pillar: 1 to 3. It's a
 colors); returns the placed copy's Handle, whose .max[2] is the top.
 """
 
+JOB = "lamp"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10315. Not derived from any
 model file."""
 

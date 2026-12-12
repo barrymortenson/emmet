@@ -10,6 +10,11 @@ at `corner` ("front-left", "front-right", "back-left", "back-right"; front is -y
 meet. Sidewalks 4 deep run on from its two flat sides. Returns the z of its top.
 """
 
+JOB = "road"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a sidewalk corner that rounds where
 two streets meet, from corner-round plates and tiles, as current City road plates and street corners show it. Not
 derived from any model file."""

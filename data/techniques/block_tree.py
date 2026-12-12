@@ -15,6 +15,11 @@ returns the placed copy's Handle, whose .max[2] is the top of the tree.
 
 import random
 
+JOB = "tree"
+FAMILY = "game blocks"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21128. Not derived from any
 model file."""
 

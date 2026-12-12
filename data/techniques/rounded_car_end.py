@@ -9,6 +9,11 @@ between them across the end; on top a round-corner plate 2 x 2 (79491) on each c
 the roof that goes on them has a round end too. Returns the z of the cap's top.
 """
 
+JOB = "vehicle front"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 60337. Not derived from any
 model file."""
 

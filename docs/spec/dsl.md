@@ -119,11 +119,18 @@ and the step that places its copies shows it as one sub-assembly "× n".
 
 ## Techniques
 
-`m.use(name, **kw)` applies a technique from `data/techniques/` (installed with emmet_dsl as
-`emmet_dsl.techniques`). Each is a module with a doc, its `PARTS`, a `PROVENANCE` note (where its method came from:
+`m.use(name, **kw)` applies a technique: the project's own `techniques/<name>.py` if it has one
+(`docs/spec/project-format.md`), else the library's from `data/techniques/` (installed with emmet_dsl as
+`emmet_dsl.techniques`). A technique whose `build` takes `seed`, called without one in a project with a `seed`, gets a
+seed from the project's (E10). Each is a module with a doc, its `PARTS`, a `PROVENANCE` note (where its method came from:
 Emmet's own, and the instruction books it was read in, by set number; never an OMR model's file, D-48), `build(m, …)`,
-and `example(m)`, which builds it on its own; `emmet technique` lists them, and `emmet technique <name>` gives the doc,
-the example, the parts, and the provenance.
+`JOB`, `FAMILY`, `SCALE`, and `STYLE` (E10: what it builds, how, at which scales, and in which styles; `"any"` fits
+every scale or style), and `example(m)`, which builds it on its own. `emmet technique` lists every job and its
+approaches; `--words`, `--job`, `--family`, `--scale`, and `--style` search, the matches grouped by job, the
+project's own first in each. In a project with a `seed`, each job's approaches then come in an order the seed sets,
+so two projects are offered different first approaches; a `--words` search and `--closest` keep the plain order
+(best match first, otherwise by name).
+`emmet technique <name>` gives the doc, the example, the parts, and the provenance.
 Each has a render (`data/techniques/<name>.png`, from `scripts/render-techniques`) and a test that its example
 validates with no findings (`tests/it/tests/techniques.rs`). Most techniques bring their own small steps, titled
 after their `title` argument; bench, lamp_post, and tree are sub-assemblies, placed in the step you call them in. The library (v0): gable_roof, hip_roof, hinge_roof, snot_panel, jumper_offset, window_frame,
@@ -182,8 +189,10 @@ defaults to Letter where the locale is the US, Canada, or Mexico (and a few more
   `m.keep_clear` space in LDraw's frame, once per copy (`docs/spec/validator.md`).
 - `steps.json`: the steps, above.
 - `manifest.json`: the inputs hash, the Emmet, emmet_dsl, library, and parts data versions, the part, step, and
-  submodel counts, the bounding box in DSL units, and a `run` block (generation and timing) that differs from run to
-  run.
+  submodel counts, the bounding box in DSL units, `techniques` (each `m.use` call in the model's own code as
+  `{name, src, parts, args}`, in call order, `args` its word arguments but `title` and `id` (a pattern, a trim, a
+  color), when it had any: the parts it placed, every submodel copy counted, a technique's own `m.use`
+  calls counted as its own), and a `run` block (generation and timing) that differs from run to run.
 
 Everything but `run.log` and the manifest's `run` block is the same, byte for byte, after a clean rebuild.
 `emmet export --format ldr|mpd|lpub3d` writes, to `build/export/`, a flat .ldr (every part in world coordinates, the

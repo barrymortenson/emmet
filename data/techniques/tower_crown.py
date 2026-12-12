@@ -11,6 +11,11 @@ front, on a 1 x 1. width and depth are 1 or 2 (rounded also takes a width of 3).
 point.
 """
 
+JOB = "tower"
+FAMILY = "micro parts"
+SCALE = ("micro",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21066. Not derived from any
 model file."""
 

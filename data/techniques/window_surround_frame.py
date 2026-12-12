@@ -13,6 +13,11 @@ standing a plate out from the wall. Returns the z of the wall's top.
 
 from emmet_dsl import Brick
 
+JOB = "window"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a raised window surround of tiles hung
 studs-out around a window, sill, lintel, and jambs, as current modular buildings frame their windows. Not derived from
 any model file."""

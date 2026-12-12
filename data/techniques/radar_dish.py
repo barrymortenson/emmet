@@ -13,6 +13,11 @@ so keep the mast taller than that. It brings its own steps and returns the z of 
 
 from emmet_dsl import Rot, frame
 
+JOB = "spacecraft"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

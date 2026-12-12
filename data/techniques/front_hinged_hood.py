@@ -14,6 +14,11 @@ are even, 4 to 12 and 4 to 10. Returns the z of the hood's top (z + 7).
 
 from emmet_dsl import Plate, Tile, frame
 
+JOB = "vehicle front"
+FAMILY = "hinges"
+SCALE = ("large",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11381, set 42213. Not derived
 from any model file."""
 

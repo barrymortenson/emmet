@@ -10,6 +10,11 @@ then a post, `bays` times. The band sits on a plate course and takes plates on t
 
 from emmet_dsl import Rot
 
+JOB = "wall"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 10350. Not derived from
 any model file."""
 

@@ -172,6 +172,9 @@ fn numbers_are_written_compactly() {
     assert_eq!(ldraw::num(1.767767), "1.767767");
     assert_eq!(ldraw::num(0.0980171), "0.0980171");
     assert_eq!(ldraw::num(0.1 + 0.2), "0.3");
+    // A file's own long number is kept (27261.dat); arithmetic's noise still rounds to 1e-9.
+    assert_eq!(ldraw::num(5.97569921875), "5.97569921875");
+    assert_eq!(ldraw::num(30f64.to_radians().cos()), "0.866025404");
     assert_eq!(
         ldraw::write_line(&ldraw::parse_line("1 0x2FF0000 1 2 3 1 0 0 0 1 0 0 0 1 a.dat").unwrap()),
         "1 0x2FF0000 1 2 3 1 0 0 0 1 0 0 0 1 a.dat"

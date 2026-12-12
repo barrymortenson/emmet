@@ -12,6 +12,11 @@ meet its top. Returns the z of the column's top.
 
 from emmet_dsl import Rot
 
+JOB = "facade trim"
+FAMILY = "studs out"
+SCALE = ("midi",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21061. Not derived from any
 model file."""
 

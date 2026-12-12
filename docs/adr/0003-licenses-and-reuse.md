@@ -67,6 +67,27 @@ read.
   text goes into the repo, a fixture, or a render. A technique cites a book by set number only. No technique's name
   uses a trademark (`TRADEMARKS.md`).
 
+### Technique sources beyond the books: LEGO's online instructions, forums, blogs, and videos (E10, D-54)
+
+- **What's read:** LEGO's online building instructions (lego.com/service/building-instructions and the PDFs it links),
+  and pages where builders explain their methods in words: forum threads, blog posts and articles, and a video's
+  description or captions as the page shows them. No tool downloads videos (rule 6); a page that refuses automated
+  access is skipped.
+- **LEGO's terms:** the website's Terms of Use (https://www.lego.com/en-us/legal/terms-of-use, last modified
+  2026-02-27) forbid using the site's contents for "Artificial Intelligence Purposes": developing, training, or
+  operating AI systems, automated access included. The building-instructions page has no terms of its own, and
+  robots.txt doesn't disallow it. Barry decided on 2026-12-07 to read them anyway, for methods only: Emmet is not for
+  profit and doesn't compete with LEGO (`docs/decisions.md`). Reading is a few pages at a time, never a bulk download.
+- **Methods only, from every source:** building methods aren't protected; a page's text, pictures, and model files
+  are. None of them goes into the repo, a fixture, or a render, and no person's name or handle does either: a source
+  is cited by URL and page title, or by LEGO set number. `docs/techniques/sources.json` lists each source and the
+  methods read in it, in Emmet's own words; a technique's `PROVENANCE` cites the sources it came from. The miner's
+  ranking (`motifs.json`, from the OMR models `scripts/omr-corpus` fetches) stays ideas only (D-48): it isn't
+  committed and no technique is derived from a model file.
+- **A project's own techniques:** a design the agent writes into a project's `techniques/` stays in that project.
+  Only a design from Barry's own projects can become a library candidate, written for the library under Apache-2.0
+  with its provenance saying it began in his project.
+
 ### LDCad shadow library: CC BY-SA 4.0, shipped as its own data file (Q-01)
 
 - **Source:** https://github.com/RolandMelkert/LDCadShadowLibrary at `9b1131f` (2026-09-10): `LICENSE.md` is the

@@ -13,6 +13,11 @@ the middle carries a plate 4 x 4 with a second, smaller pinwheel. The fronds rea
 whose .max[2] is the top.
 """
 
+JOB = "tree"
+FAMILY = "half-stud offsets"
+SCALE = ("figure",)
+STYLE = ("pirate",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 31109 and 43268. Not derived
 from any model file."""
 

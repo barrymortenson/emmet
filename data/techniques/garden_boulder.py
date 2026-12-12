@@ -17,6 +17,11 @@ top.
 
 import random
 
+JOB = "rock"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 10315 and 21363. Not derived
 from any model file."""
 

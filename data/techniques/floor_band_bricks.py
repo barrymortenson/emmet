@@ -12,6 +12,11 @@ cheese slope (85984) over each row, facing front, each row a plate higher than t
 
 from emmet_dsl import Plate, Tile
 
+JOB = "tower"
+FAMILY = "brick texture"
+SCALE = ("micro",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21066. Not derived from any
 model file."""
 

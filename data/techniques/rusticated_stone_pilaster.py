@@ -13,6 +13,11 @@ crosses the pier: carry the same plate course across the wall beside it for a st
 
 from emmet_dsl import Rot
 
+JOB = "facade trim"
+FAMILY = "brick texture"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43302. Not derived from any
 model file."""
 

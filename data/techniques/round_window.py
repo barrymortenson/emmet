@@ -10,6 +10,11 @@ cells x to x + 3 from z to z + 12, four bricks' height; lay the wall beside it a
 
 from emmet_dsl import Rot
 
+JOB = "window"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43217, set 11387. Not derived
 from any model file."""
 

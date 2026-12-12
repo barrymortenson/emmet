@@ -16,6 +16,11 @@ import random
 from emmet_dsl import Plate
 from emmet_dsl.core import in_steps, row_actions
 
+JOB = "ground"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

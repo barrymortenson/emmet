@@ -13,6 +13,13 @@ tallest unit's top.
 
 import random
 
+from emmet_dsl.core import in_steps
+
+JOB = "greeble"
+FAMILY = "Technic"
+SCALE = ("large",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10300. Not derived from any
 model file."""
 
@@ -20,6 +27,7 @@ PARTS = ["3941", "4740", "87580", "3062b", "6141", "3003", "2412b", "4032a", "98
 
 UNITS = ("cylinder", "coil", "box", "cluster")
 HEIGHT = {"cylinder": 4, "coil": 5, "box": 4, "cluster": 2}  # in plates
+PARTS_IN = {"cylinder": 2, "coil": 3, "box": 3, "cluster": 5}
 
 
 def _unit(m, kind, x, y, z, color, metal):
@@ -57,7 +65,7 @@ def build(
     metal="Light Bluish Gray",
     title="Engine bay",
 ):
-    """The units, two cells a step, the far rows first; returns the z of the tallest one's top."""
+    """The units, the far rows first, whole units a step; returns the z of the tallest one's top."""
     if length % 2 or width % 2 or not (2 <= length <= 12 and 2 <= width <= 12):
         raise ValueError(
             f"engine_bay_greebles takes an even length and width from 2 to 12, not {length}, {width}"
@@ -69,10 +77,15 @@ def build(
             near = {picks.get((i - 2, j)), picks.get((i, j - 2))}
             picks[(i, j)] = rng.choice([u for u in UNITS if u not in near])
     cells = sorted(picks, key=lambda c: (-c[1], c[0]))
-    for k in range(0, len(cells), 2):
-        with m.step(f"{title}, {k // 2 + 1}"):
-            for i, j in cells[k : k + 2]:
-                _unit(m, picks[(i, j)], x + i, y + j, z, color, metal)
+    # Whole units, as many a step as the step target holds (two clusters are 10 parts, over a target of 8).
+    actions = [
+        (
+            PARTS_IN[picks[c]],
+            lambda c=c: _unit(m, picks[c], x + c[0], y + c[1], z, color, metal),
+        )
+        for c in cells
+    ]
+    in_steps(m, title, actions)
     return z + max(HEIGHT[u] for u in picks.values())
 
 

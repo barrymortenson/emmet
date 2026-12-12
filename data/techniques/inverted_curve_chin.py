@@ -11,6 +11,11 @@ Returns the z of the plate's top, where the grille and lights go.
 
 from emmet_dsl import Plate
 
+JOB = "vehicle front"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: current City cars round the underside
 of the nose and the bumpers with inverted curved slopes (sets 60487 and 60440 show the look). Not derived from any
 model file."""

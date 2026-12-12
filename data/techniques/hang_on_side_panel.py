@@ -13,6 +13,11 @@ their sides, studs out, whose top row holds plates 1 x 2 with a clip on the side
 
 from emmet_dsl import Plate, Tile, frame
 
+JOB = "vehicle side"
+FAMILY = "studs out"
+SCALE = ("large",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10300, and the instruction
 book 6670152. Not derived from any model file."""
 

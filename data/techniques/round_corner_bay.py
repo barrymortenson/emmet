@@ -13,6 +13,11 @@ first three) from z to z + 2 + 6 * tiers; the walls stand on the bottom plate's 
 wall tops (a plate course or the roof) reaches over the cap's back corner. Returns the z of the cap's top.
 """
 
+JOB = "window"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10350. Not derived from any
 model file."""
 

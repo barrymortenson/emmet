@@ -18,6 +18,11 @@ import random
 from emmet_dsl import Plate
 from emmet_dsl.core import in_steps, row_actions
 
+JOB = "base"
+FAMILY = "tiles"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 21368 and 21350 (the nameplate
 from sets 21350 and 43014). Not derived from any model file."""
 

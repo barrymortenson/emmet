@@ -14,6 +14,11 @@ same seat with a 1-wide frame flush with the walls; this one carries the eaves (
 
 from emmet_dsl import Plate, Tile
 
+JOB = "roof detail"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21335. Not derived from any
 model file."""
 

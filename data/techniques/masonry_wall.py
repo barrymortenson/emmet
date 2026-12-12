@@ -9,6 +9,11 @@ the way an old wall shows repairs. Returns the z of the top.
 
 import random
 
+JOB = "wall"
+FAMILY = "brick texture"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 10350. Not derived from
 any model file."""
 

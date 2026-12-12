@@ -310,11 +310,12 @@ fn color_str(color: u32) -> String {
 }
 
 /// A number the way LDraw files write them: the shortest text that reads back as the same value, integers bare,
-/// never `-0`. Float noise from arithmetic (more than 10 decimals) is rounded to 1e-9 first.
+/// never `-0`. Float noise from arithmetic (more than 12 decimals) is rounded to 1e-9 first; a file's own numbers keep
+/// theirs (LDraw's 27261.dat has 5.97569921875).
 pub fn num(v: f64) -> String {
     let s = format!("{v}");
     let decimals = s.split_once('.').map_or(0, |(_, d)| d.len());
-    let s = if decimals > 10 {
+    let s = if decimals > 12 {
         format!("{}", (v * 1e9).round() / 1e9)
     } else {
         s

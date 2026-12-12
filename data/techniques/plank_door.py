@@ -17,6 +17,11 @@ with .door_top (the z of the doorway's top) and .door ((x0, y0), (x1, y1), the d
 from emmet_dsl import Rot
 from emmet_dsl.core import APPROACH, fit
 
+JOB = "door"
+FAMILY = "tiles"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21335. Not derived from any
 model file."""
 

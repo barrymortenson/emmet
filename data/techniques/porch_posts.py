@@ -15,6 +15,11 @@ from emmet_dsl import Plate, Tile
 from emmet_dsl.core import APPROACH, fit
 from emmet_dsl.techniques.canopy import column
 
+JOB = "column"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 43217. Not derived
 from any model file."""
 

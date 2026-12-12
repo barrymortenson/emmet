@@ -9,6 +9,11 @@ back row. It takes the wall's cells x and x + 1 from z to z + 12, four bricks' h
 an upper floor. Returns the z of its top.
 """
 
+JOB = "window"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43302. Not derived from any
 model file."""
 

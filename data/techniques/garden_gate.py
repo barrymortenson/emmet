@@ -18,6 +18,11 @@ a path goes).
 
 from emmet_dsl.core import APPROACH, HEADROOM, fit
 
+JOB = "fence"
+FAMILY = "hinges"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43217. Not derived from any
 model file."""
 

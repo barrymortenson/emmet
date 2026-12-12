@@ -16,6 +16,11 @@ import random
 
 from emmet_dsl import Tile
 
+JOB = "road"
+FAMILY = "micro parts"
+SCALE = ("micro",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21066 and set 21067. Not
 derived from any model file."""
 

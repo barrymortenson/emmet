@@ -7,6 +7,11 @@ hinge 2 x 2 top (6134) closed on each, and a plate across the tops as the hood's
 built closed; in the real model it tips up on the hinges. Returns the z of the hood plate's top.
 """
 
+JOB = "vehicle front"
+FAMILY = "hinges"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 60440. Not derived from any model file."""
 

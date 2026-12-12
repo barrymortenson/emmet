@@ -15,6 +15,11 @@ stands on the ground. Returns the z of the roof's top.
 
 from emmet_dsl import Brick
 
+JOB = "window"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11387, set 43217. Not derived
 from any model file."""
 

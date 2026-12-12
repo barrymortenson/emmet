@@ -13,6 +13,11 @@ ledge. driver is 0 to width - 4. Returns the z of the ledge's top (z + 7).
 
 from emmet_dsl import Brick, Rot, Tile, frame
 
+JOB = "cab"
+FAMILY = "studs out"
+SCALE = ("large",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 42213, set 11381, set 10300.
 Not derived from any model file."""
 

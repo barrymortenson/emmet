@@ -119,22 +119,85 @@ pub struct Guides {
     /// What to do about the settings no guide covers: none set, or a scale or style in the user's own words.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
+    /// The project's look, which its seed picks, for when the user leaves the style or the colors to the agent (E10).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub look: Option<Look>,
+}
+
+/// A look a project's seed picks (E10, Barry 2026-12-10): so two builds of one prompt that leave the style and the
+/// colors to the agent don't settle on the same one.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, JsonSchema)]
+pub struct Look {
+    /// The feel: classic, modern, rustic, grand, playful, or weathered.
+    pub feel: String,
+    /// The main color, for what's painted or chosen: a car's body, a house's walls.
+    pub main: String,
+    /// The accent color: trim, stripes, doors, banners.
+    pub accent: String,
+}
+
+const FEELS: [&str; 6] = ["classic", "modern", "rustic", "grand", "playful", "weathered"];
+const MAINS: [&str; 12] = [
+    "Red",
+    "Dark Red",
+    "Blue",
+    "Dark Blue",
+    "Medium Blue",
+    "Dark Green",
+    "Sand Green",
+    "Yellow",
+    "Dark Orange",
+    "Dark Tan",
+    "White",
+    "Black",
+];
+const ACCENTS: [&str; 8] = [
+    "White",
+    "Black",
+    "Tan",
+    "Yellow",
+    "Reddish Brown",
+    "Light Bluish Gray",
+    "Dark Bluish Gray",
+    "Bright Light Orange",
+];
+
+/// The look `seed` picks: a feel, a main color, and an accent that isn't the main color.
+pub fn look(seed: u64) -> Look {
+    let pick = |what: &str, from: &[&str]| -> String {
+        from.iter()
+            .min_by_key(|c| emmet_core::technique::seeded_rank(seed, &format!("{what}:{c}")))
+            .expect("a list to pick from")
+            .to_string()
+    };
+    let main = pick("main", &MAINS);
+    let accents: Vec<&str> = ACCENTS.iter().copied().filter(|a| *a != main).collect();
+    Look {
+        feel: pick("feel", &FEELS),
+        accent: pick("accent", &accents),
+        main,
+    }
 }
 
 /// What `emmet guide` and the MCP `guide` tool answer: the guide named (a blank name is no name), or the guides for
 /// the build settings of the project at `project` (or found from the current directory). Only a search from the current
 /// directory that finds no project means there are no settings; a project that can't be read is an error, never a
-/// quiet "nothing is set".
+/// quiet "nothing is set". In a project with a seed, either way, the look its seed picks (E10).
 pub fn answer(name: Option<&str>, project: Option<&Path>) -> Result<Guides> {
     if let Some(name) = name.map(str::trim).filter(|n| !n.is_empty()) {
-        return named(name);
+        // A guide by name needs no project: one that isn't found or can't be read only means no look.
+        let mut out = named(name)?;
+        out.look = Project::find(project).ok().and_then(|p| p.config.seed).map(look);
+        return Ok(out);
     }
-    let build = match Project::find(project) {
-        Ok(p) => Some(p.config.build),
+    let found = match Project::find(project) {
+        Ok(p) => Some(p),
         Err(e) if e.code == ErrorCode::ProjectNotFound && project.is_none() => None,
         Err(e) => return Err(e),
     };
-    Ok(for_build(build.as_ref()))
+    let mut out = for_build(found.as_ref().map(|p| &p.config.build));
+    out.look = found.and_then(|p| p.config.seed).map(look);
+    Ok(out)
 }
 
 /// The guide with name `name` (or any of the names its `Also:` line gives), of any kind.
@@ -159,6 +222,7 @@ pub fn named(name: &str) -> Result<Guides> {
         guides: vec![g],
         list: vec![],
         note: None,
+        look: None,
     })
 }
 
@@ -174,6 +238,7 @@ pub fn for_build(build: Option<&BuildConfig>) -> Guides {
         guides: vec![],
         list: vec![],
         note: None,
+        look: None,
     };
     let mut notes = vec![];
     if size.is_none() {
@@ -326,6 +391,15 @@ pub fn text(g: &Guides) -> String {
     }
     if let Some(note) = &g.note {
         parts.push(note.clone());
+    }
+    if let Some(l) = &g.look {
+        parts.push(format!(
+            "This project's look, for when the user leaves the style or the colors to you: {}, in {} with {}. Build \
+             the subject in that feel, and give what's painted or chosen those colors (a car's body, a house's walls \
+             and trim, a castle's banners, roofs, and doors); materials keep theirs (stone gray, wood brown, glass \
+             clear, leaves green). What the user asks for comes first.",
+            l.feel, l.main, l.accent
+        ));
     }
     parts.join("\n\n---\n\n")
 }

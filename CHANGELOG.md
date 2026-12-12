@@ -276,6 +276,48 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   measures, how many of its parts the library lacks, and its author and license. It holds facts only;
   `scripts/omr-catalog-fetch` and the `catalog-official` dev tool build it.
 
+- A run records which techniques the model's own code used and the parts each placed (`build/manifest.json`'s
+  `techniques`), and every `emmet eval` score shows it as "Technique use", with the parts built by hand
+  (session E10). The baseline before any new technique: `docs/evals/2026-12-07-technique-use.md`.
+- Every technique says its job, family, scale, and style, and `technique` (and `emmet technique`) searches them:
+  no arguments list every job with its approaches, and words, a job, a family, a scale, or a style give the matches
+  grouped by job (session E10).
+- A project can keep its own techniques in `techniques/`: `m.use` runs one before a library technique of the same
+  name, refuses one that leads outside the project, and `technique` marks it the project's. `techniques/` is a source
+  (the inputs hash, the watcher, and versions) (session E10).
+- New projects record a random `seed` in `emmet.toml`, and the techniques with a random texture take their seed from
+  it when the model doesn't pass one, so a project rebuilds the same and two projects differ; a project without a
+  seed builds as before (session E10).
+- In a project with a seed, `technique` lists each job's approaches in an order the seed sets, the project's own
+  first, and the doctrine and guides say to take the first that suits the look, so two builds of one prompt start
+  from different approaches; with no project, or a word search, the order is as before (session E10).
+- In a project with a seed, `official_models` lists one model a set (its best match, then its biggest file), leaves
+  out pieces under 30 parts (figures, steps), and puts the five newest close sets first in the seed's order, the
+  older and farther ones after them, and names the first of them its `pick`; the doctrine and guides say to start
+  from the pick unless it misses something the user asked for, so two builds of one prompt start from different
+  models (session E10).
+- `official_models` and `technique` take `closest` (`--closest` on the command line), and the doctrine passes it when
+  the user gives a photo or describes the look: the closest models with no seed order and no pick, and each job's
+  approaches in the plain order, best match first, otherwise by name (session E10).
+- For a photo of a current car or pickup, the vehicles guide names `current_car_doors` and `rounded_cab_roof` for the
+  cab again (session E10).
+- `rounded_cab_roof` takes `shape="flat"`, a current pickup's flat roof rounded only at its front edge, and the
+  doctrine says to fit a technique to a photo through its options, not to build your own version of its part
+  (session E10).
+- The guides name a job, not a technique, where a job has several approaches, and send the agent to `technique` for
+  it (session E10).
+- In a project with a seed, `guide` also gives the project's look, a feel and a main and an accent color its seed
+  picks, and the doctrine says to build in it when the user leaves the style or the colors to the agent (session
+  E10).
+- The variety prompts V1 to V3 (a house, a car, a castle; `docs/spec/ladder.md`): `emmet eval --rung V1` runs one
+  build at a time into its own folder, and `emmet eval --rung V1 --compare <project> …` sets a prompt's builds side by
+  side and scores their choices (the official model started from, techniques, the word arguments given them, main
+  colors); two builds that share more than half count as alike (session E10). `--score <project>` scores a technique or variety prompt's hand session in the
+  app from the chat it kept, as the photo and expert rungs do.
+- 108 new techniques, accepted by Barry from batches 20 to 26 (H-29), each written from the method a builder or an
+  official set's instructions describe (`docs/techniques/sources.json`); every one of the 25 jobs now has at least six
+  approaches (`docs/techniques/jobs.md`) (session E10).
+
 ### Security
 
 - The chat never starts an agent in a project that isn't trusted: the agent CLIs read a project's own instructions,
@@ -321,6 +363,9 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
 - Sign in with ChatGPT on Windows: the credential record (three tokens) is longer than the 2,560 bytes a Windows
   credential holds, so the sign-in failed after OpenAI's page. Long secrets are now split across credentials on
   Windows (1F, found in its Windows hand check).
+
+- `saucer_petal_panels` could leave a tile floating where its round-corner plate has no stud, and
+  `engine_bay_greebles` could put 10 parts in a step, at seeds other than their examples' (session E10).
 
 ### Changed
 

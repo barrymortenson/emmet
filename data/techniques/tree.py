@@ -15,6 +15,11 @@ whose .max[2] is the top of the tree.
 
 from emmet_dsl import frame
 
+JOB = "tree"
+FAMILY = "plant parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3B), written from general building knowledge; not derived from any model
 file."""
 

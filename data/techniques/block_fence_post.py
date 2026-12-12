@@ -10,6 +10,11 @@ round plate with tabs, whose tabs read as rail stubs four ways. With rail, plate
 tops in pairs (1 x 4) and, for an odd count, the last three (1 x 6). Returns the z of the post tops (under the rail).
 """
 
+JOB = "fence"
+FAMILY = "game blocks"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21128. Not derived from any
 model file."""
 

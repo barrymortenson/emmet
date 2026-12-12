@@ -12,6 +12,11 @@ the z it stands at (z + 1).
 
 from emmet_dsl import Rot
 
+JOB = "plant"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43268, set 11387. Not derived
 from any model file."""
 

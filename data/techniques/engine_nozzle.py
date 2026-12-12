@@ -14,6 +14,11 @@ length studs past the edge. It brings its own steps and returns how far past the
 
 from emmet_dsl import Rot
 
+JOB = "spacecraft"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

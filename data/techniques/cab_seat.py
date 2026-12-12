@@ -11,6 +11,11 @@ lowest z a roof over the seat can start at).
 
 from emmet_dsl.core import SEAT_HEADROOM, fit, seat_space
 
+JOB = "cab"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["30640", "30663", "4079"]

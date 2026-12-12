@@ -10,6 +10,11 @@ a stud at each corner, which is where a roof or the next floor locates and lifts
 
 from emmet_dsl import Plate, Tile
 
+JOB = "wall"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 10350, set 21335. Not derived from
 any model file."""
 

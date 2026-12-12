@@ -169,6 +169,9 @@ pub struct Query {
     pub limit: usize,
     /// Only models whose every part the library or the file has.
     pub runnable: bool,
+    /// The project's seed (E10): it orders the [`SEEDED_SETS`] newest close sets, one model a set, pieces under
+    /// [`MIN_SEEDED_PARTS`] parts left out.
+    pub seed: Option<u64>,
 }
 
 /// One model `official_models` found.
@@ -200,6 +203,15 @@ pub struct Found {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub render: Option<String>,
 }
+
+/// In a project with a seed, a file with fewer parts is a piece of a set (a figure, a step), not a model to start
+/// from, and `official_models` leaves it out (E10, Barry 2026-12-09).
+pub const MIN_SEEDED_PARTS: usize = 30;
+
+/// In a project with a seed, how many of the newest close sets its seed orders (E10, Barry 2026-12-10): enough that two
+/// builds of one prompt start from different models where the newest years have only one, few enough that they stay
+/// D-62's modern ones.
+pub const SEEDED_SETS: usize = 5;
 
 const STOP: [&str; 8] = ["a", "an", "the", "of", "and", "with", "for", "lego"];
 
@@ -257,14 +269,19 @@ pub fn check_query(q: &Query) -> Result<()> {
 }
 
 /// The catalog's models closest to the query, newest first among close matches (D-62): those within 85% of the best
-/// score by year, newest first, then the rest by score.
+/// score by year, newest first, then the rest by score. With a project seed, the list has one model a set (its best
+/// match, then its biggest file), leaves out pieces under [`MIN_SEEDED_PARTS`] parts, and puts the [`SEEDED_SETS`]
+/// newest close sets first in the seed's order (E10).
 pub fn search(q: &Query) -> Result<Vec<Found>> {
     check_query(q)?;
     let cat = catalog()?;
     let want = tokens(&q.words);
     let mut found: Vec<Found> = Vec::new();
     for (id, e) in cat.ids.iter().zip(&cat.entries) {
-        if q.kind.as_ref().is_some_and(|k| *k != e.kind) || (q.runnable && e.missing_parts > 0) {
+        if q.kind.as_ref().is_some_and(|k| *k != e.kind)
+            || (q.runnable && e.missing_parts > 0)
+            || (q.seed.is_some() && e.parts < MIN_SEEDED_PARTS)
+        {
             continue;
         }
         let have: BTreeSet<String> = e.words.iter().map(|w| stem(w)).collect();
@@ -322,6 +339,23 @@ pub fn search(q: &Query) -> Result<Vec<Found>> {
             })
             .then_with(|| a.id.cmp(&b.id))
     });
+    // The project's seed orders the newest close sets, one model a set (E10, Barry 2026-12-10), so two builds of one
+    // prompt start from different models even where the newest years have only one; the rest stay after them.
+    if let Some(seed) = q.seed {
+        // Each set's model: its best match, then its biggest file.
+        let better = |a: &Found, b: &Found| a.score.total_cmp(&b.score).then(a.parts.cmp(&b.parts)).is_gt();
+        let mut pick: BTreeMap<&str, &Found> = BTreeMap::new();
+        for f in &found {
+            let p = pick.entry(f.set.as_str()).or_insert(f);
+            if better(f, p) {
+                *p = f;
+            }
+        }
+        let keep: BTreeSet<String> = pick.values().map(|f| f.id.clone()).collect();
+        found.retain(|f| keep.contains(&f.id));
+        let n = found.iter().take_while(|f| close(f)).count().min(SEEDED_SETS);
+        found[..n].sort_by_key(|f| crate::technique::seeded_rank(seed, &f.id));
+    }
     found.truncate(q.limit);
     Ok(found)
 }
@@ -330,6 +364,11 @@ pub fn search(q: &Query) -> Result<Vec<Found>> {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub struct Officials {
     pub models: Vec<Found>,
+    /// In a project with a seed, this project's start (E10, Barry 2026-12-10): the first close model in the seed's
+    /// order, so two builds of one prompt start from different sets. Absent with no seed, or when the first model scores
+    /// under 0.5.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub pick: Option<String>,
     /// How many models the catalog has.
     pub catalog: usize,
     /// What to know: nothing close, a render that couldn't be fetched.
@@ -377,8 +416,13 @@ pub fn find(data: &DataDir, q: &Query, renders: bool) -> Result<Officials> {
             }
         }
     }
+    let pick = match (q.seed, models.first()) {
+        (Some(_), Some(f)) if f.score >= 0.5 => Some(f.id.clone()),
+        _ => None,
+    };
     Ok(Officials {
         models,
+        pick,
         catalog: cat.len(),
         notes,
     })

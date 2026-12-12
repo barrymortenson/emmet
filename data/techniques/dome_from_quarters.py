@@ -9,6 +9,11 @@ quarter circles 3 x 3 x 1 (3 plates), and 8 four corner round bricks 4 x 4 with 
 it on a round plate or the top of a rounded_column of the same size. Returns the z of its top.
 """
 
+JOB = "shape"
+FAMILY = "round parts"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of sets 21368 and 43279. Not derived
 from any model file."""
 

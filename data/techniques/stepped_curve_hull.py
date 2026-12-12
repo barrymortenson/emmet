@@ -16,6 +16,11 @@ to +y. Returns the z of the top.
 from emmet_dsl import Brick, Plate, Tile
 from emmet_dsl.core import in_steps
 
+JOB = "hull"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("pirate", "modern")
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10356. Not derived from any
 model file."""
 

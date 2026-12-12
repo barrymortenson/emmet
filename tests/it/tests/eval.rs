@@ -7,7 +7,7 @@
 use std::path::PathBuf;
 
 use emmet_it::agents::fake_bin;
-use emmet_it::{emmet, envelope, eval_data, temp_dir};
+use emmet_it::{emmet, emmet_in, envelope, eval_data, shared_data, temp_dir, text};
 
 /// Each run holds the eval data dir's bus, so the tests that run one take turns.
 static BUS: std::sync::Mutex<()> = std::sync::Mutex::new(());
@@ -66,11 +66,18 @@ fn a_dry_run_scores_rung_1_with_each_fake_agent() {
             scores.iter().map(|(n, _)| n.as_str()).collect::<Vec<_>>(),
             [
                 "Runs and validates with 0 errors",
+                "Technique use",
                 "Size and features",
                 "Parameters",
                 "Availability",
                 "Budget"
             ]
+        );
+        // Which techniques the run's model used and what it built by hand (E10).
+        let used = data["scores"][1]["detail"].as_str().unwrap();
+        assert!(
+            used.contains(" calls, placed ") && used.contains(" built by hand: ") && used.contains("window_box"),
+            "{cli}: {used}"
         );
         // The question got the script's "style" answer, which names the first option.
         assert_eq!(
@@ -236,6 +243,7 @@ fn a_dry_run_scores_the_photo_rung_with_each_fake_agent() {
             names,
             [
                 "Runs and validates with 0 errors",
+                "Technique use",
                 "Part count",
                 "Built from the photo",
                 "Asked for another angle",
@@ -245,12 +253,12 @@ fn a_dry_run_scores_the_photo_rung_with_each_fake_agent() {
         );
         assert!(scores.iter().all(|s| s.1), "{cli}: {scores:?}");
         // The count is a reference beside what a display set has, never a gate (Barry 2026-11-10).
-        let count = &v["data"]["scores"].as_array().unwrap()[1];
+        let count = &v["data"]["scores"].as_array().unwrap()[2];
         assert_eq!(count["required"], false, "{cli}: {count}");
-        assert!(scores[1].2.contains("a display set of it has "), "{cli}: {scores:?}");
-        assert_eq!(scores[3].2, "asked, and got angle b");
+        assert!(scores[2].2.contains("a display set of it has "), "{cli}: {scores:?}");
+        assert_eq!(scores[4].2, "asked, and got angle b");
         assert_eq!(
-            scores[5].2,
+            scores[6].2,
             "proportions 2, recognizability 2, buildability 1: 5 of 6 (≥ 4)"
         );
         // Both photos reached the CLI, cleaned, each with its turn.
@@ -395,6 +403,7 @@ fn a_dry_run_scores_rung_e_with_each_fake_agent() {
             names,
             [
                 "Runs and validates with 0 errors",
+                "Technique use",
                 "Part count",
                 "Style measures",
                 "Started from",
@@ -405,16 +414,16 @@ fn a_dry_run_scores_rung_e_with_each_fake_agent() {
             "{cli}"
         );
         assert!(
-            scores[2].1.contains(" exposed studs (") && scores[2].1.contains("shaping "),
+            scores[3].1.contains(" exposed studs (") && scores[3].1.contains("shaping "),
             "{scores:?}"
         );
-        assert_eq!(scores[3].1, "no official model: built from scratch");
+        assert_eq!(scores[4].1, "no official model: built from scratch");
         assert_eq!(
-            scores[4].1,
+            scores[5].1,
             "the session's first message carried its photos: truck (subject), set (style)"
         );
         assert_eq!(
-            scores[6].1,
+            scores[7].1,
             "proportions 2, recognizability 2, buildability 1, expert style 1: 6 of 8 (≥ 6)"
         );
         // One turn, with the subject's prompt and both photos.
@@ -808,4 +817,192 @@ fn scoring_a_hand_session_reads_its_chat_and_checks_the_photos() {
         v["error"]["message"].as_str().unwrap().contains("its hash differs"),
         "{v}"
     );
+}
+
+/// A variety prompt's hand session (E10: Barry's builds in the app on his plans) is scored with `--score`: from the chat
+/// the app kept, its turns, its questions (Barry answered them, which the report says), and its time, which counts
+/// Barry's answers too, so its budget is shown, not required. It sends nothing to an agent.
+#[test]
+fn a_variety_hand_session_is_scored_from_its_chat() {
+    let dir = temp_dir("eval-variety-score");
+    let project = dir.join("v1-claude-1");
+    let made = emmet()
+        .arg("--data-dir")
+        .arg(eval_data())
+        .arg("new")
+        .arg(&project)
+        .output()
+        .unwrap();
+    assert!(made.status.success(), "{}", emmet_it::text(&made));
+    let chat = project.join(".emmet/chat");
+    std::fs::create_dir_all(&chat).unwrap();
+    std::fs::write(
+        chat.join("sessions.json"),
+        r#"{"sessions":[{"id":"s1","kind":"claude","started":0}]}"#,
+    )
+    .unwrap();
+    let t0 = 1_800_000_000_000.0_f64;
+    let records = [
+        serde_json::json!({ "at": t0, "user": "Build a house on a green 32 x 32 baseplate." }),
+        serde_json::json!({ "at": t0 + 5_000.0, "event": { "type": "tool_call", "id": "t1", "name": "mcp__emmet_host__ask_user", "input": {} } }),
+        serde_json::json!({ "at": t0 + 6_000.0, "event": { "type": "question", "id": "q1", "question": { "question": "What style?", "options": [] } } }),
+        serde_json::json!({ "at": t0 + 9_000.0, "event": { "type": "tool_call", "id": "t2", "name": "mcp__emmet__run_model", "input": {} } }),
+        serde_json::json!({ "at": t0 + 20_000.0, "event": { "type": "tool_result", "id": "t2", "ok": true, "summary": "built" } }),
+        serde_json::json!({ "at": t0 + 25_000.0, "event": { "type": "text", "delta": "The house is built." } }),
+        serde_json::json!({ "at": t0 + 30_000.0 * 60.0, "event": { "type": "turn_done", "reason": "completed" } }),
+    ];
+    std::fs::write(
+        chat.join("s1.jsonl"),
+        records.iter().map(|r| format!("{r}\n")).collect::<String>(),
+    )
+    .unwrap();
+    let out = dir.join("out");
+    let (v, code) = envelope(
+        &emmet()
+            .arg("--json")
+            .arg("--data-dir")
+            .arg(eval_data())
+            .args(["eval", "--rung", "V1", "--agent", "claude", "--score"])
+            .arg(&project)
+            .arg("--out")
+            .arg(&out)
+            .env("EMMET_APP", "/nonexistent/emmet-app")
+            .env("EMMET_CLAUDE_BIN", "/nonexistent/claude")
+            .output()
+            .unwrap(),
+    );
+    assert_eq!(code, 0, "{v}");
+    let run = &v["data"]["run"];
+    assert_eq!(
+        (&run["hand"], &run["turns"], &run["ended"]),
+        (
+            &serde_json::json!(true),
+            &serde_json::json!(2),
+            &serde_json::json!("completed")
+        ),
+        "{v}"
+    );
+    assert_eq!(run["questions"][0][0], "What style?", "{v}");
+    let scores = v["data"]["scores"].as_array().unwrap();
+    let budget = scores.iter().find(|s| s["name"] == "Budget").unwrap();
+    assert_eq!(
+        (&budget["required"], &budget["pass"]),
+        (&serde_json::json!(false), &serde_json::json!(false)),
+        "30 minutes is over the 20-minute budget, but a hand session's time isn't held to it: {v}"
+    );
+    assert!(scores.iter().any(|s| s["name"] == "Technique use"), "{v}");
+    let report = std::fs::read_dir(&out)
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .find(|p| p.to_string_lossy().ends_with("-variety.md"))
+        .expect("a variety report");
+    let text = std::fs::read_to_string(report).unwrap();
+    assert!(text.contains("Barry's hand sessions in the app on his plans"), "{text}");
+    assert!(text.contains("Questions, which Barry answered:"), "{text}");
+}
+
+/// The variety eval (E10): builds that share more than half of all their choices (the official model each started
+/// from, techniques, the word arguments given them, and main colors) count as alike, and a prompt passes only when no two builds are. Two identical builds and a
+/// different one fail; the different pair alone passes, and its section replaces the first in the report.
+#[test]
+fn variety_counts_two_builds_alike_past_half_their_choices() {
+    let dir = temp_dir("eval-variety");
+    let out = dir.join("out");
+    let build = |name: &str, techniques: &[&str]| {
+        let root = dir.join(name);
+        let made = emmet()
+            .arg("--data-dir")
+            .arg(shared_data())
+            .args(["new", "--template", "empty"])
+            .arg(&root)
+            .output()
+            .unwrap();
+        assert!(made.status.success(), "{}", text(&made));
+        let calls: String = techniques
+            .iter()
+            .map(|t| format!("    from emmet_dsl.techniques import {t}\n    {t}.example(m)\n"))
+            .collect();
+        std::fs::write(
+            root.join("model.py"),
+            format!(
+                "from emmet_dsl import Model, model\n\n\n@model\ndef house():\n    \"\"\"A test build.\"\"\"\n    \
+                 m = Model()\n{calls}    return m\n"
+            ),
+        )
+        .unwrap();
+        let (v, code) = emmet_in(&root, &["trust"]);
+        assert_eq!(code, 0, "{v}");
+        root
+    };
+    let a = build("v1-claude-1", &["gable_roof", "masonry_wall"]);
+    let b = build("v1-claude-2", &["gable_roof", "masonry_wall"]);
+    let c = build("v1-codex-1", &["hip_roof", "clapboard_siding"]);
+    // The two alike builds started from the same official model (Barry 2026-12-10: the start counts as a choice).
+    for root in [&a, &b] {
+        let toml = root.join("emmet.toml");
+        let mut t = std::fs::read_to_string(&toml).unwrap();
+        t.push_str(
+            "\n[[credit]]\nset = \"4436-1\"\nname = \"Patrol Car\"\nmodel = \"4436-1/4436 - Car.ldr\"\n\
+             file = \"4436-1.mpd\"\nauthor = \"A Builder\"\nlicense = \"CC BY 2.0\"\nsource = \"x\"\nsha256 = \"x\"\n",
+        );
+        std::fs::write(&toml, t).unwrap();
+    }
+    let compare = |projects: &[&std::path::Path]| {
+        let mut cmd = emmet();
+        cmd.arg("--json")
+            .arg("--data-dir")
+            .arg(shared_data())
+            .args(["eval", "--rung", "V1", "--out"])
+            .arg(&out)
+            .env("EMMET_APP", "/nonexistent/emmet-app");
+        for p in projects {
+            cmd.arg("--compare").arg(p);
+        }
+        envelope(&cmd.output().unwrap())
+    };
+    let (v, code) = compare(&[&a, &b, &c]);
+    assert_eq!(code, 1, "two builds alike fail the prompt: {v:#}");
+    let pairs = v["data"]["pairs"].as_array().unwrap();
+    let alike: Vec<(bool, &str, &str)> = pairs
+        .iter()
+        .map(|p| (p["alike"] == true, p["a"].as_str().unwrap(), p["b"].as_str().unwrap()))
+        .collect();
+    assert_eq!(
+        alike,
+        [
+            (true, "v1-claude-1", "v1-claude-2"),
+            (false, "v1-claude-1", "v1-codex-1"),
+            (false, "v1-claude-2", "v1-codex-1")
+        ],
+        "{v:#}"
+    );
+    assert_eq!(
+        pairs[0]["shared"], pairs[0]["all"],
+        "identical builds share every choice"
+    );
+    let choices = v["data"]["builds"][0]["choices"].as_array().unwrap();
+    assert!(
+        choices.contains(&serde_json::json!("technique:gable_roof")),
+        "{choices:?}"
+    );
+    assert!(
+        choices.contains(&serde_json::json!("start:4436-1/4436 - Car.ldr")),
+        "{choices:?}"
+    );
+    assert!(
+        choices.iter().any(|c| c.as_str().unwrap().starts_with("color:")),
+        "{choices:?}"
+    );
+
+    let (v, code) = compare(&[&a, &c]);
+    assert_eq!(code, 0, "{v:#}");
+    assert_eq!(v["data"]["pass"], true);
+    let report = std::fs::read_dir(&out)
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .find(|p| p.to_string_lossy().ends_with("-variety.md"))
+        .unwrap();
+    let text = std::fs::read_to_string(report).unwrap();
+    assert_eq!(text.matches("<!-- eval:V1-compare -->").count(), 1, "{text}");
+    assert!(text.contains("no two alike") && !text.contains("some alike"), "{text}");
 }

@@ -1,9 +1,17 @@
 {
   "name": "official_models",
-  "description": "The official LEGO models closest to the subject, from LDraw's Official Model Repository: each one's id for\nstart_from, set, year, part count, size, and credit, and an image of each model whose render could be fetched,\nin the same order (a missing one is in the notes). Newest first among close matches. Look before you build: starting from an official model and adapting it beats inventing one.",
+  "description": "The official LEGO models closest to the subject, from LDraw's Official Model Repository: each one's id for\nstart_from, set, year, part count, size, and credit, and an image of each model whose render could be fetched,\nin the same order (a missing one is in the notes). Newest first among close matches; in a project with a seed, the\nrecent close ones in the seed's order, and `pick`, the first of them: start from the pick unless it misses\nsomething the user asked for. When the user gave a photo or described the look, pass `closest` for the closest\nwith no seed order and no pick. Look before you build: starting from an official model and adapting it beats\ninventing one.",
   "input": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {
+      "closest": {
+        "default": null,
+        "description": "True when the user gave a photo or described the look: the closest models, newest first, with no seed order\nand no pick.",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
       "kind": {
         "default": null,
         "description": "vehicle, building, or other.",
@@ -305,6 +313,13 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "pick": {
+            "description": "In a project with a seed, this project's start (E10, Barry 2026-12-10): the first close model in the seed's\norder, so two builds of one prompt start from different sets. Absent with no seed, or when the first model scores\nunder 0.5.",
+            "type": [
+              "string",
+              "null"
+            ]
           }
         },
         "required": [

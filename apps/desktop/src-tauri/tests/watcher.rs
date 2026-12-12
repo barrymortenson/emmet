@@ -75,6 +75,7 @@ fn source_rules() {
         "emmet.toml",
         "models/walls.py",
         "models/a/b.py",
+        "techniques/arch.py",
         // Windows and macOS open these as the same files.
         "MODEL.PY",
         "Emmet.toml",
@@ -89,6 +90,8 @@ fn source_rules() {
         "models/x.py~",
         "CARD.md",
         "other.py",
+        "techniques/old/arch.py",
+        "techniques/notes.md",
         ".emmet/trust",
         "#model.py#",
         "/elsewhere/model.py",

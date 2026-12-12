@@ -15,6 +15,11 @@ panels, an open frame set back from the ribs. A course of plates over the backin
 
 from emmet_dsl import Plate, Rot
 
+JOB = "wall"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10341. Not derived from any
 model file."""
 

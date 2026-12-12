@@ -1,0 +1,326 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technique candidates: batch-25</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d1d1f; --muted: #5f5f66; --line: #e4e4ea; --soft: #f6f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17181c; --fg: #ececf1; --muted: #a2a4ad; --line: #30323a; --soft: #202228; } }
+  body { margin: 0 auto; max-width: 1040px; padding: 24px; font: 15px/1.5 -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  header p { color: var(--muted); max-width: 760px; }
+  .card { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .shot { background: var(--soft); border-radius: 8px; min-height: 320px; display: grid; place-items: center; }
+  h2, h3 { font-size: 17px; margin: 0 0 6px; } .n { color: var(--muted); font-weight: 400; }
+  h2.job { font-size: 20px; margin: 28px 0 0; text-transform: capitalize; }
+  .why { color: var(--muted); } .note { border-left: 3px solid var(--line); padding-left: 10px; } dl { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; margin: 10px 0; }
+  dt { color: var(--muted); } dd { margin: 0; } .pick { display: flex; gap: 16px; align-items: center; }
+  .pick input[type=text] { flex: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 0; display: flex; gap: 12px; align-items: center; }
+  button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Technique candidates: batch-25</h1>
+  <p>13 candidates for Emmet's technique library (session E10, H-29), grouped by job so the
+  approaches to a job sit side by side. Each is a way builders explain online or LEGO's instructions show, read for
+  the method only (D-54): the sources are cited by page or set, and nothing is copied from them. Each picture is a
+  render of my sketch in Emmet's DSL, which validates with no findings on the full library; the set counts are sets
+  since 2015 that use the key part, from the parts data pack. Every candidate starts as Accept: switch the ones you
+  don't want, add a note if it helps (what to change, what looks wrong), then copy your answers and paste them to
+  Claude. Accepted ones become techniques with tests; rejected ones are dropped.</p>
+</header>
+<h2 class="job">hull</h2>
+<section class="card" data-n="1">
+  <div class="shot"><img src="batch-25/half_plate_sheer_hull.png" alt="A sketch of half_plate_sheer_hull" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">1</span> <code>half_plate_sheer_hull</code></h3>
+    <p>A ship's hull sides clad sideways in six-stud runs, each hung half a plate higher than the next toward the ends, so the gunwale sweeps up to the bow and the stern.</p>
+    <p class="why">The only hull whose top edge curves up at the ends (a sheer line): every other hull in the library has a flat gunwale.</p>
+    <p class="note"><b>Note:</b> The rise is half a plate a section, as the method says, so the sweep is gentle: it shows best with 5 sections (the example) in the front (side) view. Only the sides: the bow and stern are left for another technique.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · pirate</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>sections</code>, <code>width</code>, <code>rise</code>, <code>color</code>, <code>band</code>, <code>trim</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>87609</code> Plate 2 x 6 x 0.667 with Four Studs On Side and Four Raised: 200 sets since 2015<br><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets since 2015<br><code>3795</code> Plate 2 x 6: 3266 sets since 2015<br><code>6636</code> Tile 1 x 6: 2092 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/134171/review-910059-privateer-frigate-fortuna">set 910059-1: LEGO BrickLink 910059 Privateer Frigate Fortuna review</a> (s095)</dd>
+      <dt>Sketch</dt><dd><a href="batch-25/half_plate_sheer_hull.py"><code>batch-25/half_plate_sheer_hull.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for half_plate_sheer_hull">
+      <label><input type="radio" name="d1" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d1" value="reject"> Reject</label>
+      <input type="text" name="note1" placeholder="Note (optional)" aria-label="Note for half_plate_sheer_hull">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="2">
+  <div class="shot"><img src="batch-25/pinned_technic_brick_hull.png" alt="A sketch of pinned_technic_brick_hull" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">2</span> <code>pinned_technic_brick_hull</code></h3>
+    <p>A tug's riveted steel hull with walls two Technic bricks thick, pinned together through their holes, the outer row a course lower so its studs run along the side as rivets, with round fenders on pins.</p>
+    <p class="why">A plated, riveted work-boat look from Technic bricks and pins, beside the library's smooth or wedge-built hulls.</p>
+    <p class="note"><b>Note:</b> The fenders are round 1L Technic beams on 3L pins, so they stand out sideways as short cylinders rather than hanging; the method's hanging fenders with rings need a string or chain the DSL can't place. The bow and stern are square (a barge or tug end). The 1 x 8 Technic brick isn't made in Dark Bluish Gray, hence the Dark Blue default.</p>
+    <dl>
+      <dt>Family</dt><dd>Technic · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>color</code>, <code>gunwale</code>, <code>fenders</code>, <code>fender_every</code>, <code>bottom</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3702</code> Technic Brick 1 x 8 with Holes: 374 sets since 2015<br><code>2780</code> Technic Pin with Friction and Slots: 1032 sets since 2015<br><code>6558</code> Technic Pin Long with Friction and Slot: 526 sets since 2015<br><code>18654</code> Technic Beam 1: 913 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/30039/review-70618-destiny-s-bounty">set 70618-1: LEGO The LEGO Ninjago Movie 70618 Destiny's Bounty review</a> (s096)</dd>
+      <dt>Sketch</dt><dd><a href="batch-25/pinned_technic_brick_hull.py"><code>batch-25/pinned_technic_brick_hull.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for pinned_technic_brick_hull">
+      <label><input type="radio" name="d2" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d2" value="reject"> Reject</label>
+      <input type="text" name="note2" placeholder="Note (optional)" aria-label="Note for pinned_technic_brick_hull">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="3">
+  <div class="shot"><img src="batch-25/sideways_curved_slope_hull.png" alt="A sketch of sideways_curved_slope_hull" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">3</span> <code>sideways_curved_slope_hull</code></h3>
+    <p>A small boat's round-bilged hull: curved slopes stood sideways on brackets along its sides and ends, their round making the turn of the bilge, with panels lining the side tops and a tiled deck.</p>
+    <p class="why">A smooth, rounded small hull with no studs on its flanks, where the library's hulls are stepped plates, wedges, or angled panels.</p>
+    <p class="note"><b>Note:</b> The slopes stand with their thin end on the bracket's stud and their thick end up (the only way 11477 seats cleanly), so the flanks rise 4 plates above the bracket tops as the boat's sides; from inside, the slopes' hollow undersides show above the panels. The corners between the side and end slopes are open.</p>
+    <dl>
+      <dt>Family</dt><dd>curved slopes · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>width</code>, <code>color</code>, <code>deck</code>, <code>keel</code>, <code>rail</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>99780</code> Bracket 1 x 2 - 1 x 2 Up: 2303 sets since 2015<br><code>11477</code> Slope Brick Curved 2 x 1: 3217 sets since 2015<br><code>23950</code> Panel 1 x 3 x 1 with Rounded Corners: 232 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/33986/review-21313-ship-in-a-bottle">set 21313-1: LEGO Ideas 21313 Ship in a Bottle review</a> (s098)</dd>
+      <dt>Sketch</dt><dd><a href="batch-25/sideways_curved_slope_hull.py"><code>batch-25/sideways_curved_slope_hull.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for sideways_curved_slope_hull">
+      <label><input type="radio" name="d3" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d3" value="reject"> Reject</label>
+      <input type="text" name="note3" placeholder="Note (optional)" aria-label="Note for sideways_curved_slope_hull">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="4">
+  <div class="shot"><img src="batch-25/layered_plate_taper_hull.png" alt="A sketch of layered_plate_taper_hull" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">4</span> <code>layered_plate_taper_hull</code></h3>
+    <p>A low longship hull built from plate courses, each a stud longer at both ends than the one below, so it tapers to points that climb in steps to a post at each end, with a rail of round shields.</p>
+    <p class="why">The only double-ended open boat in the library: its ends taper and rise, where the existing hulls are decked ships with a transom.</p>
+    <p class="note"><b>Note:</b> The shields are 2 x 2 round tiles on side-stud bricks (they pull off), not minifigure shields, which have no connector the rail could take. The bottom two courses are solid and their studs show inside the hull. The method's hidden bright inner colors are left out.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · medieval, fantasy</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>layers</code>, <code>color</code>, <code>shields</code>, <code>shield_colors</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>43722a</code> Wing 2 x 3 Right without Chamfer: 1085 sets since 2015<br><code>43723a</code> Wing 2 x 3 Left without Chamfer: 1068 sets since 2015<br><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets since 2015<br><code>14769</code> Tile 2 x 2 Round with Round Underside Stud: 1600 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/74832/review-31132-viking-ship-and-the-midgard-serpent">set 31132-1: LEGO Creator 31132 Viking Ship and the Midgard Serpent review</a> (s104)</dd>
+      <dt>Sketch</dt><dd><a href="batch-25/layered_plate_taper_hull.py"><code>batch-25/layered_plate_taper_hull.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for layered_plate_taper_hull">
+      <label><input type="radio" name="d4" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d4" value="reject"> Reject</label>
+      <input type="text" name="note4" placeholder="Note (optional)" aria-label="Note for layered_plate_taper_hull">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="5">
+  <div class="shot"><img src="batch-25/two_tone_waterline_hull.png" alt="A sketch of two_tone_waterline_hull" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">5</span> <code>two_tone_waterline_hull</code></h3>
+    <p>A modern ship's hull, dark red below the waterline and blue above it, the bottom tucked in on inverted slopes to a V forefoot, with round boat studs under the keel.</p>
+    <p class="why">The library's hulls are one color with a flat bottom; this one has the merchant-ship color split, a shaped underwater body, and boat studs to slide on a table.</p>
+    <p class="note"><b>Note:</b> The method's clip-on curved bow and the stern block fixed by axles are replaced by wedge bricks over the inverted-wedge forefoot (the bow pattern ship_hull also uses), and the stern is a square transom. 3660b is used because the older inverted slope isn't made in Dark Red.</p>
+    <dl>
+      <dt>Family</dt><dd>slopes and wedges · figure scale · modern, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>color</code>, <code>bottom</code>, <code>boot</code>, <code>deck</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3660b</code> Slope Brick 45 2 x 2 Inverted with Flat Bottom Pin with Inner Stopper Ring: 1200 sets since 2015<br><code>41764</code> Wedge 2 x 6 Double Inverted Right: 47 sets since 2015<br><code>41765</code> Wedge 2 x 6 Double Inverted Left: 46 sets since 2015<br><code>2654a</code> Dish 2 x 2 with Rim: 1808 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/129977/review-40955-maersk-dual-fuel-container-vessel">set 40955-1: LEGO Miscellaneous 40955 Maersk Dual-Fuel Container Vessel review</a> (s105)<br><a href="https://www.newelementary.com/2025/04/review-21356-river-steamboat-from-lego.html">set 21356-1: Review: 21356 River Steamboat from LEGO Ideas</a> (s106)</dd>
+      <dt>Sketch</dt><dd><a href="batch-25/two_tone_waterline_hull.py"><code>batch-25/two_tone_waterline_hull.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for two_tone_waterline_hull">
+      <label><input type="radio" name="d5" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d5" value="reject"> Reject</label>
+      <input type="text" name="note5" placeholder="Note (optional)" aria-label="Note for two_tone_waterline_hull">
+    </div>
+  </div>
+</section>
+<h2 class="job">wheel</h2>
+<section class="card" data-n="6">
+  <div class="shot"><img src="batch-25/pontoon_curved_brick_fender.png" alt="A sketch of pontoon_curved_brick_fender" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">6</span> <code>pontoon_curved_brick_fender</code></h3>
+    <p>A 1940s-50s car's freestanding front fenders: a pod of curved-top and corner curved-top bricks over each wheel, rolling down at the front, back, and outside, apart from a narrow hood.</p>
+    <p class="why">Whole rounded pods that stand apart from the hood, where brick_built_fender only caps a mudguard with one curved brick.</p>
+    <p class="note"><b>Note:</b> The method's rear mudguards hung from inverted-slope brackets under the load bed are left out; this covers one axle's front fenders. The pods' lower ends are 2 x 2 bricks, so they read squared off below the curves.</p>
+    <dl>
+      <dt>Family</dt><dd>curved slopes · figure scale · classic</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>tail</code>, <code>color</code>, <code>chassis</code>, <code>rim</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>6081</code> Brick 2 x 4 x 1.333 with Curved Top: 177 sets since 2015<br><code>67810</code> Brick 2 x 2 x 1.333 with Curved Corner Top: 124 sets since 2015<br><code>98282</code> Car Mudguard 4 x 2.5 x 1: 163 sets since 2015<br><code>15068</code> Slope Brick Curved 2 x 2 x 0.667: 2916 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2022/07/lego-icons-review-10290-pickup-truck.html">set 10290-1: LEGO Icons review: 10290 Pickup Truck</a> (s108)</dd>
+      <dt>Sketch</dt><dd><a href="batch-25/pontoon_curved_brick_fender.py"><code>batch-25/pontoon_curved_brick_fender.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for pontoon_curved_brick_fender">
+      <label><input type="radio" name="d6" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d6" value="reject"> Reject</label>
+      <input type="text" name="note6" placeholder="Note (optional)" aria-label="Note for pontoon_curved_brick_fender">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="7">
+  <div class="shot"><img src="batch-25/tiled_low_arch.png" alt="A sketch of tiled_low_arch" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">7</span> <code>tiled_low_arch</code></h3>
+    <p>One axle of a 6-wide car under low round-ended mudguards, every stud on them tiled flush so the fender tops are smooth, with an optional stripe along their crests.</p>
+    <p class="why">A stud-free arch top that runs on into tiled bodywork, where mudguard_wheel_arch and car_wheels leave the mudguards' studs bare.</p>
+    <p class="note"><b>Note:</b> It uses the rounded Speed Champions mudguard (35789): the redesigned 2 x 4 x 2 arch (3387) has no anti-studs in the parts data, so it can't seat. The wheel covers the method mentions aren't used: none in the library fits the 14 mm rim. The 1 x 1 bricks under the low inner ends make the arch's ends square.</p>
+    <dl>
+      <dt>Family</dt><dd>vehicle parts · figure scale · modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>top</code>, <code>color</code>, <code>stripe</code>, <code>chassis</code>, <code>rim</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>35789</code> Car Mudguard 4 x 2.5 x 2 with Rounded Ends: 53 sets since 2015<br><code>3070b</code> Tile 1 x 1 with Groove: 2711 sets since 2015<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets since 2015<br><code>3005</code> Brick 1 x 1: 2889 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2023/02/lego-speed-champions-review-76916.html">set 76916-1: LEGO Speed Champions review: 76916 Porsche 963</a> (s110)<br><a href="https://www.newelementary.com/2025/08/review-77241-2-fast-2-furious-honda.html">set 77241-1: Review: 77241 2 Fast 2 Furious Honda S2000 from LEGO Speed Champions</a> (s111)<br><a href="https://bricknerd.com/home/six-wide-how-to-fit-a-minifig-in-a-custom-car-10-24-24">Six-Wide: How to Fit a Minifig in a Custom Car</a> (s112)</dd>
+      <dt>Sketch</dt><dd><a href="batch-25/tiled_low_arch.py"><code>batch-25/tiled_low_arch.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for tiled_low_arch">
+      <label><input type="radio" name="d7" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d7" value="reject"> Reject</label>
+      <input type="text" name="note7" placeholder="Note (optional)" aria-label="Note for tiled_low_arch">
+    </div>
+  </div>
+</section>
+<h2 class="job">vehicle front</h2>
+<section class="card" data-n="8">
+  <div class="shot"><img src="batch-25/clip_and_tile_headlights.png" alt="A sketch of clip_and_tile_headlights" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">8</span> <code>clip_and_tile_headlights</code></h3>
+    <p>A car's small slit headlights along the top of its nose: trans-clear clip plates poking forward as lenses, or round-ended plates capped with clear half-round tiles.</p>
+    <p class="why">Small inset lights read from above the nose, where the library's headlights are round 1 x 1 tiles on side studs or quarter tiles.</p>
+    <p class="note"><b>Note:</b> The axe-head light blade (22407) is left out: its 0.5L bar has no bar connector in the parts data, so it can't be clipped on. half_round needs a width of 6. The printed jumper is left out (no prints).</p>
+    <dl>
+      <dt>Family</dt><dd>tiles · figure scale · modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>lights</code>, <code>color</code>, <code>lens</code>, <code>grille</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>61252</code> Plate 1 x 1 with Clip Horizontal (Thick C-Clip): 1457 sets since 2015<br><code>77850</code> Plate 1 x 3 with Round Ends and 3 Open Studs: 488 sets since 2015<br><code>1748</code> Tile 1 x 2 Half Round: 582 sets since 2015<br><code>2412b</code> Tile 1 x 2 Grille with Groove: 2477 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2025/11/review77237-dodge-challenger-srt.html">set 77237-1: Review: 77237 Dodge Challenger SRT Hellcat Sports Car from LEGO Speed Champions</a> (s109)<br><a href="https://www.newelementary.com/2023/02/lego-speed-champions-review-76916.html">set 76916-1: LEGO Speed Champions review: 76916 Porsche 963</a> (s110)<br><a href="https://www.newelementary.com/2019/01/review-all-lego-speed-champions-sets-2019.html">2019 LEGO Speed Champions Part 1: the sets</a> (s114)</dd>
+      <dt>Sketch</dt><dd><a href="batch-25/clip_and_tile_headlights.py"><code>batch-25/clip_and_tile_headlights.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for clip_and_tile_headlights">
+      <label><input type="radio" name="d8" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d8" value="reject"> Reject</label>
+      <input type="text" name="note8" placeholder="Note (optional)" aria-label="Note for clip_and_tile_headlights">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="9">
+  <div class="shot"><img src="batch-25/beam_bow_bumper.png" alt="A sketch of beam_bow_bumper" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">9</span> <code>beam_bow_bumper</code></h3>
+    <p>A classic small car's thin tube bumper: a silver Technic beam standing a stud off the nose on two pins, with a curved-top brick at each corner.</p>
+    <p class="why">A raised bar bumper standing off the body, where the library's bumpers are flat plates and tiles.</p>
+    <p class="note"><b>Note:</b> The corner bows sit on the face row beside the beam's ends rather than wrapping in front of them: 6091's only anti-stud is under its high end, so it can't overhang the nose. The method's windscreen on hinge bricks is left to the windscreen techniques.</p>
+    <dl>
+      <dt>Family</dt><dd>Technic · figure scale · classic</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>color</code>, <code>beam</code>, <code>corners</code>, <code>trim</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>32523</code> Technic Beam 3: 641 sets since 2015<br><code>3700</code> Technic Brick 1 x 2 with Hole: 1795 sets since 2015<br><code>2780</code> Technic Pin with Friction and Slots: 1032 sets since 2015<br><code>6091</code> Brick 2 x 1 x 1.333 with Curved Top: 1393 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2014/07/LEGO-10242-Mini-Cooper.html">set 10242-1: The Earth Green machine (review of 10242 Mini Cooper)</a> (s118)</dd>
+      <dt>Sketch</dt><dd><a href="batch-25/beam_bow_bumper.py"><code>batch-25/beam_bow_bumper.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for beam_bow_bumper">
+      <label><input type="radio" name="d9" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d9" value="reject"> Reject</label>
+      <input type="text" name="note9" placeholder="Note (optional)" aria-label="Note for beam_bow_bumper">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="10">
+  <div class="shot"><img src="batch-25/claw_bar_grille.png" alt="A sketch of claw_bar_grille" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">10</span> <code>claw_bar_grille</code></h3>
+    <p>A classic truck's tall chrome grille: silver claws clipped upright on handle plates as vertical bars, with a round silver shield on a clip at each side as a headlight.</p>
+    <p class="why">An ornate vertical-bar chrome grille from accessories, where the library's grilles are grille tiles on side studs.</p>
+    <p class="note"><b>Note:</b> The shields are 2.5 studs across, so on a 6-wide nose they reach three quarters of a stud past the body's sides; at 8 wide they sit inside it. The stacked grappling hooks variant isn't built.</p>
+    <dl>
+      <dt>Family</dt><dd>bars and clips · figure scale · classic</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>color</code>, <code>chrome</code>, <code>bars</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>16770</code> Claw Wide with Clip: 131 sets since 2015<br><code>26047</code> Plate 1 x 1 Round with Horizontal Handle on Side: 1193 sets since 2015<br><code>91884</code> Minifig Shield Round Type 2: 41 sets since 2015<br><code>61252</code> Plate 1 x 1 with Clip Horizontal (Thick C-Clip): 1457 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2022/07/lego-icons-review-10290-pickup-truck.html">set 10290-1: LEGO Icons review: 10290 Pickup Truck</a> (s108)<br><a href="https://bricknerd.com/home/hitting-the-white-curved-slopes-how-to-create-a-luxury-car-2-4-2021">Hitting the White Curved Slopes: How to Create a Luxury LEGO Car</a> (s117)</dd>
+      <dt>Sketch</dt><dd><a href="batch-25/claw_bar_grille.py"><code>batch-25/claw_bar_grille.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for claw_bar_grille">
+      <label><input type="radio" name="d10" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d10" value="reject"> Reject</label>
+      <input type="text" name="note10" placeholder="Note (optional)" aria-label="Note for claw_bar_grille">
+    </div>
+  </div>
+</section>
+<h2 class="job">vehicle rear</h2>
+<section class="card" data-n="11">
+  <div class="shot"><img src="batch-25/stacked_plate_tail_lights.png" alt="A sketch of stacked_plate_tail_lights" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">11</span> <code>stacked_plate_tail_lights</code></h3>
+    <p>A car's tall striped tail lamps: a column of 1 x 2 plates at each back corner in gray and trans-red by turns, over a bumper with an exhaust pinned on.</p>
+    <p class="why">Tall vertical lamps with stripes, where the library's tail lights are round tiles or single studs-out tiles.</p>
+    <p class="note"><b>Note:</b> The plates stack studs-up, so the stripes run across the lamp (horizontal bands up a tall lamp).</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · classic, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>width</code>, <code>bands</code>, <code>color</code>, <code>bumper</code>, <code>lens</code>, <code>spacer</code>, <code>exhaust</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3023b</code> Plate 1 x 2: 5303 sets since 2015<br><code>3700</code> Technic Brick 1 x 2 with Hole: 1795 sets since 2015<br><code>2780</code> Technic Pin with Friction and Slots: 1032 sets since 2015<br><code>62462</code> Technic Pin Joiner Round with Slot: 1044 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/42218/review-10265-ford-mustang">set 10265-1: LEGO Creator Expert 10265 Ford Mustang review</a> (s107)</dd>
+      <dt>Sketch</dt><dd><a href="batch-25/stacked_plate_tail_lights.py"><code>batch-25/stacked_plate_tail_lights.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for stacked_plate_tail_lights">
+      <label><input type="radio" name="d11" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d11" value="reject"> Reject</label>
+      <input type="text" name="note11" placeholder="Note (optional)" aria-label="Note for stacked_plate_tail_lights">
+    </div>
+  </div>
+</section>
+<h2 class="job">vehicle side</h2>
+<section class="card" data-n="12">
+  <div class="shot"><img src="batch-25/rail_plate_rocker.png" alt="A sketch of rail_plate_rocker" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">12</span> <code>rail_plate_rocker</code></h3>
+    <p>A car's sill with a bright metal trim line: rail plates whose rails stand out along the bottom of the side, under sideways cheese slopes on brackets.</p>
+    <p class="why">Adds the silver strip under the sill that sill_cheese_rocker lacks.</p>
+    <p class="note"><b>Note:</b> The rails are Pearl Silver (LDraw's flat silver), the color the door-rail plate comes in.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · modern, classic</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>side</code>, <code>color</code>, <code>rail</code>, <code>trim</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>32028</code> Plate 1 x 2 with Door Rail: 1507 sets since 2015<br><code>99780</code> Bracket 1 x 2 - 1 x 2 Up: 2303 sets since 2015<br><code>54200</code> Slope Brick 31 1 x 1 x 0.667: 3646 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/six-wide-how-to-fit-a-minifig-in-a-custom-car-10-24-24">Six-Wide: How to Fit a Minifig in a Custom Car</a> (s112)</dd>
+      <dt>Sketch</dt><dd><a href="batch-25/rail_plate_rocker.py"><code>batch-25/rail_plate_rocker.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for rail_plate_rocker">
+      <label><input type="radio" name="d12" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d12" value="reject"> Reject</label>
+      <input type="text" name="note12" placeholder="Note (optional)" aria-label="Note for rail_plate_rocker">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="13">
+  <div class="shot"><img src="batch-25/two_tone_band_side.png" alt="A sketch of two_tone_band_side" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">13</span> <code>two_tone_band_side</code></h3>
+    <p>A vehicle side split in two colors at the belt line, the lower body in one color and the upper in white, smooth with tiles and rounded off on curved-top bricks.</p>
+    <p class="why">A full two-tone livery split with an optional pinstripe and a rounded top, where smooth_side_stripe is one stripe on a one-color side.</p>
+    <p class="note"><b>Note:</b> The pinstripe is the half plate of brick a side tile leaves bare, so it shows as a thin line only where the upper bricks' color differs. Some colors (Dark Blue) aren't made in the side-stud brick.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · classic, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>side</code>, <code>lower</code>, <code>upper</code>, <code>rows</code>, <code>pinstripe</code>, <code>top</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets since 2015<br><code>2431</code> Tile 1 x 4 with Groove: 2920 sets since 2015<br><code>79756</code> Brick 1 x 4 x 0.667 with Curved Top: 215 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://brickset.com/article/60257/review-10279-volkswagen-t2-camper-van">set 10279-1: LEGO Icons 10279 Volkswagen T2 Camper Van review</a> (s120)</dd>
+      <dt>Sketch</dt><dd><a href="batch-25/two_tone_band_side.py"><code>batch-25/two_tone_band_side.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for two_tone_band_side">
+      <label><input type="radio" name="d13" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d13" value="reject"> Reject</label>
+      <input type="text" name="note13" placeholder="Note (optional)" aria-label="Note for two_tone_band_side">
+    </div>
+  </div>
+</section>
+<footer><button type="button" id="copy">Copy my answers</button><span id="done" aria-live="polite"></span></footer>
+<script>
+  document.getElementById("copy").addEventListener("click", async () => {
+    const lines = [...document.querySelectorAll(".card")].map((c) => {
+      const n = c.dataset.n, name = c.querySelector("code").textContent;
+      const d = c.querySelector("input[type=radio]:checked").value, note = c.querySelector("input[type=text]").value.trim();
+      return n + " " + name + ": " + d + (note ? " (" + note + ")" : "");
+    });
+    await navigator.clipboard.writeText("batch-25" + "\n" + lines.join("\n"));
+    document.getElementById("done").textContent = "Copied. Paste it to Claude.";
+  });
+</script>
+</body>
+</html>

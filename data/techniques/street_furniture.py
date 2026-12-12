@@ -11,6 +11,11 @@ two studs; a bench an Up bracket on two round legs, its seat and back tiled, the
 -y), with the figure's room kept clear. color overrides each kind's own. Returns the Handle of its top part.
 """
 
+JOB = "street prop"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: small street furniture from a few
 current parts, as current City street scenes set them along a sidewalk (bollards, hydrants, bins, bike racks, and
 benches; the 2024 City square sets show the look). Not derived from any model file."""

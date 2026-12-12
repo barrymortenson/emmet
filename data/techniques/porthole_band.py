@@ -14,6 +14,11 @@ top.
 from emmet_dsl import Rot
 from emmet_dsl.core import in_steps
 
+JOB = "hull"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10335. Not derived from any
 model file."""
 

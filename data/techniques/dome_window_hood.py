@@ -10,6 +10,11 @@ across and 2 deep that stands a stud out of the wall. Its back row takes the wal
 6, two bricks' height. Returns the z of its top.
 """
 
+JOB = "facade trim"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43302. Not derived from any
 model file."""
 

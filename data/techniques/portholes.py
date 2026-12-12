@@ -12,6 +12,11 @@ course's top.
 
 from emmet_dsl import Brick
 
+JOB = "hull"
+FAMILY = "Technic"
+SCALE = ("figure",)
+STYLE = ("pirate", "modern")
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

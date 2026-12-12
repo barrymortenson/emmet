@@ -16,6 +16,11 @@ base's grid, 1.25 plates above z and every 2.5 plates (a stud) up from there. Re
 
 from emmet_dsl import Rot
 
+JOB = "shape"
+FAMILY = "round parts"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43008. Not derived from any
 model file."""
 

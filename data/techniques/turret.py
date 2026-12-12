@@ -13,6 +13,11 @@ reach 3.2 studs out from the head. It brings its own steps and returns the z of 
 
 from emmet_dsl import Rot, frame
 
+JOB = "mechanism"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

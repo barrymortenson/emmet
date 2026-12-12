@@ -9,6 +9,11 @@ plain tile, so the whole back is smooth. Returns the z of the course's top.
 
 from emmet_dsl import Rot
 
+JOB = "vehicle rear"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

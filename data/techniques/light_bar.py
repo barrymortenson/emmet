@@ -9,6 +9,11 @@ colors taken in turn from `lamps`. The lamps cover y to y + 4. Returns nothing.
 
 from emmet_dsl import Rot
 
+JOB = "vehicle roof"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 60440. Not derived from any model file."""
 

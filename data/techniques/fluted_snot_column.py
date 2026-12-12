@@ -11,6 +11,11 @@ core and its tiles (1 or more), each 16 plates tall. Returns the z of the capita
 
 from emmet_dsl import Tile
 
+JOB = "column"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: a fluted column of long tiles hung
 studs-out on a core of bricks with studs on four sides, five plates between studs so the tiles' studs line up, as
 current modular buildings dress their porticoes and civic entrances. Not derived from any model file."""

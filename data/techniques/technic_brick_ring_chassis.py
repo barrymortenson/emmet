@@ -14,6 +14,11 @@ of the tie plates.
 
 from emmet_dsl import Plate
 
+JOB = "chassis"
+FAMILY = "Technic"
+SCALE = ("large",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10300, and the instruction
 book 6670152. Not derived from any model file."""
 

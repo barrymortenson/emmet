@@ -14,6 +14,11 @@ Handle.
 
 from emmet_dsl import Rot, frame
 
+JOB = "base"
+FAMILY = "Technic"
+SCALE = ("any",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10356. Not derived from any
 model file."""
 

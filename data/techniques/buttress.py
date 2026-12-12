@@ -13,6 +13,11 @@ be 4 or more. Returns the z of the top.
 
 from emmet_dsl import Brick
 
+JOB = "wall"
+FAMILY = "bonded bricks"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

@@ -7,6 +7,11 @@ from y - 1, so the floor overhangs the walls by a stud at the front and the back
 its edge. Returns the z of the floor's top.
 """
 
+JOB = "floor"
+FAMILY = "bonded bricks"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 10350. Not derived from
 any model file."""
 

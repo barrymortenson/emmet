@@ -12,6 +12,11 @@ the bank's top is uneven. The pipes rise together, a course per step. Returns th
 
 import random
 
+JOB = "greeble"
+FAMILY = "round parts"
+SCALE = ("figure",)
+STYLE = ("space",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 75419. Not derived from any
 model file."""
 

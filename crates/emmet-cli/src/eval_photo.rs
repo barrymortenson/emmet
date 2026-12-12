@@ -241,13 +241,13 @@ fn local_photo(kind: RungKind, subject: &Subject, angle: &str) -> Result<Vec<u8>
 /// What a session's chat shows, for scoring: the user's messages (with how many photos) and the agent's events, each
 /// with its time (Unix ms).
 #[derive(Debug)]
-enum Seen {
+pub(crate) enum Seen {
     User { photos: usize },
     Event(AgentEvent),
 }
 
 /// A session's messages and events in order, each with its time (Unix ms).
-type Timeline = Vec<(f64, Seen)>;
+pub(crate) type Timeline = Vec<(f64, Seen)>;
 
 /// What the scores read from a session.
 #[derive(Debug, Default)]
@@ -473,7 +473,7 @@ pub fn eval(data: &DataDir, opts: &Options) -> Result<Report> {
 }
 
 /// The newest conversation with `agent` in the project's `.emmet/chat/`, as the app wrote it.
-fn read_session(project: &Project, agent: AgentKind) -> Result<(Run, Timeline)> {
+pub(crate) fn read_session(project: &Project, agent: AgentKind) -> Result<(Run, Timeline)> {
     let chat = project.root.join(".emmet/chat");
     let sessions_path = chat.join("sessions.json");
     let sessions: Value = std::fs::read_to_string(&sessions_path)
@@ -829,6 +829,7 @@ fn score(
             format!("{:?}: {}", e.code, e.message),
         ),
     }
+    push("Technique use", false, true, crate::eval::technique_use(project));
     // The count beside what a display set of the subject has: a reference, never a gate, since no build setting names a
     // part count (Barry 2026-11-10).
     let [lo, hi] = subject.parts;

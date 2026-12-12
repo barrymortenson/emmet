@@ -14,6 +14,11 @@ the z of the floor's top.
 
 from emmet_dsl import Plate
 
+JOB = "chassis"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("classic",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43277, set 43302. Not
 derived from any model file."""
 

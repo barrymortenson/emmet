@@ -1,0 +1,452 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technique candidates: batch-26</title>
+<style>
+  :root { color-scheme: light dark; --bg: #ffffff; --fg: #1d1d1f; --muted: #5f5f66; --line: #e4e4ea; --soft: #f6f6f8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17181c; --fg: #ececf1; --muted: #a2a4ad; --line: #30323a; --soft: #202228; } }
+  body { margin: 0 auto; max-width: 1040px; padding: 24px; font: 15px/1.5 -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+  header p { color: var(--muted); max-width: 760px; }
+  .card { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .shot { background: var(--soft); border-radius: 8px; min-height: 320px; display: grid; place-items: center; }
+  h2, h3 { font-size: 17px; margin: 0 0 6px; } .n { color: var(--muted); font-weight: 400; }
+  h2.job { font-size: 20px; margin: 28px 0 0; text-transform: capitalize; }
+  .why { color: var(--muted); } .note { border-left: 3px solid var(--line); padding-left: 10px; } dl { display: grid; grid-template-columns: 140px 1fr; gap: 4px 12px; margin: 10px 0; }
+  dt { color: var(--muted); } dd { margin: 0; } .pick { display: flex; gap: 16px; align-items: center; }
+  .pick input[type=text] { flex: 1; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+  footer { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 0; display: flex; gap: 12px; align-items: center; }
+  button { font: inherit; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); color: var(--fg); cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Technique candidates: batch-26</h1>
+  <p>19 candidates for Emmet's technique library (session E10, H-29), grouped by job so the
+  approaches to a job sit side by side. Each is a way builders explain online or LEGO's instructions show, read for
+  the method only (D-54): the sources are cited by page or set, and nothing is copied from them. Each picture is a
+  render of my sketch in Emmet's DSL, which validates with no findings on the full library; the set counts are sets
+  since 2015 that use the key part, from the parts data pack. Every candidate starts as Accept: switch the ones you
+  don't want, add a note if it helps (what to change, what looks wrong), then copy your answers and paste them to
+  Claude. Accepted ones become techniques with tests; rejected ones are dropped.</p>
+</header>
+<h2 class="job">angle and brace</h2>
+<section class="card" data-n="1">
+  <div class="shot"><img src="batch-26/hinge_plate_triple_wall.png" alt="A sketch of hinge_plate_triple_wall" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">1</span> <code>hinge_plate_triple_wall</code></h3>
+    <p>A building corner cut off by a diagonal wall on the whole-stud hypotenuse of a 3-4-5 or 6-8-10 triangle, joined to the two straight walls by swivel hinge plates whose pivots sit on the triangle's corners.</p>
+    <p class="why">A cut corner at 36.9 or 53.1 degrees with the diagonal's studs on a clean grid of their own, where hinge_roof and the wedge plates give only roof pitches or fixed wedge angles.</p>
+    <p class="note"><b>Note:</b> The collision rule reads the two halves of one swivel hinge as overlapping when the base half (2429) is the one turned off the grid at these Pythagorean angles (the same pair passes when the top half is the turned one, and at 45 degrees), so each hinge pair carries an m.allow('collision', ...) naming the two halves of one hinge; a validator quirk worth a look. The diagonal's footing slides on a patch of tiles that also shows outside the cut corner. turn rotates the whole corner so any corner of a building can be cut.</p>
+    <dl>
+      <dt>Family</dt><dd>hinges · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>triangle</code>, <code>run</code>, <code>rows</code>, <code>turn</code>, <code>color</code>, <code>hinge_color</code>, <code>pattern</code>, <code>accent</code>, <code>top</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>2429</code> Hinge Plate 1 x 4 Base: 4 sets since 2015<br><code>2430</code> Hinge Plate 1 x 4 Top: 4 sets since 2015<br><code>78329</code> Plate 1 x 5: 694 sets since 2015<br><code>3622</code> Brick 1 x 3: 1755 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2025/05/lego-pythagorean-triangles-escaping-grid.html">LEGO Pythagorean triangles: Escaping the grid</a> (s123)<br><a href="https://bricknerd.com/home/hidden-math-the-numbers-that-make-lego-work-6-10-22">Hidden Math: The Numbers That Make LEGO Work</a> (s124)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/hinge_plate_triple_wall.py"><code>batch-26/hinge_plate_triple_wall.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for hinge_plate_triple_wall">
+      <label><input type="radio" name="d1" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d1" value="reject"> Reject</label>
+      <input type="text" name="note1" placeholder="Note (optional)" aria-label="Note for hinge_plate_triple_wall">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="2">
+  <div class="shot"><img src="batch-26/rectangle_trick_diagonal.png" alt="A sketch of rectangle_trick_diagonal" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">2</span> <code>rectangle_trick_diagonal</code></h3>
+    <p>A wall that jogs back 3 (or 6) studs through a hinge-free diagonal, its 1 x 6 (or 1 x 12) footing plate gripped at each end by a 1 x 1 plate set among tiles in the straight walls' footing.</p>
+    <p class="why">An angled wall section with no hinges showing at all, the diagonal held stud to anti-stud on a whole-number triangle, unlike the hinged angle techniques.</p>
+    <p class="note"><b>Note:</b> The source's rectangle is a jumper or a tile-plate-tile 1 x 3 under each end; this builds the tile-plate-tile form (the jumper form isn't needed when both ends fall on whole studs). The straight walls stop where the diagonal's footprint begins, so there is a small notch at each bend.</p>
+    <dl>
+      <dt>Family</dt><dd>tiles · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>triangle</code>, <code>run</code>, <code>jog</code>, <code>axis</code>, <code>rows</code>, <code>color</code>, <code>pattern</code>, <code>accent</code>, <code>top</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3666</code> Plate 1 x 6: 2989 sets since 2015<br><code>3024</code> Plate 1 x 1: 3503 sets since 2015<br><code>3070b</code> Tile 1 x 1 with Groove: 2711 sets since 2015<br><code>3622</code> Brick 1 x 3: 1755 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2025/05/lego-pythagorean-triangles-escaping-grid.html">LEGO Pythagorean triangles: Escaping the grid</a> (s123)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/rectangle_trick_diagonal.py"><code>batch-26/rectangle_trick_diagonal.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for rectangle_trick_diagonal">
+      <label><input type="radio" name="d2" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d2" value="reject"> Reject</label>
+      <input type="text" name="note2" placeholder="Note (optional)" aria-label="Note for rectangle_trick_diagonal">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="3">
+  <div class="shot"><img src="batch-26/turntable_angle.png" alt="A sketch of turntable_angle" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">3</span> <code>turntable_angle</code></h3>
+    <p>A walkway or bridge deck swung off the grid onto two 2 x 2 turntables whose centers are the ends of a 3-4-5 or 6-8-10 hypotenuse.</p>
+    <p class="why">A whole section set at 36.9 or 53.1 degrees on round bases, held by studs on both turntable tops, with no hinge, unlike the hinged angle techniques.</p>
+    <p class="note"><b>Note:</b> The turntable tops are turned to the triangle's angle; the deck is two staggered layers of 2-wide plates and a tile top. The source's 2 x 2 tile-with-hole pivot is not built.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>triangle</code>, <code>finish</code>, <code>color</code>, <code>deck</code>, <code>plank</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3680</code> Turntable 2 x 2 Plate Base: 491 sets since 2015<br><code>3679</code> Turntable 2 x 2 Plate Top: 485 sets since 2015<br><code>3034</code> Plate 2 x 8: 2211 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/hidden-math-the-numbers-that-make-lego-work-6-10-22">Hidden Math: The Numbers That Make LEGO Work</a> (s124)<br><a href="https://www.newelementary.com/2022/11/lego-icons-review-10307-eiffel-tower.html">set 10307-1: LEGO Icons review: 10307 Eiffel Tower</a> (s127)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/turntable_angle.py"><code>batch-26/turntable_angle.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for turntable_angle">
+      <label><input type="radio" name="d3" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d3" value="reject"> Reject</label>
+      <input type="text" name="note3" placeholder="Note (optional)" aria-label="Note for turntable_angle">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="4">
+  <div class="shot"><img src="batch-26/clip_bar_upright_triangle.png" alt="A sketch of clip_bar_upright_triangle" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">4</span> <code>clip_bar_upright_triangle</code></h3>
+    <p>An upright triangle (a truss) of a 1-wide base, a post, and a sloping panel of two handle plates tied by tiles, held at both corners by clip plates facing each other on a 3 x 10-plate (or 6 x 20, 8 x 15) whole-number triangle.</p>
+    <p class="why">A braced sloping panel in the upright plane, closed by clip plates whose offsets cancel, where bar_truss_brace uses a thin bar strut and the hinged roofs have no closing leg.</p>
+    <p class="note"><b>Note:</b> The panel's tie layer (tiles or plates) faces into the triangle; the outer face shows the handle plates' undersides (m.hinge aligns the handle's axis with the clip's, so the panel can't be flipped over). The upper handle lands in the upper clip within 0.04 LDU for all three shapes.</p>
+    <dl>
+      <dt>Family</dt><dd>bars and clips · figure scale · town, medieval, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>shape</code>, <code>count</code>, <code>spacing</code>, <code>color</code>, <code>panel</code>, <code>finish</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>63868</code> Plate 1 x 2 with Clip Horizontal on End (Thick C-Clip): 1490 sets since 2015<br><code>60478</code> Plate 1 x 2 with Handle on End: 1676 sets since 2015<br><code>3004</code> Brick 1 x 2: 3428 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2025/07/clip-based-lego-pythagorean-triangles.html">Clip-based LEGO Pythagorean triangles: Escaping the grid</a> (s128)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/clip_bar_upright_triangle.py"><code>batch-26/clip_bar_upright_triangle.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for clip_bar_upright_triangle">
+      <label><input type="radio" name="d4" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d4" value="reject"> Reject</label>
+      <input type="text" name="note4" placeholder="Note (optional)" aria-label="Note for clip_bar_upright_triangle">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="5">
+  <div class="shot"><img src="batch-26/hinge_polygon_plate_ring.png" alt="A sketch of hinge_polygon_plate_ring" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">5</span> <code>hinge_polygon_plate_ring</code></h3>
+    <p>A faceted drum or tank of 4-stud facets set out by 1 x 4 swivel hinge plates at the corners, with a ring of 1 x 3 plates over the facets tying each facet's two hinge halves into one piece.</p>
+    <p class="why">A 6-, 9-, 12-, or 18-sided drum with long flat facets, rather than batch 22's many 2-stud facets locked by a second offset hinge layer.</p>
+    <p class="note"><b>Note:</b> The 1 x 3 plates can't bridge two facets that meet at an angle, so each one ties the two hinge halves within its own facet (with a 1 x 1 plate on the facet's first stud); the corners still turn, as hinges do, so the ring keeps its shape by closing on itself. Sits off the stud grid, on a smooth floor.</p>
+    <dl>
+      <dt>Family</dt><dd>hinges · figure, any scale · space, fantasy, medieval</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>sides</code>, <code>rows</code>, <code>color</code>, <code>band</code>, <code>top</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>2429</code> Hinge Plate 1 x 4 Base: 4 sets since 2015<br><code>2430</code> Hinge Plate 1 x 4 Top: 4 sets since 2015<br><code>3623</code> Plate 1 x 3: 2945 sets since 2015<br><code>3010</code> Brick 1 x 4: 2586 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/inside-the-the-ark-adding-movement-and-stability-to-a-lego-spaceship-8-6-21">Inside the The Ark: Adding Movement and Stability to a LEGO Spaceship</a> (s129)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/hinge_polygon_plate_ring.py"><code>batch-26/hinge_polygon_plate_ring.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for hinge_polygon_plate_ring">
+      <label><input type="radio" name="d5" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d5" value="reject"> Reject</label>
+      <input type="text" name="note5" placeholder="Note (optional)" aria-label="Note for hinge_polygon_plate_ring">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="6">
+  <div class="shot"><img src="batch-26/ball_joint_compound_angle.png" alt="A sketch of ball_joint_compound_angle" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">6</span> <code>ball_joint_compound_angle</code></h3>
+    <p>A panel held out past an edge on one ball joint, rolled about its own length, tipped up or down, and swung sideways, so it leans two ways at once.</p>
+    <p class="why">A compound angle (dihedral and sweep together) that no single hinge or clip gives, where ball_joint_arm only bends a chain in one plane.</p>
+    <p class="note"><b>Note:</b> The source's bracing with two reflected triangles at right angles is not built; the panel is held by one ball joint only. The 4 x 4 panel sits half a stud to one side of its socket plate, since its anti-studs fall on whole studs.</p>
+    <dl>
+      <dt>Family</dt><dd>ball joints · any scale · space, sculpture, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>pitch</code>, <code>roll</code>, <code>swing</code>, <code>color</code>, <code>accent</code>, <code>joint_color</code>, <code>finish</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>22890</code> Plate 1 x 2 with Ball Joint-8 on End: 345 sets since 2015<br><code>14418</code> Plate 1 x 2 with Socket Joint-8 with Friction: 582 sets since 2015<br><code>3031</code> Plate 4 x 4: 2107 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/structural-shiptember-perfecting-polygons-for-frame-and-glory-8-28-25">Structural SHIPtember: Perfecting LEGO Polygons for Frame and Glory</a> (s126)<br><a href="https://www.newelementary.com/2020/03/lego-ideas-review-21322-pirates-barracuda.html">set 21322-1: LEGO Ideas set review: 21322 Pirates of Barracuda Bay</a> (s097)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/ball_joint_compound_angle.py"><code>batch-26/ball_joint_compound_angle.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for ball_joint_compound_angle">
+      <label><input type="radio" name="d6" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d6" value="reject"> Reject</label>
+      <input type="text" name="note6" placeholder="Note (optional)" aria-label="Note for ball_joint_compound_angle">
+    </div>
+  </div>
+</section>
+<h2 class="job">color texture</h2>
+<section class="card" data-n="7">
+  <div class="shot"><img src="batch-26/checker_dither.png" alt="A sketch of checker_dither" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">7</span> <code>checker_dither</code></h3>
+    <p>An area of 1 x 1 tiles, round tiles, or plates in two colors laid in a 4 x 4 ordered (Bayer) pattern, so it reads as an in-between shade or as a smooth fade along or across.</p>
+    <p class="why">Shades and fades the palette lacks, made from two colors evenly mixed, where pixel_mosaic_panel and checker_light_wall place colors as a picture or a fixed checker.</p>
+    
+    <dl>
+      <dt>Family</dt><dd>tiles · any scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>colors</code>, <code>ratio</code>, <code>fade</code>, <code>piece</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3070b</code> Tile 1 x 1 with Groove: 2711 sets since 2015<br><code>98138</code> Tile 1 x 1 Round with Groove: 3145 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/everything-you-want-to-know-about-lego-mosaics-11-12-24">Everything You Want to Know About LEGO Mosaics</a> (s130)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/checker_dither.py"><code>batch-26/checker_dither.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for checker_dither">
+      <label><input type="radio" name="d7" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d7" value="reject"> Reject</label>
+      <input type="text" name="note7" placeholder="Note (optional)" aria-label="Note for checker_dither">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="8">
+  <div class="shot"><img src="batch-26/panel_rust_patches.png" alt="A sketch of panel_rust_patches" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">8</span> <code>panel_rust_patches</code></h3>
+    <p>A tiled body surface in 2-stud panels, a few of them near the ends rusted in dark orange and browns, creeping from one edge or covering the whole panel, the rest a faded base color.</p>
+    <p class="why">Rust kept to whole chosen panels, mostly at the ends, for a distressed vehicle or container, where the library's textures scatter accent colors evenly.</p>
+    <p class="note"><b>Note:</b> Built as tiles on a stud surface (hood, roof, deck, or a side laid flat), not as a vertical side panel.</p>
+    <dl>
+      <dt>Family</dt><dd>tiles · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>depth</code>, <code>color</code>, <code>rust</code>, <code>patches</code>, <code>style</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3068b</code> Tile 2 x 2 with Groove: 2688 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/brick-built-patina-6-18-2024">Brick-Built Patina: My Experience Distressing LEGO Vehicles</a> (s131)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/panel_rust_patches.py"><code>batch-26/panel_rust_patches.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for panel_rust_patches">
+      <label><input type="radio" name="d8" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d8" value="reject"> Reject</label>
+      <input type="text" name="note8" placeholder="Note (optional)" aria-label="Note for panel_rust_patches">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="9">
+  <div class="shot"><img src="batch-26/faded_shade_mix.png" alt="A sketch of faded_shade_mix" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">9</span> <code>faded_shade_mix</code></h3>
+    <p>A body side or hull of thin 1-wide plates in two or three neighboring shades of one hue, no plate matching any it touches, paler toward the top.</p>
+    <p class="why">A sun-faded, never-flat plate surface weighted by height, where speckled_block_wall mixes random accent bricks in game-block style.</p>
+    <p class="note"><b>Note:</b> The source's red palette (with Sand Red) was dropped: Sand Red isn't made in most 1-wide plates. Palettes: olive, tan, blue, or any two or three colors.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>layers</code>, <code>shades</code>, <code>sun</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3710</code> Plate 1 x 4: 4078 sets since 2015<br><code>3666</code> Plate 1 x 6: 2989 sets since 2015<br><code>3623</code> Plate 1 x 3: 2945 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/brick-built-patina-6-18-2024">Brick-Built Patina: My Experience Distressing LEGO Vehicles</a> (s131)<br><a href="https://www.brothers-brick.com/2026/08/05/turning-a-fist-full-of-bricks-into-an-old-west-layout-guest-feature/">Turning a fist full of bricks into an Old West layout [Guest Feature]</a> (s132)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/faded_shade_mix.py"><code>batch-26/faded_shade_mix.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for faded_shade_mix">
+      <label><input type="radio" name="d9" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d9" value="reject"> Reject</label>
+      <input type="text" name="note9" placeholder="Note (optional)" aria-label="Note for faded_shade_mix">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="10">
+  <div class="shot"><img src="batch-26/graduated_color_steps.png" alt="A sketch of graduated_color_steps" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">10</span> <code>graduated_color_steps</code></h3>
+    <p>A brick or plate wall whose courses step through a run of neighboring colors in narrow bands, each band's first course mixed with the one below so the change reads soft.</p>
+    <p class="why">A graded fade from bottom to top, where two_story_color_split and color_block_facade change color in one hard line.</p>
+    
+    <dl>
+      <dt>Family</dt><dd>bonded bricks · any scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>palette</code>, <code>kind</code>, <code>blend</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3010</code> Brick 1 x 4: 2586 sets since 2015<br><code>3004</code> Brick 1 x 2: 3428 sets since 2015<br><code>3710</code> Plate 1 x 4: 4078 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/the-conversation-piece-9-the-elements-of-lego-style-9-8-25">The Conversation Piece #9: The Elements of LEGO Style</a> (s133)<br><a href="https://bricknerd.com/home/castles-and-color-using-color-in-fantasy-and-castle-builds-7-23-24">Castles and Color: Using Color In Fantasy and Castle LEGO Builds</a> (s134)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/graduated_color_steps.py"><code>batch-26/graduated_color_steps.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for graduated_color_steps">
+      <label><input type="radio" name="d10" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d10" value="reject"> Reject</label>
+      <input type="text" name="note10" placeholder="Note (optional)" aria-label="Note for graduated_color_steps">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="11">
+  <div class="shot"><img src="batch-26/scattered_tile_grime.png" alt="A sketch of scattered_tile_grime" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">11</span> <code>scattered_tile_grime</code></h3>
+    <p>A wall clad in 2 x 2 tiles on bricks with side studs, mostly in its base color with paler tiles scattered over it, thicker at the bottom row and the ends.</p>
+    <p class="why">A dirty, patched tile cladding on a studs-out wall, where the library's tiled walls and textures are clean or evenly speckled.</p>
+    <p class="note"><b>Note:</b> Each cladding row is a course of 30414 and two plate layers (5 plates), so the 2 x 2 tiles meet edge to edge; the source's colors are the default grime (Light Bluish Gray, Tan), White can be added.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · modern, space, town</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>rows</code>, <code>color</code>, <code>grime</code>, <code>amount</code>, <code>spread</code>, <code>seed</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets since 2015<br><code>3068b</code> Tile 2 x 2 with Groove: 2688 sets since 2015<br><code>11211</code> Brick 1 x 2 with Two Studs on One Side: 2255 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2025/04/review-21356-river-steamboat-from-lego.html">set 21356-1: Review: 21356 River Steamboat from LEGO Ideas</a> (s106)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/scattered_tile_grime.py"><code>batch-26/scattered_tile_grime.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for scattered_tile_grime">
+      <label><input type="radio" name="d11" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d11" value="reject"> Reject</label>
+      <input type="text" name="note11" placeholder="Note (optional)" aria-label="Note for scattered_tile_grime">
+    </div>
+  </div>
+</section>
+<h2 class="job">strength</h2>
+<section class="card" data-n="12">
+  <div class="shot"><img src="batch-26/locked_technic_beam.png" alt="A sketch of locked_technic_beam" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">12</span> <code>locked_technic_beam</code></h3>
+    <p>A deep beam of two rows of Technic bricks two plates apart with offset joints, locked by upright Technic beams 3 pinned across both rows either side of every joint.</p>
+    <p class="why">A vertically stacked, liftarm-locked spine that can't open at a seam, where technic_spine pins two rows side by side.</p>
+    <p class="note"><b>Note:</b> The source's brackets over every gap are not built; finish 'plates' adds the full-length top plates it mentions.</p>
+    <dl>
+      <dt>Family</dt><dd>Technic · any scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>color</code>, <code>lock_color</code>, <code>pin_color</code>, <code>faces</code>, <code>finish</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3702</code> Technic Brick 1 x 8 with Holes: 374 sets since 2015<br><code>32523</code> Technic Beam 3: 641 sets since 2015<br><code>2780</code> Technic Pin with Friction and Slots: 1032 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/prepping-for-shiptember-design-stability-and-parts-7-10-24">Prepping for SHIPtember: Design, Stability and Parts</a> (s135)<br><a href="https://brickset.com/article/134171/review-910059-privateer-frigate-fortuna">set 910059-1: LEGO BrickLink 910059 Privateer Frigate Fortuna review</a> (s095)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/locked_technic_beam.py"><code>batch-26/locked_technic_beam.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for locked_technic_beam">
+      <label><input type="radio" name="d12" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d12" value="reject"> Reject</label>
+      <input type="text" name="note12" placeholder="Note (optional)" aria-label="Note for locked_technic_beam">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="13">
+  <div class="shot"><img src="batch-26/sideways_box_frame.png" alt="A sketch of sideways_box_frame" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">13</span> <code>sideways_box_frame</code></h3>
+    <p>A box-section frame member: a hollow core of back-to-back side-stud brick courses, 4-wide plates stood on edge as its two side walls, and plate layers closing it top and bottom.</p>
+    <p class="why">A light, twist-stiff member with its material in the outer walls, where the library's chassis and spines are solid brick or Technic rows.</p>
+    <p class="note"><b>Note:</b> The 'loop' is the top and bottom plate layers plus the two edge-standing side walls; the side walls' joints sit away from the bricks' joints so each wall ties every seam behind it.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · any scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>color</code>, <code>loop</code>, <code>finish</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets since 2015<br><code>3035</code> Plate 4 x 8: 1269 sets since 2015<br><code>3034</code> Plate 2 x 8: 2211 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/structural-shiptember-perfecting-polygons-for-frame-and-glory-8-28-25">Structural SHIPtember: Perfecting LEGO Polygons for Frame and Glory</a> (s126)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/sideways_box_frame.py"><code>batch-26/sideways_box_frame.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for sideways_box_frame">
+      <label><input type="radio" name="d13" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d13" value="reject"> Reject</label>
+      <input type="text" name="note13" placeholder="Note (optional)" aria-label="Note for sideways_box_frame">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="14">
+  <div class="shot"><img src="batch-26/flange_plate_sandwich.png" alt="A sketch of flange_plate_sandwich" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">14</span> <code>flange_plate_sandwich</code></h3>
+    <p>A thin beam of 3 to 8 stacked plate layers, each layer's joints away from its neighbors', full width only at top and bottom like an I-beam's flanges with a 2-wide web between.</p>
+    <p class="why">A stiff beam only a few plates deep for decks, floors, and spars, where the library's beams are brick or Technic rows.</p>
+    
+    <dl>
+      <dt>Family</dt><dd>plates · any scale · any</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>width</code>, <code>layers</code>, <code>section</code>, <code>color</code>, <code>flange</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3035</code> Plate 4 x 8: 1269 sets since 2015<br><code>3034</code> Plate 2 x 8: 2211 sets since 2015<br><code>3032</code> Plate 4 x 6: 1755 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/beam-me-up-flexing-with-lego-beams-2-19-25">Beam Me Up! Flexing With LEGO Technic Beams</a> (s136)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/flange_plate_sandwich.py"><code>batch-26/flange_plate_sandwich.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for flange_plate_sandwich">
+      <label><input type="radio" name="d14" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d14" value="reject"> Reject</label>
+      <input type="text" name="note14" placeholder="Note (optional)" aria-label="Note for flange_plate_sandwich">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="15">
+  <div class="shot"><img src="batch-26/plate_stack_truss_legs.png" alt="A sketch of plate_stack_truss_legs" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">15</span> <code>plate_stack_truss_legs</code></h3>
+    <p>An 8 x 8 open tower tier on four corner legs of stacked plates, its front and back faces braced by zigzag struts of clips and bars on 3-stud by 10-plate triangles, between 8 x 8 plates.</p>
+    <p class="why">A braced lattice tier whose legs carry the load through clipped struts, where lattice_tower uses ready-made girder panels and bar_truss_brace braces a single leg.</p>
+    <p class="note"><b>Note:</b> The source's clips on the legs are turned around: the legs carry handle plates (18649) and the struts end in bar holders with clips (11090), the way the library's bar_truss_brace makes struts land exactly; the side faces are unbraced, and the struts alternate between the legs' outer and inner rows so no handle holds two. The source's upside-down tier tops and pushed hose arches are not built.</p>
+    <dl>
+      <dt>Family</dt><dd>bars and clips · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>bays</code>, <code>legs</code>, <code>color</code>, <code>strut</code>, <code>deck</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>18649</code> Plate 1 x 2 with Handles on Opposite Ends: 468 sets since 2015<br><code>11090</code> Bar Tube with Clip: 998 sets since 2015<br><code>87994</code> Bar 3L: 1346 sets since 2015<br><code>41539</code> Plate 8 x 8: 468 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.newelementary.com/2022/11/lego-icons-review-10307-eiffel-tower.html">set 10307-1: LEGO Icons review: 10307 Eiffel Tower</a> (s127)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/plate_stack_truss_legs.py"><code>batch-26/plate_stack_truss_legs.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for plate_stack_truss_legs">
+      <label><input type="radio" name="d15" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d15" value="reject"> Reject</label>
+      <input type="text" name="note15" placeholder="Note (optional)" aria-label="Note for plate_stack_truss_legs">
+    </div>
+  </div>
+</section>
+<h2 class="job">bridge</h2>
+<section class="card" data-n="16">
+  <div class="shot"><img src="batch-26/plate_girder_span.png" alt="A sketch of plate_girder_span" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">16</span> <code>plate_girder_span</code></h3>
+    <p>A railway or road span of a plate deck between two flat-sided steel girders of side-stud bricks clad in dark 2 x 2 panels, with a proud rib every third stud, a curved-slope top flange, and danger-stripe tiles at their feet.</p>
+    <p class="why">A heavy industrial plate-girder bridge with a regular rib rhythm, a type none of footbridge, dock_pier, drawbridge, or flip_bridge cover.</p>
+    <p class="note"><b>Note:</b> The girders stand on the deck's second rows rather than being clipped to its sides; the striped tiles lie flat on the deck's outer rows at the girders' feet. The source's 87087-only girder is built mostly from 30414 and 11211, which carry the same side studs in fewer parts.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>length</code>, <code>width</code>, <code>color</code>, <code>panel</code>, <code>flange</code>, <code>trim</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>30414</code> Brick 1 x 4 with Studs on Side: 1390 sets since 2015<br><code>3068b</code> Tile 2 x 2 with Groove: 2688 sets since 2015<br><code>11477</code> Slope Brick Curved 2 x 1: 3217 sets since 2015<br><code>2431p04</code> Tile 1 x 4 with Black Danger Stripes Pattern: 38 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://l-gauge.org/wiki/index.php/Reference_Instructions">L-Gauge Reference Instructions</a> (s049)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/plate_girder_span.py"><code>batch-26/plate_girder_span.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for plate_girder_span">
+      <label><input type="radio" name="d16" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d16" value="reject"> Reject</label>
+      <input type="text" name="note16" placeholder="Note (optional)" aria-label="Note for plate_girder_span">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="17">
+  <div class="shot"><img src="batch-26/bent_plate_arch_span.png" alt="A sketch of bent_plate_arch_span" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">17</span> <code>bent_plate_arch_span</code></h3>
+    <p>An arch footbridge whose deck is a staggered wall of 1 x 2 plates laid on its side, each plate turned a couple of degrees from the last so the whole strip bends into a smooth arch sprung on two pillars' side studs.</p>
+    <p class="why">A thin, continuously curved deck with no stepped edges, unlike the flat or hinged decks of footbridge and drawbridge.</p>
+    <p class="note"><b>Note:</b> The bend per stud is capped at 2.7 degrees (two plates meeting end to end at more than that overlap by over 1 LDU), and the arch's whole rise comes from one stud of extra length, so spans are 22 to 32 studs (rise about 3 studs); shorter spans would need more bend than a joint gives. The front face shows the first layer's undersides; the source's railings (round plates or fences) are not built.</p>
+    <dl>
+      <dt>Family</dt><dd>plates · figure scale · town, fantasy, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>span</code>, <code>layers</code>, <code>height</code>, <code>color</code>, <code>pier</code>, <code>pattern</code>, <code>accent</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>3023b</code> Plate 1 x 2: 5303 sets since 2015<br><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets since 2015<br><code>3069b</code> Tile 1 x 2 with Groove: 3840 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://bricknerd.com/home/a-brick-built-lego-bridge-bonanza-9-16-21">A Brick-Built LEGO Bridge Bonanza</a> (s092)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/bent_plate_arch_span.py"><code>batch-26/bent_plate_arch_span.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for bent_plate_arch_span">
+      <label><input type="radio" name="d17" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d17" value="reject"> Reject</label>
+      <input type="text" name="note17" placeholder="Note (optional)" aria-label="Note for bent_plate_arch_span">
+    </div>
+  </div>
+</section>
+<h2 class="job">street prop</h2>
+<section class="card" data-n="18">
+  <div class="shot"><img src="batch-26/stacked_traffic_signal.png" alt="A sketch of stacked_traffic_signal" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">18</span> <code>stacked_traffic_signal</code></h3>
+    <p>A slim traffic signal: three 1 x 1 side-stud bricks with red, yellow, and green round plates under a curved hood, on a pole of 1 x 1 round bricks on a jumper, with a yellow push button on the pole.</p>
+    <p class="why">A street signal, a prop none of street_furniture, lamp_post, or the other street props build.</p>
+    <p class="note"><b>Note:</b> The button sits on a side stud in the pole (a 1 x 1 brick with a side stud) rather than a clip, since a pole of round bricks has no bar to clip to. faces 2 builds a two-way head (47905) under a round cap and drops the button.</p>
+    <dl>
+      <dt>Family</dt><dd>studs out · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>height</code>, <code>faces</code>, <code>button</code>, <code>scheme</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>87087</code> Brick 1 x 1 with Stud on 1 Side: 2141 sets since 2015<br><code>6141</code> Plate 1 x 1 Round: 4306 sets since 2015<br><code>87580</code> Plate 2 x 2 with Groove with 1 Centre Stud: 2514 sets since 2015<br><code>11477</code> Slope Brick Curved 2 x 1: 3217 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.lego.com/en-au/service/building-instructions/40311">set 40311-1: Traffic Lights</a> (s088)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/stacked_traffic_signal.py"><code>batch-26/stacked_traffic_signal.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for stacked_traffic_signal">
+      <label><input type="radio" name="d18" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d18" value="reject"> Reject</label>
+      <input type="text" name="note18" placeholder="Note (optional)" aria-label="Note for stacked_traffic_signal">
+    </div>
+  </div>
+</section>
+<section class="card" data-n="19">
+  <div class="shot"><img src="batch-26/bollard_row.png" alt="A sketch of bollard_row" width="320" height="320"></div>
+  <div class="body">
+    <h3><span class="n">19</span> <code>bollard_row</code></h3>
+    <p>A row of bollards, each 1 x 1 post centered on a 2 x 2 jumper: short ones with a brass cap, tall red-and-white cordon posts, or sturdy 2 x 2 round ones.</p>
+    <p class="why">A repeating line of small centered posts along a curb or plaza, unlike the single larger props in street_furniture.</p>
+    <p class="note"><b>Note:</b> The source's candle pieces (37762) can't be stacked here: the connection data gives them only a bar holder, not their top bar, so the cordon posts alternate red and white 1 x 1 round bricks instead; the 'sturdy' kind is a 2 x 2 round post rather than Technic tubes.</p>
+    <dl>
+      <dt>Family</dt><dd>round parts · figure scale · town, modern</dd>
+      <dt>Parameters</dt><dd><code>x</code>, <code>y</code>, <code>z</code>, <code>count</code>, <code>spacing</code>, <code>axis</code>, <code>kind</code>, <code>color</code>, <code>cap</code>, <code>title</code></dd>
+      <dt>Key parts</dt><dd><code>87580</code> Plate 2 x 2 with Groove with 1 Centre Stud: 2514 sets since 2015<br><code>3062b</code> Brick 1 x 1 Round with Hollow Stud: 2579 sets since 2015<br><code>98138</code> Tile 1 x 1 Round with Groove: 3145 sets since 2015</dd>
+      <dt>Sources</dt><dd><a href="https://www.lego.com/en-gb/adults-welcome/article/street-furniture">Street furniture (LEGO adults welcome)</a> (s091)</dd>
+      <dt>Sketch</dt><dd><a href="batch-26/bollard_row.py"><code>batch-26/bollard_row.py</code></a></dd>
+    </dl>
+    <div class="pick" role="radiogroup" aria-label="Decision for bollard_row">
+      <label><input type="radio" name="d19" value="accept" checked> Accept</label>
+      <label><input type="radio" name="d19" value="reject"> Reject</label>
+      <input type="text" name="note19" placeholder="Note (optional)" aria-label="Note for bollard_row">
+    </div>
+  </div>
+</section>
+<footer><button type="button" id="copy">Copy my answers</button><span id="done" aria-live="polite"></span></footer>
+<script>
+  document.getElementById("copy").addEventListener("click", async () => {
+    const lines = [...document.querySelectorAll(".card")].map((c) => {
+      const n = c.dataset.n, name = c.querySelector("code").textContent;
+      const d = c.querySelector("input[type=radio]:checked").value, note = c.querySelector("input[type=text]").value.trim();
+      return n + " " + name + ": " + d + (note ? " (" + note + ")" : "");
+    });
+    await navigator.clipboard.writeText("batch-26" + "\n" + lines.join("\n"));
+    document.getElementById("done").textContent = "Copied. Paste it to Claude.";
+  });
+</script>
+</body>
+</html>

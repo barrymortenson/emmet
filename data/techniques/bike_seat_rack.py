@@ -17,6 +17,11 @@ studs count from: its back end), "seat_top" (in plates), and "spine" (the two sp
 `battery_case` uses.
 """
 
+JOB = "bike"
+FAMILY = "Technic"
+SCALE = ("large",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 4G), written from general building knowledge of motorbikes and Barry's note that
 the e-bike he builds has a long flat seat and a rear rack. Not derived from any model file."""
 

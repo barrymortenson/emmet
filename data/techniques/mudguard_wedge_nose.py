@@ -10,6 +10,11 @@ grille tiles on side-stud bricks between, capped with a 1 x 8 tile, and behind i
 wedges' studs at x + 3. Returns the z of the wedges' top.
 """
 
+JOB = "vehicle front"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: the curved 3 x 4 mudguard wedges that
 shape the rounded nose and front fenders of current 8-wide cars, with headlights and a grille in the front face
 (set 76914 shows the look). Not derived from any model file."""

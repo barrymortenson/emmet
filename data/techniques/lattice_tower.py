@@ -11,6 +11,11 @@ courses, their joints crossed course to course. A last deck caps the tower. The 
 the tower can be stopped at any level. Returns the z of the top deck's top.
 """
 
+JOB = "tower"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10341. Not derived from any
 model file."""
 

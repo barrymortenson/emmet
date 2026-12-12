@@ -9,6 +9,11 @@ base's ends by a stud), and in the well a steering wheel and a driver's seat (ca
 clear). Returns the z of the base's top (z + 4), where the body's sides go; the seat's top is at z + 3.
 """
 
+JOB = "chassis"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session E4), written from general building knowledge: the one-piece car base with a center
 well that seats a figure low in current small City cars (sets 60312 and 60453 show the look); the wheels and arches
 as car_wheels mounts them. Not derived from any model file."""

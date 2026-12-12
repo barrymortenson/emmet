@@ -16,6 +16,11 @@ z + 10).
 from emmet_dsl import Brick, Plate
 from emmet_dsl.core import fit, in_steps
 
+JOB = "whole vehicle"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

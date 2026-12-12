@@ -12,6 +12,11 @@ cabs do. Returns the placed copy's Handle (its .max[2] is the roof's top).
 
 from emmet_dsl import Tile
 
+JOB = "cab"
+FAMILY = "frames and glass"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction book of set 60509. Not derived from any
 model file."""
 

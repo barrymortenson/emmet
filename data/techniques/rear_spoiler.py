@@ -6,6 +6,11 @@ car's back edge, `width` studs along y from (x, y, z), and lays a plate 1 x widt
 z of the wing's top.
 """
 
+JOB = "vehicle rear"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

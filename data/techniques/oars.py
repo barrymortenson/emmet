@@ -11,6 +11,11 @@ level. Returns the z of the course's top.
 
 from emmet_dsl import Brick, Rot
 
+JOB = "ship fitting"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("pirate", "medieval")
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

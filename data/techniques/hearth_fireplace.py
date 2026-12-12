@@ -14,6 +14,11 @@ flue", placed in a step titled "<title>" with the id `id` (by default the submod
 Handle.
 """
 
+JOB = "furniture"
+FAMILY = "brick texture"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11387, set 10354. Not derived
 from any model file."""
 

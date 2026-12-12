@@ -18,6 +18,11 @@ import random
 from emmet_dsl import Plate
 from emmet_dsl.core import in_steps
 
+JOB = "ground"
+FAMILY = "game blocks"
+SCALE = ("figure",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 10315. Not derived from any
 model file."""
 

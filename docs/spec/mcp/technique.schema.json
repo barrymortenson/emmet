@@ -1,12 +1,60 @@
 {
   "name": "technique",
-  "description": "The technique library: proven building blocks (gable roof, SNOT panel, window frame, track curve, …) that\n`m.use(name, …)` applies. With no name, the list; with a name, its doc, an example to copy, and its parts.",
+  "description": "The technique library: building blocks that `m.use(name, …)` applies, several approaches for each job (walls,\nroofs, windows, roads, trees, hulls, …). With no arguments, every job and its approaches; with a job, words, a\nfamily, a scale, or a style, the matches grouped by job; with a name, its doc, an example to copy, and its\nparts. The project's own techniques (techniques/) come first; then, in a project with a seed, each job's\napproaches in the order its seed sets: take the first that suits. When the user gave a photo or described the\nlook, pass `closest` for the plain order (best match first, otherwise by name).",
   "input": {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "properties": {
+      "closest": {
+        "default": null,
+        "description": "True when the user gave a photo or described the look: each job's approaches in the plain order (best match\nfirst, otherwise by name), not the project seed's (E10, Barry 2026-12-10).",
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "family": {
+        "default": null,
+        "description": "One family of methods: \"tiles\", \"studs out\", \"curved slopes\", \"hinges\", …",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "job": {
+        "default": null,
+        "description": "Every approach to one job: \"roof\", \"wall\", \"road\", \"track\", …",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
       "name": {
         "default": null,
-        "description": "A technique's name, like \"gable_roof\"; leave it out for the list.",
+        "description": "A technique's name, like \"gable_roof\".",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scale": {
+        "default": null,
+        "description": "A scale: figure, micro, midi, or large (techniques for any scale match too).",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "style": {
+        "default": null,
+        "description": "A style: town, modern, medieval, fantasy, pirate, space, video game, sculpture, or classic (techniques for any\nstyle match too).",
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "words": {
+        "default": null,
+        "description": "Words to find in a technique's name, job, family, style, or doc: \"steep tiled roof\", \"cobbles\".",
         "type": [
           "string",
           "null"
@@ -103,6 +151,25 @@
         ],
         "type": "string"
       },
+      "Job": {
+        "description": "The approaches to one job.",
+        "properties": {
+          "job": {
+            "type": "string"
+          },
+          "techniques": {
+            "items": {
+              "$ref": "#/$defs/Summary"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "job",
+          "techniques"
+        ],
+        "type": "object"
+      },
       "Meta": {
         "description": "Facts about the run that produced a result.",
         "properties": {
@@ -148,9 +215,35 @@
       },
       "Summary": {
         "properties": {
+          "family": {
+            "description": "How it builds it: tiles, studs out, curved slopes, hinges, …",
+            "type": "string"
+          },
+          "job": {
+            "description": "What it builds: wall, roof, window, door, road, tree, hull, …",
+            "type": "string"
+          },
           "name": {
             "description": "What `m.use` takes.",
             "type": "string"
+          },
+          "scale": {
+            "description": "The scales it's for: figure, micro, midi, large, or any.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "source": {
+            "description": "\"project\" for the project's own technique (`techniques/<name>.py`), which `m.use` runs before a library\ntechnique of the same name; \"library\" otherwise.",
+            "type": "string"
+          },
+          "style": {
+            "description": "The styles it suits: town, modern, medieval, space, … or any.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           },
           "title": {
             "description": "The doc's first line.",
@@ -159,7 +252,12 @@
         },
         "required": [
           "name",
-          "title"
+          "title",
+          "job",
+          "family",
+          "scale",
+          "style",
+          "source"
         ],
         "type": "object"
       },
@@ -169,7 +267,16 @@
             "description": "The whole doc: what it builds, its arguments, and how to use it.",
             "type": "string"
           },
+          "family": {
+            "description": "How it builds it: tiles, studs out, curved slopes, hinges, …",
+            "type": "string"
+          },
+          "job": {
+            "description": "What it builds: wall, roof, window, door, road, tree, hull, …",
+            "type": "string"
+          },
           "name": {
+            "description": "What `m.use` takes.",
             "type": "string"
           },
           "parts": {
@@ -180,20 +287,44 @@
             "type": "array"
           },
           "provenance": {
-            "description": "Where its method came from: Emmet's own, and the instruction books it was read in, by set number. Never derived\nfrom an OMR model's file (D-48).",
+            "description": "Where its method came from: Emmet's own, and the instruction books or pages it was read in, by set number or\nURL. Never derived from an OMR model's file (D-48).",
             "type": "string"
+          },
+          "scale": {
+            "description": "The scales it's for: figure, micro, midi, large, or any.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
           },
           "snippet": {
             "description": "The body of its example: model code that uses it.",
             "type": "string"
           },
+          "source": {
+            "description": "\"project\" for the project's own technique (`techniques/<name>.py`), which `m.use` runs before a library\ntechnique of the same name; \"library\" otherwise.",
+            "type": "string"
+          },
+          "style": {
+            "description": "The styles it suits: town, modern, medieval, space, … or any.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "title": {
+            "description": "The doc's first line.",
             "type": "string"
           }
         },
         "required": [
           "name",
           "title",
+          "job",
+          "family",
+          "scale",
+          "style",
+          "source",
           "doc",
           "snippet",
           "parts",
@@ -202,8 +333,18 @@
         "type": "object"
       },
       "Techniques": {
-        "description": "The list (no name), or one technique.",
+        "description": "Every job and its approaches (no arguments), the matches grouped by job (words or filters), or one technique (a\nname).",
         "properties": {
+          "all": {
+            "description": "True when no search argument was given (`closest` aside): the jobs list every technique, by name only in the\ntext.",
+            "type": "boolean"
+          },
+          "jobs": {
+            "items": {
+              "$ref": "#/$defs/Job"
+            },
+            "type": "array"
+          },
           "technique": {
             "anyOf": [
               {
@@ -213,12 +354,6 @@
                 "type": "null"
               }
             ]
-          },
-          "techniques": {
-            "items": {
-              "$ref": "#/$defs/Summary"
-            },
-            "type": "array"
           }
         },
         "type": "object"

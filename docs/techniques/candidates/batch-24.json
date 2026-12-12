@@ -1,0 +1,530 @@
+[
+ {
+  "name": "bar_clip_rail_fence",
+  "job": "fence",
+  "title": "A rustic rail fence of thin bar posts with bar rails held at any height by bar tubes whose clips grip the posts.",
+  "why": "Thin, hand-built timber rails at varying heights and bay lengths, where the library's fences are stock panels, block posts, or a picket gate.",
+  "family": "bars and clips",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "medieval"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "bays",
+   "axis",
+   "rails",
+   "pattern",
+   "seed",
+   "wood",
+   "title"
+  ],
+  "signature": [
+   "11090",
+   "30374",
+   "87994",
+   "85861"
+  ],
+  "view": "iso",
+  "note": "Rails stay level: a clip on an upright post only turns about the post, so a rail can't tilt between two posts; the hand-built look comes from rail heights and 4- or 5-stud bays. The tubes are placed by offsets measured from the part, because attach puts a clip at a bar's middle.",
+  "sources": [
+   "s056"
+  ]
+ },
+ {
+  "name": "wrought_iron_railing",
+  "job": "fence",
+  "title": "A black iron railing of long skeleton legs on a stone plinth, a bar through their hip clips and scrolled horn finials on top.",
+  "why": "A tall, see-through, ornate black railing on a low wall, finer than the panel fence and the picket garden gate.",
+  "family": "bars and clips",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "medieval",
+   "fantasy"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "axis",
+   "plinth",
+   "finial",
+   "stone",
+   "title"
+  ],
+  "signature": [
+   "23769",
+   "11437",
+   "11090",
+   "30374"
+  ],
+  "view": "front",
+  "note": "Paint-roller finials (12885) were tried and dropped: on a tube they read as a crank handle. The horn ornaments stand in bar tubes clipped to the top bar; the uprights come only in black.",
+  "sources": [
+   "s057",
+   "s058"
+  ]
+ },
+ {
+  "name": "lattice_screen_fence",
+  "job": "fence",
+  "title": "A plain modern screen of open bar frames hung on posts with studs on both sides, alternating front and back so they weave into a grid.",
+  "why": "A flat, gridded modern screen that can rise two frames high, unlike the picket, lattice-panel, and post fences.",
+  "family": "bars and clips",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "modern",
+   "town"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "posts",
+   "axis",
+   "layout",
+   "tiers",
+   "color",
+   "title"
+  ],
+  "signature": [
+   "23444",
+   "47905"
+  ],
+  "view": "front",
+  "note": "The plan's 'lattice 3x6 (23444)' is LDraw's Bar 6 x 3 with 4 Studs, an open bar frame, so the screen is built of those frames on side studs. It comes in white, black, red, or flat silver only.",
+  "sources": [
+   "s057"
+  ]
+ },
+ {
+  "name": "rippled_round_stud_stream",
+  "job": "water",
+  "title": "A stream whose surface is a dense, uneven scatter of clear 1 x 1 round plates among a few flat tiles, thickest along the middle of the flow.",
+  "why": "A bumpy, sparkling surface that reads as gently moving water, where the library's ponds and rivers are flat tiles.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "width",
+   "axis",
+   "ripple",
+   "palette",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "6141",
+   "3070b",
+   "3069b"
+  ],
+  "view": "iso",
+  "note": "",
+  "sources": [
+   "s070"
+  ]
+ },
+ {
+  "name": "cheese_slope_current_river",
+  "job": "water",
+  "title": "A river whose clear tiles are broken by staggered, wandering streaks of clear and white cheese slopes all pointing downstream.",
+  "why": "Shows the direction of flow with white-flecked streaks, where the existing river and pond surfaces are still.",
+  "family": "slopes and wedges",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "width",
+   "axis",
+   "downstream",
+   "froth",
+   "palette",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "54200",
+   "15573",
+   "2431",
+   "3024"
+  ],
+  "view": "iso",
+  "note": "The method's tiles seated only partway are left out: a part not seated on its studs is a floating finding. Jumper plates aren't made in clear, so they're in the bed's color.",
+  "sources": [
+   "s070"
+  ]
+ },
+ {
+  "name": "clear_over_color_depth_water",
+  "job": "water",
+  "title": "Clear tiles over a bed laid as a color map, dark in a meandering deep channel, blue in the middle, pale at the shallows and the shore.",
+  "why": "See-through water whose depth shows and shifts across it, instead of one trans-blue sheet over a single bed color.",
+  "family": "tiles",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "width",
+   "axis",
+   "course",
+   "palette",
+   "cover",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "2431",
+   "3069b",
+   "3710",
+   "3666"
+  ],
+  "view": "top",
+  "note": "",
+  "sources": [
+   "s070"
+  ]
+ },
+ {
+  "name": "churning_rapids",
+  "job": "water",
+  "title": "A band of broken water across a stream, clear plates stacked to uneven heights on clear bricks, foam rounds on top and white wedge tongues below.",
+  "why": "A three-dimensional, foaming band of white water across a stream, between the library's flat surfaces and its vertical waterfall.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "width",
+   "axis",
+   "height",
+   "foam",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "3004",
+   "3023b",
+   "6141",
+   "43722a"
+  ],
+  "view": "iso",
+  "note": "The plates step in uneven heights and offsets rather than lying sideways. Wedge plates aren't made in clear, so the spill into the pool is white wing plates, foam tongues pointing downstream; bed studs show past their tapers.",
+  "sources": [
+   "s071"
+  ]
+ },
+ {
+  "name": "striated_sideways_slope_rock",
+  "job": "rock",
+  "title": "A rock face of horizontal bands, curved and cheese slopes laid on their sides on studs-out bricks, each course its own color.",
+  "why": "Horizontal sedimentary strata like shale or sandstone, unlike the faceted, mosaic, or stepped-brick rock in the library.",
+  "family": "studs out",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "courses",
+   "side",
+   "strata",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "30414",
+   "11477",
+   "85984",
+   "54200"
+  ],
+  "view": "front",
+  "note": "Curved slope 2 x 2 (15068) is left out: on its side it needs studs 2.5 plates apart, and studs-out courses are 3 plates. The half plate of brick between courses draws the bedding lines.",
+  "sources": [
+   "s072"
+  ]
+ },
+ {
+  "name": "stacked_plate_crag",
+  "job": "rock",
+  "title": "A jagged crag of nothing but plates, each layer pulled in or pushed out a stud, shading in color from foot to top.",
+  "why": "A terraced, pixel-stepped rock with a fine line at every plate, where the library's rocks are slopes or whole bricks.",
+  "family": "plates",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "width",
+   "depth",
+   "layers",
+   "profile",
+   "palette",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "3022",
+   "3020",
+   "3795",
+   "3024"
+  ],
+  "view": "iso",
+  "note": "The top layer's studs are left showing, as on a rock top.",
+  "sources": [
+   "s072",
+   "s073"
+  ]
+ },
+ {
+  "name": "pebbled_round_plate_rock",
+  "job": "rock",
+  "title": "A slope-built ridge of rock dotted with contrasting 1 x 1 round plates, rocky-claw plates on its top edges and tooth plates at its ends.",
+  "why": "A knobbly, speckled rock surface, where the library's rocks show clean faceted slopes.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "pebbles",
+   "palette",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "6141",
+   "27261",
+   "49668",
+   "60481a"
+  ],
+  "view": "iso",
+  "note": "The source describes the texture at micro scale; this applies it at figure scale.",
+  "sources": [
+   "s074"
+  ]
+ },
+ {
+  "name": "seasonal_hinged_branch_tree",
+  "job": "tree",
+  "title": "A tree on a round base whose branches click into hinges on the trunk, each tilted up its own amount, leaves in a season's colors.",
+  "why": "Angled, irregular branches and one tree that reads as summer, autumn, winter, or spring, where the library's trees have fixed, level foliage.",
+  "family": "hinges",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "tiers",
+   "season",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "54657",
+   "44301a",
+   "2423",
+   "74611"
+  ],
+  "view": "iso",
+  "note": "The branch hinge 44301a (with groove) is the variant made in reddish brown, though it's not been in a set since 2015. The toothed-plate winter pine isn't included; winter is white leaves.",
+  "sources": [
+   "s080"
+  ]
+ },
+ {
+  "name": "birch_stud_shooter",
+  "job": "tree",
+  "title": "A slender birch whose white trunk is stud shooters plugged end to end, a dark trigger at each joint, under an airy crown of small leaf sprays.",
+  "why": "A thin, white, ringed and marked trunk, very different from the library's brown round-brick trunks.",
+  "family": "round parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "height",
+   "crown",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "15391",
+   "15392",
+   "2423"
+  ],
+  "view": "iso",
+  "note": "The shooter grips stick out round the trunk like the stubs of lost branches. The leaf sprays seat by a corner socket, so the crown sits a little off the trunk.",
+  "sources": [
+   "s077"
+  ]
+ },
+ {
+  "name": "vegetable_patch",
+  "job": "plant",
+  "title": "A kitchen garden in a boarded bed: rows of hair-piece lettuces, lavender leaf-plate red cabbages, and leaf-plate cauliflowers with white swirls.",
+  "why": "Orderly rows of food crops, which none of the library's ornamental plantings show.",
+  "family": "plant parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "medieval"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "length",
+   "rows",
+   "crops",
+   "edging",
+   "soil",
+   "title"
+  ],
+  "signature": [
+   "87995",
+   "32607",
+   "15470"
+  ],
+  "view": "iso",
+  "note": "White egg eggplants are left out: the egg (24946) has only a hole on top and no socket to sit on a stud. Carrot tops (33183) carry no connectors.",
+  "sources": [
+   "s082"
+  ]
+ },
+ {
+  "name": "fur_collar_topiary",
+  "job": "plant",
+  "title": "A shaggy tiered topiary of green fur collars threaded on round plates, each turned from the last, capped with a green afro, in a pot.",
+  "why": "A shaggy, tiered, rounded topiary, unlike the boxy clipped hedge, the loose bush, and the potted plant.",
+  "family": "plant parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "town",
+   "fantasy"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "layers",
+   "base",
+   "cap",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "26066",
+   "87995",
+   "6141"
+  ],
+  "view": "iso",
+  "note": "The fur collar (26066) has no connectors in the parts data, so it's placed by its neck point measured from its LDraw box; the check finds nothing wrong but can't confirm the clamp between the plates. No m.allow is used.",
+  "sources": [
+   "s081"
+  ]
+ },
+ {
+  "name": "fern_ground_cover",
+  "job": "plant",
+  "title": "A low forest-floor understory of fern fronds and three-leaf round plates, with a big stacked three-leaf plant or two arching over them.",
+  "why": "A jungle-like ground layer of mixed leaf shapes, rather than the tidy beds, bushes, and hedges in the library.",
+  "family": "plant parts",
+  "scale": [
+   "figure"
+  ],
+  "style": [
+   "any"
+  ],
+  "params": [
+   "x",
+   "y",
+   "z",
+   "width",
+   "depth",
+   "big",
+   "mood",
+   "seed",
+   "title"
+  ],
+  "signature": [
+   "2682a",
+   "32607",
+   "6255"
+  ],
+  "view": "iso",
+  "note": "5151 isn't in the library and 2682 is 2682a here (Plant Serrated Leaf), used as the fern frond. The big plants' outer leaves arch over low round plates; ferns keep 2 studs from their stems.",
+  "sources": [
+   "s081"
+  ]
+ }
+]

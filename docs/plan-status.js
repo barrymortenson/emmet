@@ -8,7 +8,7 @@
 // A session Barry let start before its "after" sessions were done carries override: "<Barry's note>", which turns
 // plan-check's error into a warning.
 window.EMMET_STATUS = {
-  updated: "2026-12-07",
+  updated: "2026-12-11",
   sessions: {
     "0A": {
       status: "done", pr: 1, branch: "bmortenson/s0a-foundation", started: "2026-10-24",
@@ -326,7 +326,18 @@ window.EMMET_STATUS = {
       ],
       note: "Every run called official_models then start_from: 60017-1, 60054-1, 4436-1, 10251-1 (sidewalk only kept). Found, not fixed: leftover_part false positives when wheel rims are swapped; the cars' doors don't open; the Bradbury corner should be angled."
     },
-    "E10": { status: "todo", note: "Was 6C, then E6; moved after E9 by D-61 (2026-12-06), its content, steps (H-28, H-29), and sources (D-54) unchanged." },
+    "E10": {
+      status: "done", pr: 84, branch: "bmortenson/se10-technique-variety", started: "2026-12-07",
+      evidence: [
+        "108 of 114 candidates accepted (H-29), data/techniques/ 427 to 535: every_technique_has_a_test, the_audit_has_a_row_for_every_technique, every_job_has_three_approaches",
+        "Seed, project techniques, and search: seeded_techniques_follow_the_project_seed, a_project_technique_outside_the_project_is_refused, search_finds_every_technique_by_job_and_by_its_doc, build_with_the_library_stays_within_402_words",
+        "Rung E holds E5's bar (work truck 8, pickup 4 to 5, police car 7, Bradbury 6; E5 4, 3, 2, 5) with technique use per run: docs/evals/2026-12-11-expert-e10.md; T1 to T5 0 figure_clearance findings: docs/evals/2026-12-08-technique.md",
+        "Variety V1 to V3: no two builds alike, Barry passed all three (H-29): docs/evals/2026-12-10-variety.md",
+        "CI ci check green on 6d55a971 (#84), macOS and Windows, both E2E suites included"
+      ],
+      note: "Was 6C, then E6; moved after E9 by D-61. The pickup stayed at 4 to 5 of 8 through five runs because no current City vehicle is in the OMR; E11 (D-65) learns from current sets. Rung 2 and rung 3 wait for 5A. Hosted Windows needs install-action v2.90.19 or later (no unzip on the image)."
+    },
+    "E11": { status: "todo", note: "Added 2026-12-11 by D-65, after E10's pickup stayed at 4 to 5 of 8: learn from current sets (their parts lists, techniques mined from the newest OMR vehicles, and keeping the start model)." },
     "6A": { status: "todo" },
     "6B": { status: "todo" },
     "7A": { status: "todo" },
@@ -366,8 +377,8 @@ window.EMMET_STATUS = {
     "H-27": { status: "done", date: "2026-10-31", note: "the building rules approved as written; the technique prompts' before and after renders judged better and approved (docs/evals/2026-10-31-technique.md); both through AskUserQuestion" },
     "H-24": { status: "not-needed", note: "no note to Rebrickable; Q-14 settled by reading the Terms (Barry 2026-10-24)" },
     "H-25": { status: "not-needed", note: "Antigravity is out of the MVP (Barry 2026-10-26, D-43)" },
-    "H-28": { status: "todo" },
-    "H-29": { status: "todo" },
+    "H-28": { status: "done", date: "2026-12-07", note: "Barry has no list of videos, forums, or blogs: he learned by building from LEGO's official instructions. LEGO's online building instructions come first among E10's sources; the agent finds the forums, blogs, and videos itself (docs/decisions.md)." },
+    "H-29": { status: "done", date: "2026-12-10", note: "Batches 20 to 26 reviewed: 108 of 114 accepted. The variety page judged 2026-12-10 (docs/evals/2026-12-10-variety.md): V1, V2, and V3 pass, no two builds of a prompt alike." },
     "H-30": { status: "done", date: "2026-12-07", note: "E1 baseline scored by Barry 2026-12-05 (docs/evals/2026-12-05-expert.md): work truck 4 of 8, pickup 1, police car 1, Bradbury 7. E5's after runs scored 2026-12-06 (docs/evals/2026-12-06-expert-after.md): 4, 3, 2, 5; rung E's bar not cleared. E9's runs from official models scored 2026-12-07 (docs/evals/2026-12-08-expert-official.md): 8, 7, 7, 7; the bar cleared." },
     "H-31": { status: "done", date: "2026-12-05", note: "Barry accepted all 40 candidates (expert-1 vehicles, expert-2 buildings and street)." },
     "H-33": { status: "done", date: "2026-12-06", note: "Barry approved D-61, D-62, and E6 to E10 on the approval page, and let the agent merge the plan PR once CI is green. Lands with this PR." },

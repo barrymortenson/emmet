@@ -12,6 +12,11 @@ x + length) or "left" (at x). Returns the z of the top.
 
 from emmet_dsl import Brick, Plate
 
+JOB = "wall"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11387. Not derived from any
 model file."""
 

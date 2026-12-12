@@ -13,6 +13,11 @@ Returns the z of the course's top (z + 3).
 
 from emmet_dsl import Rot, frame
 
+JOB = "vehicle front"
+FAMILY = "tiles"
+SCALE = ("large",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 42213. Not derived from any
 model file."""
 

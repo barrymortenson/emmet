@@ -15,6 +15,11 @@ import random
 
 from emmet_dsl.core import in_steps
 
+JOB = "rock"
+FAMILY = "slopes and wedges"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = ["3003", "3039", "3040b", "3045", "54200"]

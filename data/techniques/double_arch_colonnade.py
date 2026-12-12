@@ -18,6 +18,11 @@ both sides, from a plate over the plinth up to where the arch springs. Returns t
 from emmet_dsl import Plate
 from emmet_dsl.core import APPROACH, fit
 
+JOB = "column"
+FAMILY = "arches"
+SCALE = ("figure",)
+STYLE = ("town", "fantasy")
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11377. Not derived from any
 model file."""
 

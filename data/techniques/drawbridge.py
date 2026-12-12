@@ -13,6 +13,11 @@ underside, so it lifts free. Planks (tiles 1 x width) run across the deck. Retur
 
 from emmet_dsl import Plate
 
+JOB = "bridge"
+FAMILY = "hinges"
+SCALE = ("figure",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

@@ -14,6 +14,11 @@ and a lid built apart and seated on the wall tops: a layer of plates under `body
 from emmet_dsl import Brick, Plate
 from emmet_dsl.core import in_steps
 
+JOB = "game object"
+FAMILY = "studs out"
+SCALE = ("any",)
+STYLE = ("video game",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 71374. Not derived from any
 model file."""
 

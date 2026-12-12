@@ -11,6 +11,11 @@ the side on the course. length: 4, 8, or 12. Returns the z of the course's top.
 
 from emmet_dsl import Plate, Rot
 
+JOB = "vehicle side"
+FAMILY = "curved slopes"
+SCALE = ("large",)
+STYLE = ("classic",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11381. Not derived from any
 model file."""
 

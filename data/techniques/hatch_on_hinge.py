@@ -14,6 +14,11 @@ even, 2 to 8, and depth 1 to 6. It brings its own steps and returns the z of the
 
 from emmet_dsl import Plate, Rot, Tile, frame
 
+JOB = "floor"
+FAMILY = "hinges"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model
 file."""
 

@@ -10,6 +10,11 @@ tiled, a 1 x 2 tile over it. Without tiled, the plate's two studs are left for t
 where the columns stand. Returns the z of the capitals' top.
 """
 
+JOB = "column"
+FAMILY = "round parts"
+SCALE = ("midi",)
+STYLE = ("medieval",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 21061. Not derived from any
 model file."""
 

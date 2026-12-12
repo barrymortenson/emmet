@@ -13,6 +13,11 @@ over the clips, and the course over it spans it. Returns the z of the side's top
 
 from emmet_dsl import Brick
 
+JOB = "ship fitting"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("pirate",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge. Not derived from any model file."""
 
 PARTS = [

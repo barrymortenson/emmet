@@ -11,6 +11,11 @@ have no studs on top.) length must be 2 or more. It brings its own steps and ret
 
 from emmet_dsl import Brick, Plate
 
+JOB = "roof detail"
+FAMILY = "bars and clips"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 43302. Not derived from any
 model file."""
 

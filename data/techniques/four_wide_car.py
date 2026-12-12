@@ -19,6 +19,11 @@ top, with .underside (the z of the roof's bottom) and .seat (the seat's (x, y) a
 from emmet_dsl import Plate, Rot
 from emmet_dsl.core import fit, seat_space
 
+JOB = "whole vehicle"
+FAMILY = "vehicle parts"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3D), from the width rules in the instruction books of set 60440, set 60509 (the
 books have no 4-wide car; the sizes are the 4-wide arithmetic). Not derived from any model file."""
 

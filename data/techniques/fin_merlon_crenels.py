@@ -13,6 +13,11 @@ Returns the z of the walk.
 
 from emmet_dsl import Brick, Plate, Tile
 
+JOB = "castle top"
+FAMILY = "curved slopes"
+SCALE = ("figure",)
+STYLE = ("fantasy",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 11377. Not derived from any
 model file."""
 

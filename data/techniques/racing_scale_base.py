@@ -19,6 +19,11 @@ to).
 from emmet_dsl import Plate
 from emmet_dsl.core import fit, seat_space
 
+JOB = "chassis"
+FAMILY = "plates"
+SCALE = ("figure",)
+STYLE = ("modern",)
+
 PROVENANCE = """Emmet's own (session 3D), from a method in the instruction books of set 77256, set 77264. Not derived
 from any model file."""
 

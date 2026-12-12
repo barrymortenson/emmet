@@ -11,6 +11,11 @@ stands out from y: its plate's outer face 0.6 studs, its tiles' face 1.0. Return
 
 from emmet_dsl import Rot
 
+JOB = "vehicle side"
+FAMILY = "studs out"
+SCALE = ("figure",)
+STYLE = ("any",)
+
 PROVENANCE = """Emmet's own (session 3C), written from general building knowledge; the method is in the instruction
 book of set 60440. Not derived from any model file."""
 

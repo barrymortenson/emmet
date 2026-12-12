@@ -7,6 +7,11 @@ the one below so they bond, then a 4 x 4 plate a stud out all round, a 2 x 2 pla
 jumper's stud as the pot. Returns the z of its top.
 """
 
+JOB = "chimney"
+FAMILY = "brick texture"
+SCALE = ("figure",)
+STYLE = ("town",)
+
 PROVENANCE = """Emmet's own (session 3C), from a method in the instruction books of set 10350. Not derived
 from any model file."""
 

@@ -4,6 +4,7 @@
 
 mod eval;
 mod eval_photo;
+mod eval_variety;
 mod guide;
 mod host;
 mod mcp;
@@ -174,8 +175,30 @@ enum Command {
         #[command(subcommand)]
         action: OfficialAction,
     },
-    /// The technique library: the list, or one technique's doc, example, and parts.
-    Technique { name: Option<String> },
+    /// The technique library (the same as the MCP `technique` tool): every job and its approaches; the matches for
+    /// words, a job, a family, a scale, or a style, grouped by job; or one technique's doc, example, and parts.
+    Technique {
+        name: Option<String>,
+        /// Words to find in a technique's name, job, family, style, or doc.
+        #[arg(long)]
+        words: Option<String>,
+        /// Every approach to one job: roof, wall, road, track, …
+        #[arg(long)]
+        job: Option<String>,
+        /// One family of methods: tiles, studs out, curved slopes, hinges, …
+        #[arg(long)]
+        family: Option<String>,
+        /// figure, micro, midi, or large.
+        #[arg(long)]
+        scale: Option<String>,
+        /// town, modern, medieval, fantasy, pirate, space, video game, sculpture, or classic.
+        #[arg(long)]
+        style: Option<String>,
+        /// The plain order (best match first, otherwise by name), not the project seed's (a build from a photo or a
+        /// described look).
+        #[arg(long)]
+        closest: bool,
+    },
     /// The build guide for a scale, style, or subject (the same text as the MCP `guide` tool); with no name, the
     /// guides for the project's build settings.
     Guide { name: Option<String> },
@@ -194,8 +217,9 @@ enum Command {
     Eval {
         #[arg(long, default_value = "1")]
         rung: String,
-        #[arg(long, value_enum)]
-        agent: AgentArg,
+        /// The agent to run (not needed with --compare).
+        #[arg(long, value_enum, required_unless_present = "compare")]
+        agent: Option<AgentArg>,
         /// For the fake agents (CI): no keychain, no question before it starts.
         #[arg(long)]
         dry_run: bool,
@@ -211,14 +235,18 @@ enum Command {
         /// The photo or expert rung's subject (data/ladder/photo/ or data/ladder/expert/, subjects.toml).
         #[arg(long)]
         subject: Option<String>,
-        /// The photo and expert rungs: score this hand session's project instead of running one (it sends nothing to an
-        /// agent).
+        /// The photo, expert, technique, and variety rungs: score this hand session's project instead of running one (it
+        /// sends nothing to an agent).
         #[arg(long, value_name = "PROJECT")]
         score: Option<PathBuf>,
         /// The photo and expert rungs: Barry's scores, 0 to 2 each: proportions, recognizability, and buildability
         /// ("2,1,2"), and for the expert rung expert style ("2,1,2,0").
         #[arg(long, value_name = "P,R,B[,E]", value_parser = eval_photo::parse_rubric)]
         rubric: Option<eval_photo::Rubric>,
+        /// The variety prompts (V1 to V3): set these builds' projects side by side and score how alike they are,
+        /// instead of running one (it sends nothing to an agent). Once per build.
+        #[arg(long, value_name = "PROJECT")]
+        compare: Vec<PathBuf>,
     },
     /// The app-internal `emmet_host` MCP server for a chat session: approve and ask_user, over the bus.
     #[command(hide = true)]
@@ -365,6 +393,9 @@ enum OfficialAction {
         /// Fetch each model's OMR render into the data folder.
         #[arg(long)]
         renders: bool,
+        /// The closest models with no seed order and no pick (a build from a photo or a described look).
+        #[arg(long)]
+        closest: bool,
     },
     /// Start the project from an official model: model.py becomes its parts, the old one saved as a version.
     Start {
@@ -807,16 +838,21 @@ fn main() -> ExitCode {
                 limit,
                 all,
                 renders,
+                closest,
             } => {
-                let q = emmet_core::official::Query {
-                    words: words.join(" "),
-                    kind: kind.clone(),
-                    width: *width,
-                    length: *length,
-                    limit: *limit,
-                    runnable: !all,
-                };
-                let out = data.and_then(|d| emmet_core::official::find(&d, &q, *renders));
+                // A project that can't be read is an error, not a quiet "no seed".
+                let out = Project::find_if_any(cli.project.as_deref()).and_then(|p| {
+                    let q = emmet_core::official::Query {
+                        words: words.join(" "),
+                        kind: kind.clone(),
+                        width: *width,
+                        length: *length,
+                        limit: *limit,
+                        runnable: !all,
+                        seed: p.and_then(|p| p.config.seed).filter(|_| !closest),
+                    };
+                    emmet_core::official::find(&data?, &q, *renders)
+                });
                 finish(&cli, started, Output::from(out), mcp::officials_text)
             }
             OfficialAction::Start { model } => {
@@ -831,12 +867,28 @@ fn main() -> ExitCode {
                 finish(&cli, started, out, mcp::started_text)
             }
         },
-        Command::Technique { name } => finish(
-            &cli,
-            started,
-            Output::from(emmet_core::technique::techniques(name.as_deref())),
-            mcp::technique_text,
-        ),
+        Command::Technique {
+            name,
+            words,
+            job,
+            family,
+            scale,
+            style,
+            closest,
+        } => {
+            let query = emmet_core::technique::Query {
+                name: name.clone(),
+                words: words.clone(),
+                job: job.clone(),
+                family: family.clone(),
+                scale: scale.clone(),
+                style: style.clone(),
+                closest: closest.then_some(true),
+            };
+            let out = Project::find_if_any(cli.project.as_deref())
+                .and_then(|p| emmet_core::technique::techniques(&query, p.map(|p| p.root).as_deref()));
+            finish(&cli, started, Output::from(out), mcp::technique_text)
+        }
         Command::Guide { name } => finish(
             &cli,
             started,
@@ -853,10 +905,21 @@ fn main() -> ExitCode {
             subject,
             score,
             rubric,
+            compare,
         } => {
+            if !compare.is_empty() {
+                let result = data.and_then(|d| eval_variety::compare(&d, rung, compare, out.as_deref()));
+                let pass = result.as_ref().is_ok_and(|c| c.pass);
+                let code = finish(&cli, started, result.into(), eval_variety::text);
+                return if code == ExitCode::SUCCESS && !pass {
+                    ExitCode::from(1)
+                } else {
+                    code
+                };
+            }
             let agent_kind = match agent {
-                AgentArg::Claude => emmet_agent::AgentKind::Claude,
-                AgentArg::Codex => emmet_agent::AgentKind::Codex,
+                Some(AgentArg::Codex) => emmet_agent::AgentKind::Codex,
+                _ => emmet_agent::AgentKind::Claude,
             };
             let photo = if rung.eq_ignore_ascii_case("photo") || rung.eq_ignore_ascii_case("p") {
                 Some(eval_photo::RungKind::Photo)
@@ -867,14 +930,12 @@ fn main() -> ExitCode {
             };
             let opts = eval::Options {
                 rung: rung.clone(),
-                agent: match agent {
-                    AgentArg::Claude => emmet_agent::AgentKind::Claude,
-                    AgentArg::Codex => emmet_agent::AgentKind::Codex,
-                },
+                agent: agent_kind,
                 dry_run: *dry_run,
                 yes: *yes,
                 out: out.clone(),
                 work: work.clone(),
+                score: score.clone(),
             };
             let result = data.and_then(|d| {
                 if let Some(kind) = photo {
