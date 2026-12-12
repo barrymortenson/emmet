@@ -858,12 +858,14 @@ pub(crate) fn technique_use(project: &Project) -> String {
     for c in calls {
         let name = c["name"].as_str().unwrap_or("?");
         let parts = c["parts"].as_u64().unwrap_or(0);
+        // A line run in a loop counts each time it ran.
+        let runs = c["calls"].as_u64().unwrap_or(1);
         match by.iter_mut().find(|(n, ..)| n == name) {
             Some(e) => {
-                e.1 += 1;
+                e.1 += runs;
                 e.2 += parts;
             }
-            None => by.push((name.to_string(), 1, parts)),
+            None => by.push((name.to_string(), runs, parts)),
         }
     }
     if by.is_empty() {

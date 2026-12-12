@@ -1385,6 +1385,17 @@ fn a_project_technique_wins_over_the_library() {
     let bushes: Vec<&serde_json::Value> = plants.iter().filter(|t| t["name"] == "bush").collect();
     assert_eq!(bushes.len(), 1, "the project's hides the library's: {plants:#?}");
     assert_eq!(bushes[0]["source"], "project");
+    // The project's own come first in their job, in a project with no seed and in a words search too.
+    assert_eq!(plants[0]["source"], "project", "{plants:#?}");
+    let (v, code) = emmet_in(&dir, &["technique", "--words", "green bush"]);
+    assert_eq!(code, 0, "{v}");
+    let job = v["data"]["jobs"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|j| j["job"] == "plant")
+        .unwrap_or_else(|| panic!("no plant job: {v:#}"));
+    assert_eq!(job["techniques"][0]["source"], "project", "{job:#}");
     // Editing it is a change to the model's sources: the build is out of date.
     let before = manifest["inputs_hash"].clone();
     let path = dir.join("techniques/bush.py");
@@ -1626,4 +1637,99 @@ fn the_project_seed_orders_each_jobs_approaches() {
     )
     .unwrap();
     assert_eq!(roofs(Some(&own))[0], "zz_own_roof");
+}
+
+/// A technique called on one line in a loop is one entry in the run's record that says how many times it ran and every
+/// word it was given, so technique use counts each call and the variety score sees each choice (E10's review).
+#[test]
+fn a_looped_technique_call_counts_each_run_and_its_words() {
+    let dir = temp_dir("technique-loop").join("loop");
+    let out = emmet()
+        .arg("--data-dir")
+        .arg(shared_data())
+        .args(["new", "--template", "empty"])
+        .arg(&dir)
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", text(&out));
+    std::fs::create_dir(dir.join("techniques")).unwrap();
+    std::fs::write(
+        dir.join("techniques/post.py"),
+        "\"\"\"Post: one brick in a color.\"\"\"\n\nJOB = \"column\"\nFAMILY = \"bonded bricks\"\n\
+         SCALE = (\"figure\",)\nSTYLE = (\"any\",)\n\n\ndef build(m, x, y, z, color=\"Red\"):\n    \
+         m.add(\"3003\", color, at=(x, y, z))\n\n\ndef example(m):\n    m.use(\"post\", x=0, y=0, z=0)\n",
+    )
+    .unwrap();
+    std::fs::write(
+        dir.join("model.py"),
+        "from emmet_dsl import Model, model\n\n\n@model\ndef posts():\n    \"\"\"Three posts.\"\"\"\n    m = Model()\n    \
+         for i, c in enumerate((\"Red\", \"Blue\", \"Red\")):\n        m.use(\"post\", x=4 * i, y=0, z=0, color=c)\n    \
+         return m\n",
+    )
+    .unwrap();
+    let (v, code) = emmet_in(&dir, &["trust"]);
+    assert_eq!(code, 0, "{v}");
+    let (v, code) = emmet_in(&dir, &["run"]);
+    assert_eq!(code, 0, "{v}");
+    let manifest: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(dir.join("build/manifest.json")).unwrap()).unwrap();
+    assert_eq!(
+        manifest["techniques"],
+        serde_json::json!([{"name": "post", "src": "model.py:9", "parts": 3, "calls": 3,
+                            "args": {"color": ["Red", "Blue"]}}]),
+        "{manifest:#}"
+    );
+}
+
+/// An emmet.toml that can't be read is an error from `technique` and `official search`, never a quiet "no seed and no
+/// project techniques" (E10's review).
+#[test]
+fn a_project_that_cant_be_read_is_an_error_not_no_seed() {
+    let dir = temp_dir("technique-bad-toml").join("bad");
+    let out = emmet()
+        .arg("--data-dir")
+        .arg(shared_data())
+        .args(["new", "--template", "empty"])
+        .arg(&dir)
+        .output()
+        .unwrap();
+    assert!(out.status.success(), "{}", text(&out));
+    let toml = std::fs::read_to_string(dir.join("emmet.toml")).unwrap();
+    std::fs::write(
+        dir.join("emmet.toml"),
+        toml.replace("schema = 1", "schema = 1\nseed = \"abc\""),
+    )
+    .unwrap();
+    for args in [&["technique", "--job", "roof"][..], &["official", "search", "car"][..]] {
+        let (v, code) = emmet_in(&dir, args);
+        assert_ne!(code, 0, "{args:?} read a broken emmet.toml as no seed: {v:#}");
+        assert_eq!(v["ok"], false, "{v:#}");
+    }
+}
+
+/// A new project gets a seed at random, so two projects of one prompt differ (E10): the tests' own projects have none.
+#[test]
+fn a_new_project_gets_a_seed() {
+    let base = temp_dir("technique-new-seed");
+    let seed_of = |name: &str| -> u64 {
+        let dir = base.join(name);
+        let out = emmet()
+            .env_remove("EMMET_NEW_SEED")
+            .arg("--data-dir")
+            .arg(shared_data())
+            .args(["new", "--template", "empty"])
+            .arg(&dir)
+            .output()
+            .unwrap();
+        assert!(out.status.success(), "{}", text(&out));
+        let toml = std::fs::read_to_string(dir.join("emmet.toml")).unwrap();
+        let line = toml
+            .lines()
+            .find_map(|l| l.strip_prefix("seed = "))
+            .unwrap_or_else(|| panic!("no seed in emmet.toml:\n{toml}"));
+        line.trim().parse().unwrap()
+    };
+    let (a, b) = (seed_of("a"), seed_of("b"));
+    assert!((1..=999_999).contains(&a) && (1..=999_999).contains(&b), "{a} {b}");
+    assert_ne!(a, b, "two new projects, one seed");
 }

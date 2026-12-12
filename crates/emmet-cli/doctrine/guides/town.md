@@ -24,7 +24,7 @@ make it this build's own. The few techniques named here are the one way to do th
   same spot, and the front door off center. A town building may be symmetric about its entrance, then breaks it with
   a sign, a lamp, or a balcony on one side.
 - Two or three wall textures, never one. The heavier one goes on the lower third: a stone or brick plinth or
-  wainscot, then plaster, siding, or timber above (job "wall"). Contrast the corners (job "column").
+  wainscot, then plaster, siding, or timber above (job "wall"). Contrast the corners (job "facade trim").
 - Nothing flush for long. Sills and string courses stand a plate proud, pilasters a plate to a stud, windows and doors
   sit a stud back, signs and awnings stand 1 to 2 studs out. That relief is most of what reads as architecture (job
   "facade trim").

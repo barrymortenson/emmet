@@ -298,7 +298,7 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   models (session E10).
 - `official_models` and `technique` take `closest` (`--closest` on the command line), and the doctrine passes it when
   the user gives a photo or describes the look: the closest models with no seed order and no pick, and each job's
-  approaches in the library's order (session E10).
+  approaches in the plain order, best match first, otherwise by name (session E10).
 - For a photo of a current car or pickup, the vehicles guide names `current_car_doors` and `rounded_cab_roof` for the
   cab again (session E10).
 - `rounded_cab_roof` takes `shape="flat"`, a current pickup's flat roof rounded only at its front edge, and the
@@ -311,8 +311,8 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   E10).
 - The variety prompts V1 to V3 (a house, a car, a castle; `docs/spec/ladder.md`): `emmet eval --rung V1` runs one
   build at a time into its own folder, and `emmet eval --rung V1 --compare <project> …` sets a prompt's builds side by
-  side and scores their choices (techniques, the word arguments given them, main colors); two builds that share more
-  than half count as alike (session E10). `--score <project>` scores a technique or variety prompt's hand session in the
+  side and scores their choices (the official model started from, techniques, the word arguments given them, main
+  colors); two builds that share more than half count as alike (session E10). `--score <project>` scores a technique or variety prompt's hand session in the
   app from the chat it kept, as the photo and expert rungs do.
 - 108 new techniques, accepted by Barry from batches 20 to 26 (H-29), each written from the method a builder or an
   official set's instructions describe (`docs/techniques/sources.json`); every one of the 25 jobs now has at least six

@@ -194,7 +194,8 @@ enum Command {
         /// town, modern, medieval, fantasy, pirate, space, video game, sculpture, or classic.
         #[arg(long)]
         style: Option<String>,
-        /// The library's order, not the project seed's (a build from a photo or a described look).
+        /// The plain order (best match first, otherwise by name), not the project seed's (a build from a photo or a
+        /// described look).
         #[arg(long)]
         closest: bool,
     },
@@ -839,19 +840,19 @@ fn main() -> ExitCode {
                 renders,
                 closest,
             } => {
-                let q = emmet_core::official::Query {
-                    words: words.join(" "),
-                    kind: kind.clone(),
-                    width: *width,
-                    length: *length,
-                    limit: *limit,
-                    runnable: !all,
-                    seed: Project::find(cli.project.as_deref())
-                        .ok()
-                        .and_then(|p| p.config.seed)
-                        .filter(|_| !closest),
-                };
-                let out = data.and_then(|d| emmet_core::official::find(&d, &q, *renders));
+                // A project that can't be read is an error, not a quiet "no seed".
+                let out = Project::find_if_any(cli.project.as_deref()).and_then(|p| {
+                    let q = emmet_core::official::Query {
+                        words: words.join(" "),
+                        kind: kind.clone(),
+                        width: *width,
+                        length: *length,
+                        limit: *limit,
+                        runnable: !all,
+                        seed: p.and_then(|p| p.config.seed).filter(|_| !closest),
+                    };
+                    emmet_core::official::find(&data?, &q, *renders)
+                });
                 finish(&cli, started, Output::from(out), mcp::officials_text)
             }
             OfficialAction::Start { model } => {
@@ -884,13 +885,9 @@ fn main() -> ExitCode {
                 style: style.clone(),
                 closest: closest.then_some(true),
             };
-            let root = Project::find(cli.project.as_deref()).ok().map(|p| p.root);
-            finish(
-                &cli,
-                started,
-                Output::from(emmet_core::technique::techniques(&query, root.as_deref())),
-                mcp::technique_text,
-            )
+            let out = Project::find_if_any(cli.project.as_deref())
+                .and_then(|p| emmet_core::technique::techniques(&query, p.map(|p| p.root).as_deref()));
+            finish(&cli, started, Output::from(out), mcp::technique_text)
         }
         Command::Guide { name } => finish(
             &cli,

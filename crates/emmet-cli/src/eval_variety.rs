@@ -67,8 +67,12 @@ pub fn choices(data: &DataDir, project: &Project) -> Result<(BTreeSet<String>, u
     for call in manifest["techniques"].as_array().into_iter().flatten() {
         let name = call["name"].as_str().unwrap_or("?");
         out.insert(format!("technique:{name}"));
+        // An argument a looped call gave several words is a list of them, each a choice.
         for (k, v) in call["args"].as_object().into_iter().flatten() {
-            out.insert(format!("{name}.{k}={}", v.as_str().unwrap_or("")));
+            let words = v.as_array().map_or_else(|| vec![v], |a| a.iter().collect());
+            for w in words {
+                out.insert(format!("{name}.{k}={}", w.as_str().unwrap_or("")));
+            }
         }
     }
     let (placements, _) = emmet_core::ops::built_placements(project)?;
@@ -241,7 +245,11 @@ fn write_section(path: &Path, c: &Compared, date: &str) -> Result<()> {
                 _ => format!("{}\n\n{section}\n", text.trim_end()),
             }
         }
-        Err(_) => format!("# Live eval: the variety prompts ({date})\n\n{section}\n"),
+        // Only a report that isn't there yet starts a new one: one that can't be read is never written over.
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+            format!("# Live eval: the variety prompts ({date})\n\n{section}\n")
+        }
+        Err(e) => return Err(Error::io(path, e)),
     };
     emmet_core::fsx::write_atomic(path, text.as_bytes())
 }

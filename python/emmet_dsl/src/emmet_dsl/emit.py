@@ -254,19 +254,30 @@ def dumps(obj) -> str:
 
 
 def techniques_used(m: Model, flat: Flat) -> list[dict]:
-    """manifest.json's techniques: each m.use call in the model's own code, by its line, with the parts it placed
-    (every submodel copy counted). The parts no call placed were built by hand."""
+    """manifest.json's techniques: each m.use line in the model's own code, with the parts it placed (every submodel
+    copy counted). A line that runs more than once (in a loop) says how many times in `calls`, and an argument it
+    was given different words for lists them all, in the order first given. The parts no call placed were built by
+    hand."""
     ctx = m._context
-    calls = {f"{file}:{line}": (name, words) for name, file, line, words in (ctx.used if ctx else [])}
-    parts = dict.fromkeys(calls, 0)
+    lines: dict[str, tuple[str, int, dict[str, list[str]]]] = {}
+    for name, file, line, words in ctx.used if ctx else []:
+        src = f"{file}:{line}"
+        _, n, args = lines.get(src, (name, 0, {}))
+        for k, v in words.items():
+            if v not in args.setdefault(k, []):
+                args[k].append(v)
+        lines[src] = (name, n + 1, args)
+    parts = dict.fromkeys(lines, 0)
     for via in flat.via:
         if via in parts:
             parts[via] += 1
     out = []
-    for src, (name, words) in calls.items():
+    for src, (name, n, args) in lines.items():
         call = {"name": name, "src": src, "parts": parts[src]}
-        if words:
-            call["args"] = dict(sorted(words.items()))
+        if n > 1:
+            call["calls"] = n
+        if args:
+            call["args"] = {k: v[0] if len(v) == 1 else v for k, v in sorted(args.items())}
         out.append(call)
     return out
 

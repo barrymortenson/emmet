@@ -365,7 +365,8 @@ pub fn search(q: &Query) -> Result<Vec<Found>> {
 pub struct Officials {
     pub models: Vec<Found>,
     /// In a project with a seed, this project's start (E10, Barry 2026-12-10): the first close model in the seed's
-    /// order, so two builds of one prompt start from different sets. Absent with no seed or no close match.
+    /// order, so two builds of one prompt start from different sets. Absent with no seed, or when the first model scores
+    /// under 0.5.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pick: Option<String>,
     /// How many models the catalog has.

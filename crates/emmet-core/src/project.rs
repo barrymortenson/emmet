@@ -283,6 +283,17 @@ fn empty_model(base: Option<u32>) -> Result<(String, String, &'static str)> {
 const BASEPLATE_NOTE: &str = "- The baseplate is half a plate thick, so the walls start at z = 0.5.";
 
 impl Project {
+    /// The project at `dir` (or found from the current directory), or none where there is no emmet.toml: for the
+    /// tools that also work outside a project (technique, official_models). A project that can't be read is an error,
+    /// never a quiet "no project", which would drop its seed and its own techniques without a word.
+    pub fn find_if_any(dir: Option<&Path>) -> Result<Option<Self>> {
+        match Self::find(dir) {
+            Ok(p) => Ok(Some(p)),
+            Err(e) if e.code == ErrorCode::ProjectNotFound => Ok(None),
+            Err(e) => Err(e),
+        }
+    }
+
     /// The project at `dir`, or with no dir, the nearest folder with an emmet.toml from the current directory up.
     pub fn find(dir: Option<&Path>) -> Result<Self> {
         let not_found = |from: &Path| {

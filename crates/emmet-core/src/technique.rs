@@ -63,7 +63,8 @@ pub struct Techniques {
     pub jobs: Vec<Job>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub technique: Option<Technique>,
-    /// True when no argument was given: the jobs list every technique, by name only in the text.
+    /// True when no search argument was given (`closest` aside): the jobs list every technique, by name only in the
+    /// text.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub all: bool,
 }
@@ -90,8 +91,8 @@ pub struct Query {
     /// style match too).
     #[serde(default)]
     pub style: Option<String>,
-    /// True when the user gave a photo or described the look: each job's approaches in the library's order, not the
-    /// project seed's (E10, Barry 2026-12-10).
+    /// True when the user gave a photo or described the look: each job's approaches in the plain order (best match
+    /// first, otherwise by name), not the project seed's (E10, Barry 2026-12-10).
     #[serde(default)]
     pub closest: Option<bool>,
 }
@@ -231,17 +232,20 @@ pub fn techniques(query: &Query, project: Option<&Path>) -> Result<Techniques> {
             }),
         }
     }
-    // The project's seed orders each job's approaches (E10, Barry 2026-12-09): a build takes the first that suits, so
-    // two projects start from different ones. A search keeps its best match first; the project's own come first. A
-    // build from a photo or a described look asks for `closest` and gets the library's order.
-    let seed = project
-        .filter(|_| query.closest != Some(true))
-        .and_then(|p| crate::project::Project::find(Some(p)).ok())
-        .and_then(|p| p.config.seed);
-    if let Some(seed) = seed.filter(|_| words.is_empty()) {
-        for j in &mut jobs {
-            j.techniques
-                .sort_by_key(|s| (s.source != "project", seeded_rank(seed, &s.name)));
+    // The project's own come first in each job, always. Then the project's seed orders each job's approaches (E10,
+    // Barry 2026-12-09): a build takes the first that suits, so two projects start from different ones. A words search
+    // keeps its best match first, and a build from a photo or a described look asks for `closest`: both keep the plain
+    // order (best match first, otherwise by name). A project that can't be read is an error, not a quiet "no seed".
+    let seed = match project.filter(|_| query.closest != Some(true)) {
+        Some(p) => crate::project::Project::find_if_any(Some(p))?.and_then(|p| p.config.seed),
+        None => None,
+    };
+    for j in &mut jobs {
+        match seed.filter(|_| words.is_empty()) {
+            Some(seed) => j
+                .techniques
+                .sort_by_key(|s| (s.source != "project", seeded_rank(seed, &s.name))),
+            None => j.techniques.sort_by_key(|s| s.source != "project"),
         }
     }
     let all = query.is_empty();

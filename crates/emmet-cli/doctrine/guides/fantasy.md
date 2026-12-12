@@ -15,7 +15,7 @@ Each job below has many approaches, and none is the default. Ask `technique` for
 - No straight base edge longer than 6 studs: break it with a round-corner plate or a step.
 - Buildings sit in the land, not on it: a hill or rock pushes the floor up 1 to 2 bricks, turf rolls over the roof
   (job "ground").
-- Old stone shows its studs: rough walls of plates, tiles, and bare studs mixed, on a ledge of rough stone (job "wall").
+- Old stone shows its studs: rough walls of plates, tiles, and bare studs mixed, on a ledge of rough stone (jobs "wall" and "facade trim").
 - An earth palette with one strong accent per area: greens, tan and dark tan, reddish brown, two grays for rock, then a
   dark green door, a red rug, a lavender roof.
 - Rock is a mosaic of two grays with tan veins, built flat and stood up (job "rock"); a court has a fountain.

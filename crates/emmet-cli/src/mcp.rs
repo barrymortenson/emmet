@@ -759,19 +759,23 @@ impl EmmetMcp {
     async fn official_models(&self, Parameters(args): Parameters<OfficialArgs>) -> CallToolResult {
         let started = Instant::now();
         let data = self.data.clone();
-        let q = emmet_core::official::Query {
-            words: args.words,
-            kind: args.kind,
-            width: args.width,
-            length: args.length,
-            limit: args.limit.unwrap_or(5),
-            runnable: args.runnable.unwrap_or(true),
-            seed: Project::find(self.project.as_deref())
-                .ok()
-                .and_then(|p| p.config.seed)
-                .filter(|_| args.closest != Some(true)),
+        let out = match Project::find_if_any(self.project.as_deref()) {
+            Err(e) => Err(e),
+            Ok(project) => {
+                let q = emmet_core::official::Query {
+                    words: args.words,
+                    kind: args.kind,
+                    width: args.width,
+                    length: args.length,
+                    limit: args.limit.unwrap_or(5),
+                    runnable: args.runnable.unwrap_or(true),
+                    seed: project
+                        .and_then(|p| p.config.seed)
+                        .filter(|_| args.closest != Some(true)),
+                };
+                blocking(move || emmet_core::official::find(&data, &q, true), Err).await
+            }
         };
-        let out = blocking(move || emmet_core::official::find(&data, &q, true), Err).await;
         let images: Vec<String> = out
             .as_ref()
             .map(|o| {
@@ -817,12 +821,12 @@ impl EmmetMcp {
     /// family, a scale, or a style, the matches grouped by job; with a name, its doc, an example to copy, and its
     /// parts. The project's own techniques (techniques/) come first; then, in a project with a seed, each job's
     /// approaches in the order its seed sets: take the first that suits. When the user gave a photo or described the
-    /// look, pass `closest` for the library's order.
+    /// look, pass `closest` for the plain order (best match first, otherwise by name).
     #[tool(output_schema = schema_for_output::<Envelope<emmet_core::technique::Techniques>>())]
     async fn technique(&self, Parameters(args): Parameters<emmet_core::technique::Query>) -> CallToolResult {
         let started = Instant::now();
-        let root = Project::find(self.project.as_deref()).ok().map(|p| p.root);
-        let out = emmet_core::technique::techniques(&args, root.as_deref());
+        let out = Project::find_if_any(self.project.as_deref())
+            .and_then(|p| emmet_core::technique::techniques(&args, p.map(|p| p.root).as_deref()));
         result(started, out, RunMeta::default(), None, technique_text)
     }
 

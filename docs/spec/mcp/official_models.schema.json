@@ -315,7 +315,7 @@
             "type": "array"
           },
           "pick": {
-            "description": "In a project with a seed, this project's start (E10, Barry 2026-12-10): the first close model in the seed's\norder, so two builds of one prompt start from different sets. Absent with no seed or no close match.",
+            "description": "In a project with a seed, this project's start (E10, Barry 2026-12-10): the first close model in the seed's\norder, so two builds of one prompt start from different sets. Absent with no seed, or when the first model scores\nunder 0.5.",
             "type": [
               "string",
               "null"
