@@ -32,6 +32,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `angled_corner_door` | walk-through | declares the room a figure needs with m.keep_clear | — | — | fine | new in E10 (H-29) |
 | `angled_display_stand` | none | — | — | — | fine | — |
 | `angled_hull_panel` | none | — | — | — | fine | — |
+| `angled_light_nose` | none | — | — | — | fine | new in E11, mined from 42639 (D-65) |
 | `antenna_mast` | none | — | — | — | fine | — |
 | `arched_entrance` | walk-through | a 1 x 4 x 6 door half a stud back under a stone arch; needs 9 rows or more | — | — | fine | new in E4 (H-31) |
 | `architecture_base` | none | — | — | — | fine | — |
@@ -110,6 +111,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `chunky_kart` | sit | seat 4079 at x+2..x+4, bottom z+7, seat top z+8, facing +x; steering wheel 30663 at x+4 right in front; open above (fenders at z+10 cover x..x+2 and x+6..x+8, not the seat) | the wheel at x+4 against the seat | returns the seat's base (z+7) | limited: a game kart; the wheel fills the legroom by design and nothing stands over the seat | — |
 | `churning_rapids` | none | — | — | — | fine | new in E10 (H-29) |
 | `city_crew_cab` | none | — | — | — | fine | new in E11, mined from 60216 (D-65) |
+| `city_truck_front` | none | — | — | — | fine | new in E11, mined from 60216 (D-65) |
 | `clamshell_pod` | sit | 8 x 8 round floor at z; seat 4079 at (x+3, y+1), bottom z+1, seat top z+2, facing -y out the open front; back-half shell 2 courses (z+1..z+7); cap plate at z+7 closed (lifted=False, the default) or z+16 lifted, an 8-plate dome on it | SHELL = 6 sets the closed cap at z+7; the lifted post (2454b) adds exactly 9 plates | returns the cap's top only; not the seat's top | fixed | closed, the cap is 9 plates over the seat (was 5); keeps the seat's room clear; returns .underside and .seat |
 | `clapboard_siding` | none | — | — | — | fine | — |
 | `claw_bar_grille` | none | — | — | — | fine | new in E10 (H-29) |
@@ -414,6 +416,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `rounded_column` | none | — | — | — | fine | — |
 | `rounded_pier_nose` | none | — | — | — | fine | — |
 | `rounded_tail` | none | — | — | — | fine | new in E4 (H-31) |
+| `rounded_truck_nose` | none | — | — | — | fine | new in E11, mined from 10264 (D-65) |
 | `rudder_hinge` | none | — | — | — | fine | — |
 | `rusticated_stone_pilaster` | none | — | — | — | fine | — |
 | `saucer_petal_panels` | none | — | — | — | fine | — |
@@ -452,6 +455,9 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `snow_drift_edge` | none | — | — | — | fine | — |
 | `solar_panel` | none | — | — | — | fine | — |
 | `speckled_block_wall` | none | — | — | — | fine | — |
+| `speed_champions_cab` | none | — | — | — | fine | new in E11, mined from 75893 (D-65) |
+| `speed_champions_chassis` | none | — | — | — | fine | new in E11, mined from 75893 (D-65) |
+| `speed_champions_nose` | none | — | — | — | fine | new in E11, mined from 75893 (D-65) |
 | `sphere_from_caps` | none | — | — | — | fine | — |
 | `spiral_dish_stack` | none | — | — | — | fine | — |
 | `spliced_chassis` | none | — | — | — | fine | — |
@@ -512,6 +518,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `timber_frame_panels` | none | — | — | — | fine | — |
 | `torch_sconce` | walk-past | clip brick in the course at z; torch a stud out of the wall (y - 1), reaching about 2 bricks above the course | — | doesn't return the torches' (x, y) | fine | — |
 | `tow_hitch_exhaust` | none | — | — | — | fine | new in E4 (H-31) |
+| `tow_truck_bed` | none | — | — | — | limited: boom=True isn't clean (no towball or worm-gear mesh in validate) | new in E11, mined from 10264 (D-65) |
 | `tower_crown` | none | — | — | — | fine | — |
 | `tower_setback_plinth` | none | — | — | — | fine | — |
 | `tower_side_fins` | none | — | — | — | fine | — |
@@ -527,6 +534,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `turntable_angle` | none | — | — | — | fine | new in E10 (H-29) |
 | `turret` | none | — | — | — | fine | — |
 | `twin_arched_window` | none | — | — | — | fine | — |
+| `two_door_truck_cab` | none | — | — | — | fine | new in E11, mined from 10264 (D-65) |
 | `two_story_color_split` | none | — | — | — | fine | — |
 | `two_tone_band_side` | none | — | — | — | fine | new in E10 (H-29) |
 | `two_tone_masonry` | none | — | — | — | fine | — |
@@ -536,6 +544,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `vegetable_patch` | none | — | — | — | fine | new in E10 (H-29) |
 | `vent_fins` | none | — | — | — | fine | — |
 | `vintage_chassis` | none | — | — | — | fine | — |
+| `vintage_fenders` | none | — | — | — | fine | new in E11, mined from 40448 (D-65) |
 | `vintage_radiator` | none | — | — | — | fine | — |
 | `wainscot_split_wall` | none | — | — | — | fine | — |
 | `wall_banner` | none | — | — | — | fine | — |

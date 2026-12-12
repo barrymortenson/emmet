@@ -39,6 +39,7 @@ techniques!(
     angled_corner_door,
     angled_display_stand,
     angled_hull_panel,
+    angled_light_nose,
     antenna_mast,
     arched_entrance,
     architecture_base,
@@ -117,6 +118,7 @@ techniques!(
     chunky_kart,
     churning_rapids,
     city_crew_cab,
+    city_truck_front,
     clamshell_pod,
     clapboard_siding,
     claw_bar_grille,
@@ -421,6 +423,7 @@ techniques!(
     rounded_column,
     rounded_pier_nose,
     rounded_tail,
+    rounded_truck_nose,
     rudder_hinge,
     rusticated_stone_pilaster,
     saucer_petal_panels,
@@ -459,6 +462,9 @@ techniques!(
     snow_drift_edge,
     solar_panel,
     speckled_block_wall,
+    speed_champions_cab,
+    speed_champions_chassis,
+    speed_champions_nose,
     sphere_from_caps,
     spiral_dish_stack,
     spliced_chassis,
@@ -519,6 +525,7 @@ techniques!(
     timber_frame_panels,
     torch_sconce,
     tow_hitch_exhaust,
+    tow_truck_bed,
     tower_crown,
     tower_setback_plinth,
     tower_side_fins,
@@ -534,6 +541,7 @@ techniques!(
     turntable_angle,
     turret,
     twin_arched_window,
+    two_door_truck_cab,
     two_story_color_split,
     two_tone_band_side,
     two_tone_masonry,
@@ -543,6 +551,7 @@ techniques!(
     vegetable_patch,
     vent_fins,
     vintage_chassis,
+    vintage_fenders,
     vintage_radiator,
     wainscot_split_wall,
     wall_banner,
@@ -760,7 +769,10 @@ fn builds_clean(name: &str) {
     let lower = provenance.to_lowercase();
     if lower.starts_with("mined from an official model") {
         assert!(
-            lower.contains("lego set") && lower.contains(".ldr") && lower.contains(" by ") && lower.contains("cc by "),
+            lower.contains("lego set")
+                && (lower.contains(".ldr") || lower.contains(".mpd"))
+                && lower.contains(" by ")
+                && lower.contains("cc by "),
             "{name} is mined but its provenance lacks the model's credit (set, file, author, CC BY): {provenance}"
         );
     } else {
