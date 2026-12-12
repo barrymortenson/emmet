@@ -143,7 +143,6 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `cube_head_character` | none | — | — | — | fine | — |
 | `cupola_crowned_corner` | none | — | — | — | fine | new in E10 (H-29) |
 | `curb_rumble_strip` | none | — | — | — | fine | — |
-| `current_car_doors` | none | — | — | — | fine | new in E4 (H-31) |
 | `curtain_wall_glazing` | none | — | — | — | fine | — |
 | `curved_booth` | sit | booth 6 x 4; U of seat 1 stud deep, top 3 plates: side seats at x 1..2 and 4..5 (y 0..3), back seat x 2..4 at y 2..3; back 2 bricks + cap (top 8); padding tiles at y 2.6..3, z 4.5..7; table 2 x 2 at (2, 0), pedestal 3941 (2 x 2 round brick), top 6 plates | the pedestal is a 2 x 2 round brick filling the space in front of every seat | returns the Handle only | fixed | keeps 9 plates over its seats clear (the table is where the legs go, by design) |
 | `curved_curb_corner` | walk-on | a 4 x 4 corner at the sidewalk's 2-plate height | — | — | fine | new in E4 (H-31) |
@@ -411,7 +410,6 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `round_window` | none | — | — | — | fine | — |
 | `round_window_frame` | none | — | — | — | fine | — |
 | `rounded_building_corner` | none | — | — | — | fine | new in E4 (H-31) |
-| `rounded_cab_roof` | none | — | — | — | fine | new in E4 (H-31) |
 | `rounded_car_end` | none | — | — | — | fine | — |
 | `rounded_column` | none | — | — | — | fine | — |
 | `rounded_pier_nose` | none | — | — | — | fine | — |
@@ -588,8 +586,7 @@ them, and the guides now point at the newer one for a current-set look.
 | car_wheels | 238 per 100 (the deck's studs) | `mudguard_wheel_arch` |
 | snot_side_skirt | 123 per 100 | `sill_cheese_rocker` |
 | curved_wedge_nose | 106 per 100, 63 % basic parts | `mudguard_wedge_nose` |
-| lift_off_roof_seat (as a roof) | 100 per 100, 83 % basic | `rounded_cab_roof` |
-| sidewalk | studded paving | `tiled_sidewalk_curb` |
+| lift_off_roof_seat (as a roof) | 100 per 100, 83 % basic | sidewalk | studded paving | `tiled_sidewalk_curb` |
 | lamp_post | a cone on a post | `modern_street_lamp` |
 | window_box, wall_top_cornice | flush, no studs-out relief | `window_flower_box`, `inverted_cornice` |
 

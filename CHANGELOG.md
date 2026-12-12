@@ -323,8 +323,11 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   (session E11).
 - `check` and `validate` report how much of the official model a project started from is still in place, and the
   doctrine says to change it, not rebuild it (session E11).
-- `city_crew_cab`, a current City truck's four-door cab mined from 60216's fire truck, each part where the set puts
-  it, with the model's CC BY credit (session E11).
+- Ten techniques mined from current sets, each part where the set puts it, with the model's CC BY credit:
+  `city_crew_cab` and `city_truck_front` (60216), `rounded_truck_nose`, `two_door_truck_cab`, and `tow_truck_bed`
+  (10264), `speed_champions_chassis`, `speed_champions_nose`, and `speed_champions_cab` (75893), `angled_light_nose`
+  (42639), and `vintage_fenders` (40448); the vehicles guide names them for a current truck, pickup, or car (session
+  E11).
 
 ### Security
 
@@ -454,3 +457,5 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
 - `official_models` ranks by words times how near each model's size is to the size asked, and finds 10264's tow
   truck for "tow truck" and "pickup"; a model its file places at an angle is measured and started square, on the stud
   grid (316 catalog footprints change; 10264's truck from 13.6 to 7 studs wide) (session E11).
+- `current_car_doors` and `rounded_cab_roof` are gone: Barry judged them beside current sets, and the mined cabs
+  replace them (session E11).

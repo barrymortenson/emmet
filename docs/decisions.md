@@ -1513,3 +1513,11 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   options for its colors. Where the model's parts fix its width (a 4 x 6 roof wedge, a 2 x 6 windscreen), the
   technique says so rather than offering a width it can't build. One change to 60216's cab: a 2 x 4 jumper plate ties
   the roof's two halves where the set uses its light brick.
+- **Barry's judgment of the mined techniques and E4's two current-set techniques** (Barry, 2026-12-11, through
+  AskUserQuestion, each beside its set in `tmp/e11-mine/judge.html`; H-30). Kept, all nine mined: `city_truck_front`
+  (60216), `rounded_truck_nose`, `two_door_truck_cab`, `tow_truck_bed` (10264), `speed_champions_chassis`,
+  `speed_champions_nose`, `speed_champions_cab` (75893), `angled_light_nose` (42639), and `vintage_fenders` (40448).
+  Removed: `current_car_doors` and `rounded_cab_roof`, which E4 wrote without an example; the vehicles guide now names
+  the mined cabs, noses, and bed for a current truck, pickup, or car, and the style hint names `city_crew_cab`.
+  Skipped: 10271's Fiat 500 (its only clean section is a rear-hinged door), and 75892, 75895, and 76897, whose files
+  don't validate near clean.

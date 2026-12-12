@@ -149,6 +149,8 @@ fn every_technique_a_guide_names_exists() {
     have.insert("technique");
     // And official_models' `pick`, a seeded project's start (E10).
     have.insert("pick");
+    // And set_parts, the parts current sets of a subject use (E11).
+    have.insert("set_parts");
     have.extend(emmet_core::check::Rule::ALL.iter().map(|r| r.name()));
     for g in v["data"]["list"].as_array().unwrap() {
         let name = g["name"].as_str().unwrap();

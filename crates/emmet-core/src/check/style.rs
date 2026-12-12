@@ -290,7 +290,7 @@ pub(super) fn findings(
                 pct(BASIC_BAR)
             ),
             "Start from the closest official model (official_models) and adapt it; or shape it: curved_slope_hood, \
-             inverted_curve_chin, mudguard_wheel_arch, rounded_cab_roof, rounded_tail, sill_cheese_rocker (guide \
+             city_crew_cab, inverted_curve_chin, mudguard_wheel_arch, rounded_tail, sill_cheese_rocker (guide \
              vehicles has the rest)."
                 .into(),
         ));
