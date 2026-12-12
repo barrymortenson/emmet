@@ -38,4 +38,4 @@ None: every job has at least 3.
 
 ## The other jobs
 
-Jobs outside the 25, with their counts: angle and brace (6), balcony (1), base (10), bike (9), bridge (7), cab (10), castle top (4), character (2), chassis (10), color texture (5), creature (10), furniture (19), game object (7), greeble (9), mechanism (11), micro building (4), roof detail (11), shape (9), ship fitting (7), spacecraft (10), street prop (10), strength (4), vehicle detail (4), vehicle rear (7), vehicle roof (6), vehicle side (11), whole vehicle (4).
+Jobs outside the 25, with their counts: angle and brace (6), balcony (1), base (10), bike (9), bridge (7), cab (11), castle top (4), character (2), chassis (10), color texture (5), creature (10), furniture (19), game object (7), greeble (9), mechanism (11), micro building (4), roof detail (11), shape (9), ship fitting (7), spacecraft (10), street prop (10), strength (4), vehicle detail (4), vehicle rear (7), vehicle roof (6), vehicle side (11), whole vehicle (4).

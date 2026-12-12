@@ -116,6 +116,7 @@ techniques!(
     chimney_stack,
     chunky_kart,
     churning_rapids,
+    city_crew_cab,
     clamshell_pod,
     clapboard_siding,
     claw_bar_grille,
@@ -751,14 +752,23 @@ fn builds_clean(name: &str) {
         "{name}'s example doesn't use it through m.use: {t:#}"
     );
     assert!(!t["parts"].as_array().unwrap().is_empty(), "{name} lists no PARTS");
-    // Every technique says where its method came from (3C, D-48), and none is derived from a model's file.
+    // Every technique says where its method came from (3C, D-48). None is derived from a model's file, except E11's
+    // mined vehicle sections (D-65), and each of those keeps its model's credit: the set, the file, the author, and
+    // the CC BY license.
     let provenance = t["provenance"].as_str().unwrap();
     assert!(!provenance.is_empty(), "{name} has no PROVENANCE note");
     let lower = provenance.to_lowercase();
-    assert!(
-        !lower.contains(".mpd") && !lower.contains(".ldr") && !lower.contains("omr_models"),
-        "{name}'s provenance names a model file: {provenance}"
-    );
+    if lower.starts_with("mined from an official model") {
+        assert!(
+            lower.contains("lego set") && lower.contains(".ldr") && lower.contains(" by ") && lower.contains("cc by "),
+            "{name} is mined but its provenance lacks the model's credit (set, file, author, CC BY): {provenance}"
+        );
+    } else {
+        assert!(
+            !lower.contains(".mpd") && !lower.contains(".ldr") && !lower.contains("omr_models"),
+            "{name}'s provenance names a model file: {provenance}"
+        );
+    }
 
     let png = std::fs::read(repo().join(format!("data/techniques/{name}.png")))
         .unwrap_or_else(|_| panic!("{name} has no render; run scripts/render-techniques {name}"));

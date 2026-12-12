@@ -1495,13 +1495,21 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
 - **The start model's share on `validate`** (Barry, 2026-12-11, through AskUserQuestion: "Field on validate").
   `emmet check` and the MCP `validate` tool report how much of the official model a project started from is still in
   place, in an optional `start` field ({model, kept, of, share}) and a line in the summary: a part counts when the same
-  part is at the same place and turn, color ignored, over the model started from only. The doctrine says what a low
+  part is at the same place and turn, color ignored, over the model started from only. Places are compared after the
+  move most matches share, so a start model lifted or slid whole still counts as kept (E10's work truck: 43 %; its
+  pickups: 0 to 1 %; its police car: 84 %). The doctrine says what a low
   share means. Rejected: a warning below a bar (the agent would see nothing while the share is fine, and a bar would
   have to be chosen), and both.
 - **A model at an angle starts square** (E11, agent, from the search work). Many OMR files place a model at an angle in
   its set's scene (10264's tow truck at 30°, 60216's fire truck at 11°): its footprint read as its slanted box (the
   truck 13.6 studs wide, not 7), and `start_from` wrote it slanted, so an adapted model's own parts had no grid to
   meet. `start_from` now turns such a model square, puts it on the stud grid, and records the turn in emmet.toml's
-  credit (`frame`), which `leftover_part` applies to the original; the catalog measures each model square (330
+  credit (`frame`), which `leftover_part` applies to the original; the catalog measures each model square (316
   footprints changed). A model fewer than half of whose parts agree on a turn of a degree or more keeps its file's
   frame (10297's bow window), as do projects started before E11.
+- **Mined techniques keep the model's parts where the model puts them** (Barry, 2026-12-11, through AskUserQuestion:
+  "Good, mine the rest", after `city_crew_cab` beside 60216's fire truck). A mined technique is a section of an OMR
+  model, each part at its place in the model, turned to face -x, with the model's CC BY credit in PROVENANCE and
+  options for its colors. Where the model's parts fix its width (a 4 x 6 roof wedge, a 2 x 6 windscreen), the
+  technique says so rather than offering a width it can't build. One change to 60216's cab: a 2 x 4 jumper plate ties
+  the roof's two halves where the set uses its light brick.

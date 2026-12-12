@@ -130,6 +130,7 @@ pub const TECHNIQUES: &[(&str, &str)] = technique_files![
     "chimney_stack",
     "chunky_kart",
     "churning_rapids",
+    "city_crew_cab",
     "clamshell_pod",
     "clapboard_siding",
     "claw_bar_grille",

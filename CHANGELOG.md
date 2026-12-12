@@ -317,6 +317,14 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
 - 108 new techniques, accepted by Barry from batches 20 to 26 (H-29), each written from the method a builder or an
   official set's instructions describe (`docs/techniques/sources.json`); every one of the 25 jobs now has at least six
   approaches (`docs/techniques/jobs.md`) (session E10).
+- The parts pack keeps the parts list of each vehicle set since 2015 (1,384 sets), and the MCP tool `set_parts`
+  (`emmet sets parts`) gives the parts current sets of a subject use, grouped by job, each with its set count and top
+  colors; the doctrine has the agent ask it before swapping a vehicle's cab, hood, roof, doors, or windscreen
+  (session E11).
+- `check` and `validate` report how much of the official model a project started from is still in place, and the
+  doctrine says to change it, not rebuild it (session E11).
+- `city_crew_cab`, a current City truck's four-door cab mined from 60216's fire truck, each part where the set puts
+  it, with the model's CC BY credit (session E11).
 
 ### Security
 
@@ -443,3 +451,6 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
 - The chat is a sidebar on the left of the window, resizable like the options panel, with the whole conversation
   always shown; the viewer is in the middle. History, Hide history, and View → Show Chat History are gone (design
   change note 007).
+- `official_models` ranks by words times how near each model's size is to the size asked, and finds 10264's tow
+  truck for "tow truck" and "pickup"; a model its file places at an angle is measured and started square, on the stud
+  grid (316 catalog footprints change; 10264's truck from 13.6 to 7 studs wide) (session E11).

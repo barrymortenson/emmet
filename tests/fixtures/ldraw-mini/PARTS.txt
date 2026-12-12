@@ -378,3 +378,8 @@
 60478    # clip_bar_upright_triangle
 2431p04    # plate_girder_span
 3262    # bollard_row
+60583b    # city_crew_cab
+60471    # city_crew_cab
+96910    # city_crew_cab
+52031    # city_crew_cab
+65509    # city_crew_cab

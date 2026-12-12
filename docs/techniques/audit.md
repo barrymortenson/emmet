@@ -109,6 +109,7 @@ Figure: walk-under, walk-through, sit, walk-on, walk-past, or none. Sizes in stu
 | `chimney_stack` | none | — | — | — | fine | — |
 | `chunky_kart` | sit | seat 4079 at x+2..x+4, bottom z+7, seat top z+8, facing +x; steering wheel 30663 at x+4 right in front; open above (fenders at z+10 cover x..x+2 and x+6..x+8, not the seat) | the wheel at x+4 against the seat | returns the seat's base (z+7) | limited: a game kart; the wheel fills the legroom by design and nothing stands over the seat | — |
 | `churning_rapids` | none | — | — | — | fine | new in E10 (H-29) |
+| `city_crew_cab` | none | — | — | — | fine | new in E11, mined from 60216 (D-65) |
 | `clamshell_pod` | sit | 8 x 8 round floor at z; seat 4079 at (x+3, y+1), bottom z+1, seat top z+2, facing -y out the open front; back-half shell 2 courses (z+1..z+7); cap plate at z+7 closed (lifted=False, the default) or z+16 lifted, an 8-plate dome on it | SHELL = 6 sets the closed cap at z+7; the lifted post (2454b) adds exactly 9 plates | returns the cap's top only; not the seat's top | fixed | closed, the cap is 9 plates over the seat (was 5); keeps the seat's room clear; returns .underside and .seat |
 | `clapboard_siding` | none | — | — | — | fine | — |
 | `claw_bar_grille` | none | — | — | — | fine | new in E10 (H-29) |
