@@ -337,7 +337,10 @@ window.EMMET_STATUS = {
       ],
       note: "Was 6C, then E6; moved after E9 by D-61. The pickup stayed at 4 to 5 of 8 through five runs because no current City vehicle is in the OMR; E11 (D-65) learns from current sets. Rung 2 and rung 3 wait for 5A. Hosted Windows needs install-action v2.90.19 or later (no unzip on the image)."
     },
-    "E11": { status: "todo", note: "Added 2026-12-11 by D-65, after E10's pickup stayed at 4 to 5 of 8: learn from current sets (their parts lists, techniques mined from the newest OMR vehicles, and keeping the start model)." },
+    "E11": {
+      status: "in-progress", branch: "bmortenson/se11-current-sets", started: "2026-12-11",
+      note: "Added 2026-12-11 by D-65, after E10's pickup stayed at 4 to 5 of 8: learn from current sets (their parts lists, techniques mined from the newest OMR vehicles, and keeping the start model)."
+    },
     "6A": { status: "todo" },
     "6B": { status: "todo" },
     "7A": { status: "todo" },
