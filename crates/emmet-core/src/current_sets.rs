@@ -82,6 +82,9 @@ const GROUPS: &[(&str, &[&str], &[&str])] = &[
 ];
 const BODY: &str = "body";
 
+/// The sets that use a part, and by color the sets that use it in that color.
+type Uses = (BTreeSet<i64>, BTreeMap<i64, BTreeSet<i64>>);
+
 /// The group a part goes in, from its Rebrickable category and name.
 pub fn group_of(category: &str, name: &str) -> &'static str {
     GROUPS
@@ -267,7 +270,7 @@ pub fn find(pack: &PartsData, index: &Index, q: &Query) -> Result<SetParts> {
         .collect();
 
     // part → the sets using it, and (color → the sets using it in that color).
-    let mut uses: HashMap<String, (BTreeSet<i64>, BTreeMap<i64, BTreeSet<i64>>)> = HashMap::new();
+    let mut uses: HashMap<String, Uses> = HashMap::new();
     for (set, part, color) in pack.vehicle_set_parts(&matched.iter().map(|s| s.id).collect::<Vec<_>>())? {
         let e = uses.entry(part).or_default();
         e.0.insert(set);

@@ -183,3 +183,56 @@ fn dated_part_names_the_current_one_with_the_full_pack() {
     assert!(f["message"].as_str().unwrap().contains("current sets use 85080"), "{f}");
     assert_eq!(f["hint"], "Use 85080 instead.");
 }
+
+fn facing(v: &Value) -> Vec<String> {
+    let mut out: Vec<String> = v["data"]["findings"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|f| f["rule"] == "vehicle_facing")
+        .map(|f| f["parts"][0].as_str().unwrap().to_string())
+        .collect();
+    out.sort();
+    out
+}
+
+/// vehicle_facing (session E11): a hood slope ahead of the windscreen that falls toward the cab, and a lamp lying on top
+/// of the back, each get a warning naming the part, as Barry's E11 pickup had them; turned the right way, or left off,
+/// neither does.
+#[test]
+fn a_hood_on_backwards_and_a_lamp_on_top_get_vehicle_facing() {
+    for (hood, lamp, want) in [
+        ("front", "none", vec![]),
+        ("cab", "none", vec!["hood"]),
+        ("front", "up", vec!["lamp"]),
+        ("cab", "up", vec!["hood", "lamp"]),
+    ] {
+        let dir = project("facing-truck");
+        let (v, code) = emmet_in(
+            &dir,
+            &[
+                "params",
+                "--set",
+                &format!("hood={hood}"),
+                "--set",
+                &format!("lamp={lamp}"),
+            ],
+        );
+        assert_eq!(code, 0, "{v}");
+        let (v, _) = emmet_in(&dir, &["check"]);
+        assert_eq!(facing(&v), want, "hood={hood} lamp={lamp}: {v:#}");
+        for f in v["data"]["findings"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|f| f["rule"] == "vehicle_facing")
+        {
+            assert_eq!(f["severity"], "warning");
+            let message = f["message"].as_str().unwrap();
+            assert!(
+                message.contains("falls toward the cab") || message.contains("faces up"),
+                "{f}"
+            );
+        }
+    }
+}

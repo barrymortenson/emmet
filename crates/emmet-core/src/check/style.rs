@@ -247,7 +247,7 @@ fn exposed_by_part(m: &Model, options: &Options, ground: &[bool]) -> std::collec
 /// Whether the model is a vehicle the style warnings measure: [`MIN_PARTS`] or more, a wheel or a tire, no baseplate,
 /// and built in System bricks (Technic parts under a third: a Technic display bike or car isn't held to a City set's
 /// studs and shaping).
-fn is_vehicle(m: &Model, style: &Style) -> bool {
+pub(super) fn is_vehicle(m: &Model, style: &Style) -> bool {
     let has = |cat: &str| (0..m.placed.len()).any(|i| m.kind(i).is_some_and(|k| k.category == cat));
     let technic = (0..m.placed.len())
         .filter(|&i| m.kind(i).is_some_and(|k| k.category.starts_with("Technic")))

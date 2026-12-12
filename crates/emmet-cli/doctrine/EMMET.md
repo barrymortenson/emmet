@@ -75,8 +75,8 @@ and the bar:
    can sit on, and every roof edge meeting what's under it. Fix what's wrong, then run and validate again.
 6. Review it as an expert would, twice a turn: after the first full draft, and before you end. With a photo, call
    `compare` from the photo's angle (`yaw`, `pitch`); list to yourself the five biggest differences from the photo and
-   every style warning `validate` gave (`basic_parts`, `dated_part`, `leftover_part`: how far the build is from a
-   current set's, each hint naming what to do). Fix them, then run and validate again.
+   every style warning `validate` gave (`basic_parts`, `dated_part`, `leftover_part`, `vehicle_facing`: how far the
+   build is from a current set's, each hint naming what to do). Fix them, then run and validate again.
 
 `highlight` with a finding id (`finding: "F-0003"`) shows the user the parts you're talking about. When the user
 says "this" or "these", `selection` says which parts they've picked in the app and which view they're looking at;

@@ -62,6 +62,9 @@ has and the model doesn't, or build the parts when nothing was close, each from 
   `rounded_truck_nose`, with `tow_truck_bed` for a pickup's bed; `speed_champions_chassis`, `speed_champions_nose`,
   and `speed_champions_cab` for a car. Never a roof of your own and never a rack the photo doesn't show. `set_parts`
   names the parts current sets of the subject use for anything else.
+- Way round: a hood's slopes fall to the grille, and the lights are built into the front and back faces, facing out,
+  never laid on top; `validate`'s `vehicle_facing` flags either. No part goes on only to cover studs: a set's top is
+  the tiles and slopes it is built of.
 - Sides and back (jobs "vehicle side", "vehicle rear"): the livery stripe on studs-out bricks, a rocker, a rounded
   tail and its lights, a hitch; a truck's bed with a tailgate that drops.
 - Roof (job "vehicle roof"): a light bar (police, tow, service), a rack with cargo.

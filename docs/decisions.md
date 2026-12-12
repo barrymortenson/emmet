@@ -1521,3 +1521,12 @@ The answers recorded in plan section 03 as "Barry 2026-10-24" (the full text is 
   the mined cabs, noses, and bed for a current truck, pickup, or car, and the style hint names `city_crew_cab`.
   Skipped: 10271's Fiat 500 (its only clean section is a rear-hinged door), and 75892, 75895, and 76897, whose files
   don't validate near clean.
+- **A new warning, `vehicle_facing`** (Barry, 2026-12-12, through AskUserQuestion: "New rule + doctrine"). E11's first
+  pickup run (76 parts, started from 60054) wasn't worth scoring: its hood's curved slopes were on backwards, its tail
+  lights lay on top of the bed turned sideways, and a plate on the roof only hid studs. A render hides which way a part
+  faces, so `validate` now warns on a vehicle's hood slope that falls toward the cab and a lamp at the front or back
+  that faces up, and the vehicles guide says how sets build both and not to cover studs for their own sake. Calibrated
+  on 30 official vehicles from 2005 on (none flagged after two refinements: a side marker facing sideways, a lamp under
+  another part, and a hood scoop are left alone, as are parts still where the start model put them) and on the four
+  faults in the E11 pickup (all four flagged). Rejected: the doctrine lines alone (agents misjudge facing from
+  renders).

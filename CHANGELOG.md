@@ -323,6 +323,8 @@ Notable changes to Emmet. Versions follow semver; the minor version bumps per ph
   (session E11).
 - `check` and `validate` report how much of the official model a project started from is still in place, and the
   doctrine says to change it, not rebuild it (session E11).
+- A `vehicle_facing` warning: on a vehicle, a hood slope that falls toward the cab or a lamp at the front or back
+  that faces up, which renders hide; the vehicles guide says how sets build both (session E11).
 - Ten techniques mined from current sets, each part where the set puts it, with the model's CC BY credit:
   `city_crew_cab` and `city_truck_front` (60216), `rounded_truck_nose`, `two_door_truck_cab`, and `tow_truck_bed`
   (10264), `speed_champions_chassis`, `speed_champions_nose`, and `speed_champions_cab` (75893), `angled_light_nose`

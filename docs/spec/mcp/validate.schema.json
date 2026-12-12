@@ -336,7 +336,8 @@
           "figure_clearance",
           "basic_parts",
           "dated_part",
-          "leftover_part"
+          "leftover_part",
+          "vehicle_facing"
         ],
         "type": "string"
       },

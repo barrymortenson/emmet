@@ -9,6 +9,7 @@ mod boxes;
 mod clearance;
 mod collision;
 pub mod connectors;
+mod facing;
 pub mod graph;
 mod holds;
 mod leftover;
@@ -62,10 +63,11 @@ pub enum Rule {
     BasicParts,
     DatedPart,
     LeftoverPart,
+    VehicleFacing,
 }
 
 impl Rule {
-    pub const ALL: [Rule; 16] = [
+    pub const ALL: [Rule; 17] = [
         Rule::UnknownPart,
         Rule::Collision,
         Rule::Floating,
@@ -82,6 +84,7 @@ impl Rule {
         Rule::BasicParts,
         Rule::DatedPart,
         Rule::LeftoverPart,
+        Rule::VehicleFacing,
     ];
 
     pub fn name(self) -> &'static str {
@@ -102,6 +105,7 @@ impl Rule {
             Rule::BasicParts => "basic_parts",
             Rule::DatedPart => "dated_part",
             Rule::LeftoverPart => "leftover_part",
+            Rule::VehicleFacing => "vehicle_facing",
         }
     }
 
@@ -129,7 +133,8 @@ impl Rule {
             | Rule::FigureClearance
             | Rule::BasicParts
             | Rule::DatedPart
-            | Rule::LeftoverPart => Severity::Warning,
+            | Rule::LeftoverPart
+            | Rule::VehicleFacing => Severity::Warning,
             Rule::AliasPart => Severity::Info,
         }
     }
@@ -488,6 +493,9 @@ pub fn validate(
     }
     let style = style::measure(&model, index, pack, options, &ground);
     raw.extend(style::findings(&model, index, pack, &style, &on)?);
+    if on(Rule::VehicleFacing) && style::is_vehicle(&model, &style) {
+        raw.extend(facing::findings(&model, &options.original));
+    }
     let mut validation = finish(placed, raw, &options.allow, inputs_hash);
     validation.style = Some(style);
     Ok(validation)
